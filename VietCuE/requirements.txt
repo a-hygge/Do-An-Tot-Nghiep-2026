@@ -1,0 +1,20 @@
+# Reproducing tables and figures from the released outputs
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.3
+matplotlib>=3.7
+openpyxl>=3.1          # human annotation sheets (.xlsx)
+pyyaml>=6.0
+tabulate>=0.9          # markdown tables in results/
+pytest>=7.0
+
+# Running models and the judge (API calls)
+openai>=1.0
+litellm>=1.40
+python-dotenv>=1.0
+anthropic>=0.30        # frontier-filter harness only
+google-genai>=1.0      # frontier-filter harness only
+
+# Dataset construction (NER for the lexicon and question features)
+underthesea>=6.7.0
