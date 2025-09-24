@@ -1,0 +1,15 @@
+# GPU stack for App. N fine-tuning (vietcue/finetune) and the Qwen3-8B
+# perplexity feature (vietcue/inference/qwen_ppl.py). Versions as used in the
+# original runs (single A100 80GB).
+torch>=2.4.0
+triton>=3.0.0
+transformers==4.56.2
+tokenizers>=0.22.0,<=0.23.0
+trl==0.22.2
+datasets>=2.20.0
+accelerate>=0.34.0
+wandb                   # report_to='wandb' in the SFT config
+
+# only for vietcue/finetune/legacy_sft_qwen3_8b_unsloth.py (not used for reported numbers)
+# unsloth
+# unsloth_zoo
