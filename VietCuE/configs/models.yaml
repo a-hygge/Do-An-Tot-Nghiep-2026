@@ -1,0 +1,142 @@
+# =============================================================================
+# VietCuE model registry
+# =============================================================================
+# One entry per (experiment, model). Each entry records the exact generation
+# settings that produced the released outputs, taken from the output metadata
+# or from the script that produced them. Settings are NOT
+# uniform across models, because the 19 leaderboard models were answered in
+# four different runs. Re-running with these entries reproduces the original
+# requests; it will not reproduce the original text exactly (closed APIs, no
+# seed was passed).
+#
+# Fields
+#   provider     key of `providers` below
+#   model_id     model string sent to the provider
+#   prompt       `answer`  -> system = prompts.ANSWER_SYSTEM_PROMPT, user = raw question
+#                `harness` -> system = prompts.HARNESS_SYSTEM_PROMPT,
+#                             user = prompts.build_harness_question(question)
+#   max_tokens   as in the original run
+#   temperature  only when the original run set it (omitted = provider default)
+#   extra        provider-specific kwargs passed through unchanged
+#   display      name used in the paper's tables
+#   group        proprietary | open-weight (Table 4 blocks)
+# =============================================================================
+
+providers:
+  # OpenAI-compatible proxy used by the generate-and-judge harness and the cue rewrite
+  proxy:
+    type: openai
+    base_url_env: LLM_PROXY_ENDPOINT
+    api_key_env: LLM_PROXY_API_KEY
+  # NVIDIA NIM (OpenAI SDK with base_url override). Keys: see .env.example
+  nvidia_nim:
+    type: openai
+    base_url: https://integrate.api.nvidia.com/v1
+    api_key_env: NVIDIA_API_KEY
+  # LiteLLM unified client; the provider's own key is read from `api_key_env`
+  litellm:
+    type: litellm
+  # Local / remote vLLM server (OpenAI-compatible)
+  vllm:
+    type: openai
+    base_url_env: VLLM_BASE_URL
+    api_key_env: VLLM_API_KEY
+  # Provider SDKs selected by model-name prefix (original frontier-filter harness)
+  native:
+    type: native
+
+# -----------------------------------------------------------------------------
+# Judges
+# -----------------------------------------------------------------------------
+judges:
+  # §4-§7 leaderboard judge (aspect-based prompt) and every later re-scoring:
+  # judge validation, cue rewrite, control set, stability, fine-tuning.
+  gpt5_aspect:
+    provider: litellm
+    model_id: azure/gpt-5
+    api_key_env: AZURE_OPENAI_API_KEY
+    api_base_env: AZURE_OPENAI_ENDPOINT
+    api_version_env: AZURE_OPENAI_API_VERSION
+    temperature: 1        # GPT-5 reasoning models accept only temperature=1
+    max_tokens: 4000
+  # App. G binary LM-match judge (no system message), through the proxy
+  gpt5_lm_match:
+    provider: proxy
+    model_id: gpt-5
+    temperature: 1.0
+  # App. dedup audit (§3.3): same Azure GPT-5, larger output budget
+  gpt5_dedup:
+    provider: litellm
+    model_id: azure/gpt-5
+    api_key_env: AZURE_OPENAI_API_KEY
+    api_base_env: AZURE_OPENAI_ENDPOINT
+    api_version_env: AZURE_OPENAI_API_VERSION
+    temperature: 1
+    max_tokens: 16000
+
+# -----------------------------------------------------------------------------
+# §5 Leaderboard: 19 models on test-247 (Table 4)
+# -----------------------------------------------------------------------------
+leaderboard:
+  # --- generate-and-judge harness through the proxy (max_tokens 4000) --------
+  claude-opus-4.6:      {display: Claude Opus 4.6,      group: proprietary, provider: proxy, model_id: claude-opus-4.6,      prompt: harness, max_tokens: 4000,
+                         note: "released answers are the frontier-filter answers (filter_run below)"}
+  claude-sonnet-4.6:    {display: Claude Sonnet 4.6,    group: proprietary, provider: proxy, model_id: claude-sonnet-4.6,    prompt: harness, max_tokens: 4000}
+  gpt-5.4-pro:          {display: GPT-5.4 Pro,          group: proprietary, provider: proxy, model_id: gpt-5.4-pro,          prompt: harness, max_tokens: 4000}
+  gpt-5.4-mini:         {display: GPT-5.4 Mini,         group: proprietary, provider: proxy, model_id: gpt-5.4-mini,         prompt: harness, max_tokens: 4000}
+  gpt-5.4-nano:         {display: GPT-5.4 Nano,         group: proprietary, provider: proxy, model_id: gpt-5.4-nano,         prompt: harness, max_tokens: 4000}
+  gpt-4o:               {display: GPT-4o,               group: proprietary, provider: proxy, model_id: gpt-4o,               prompt: harness, max_tokens: 4000}
+  gpt-4o-mini:          {display: GPT-4o Mini,          group: proprietary, provider: proxy, model_id: gpt-4o-mini,          prompt: harness, max_tokens: 4000}
+  gemini-2.5-pro:       {display: Gemini 2.5 Pro,       group: proprietary, provider: proxy, model_id: gemini-2.5-pro,       prompt: harness, max_tokens: 4000,
+                         note: "released answers are the frontier-filter answers (filter_run below)"}
+  gemini-2.5-flash:     {display: Gemini 2.5 Flash,     group: proprietary, provider: proxy, model_id: gemini-2.5-flash,     prompt: harness, max_tokens: 4000}
+  deepseek-r1:          {display: DeepSeek-R1,          group: open-weight, provider: proxy, model_id: deepseek-r1,          prompt: harness, max_tokens: 4000}
+  gpt-oss-120b:         {display: GPT-OSS 120B,         group: open-weight, provider: proxy, model_id: gpt-oss-120b,         prompt: harness, max_tokens: 4000,
+                         note: "leaderboard score was computed on an earlier generation run whose answers were not kept"}
+  gpt-oss-20b:          {display: GPT-OSS 20B,          group: open-weight, provider: proxy, model_id: gpt-oss-20b,          prompt: harness, max_tokens: 4000,
+                         note: "leaderboard score was computed on an earlier generation run whose answers were not kept"}
+  llama-3.2-90b-vision: {display: Llama 3.2 90B Vision, group: open-weight, provider: proxy, model_id: llama-3-2-90b-vision, prompt: harness, max_tokens: 4000}
+  llama-3.1-8b:         {display: Llama 3.1 8B,         group: open-weight, provider: proxy, model_id: llama-3-1-8b,         prompt: harness, max_tokens: 4000}
+  # --- LiteLLM runner (settings from output metadata) -------------------------
+  gpt-5:                {display: GPT-5,                group: proprietary, provider: litellm, model_id: openai/gpt-5, api_key_env: OPENAI_API_KEY,
+                         prompt: answer, temperature: 1, max_tokens: 16000}
+  gemini-3.1-pro:       {display: Gemini 3.1 Pro,       group: proprietary, provider: litellm, model_id: gemini/gemini-3.1-pro-preview, api_key_env: GOOGLE_API_KEY,
+                         prompt: answer, temperature: 0.3, max_tokens: 16000}
+  # --- NVIDIA NIM runner (settings from output metadata) ----------------------
+  qwen3.5-397b:         {display: Qwen3.5 397B,         group: open-weight, provider: nvidia_nim, model_id: qwen/qwen3.5-397b-a17b,           prompt: answer, temperature: 0.3, max_tokens: 600}
+  qwen3-next-80b:       {display: Qwen3-Next 80B,       group: open-weight, provider: nvidia_nim, model_id: qwen/qwen3-next-80b-a3b-instruct, prompt: answer, temperature: 0.3, max_tokens: 600}
+  llama-3.3-70b:        {display: Llama 3.3 70B,        group: open-weight, provider: nvidia_nim, model_id: meta/llama-3.3-70b-instruct,      prompt: answer, temperature: 0.3, max_tokens: 600}
+
+# -----------------------------------------------------------------------------
+# §3.2 Frontier-discriminator filter: three answerers on the candidate pool.
+# Settings of the original harness run (first commit, 2026-04-28):
+# temperature 0.1, max_tokens 8192, each answer scored by the SAME model with
+# prompts.FILTER_JUDGE_PROMPT.
+# -----------------------------------------------------------------------------
+filter_run:
+  claude-opus-4.6: {provider: native, model_id: claude-opus-4.6, prompt: harness, temperature: 0.1, max_tokens: 8192}
+  gemini-2.5-pro:  {provider: native, model_id: gemini-2.5-pro,  prompt: harness, temperature: 0.1, max_tokens: 8192}
+  gpt-5.4:         {provider: native, model_id: gpt-5.4,         prompt: harness, temperature: 0.1, max_tokens: 8192}
+
+# -----------------------------------------------------------------------------
+# §7.2 Cue rewrite: 9 models x {v1, v2, v3} (Table 6). max_tokens 4096, no temperature.
+# -----------------------------------------------------------------------------
+cue_rewrite:
+  claude-opus-4.6:   {provider: proxy, model_id: claude-opus-4.6,        prompt: answer, max_tokens: 4096}
+  claude-sonnet-4.6: {provider: proxy, model_id: claude-sonnet-4.6,      prompt: answer, max_tokens: 4096}
+  gpt-5:             {provider: proxy, model_id: gpt-5,                  prompt: answer, max_tokens: 4096}
+  gpt-5.4-pro:       {provider: proxy, model_id: gpt-5.4-pro,            prompt: answer, max_tokens: 4096}
+  gemini-3.1-pro:    {provider: proxy, model_id: gemini-3.1-pro-preview, prompt: answer, max_tokens: 4096}
+  deepseek-r1:       {provider: proxy, model_id: deepseek-r1,            prompt: answer, max_tokens: 4096}
+  qwen3.5-397b:      {provider: nvidia_nim, model_id: qwen/qwen3.5-397b-a17b,           api_key_env: NVIDIA_API_KEY1, prompt: answer, max_tokens: 4096}
+  qwen3-next-80b:    {provider: nvidia_nim, model_id: qwen/qwen3-next-80b-a3b-instruct, api_key_env: NVIDIA_API_KEY2, prompt: answer, max_tokens: 4096}
+  llama-3.3-70b:     {provider: nvidia_nim, model_id: meta/llama-3.3-70b-instruct,      api_key_env: NVIDIA_API_KEY3, prompt: answer, max_tokens: 4096}
+
+# -----------------------------------------------------------------------------
+# §3.4 Control set: three small open-weight filter models, applied in this
+# order to the training corpus (sequential AND-filter). max_tokens 600.
+# -----------------------------------------------------------------------------
+control_filter:
+  qwen3-next-80b: {provider: nvidia_nim, model_id: qwen/qwen3-next-80b-a3b-instruct, api_key_env: NVIDIA_API_KEY2,           prompt: answer, max_tokens: 600}
+  llama-3.1-8b:   {provider: nvidia_nim, model_id: meta/llama-3.1-8b-instruct,      api_key_env: NVIDIA_API_KEY_LLAMA31_8B, prompt: answer, max_tokens: 600}
+  gpt-oss-20b:    {provider: nvidia_nim, model_id: openai/gpt-oss-20b,              api_key_env: NVIDIA_API_KEY_GPTOSS_20B, prompt: answer, max_tokens: 600}
