@@ -1,0 +1,17 @@
+# Secrets
+.env
+deploy/.env.production
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+build/
+
+# Gói tải lên Cloudflare Pages (sinh ra từ legal-site/)
+legal-site.zip
+
+# Kotlin compiler session files
+android/.kotlin/
