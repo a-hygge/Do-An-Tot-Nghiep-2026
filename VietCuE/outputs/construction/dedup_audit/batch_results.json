@@ -1,0 +1,1392 @@
+{
+  "metadata": {
+    "total_batches": 59,
+    "evaluated": 59,
+    "errors": 0,
+    "total_pairs_flagged": 172,
+    "last_update": "2026-07-13T11:27:48.865208"
+  },
+  "results": [
+    {
+      "key": "law__batch0",
+      "group": "law",
+      "batch_idx": 0,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 42,
+          "id2": 167,
+          "reason": "Cùng hỏi về các chức năng của Nhà nước; khác cách diễn đạt nhưng đáp án là danh mục chức năng như nhau."
+        },
+        {
+          "id1": 115,
+          "id2": 118,
+          "reason": "Đều xoay quanh việc tù trưởng có đặc quyền/hưởng thụ khác không; đáp án trùng: không đặc quyền, hưởng như mọi người."
+        },
+        {
+          "id1": 105,
+          "id2": 156,
+          "reason": "Cùng hỏi các điều kiện/tiền đề dẫn đến sự ra đời của Nhà nước theo quan điểm Mác-Lênin; đáp án giống nhau."
+        },
+        {
+          "id1": 121,
+          "id2": 156,
+          "reason": "Đều hỏi các tiền đề kinh tế - xã hội dẫn tới ra đời Nhà nước; ‘tan rã thị tộc’ là hệ quả của cùng các tiền đề, nên đáp án trùng."
+        },
+        {
+          "id1": 105,
+          "id2": 121,
+          "reason": "Cùng nội dung về điều kiện/tiền đề ra đời Nhà nước (theo Mác-Lênin), chỉ khác cách diễn đạt; đáp án giống."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "law__batch1",
+      "group": "law",
+      "batch_idx": 1,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 181,
+          "id2": 185,
+          "reason": "Cùng hỏi định nghĩa tham nhũng theo Luật Phòng, chống tham nhũng; câu chữ gần như giống nhau."
+        },
+        {
+          "id1": 180,
+          "id2": 218,
+          "reason": "Đều yêu cầu khái niệm/định nghĩa tham nhũng (hành vi tham nhũng) theo pháp luật Việt Nam."
+        },
+        {
+          "id1": 192,
+          "id2": 198,
+          "reason": "Cùng nội dung: điểm phân biệt hành vi tham nhũng với hành vi vi phạm pháp luật thông thường/khác."
+        },
+        {
+          "id1": 204,
+          "id2": 228,
+          "reason": "Đều hỏi vai trò của pháp luật trong kiểm soát/phòng, chống tham nhũng (ngữ nghĩa tương đương)."
+        },
+        {
+          "id1": 209,
+          "id2": 263,
+          "reason": "Cùng yêu cầu liệt kê các hành vi được coi là tham nhũng khi do người có chức vụ, quyền hạn thực hiện (theo luật)."
+        },
+        {
+          "id1": 243,
+          "id2": 246,
+          "reason": "Đều hỏi về khái niệm/nội dung hành vi môi giới hối lộ theo pháp luật Việt Nam (định nghĩa và các hành vi cấu thành)."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "law__batch2",
+      "group": "law",
+      "batch_idx": 2,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 303,
+          "id2": 308,
+          "reason": "Cùng hỏi về các hạn chế trong công tác tuyên truyền phòng, chống tham nhũng; cách diễn đạt gần như giống nhau."
+        },
+        {
+          "id1": 304,
+          "id2": 309,
+          "reason": "Đều hỏi nguyên nhân khiến tuyên truyền phòng, chống tham nhũng chưa hiệu quả; khác cách diễn đạt nhưng cùng ý."
+        },
+        {
+          "id1": 307,
+          "id2": 317,
+          "reason": "Cùng hỏi tác động (tiêu cực) của tham nhũng đến nền kinh tế; khác chút từ ngữ."
+        },
+        {
+          "id1": 318,
+          "id2": 326,
+          "reason": "Đều hỏi tác hại/hậu quả của tham nhũng đối với xã hội; ngữ nghĩa trùng."
+        },
+        {
+          "id1": 319,
+          "id2": 322,
+          "reason": "Đều hỏi công dân có thể/cần làm gì để chống tham nhũng; ngữ nghĩa trùng."
+        },
+        {
+          "id1": 301,
+          "id2": 325,
+          "reason": "Đều hỏi nguyên nhân chính dẫn đến tham nhũng; 301 nêu Việt Nam nhưng nội dung trả lời tương đồng."
+        },
+        {
+          "id1": 380,
+          "id2": 386,
+          "reason": "Cùng hỏi các trường hợp được phép thay đổi họ, tên theo pháp luật; trùng ngữ nghĩa."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "law__batch3",
+      "group": "law",
+      "batch_idx": 3,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 442,
+          "id2": 464,
+          "reason": "Cả hai đều hỏi về chức năng/vai trò xã hội của nhà nước (ngoài chức năng duy trì thống trị), nên đáp án đều liệt kê cùng nhóm chức năng xã hội."
+        },
+        {
+          "id1": 424,
+          "id2": 428,
+          "reason": "Đều truy vấn căn cứ xác định phạm vi quyền, nghĩa vụ/capacity của pháp nhân, cùng trả lời dựa trên mục đích hoạt động, điều lệ và quyết định thành lập theo luật."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "law__batch4",
+      "group": "law",
+      "batch_idx": 4,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 521,
+          "id2": 525,
+          "reason": "Cùng hỏi thời điểm/thời gian mở thừa kế (thừa kế được mở khi nào), đáp án trùng nhau."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "law__batch6",
+      "group": "law",
+      "batch_idx": 6,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 743,
+          "id2": 746,
+          "reason": "Cùng hỏi định nghĩa hình phạt trong luật hình sự; chỉ khác thêm cụm 'Việt Nam'."
+        },
+        {
+          "id1": 773,
+          "id2": 774,
+          "reason": "Đều hỏi định nghĩa/khái niệm Luật tố tụng hình sự."
+        },
+        {
+          "id1": 793,
+          "id2": 795,
+          "reason": "Đều hỏi hai trình tự xét lại bản án/quyết định đã có hiệu lực (giám đốc thẩm, tái thẩm)."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "law__batch8",
+      "group": "law",
+      "batch_idx": 8,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 970,
+          "id2": 1076,
+          "reason": "Cùng hỏi chức năng của nhà nước phụ thuộc/được quy định bởi yếu tố nào (trùng ngữ nghĩa)."
+        },
+        {
+          "id1": 992,
+          "id2": 1077,
+          "reason": "Cùng hỏi nội dung/lĩnh vực của chức năng đối nội của nhà nước/Nhà nước Việt Nam (trùng ngữ nghĩa)."
+        },
+        {
+          "id1": 1017,
+          "id2": 1022,
+          "reason": "Cùng hỏi tiêu chí xác định mất khả năng thanh toán theo Luật Phá sản 2014 (trùng ngữ nghĩa và gần trùng câu từ)."
+        },
+        {
+          "id1": 1026,
+          "id2": 1027,
+          "reason": "Cùng hỏi những ai có nghĩa vụ/trách nhiệm nộp đơn mở thủ tục phá sản (trùng ngữ nghĩa)."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "law__batch7",
+      "group": "law",
+      "batch_idx": 7,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 914,
+          "id2": 918,
+          "reason": "Trùng ngữ nghĩa/câu từ: cùng hỏi các hình thức trả lương theo pháp luật (tiền mặt, chuyển khoản)."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "law__batch9",
+      "group": "law",
+      "batch_idx": 9,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 1080,
+          "id2": 1106,
+          "reason": "Cùng hỏi về các nguyên tắc Việt Nam tuân thủ/áp dụng trong quan hệ quốc tế"
+        },
+        {
+          "id1": 1118,
+          "id2": 1130,
+          "reason": "Cùng hỏi yếu tố/điều gì bảo đảm sự thống nhất của hệ thống chính trị Việt Nam"
+        },
+        {
+          "id1": 1121,
+          "id2": 1221,
+          "reason": "Cùng hỏi vai trò/mục đích của pháp luật trong việc thực hiện đường lối, chủ trương, chính sách của Đảng/nhà nước"
+        },
+        {
+          "id1": 1163,
+          "id2": 1227,
+          "reason": "Cùng hỏi quyền lực nhà nước thuộc về ai (nhân dân)"
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "law__batch5",
+      "group": "law",
+      "batch_idx": 5,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 700,
+          "id2": 702,
+          "reason": "Trùng câu từ/ngữ nghĩa: cùng hỏi định nghĩa 'cấu thành tội phạm' trong luật hình sự."
+        },
+        {
+          "id1": 673,
+          "id2": 684,
+          "reason": "Trùng ngữ nghĩa: đều hỏi nguyên nhân/tính tất yếu khách quan ra đời của nhà nước xã hội chủ nghĩa."
+        },
+        {
+          "id1": 680,
+          "id2": 686,
+          "reason": "Trùng ngữ nghĩa: định nghĩa tội phạm theo BLHS tương ứng với các dấu hiệu cơ bản của tội phạm."
+        },
+        {
+          "id1": 686,
+          "id2": 718,
+          "reason": "Trùng ngữ nghĩa: cùng hỏi các dấu hiệu/đặc điểm để một hành vi được coi là tội phạm."
+        },
+        {
+          "id1": 686,
+          "id2": 689,
+          "reason": "Trùng ngữ nghĩa: cùng hỏi điều kiện/khi nào hành vi được coi là tội phạm."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "law__batch12",
+      "group": "law",
+      "batch_idx": 12,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 1505,
+          "id2": 1510,
+          "reason": "Cùng hỏi về quy định quyền bất khả xâm phạm chỗ ở; khác cách diễn đạt nhưng đáp án giống nhau."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "law__batch10",
+      "group": "law",
+      "batch_idx": 10,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 1236,
+          "id2": 1237,
+          "reason": "Cùng hỏi về chức năng/vai trò của pháp luật ngoài cưỡng chế và trừng trị"
+        },
+        {
+          "id1": 1263,
+          "id2": 1272,
+          "reason": "Cùng hỏi quy phạm pháp luật gồm những bộ phận/phần nào"
+        },
+        {
+          "id1": 1264,
+          "id2": 1266,
+          "reason": "Cùng hỏi chức năng/vai trò của phần giả định trong quy phạm pháp luật"
+        },
+        {
+          "id1": 1276,
+          "id2": 1281,
+          "reason": "Cùng hỏi định nghĩa/văn bản quy phạm pháp luật là gì"
+        },
+        {
+          "id1": 1311,
+          "id2": 1323,
+          "reason": "Cùng hỏi khi nào áp dụng hiệu lực hồi tố/hiệu lực trở về trước"
+        },
+        {
+          "id1": 1325,
+          "id2": 1327,
+          "reason": "Cùng hỏi định nghĩa/khái niệm quan hệ pháp luật"
+        },
+        {
+          "id1": 1328,
+          "id2": 1333,
+          "reason": "Cùng hỏi điều kiện để xuất hiện/hình thành quan hệ pháp luật"
+        },
+        {
+          "id1": 1343,
+          "id2": 1346,
+          "reason": "Cùng hỏi định nghĩa khách thể của quan hệ pháp luật"
+        },
+        {
+          "id1": 1262,
+          "id2": 1341,
+          "reason": "Cùng hỏi về đặc điểm của quy phạm pháp luật"
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "law__batch16",
+      "group": "law",
+      "batch_idx": 16,
+      "n_items": 25,
+      "duplicate_pairs": [],
+      "error": null
+    },
+    {
+      "key": "law__batch15",
+      "group": "law",
+      "batch_idx": 15,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 1829,
+          "id2": 1835,
+          "reason": "Đều hỏi về các dấu hiệu/tiêu chí để nhận biết, xác định hành vi vi phạm hành chính"
+        },
+        {
+          "id1": 1831,
+          "id2": 1836,
+          "reason": "Cùng yêu cầu định nghĩa vi phạm hành chính (hành vi vi phạm hành chính là gì)"
+        },
+        {
+          "id1": 1840,
+          "id2": 1841,
+          "reason": "Đều hỏi về các nguyên tắc khi áp dụng xử phạt/xử lý vi phạm hành chính"
+        },
+        {
+          "id1": 1842,
+          "id2": 1845,
+          "reason": "Cùng hỏi về việc khắc phục/giải quyết hậu quả của vi phạm hành chính theo pháp luật"
+        },
+        {
+          "id1": 1870,
+          "id2": 1871,
+          "reason": "Cùng yêu cầu định nghĩa trách nhiệm hành chính trong pháp luật hành chính"
+        },
+        {
+          "id1": 1821,
+          "id2": 1824,
+          "reason": "Đều hỏi việc né tránh/thoái thác trách nhiệm, nhiệm vụ của viên chức (đều bị cấm)"
+        },
+        {
+          "id1": 1873,
+          "id2": 1874,
+          "reason": "Đều hỏi về hệ quả pháp lý/biện pháp nhà nước áp dụng đối với hành vi vi phạm hành chính"
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "law__batch11",
+      "group": "law",
+      "batch_idx": 11,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 1397,
+          "id2": 1401,
+          "reason": "Cùng hỏi về các dấu hiệu/yếu tố nhận diện một hành vi vi phạm pháp luật"
+        },
+        {
+          "id1": 1416,
+          "id2": 1402,
+          "reason": "Đều hỏi các yếu tố xác định/cấu thành vi phạm pháp luật"
+        },
+        {
+          "id1": 1416,
+          "id2": 1401,
+          "reason": "Cùng yêu cầu nêu các dấu hiệu/yếu tố để xác định vi phạm pháp luật"
+        },
+        {
+          "id1": 1423,
+          "id2": 1439,
+          "reason": "Đều là câu hỏi định nghĩa khái niệm trách nhiệm pháp lý"
+        },
+        {
+          "id1": 1457,
+          "id2": 1473,
+          "reason": "Cùng hỏi về nguyên tắc tổ chức quyền lực nhà nước/ tổ chức và hoạt động của Nhà nước theo Hiến pháp"
+        },
+        {
+          "id1": 1450,
+          "id2": 1453,
+          "reason": "Đều hỏi về chức năng/mục tiêu của Hiến pháp/Luật Hiến pháp trong tổ chức quyền lực nhà nước"
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "law__batch13",
+      "group": "law",
+      "batch_idx": 13,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 1671,
+          "id2": 1677,
+          "reason": "Trùng ngữ nghĩa: cả hai cùng hỏi hệ thống tổ chức Tòa án nhân dân bao gồm những cơ quan nào."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "law__batch14",
+      "group": "law",
+      "batch_idx": 14,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 1759,
+          "id2": 1780,
+          "reason": "Cả hai đều hỏi về các quy định mà cán bộ, công chức phải tuân thủ; câu chữ gần giống, đáp án trùng nhau."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Xã hội__batch0",
+      "group": "train_culture__Xã hội",
+      "batch_idx": 0,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 2399,
+          "id2": 2404,
+          "reason": "Cùng hỏi cách cân bằng giữa thích nghi/yêu cầu thời đại và giữ gìn bản sắc văn hóa, đáp án trùng ý."
+        },
+        {
+          "id1": 2417,
+          "id2": 2420,
+          "reason": "Đều nêu lý do vì sao không thể chỉ dựa vào động cơ mà cần chú trọng kết quả trong phát triển văn hóa."
+        },
+        {
+          "id1": 2402,
+          "id2": 2419,
+          "reason": "Cùng hỏi trong tiếp thu/hội nhập văn hóa cần ưu tiên/chú trọng yếu tố nào để bảo tồn bản sắc."
+        },
+        {
+          "id1": 2443,
+          "id2": 2449,
+          "reason": "Đều bàn về ý nghĩa/nhu cầu kết hợp yếu tố bản địa với yếu tố mới trong bảo tồn và phát huy văn hóa."
+        },
+        {
+          "id1": 2465,
+          "id2": 2470,
+          "reason": "Đều hỏi vai trò/ý nghĩa của giao lưu, tiếp xúc văn hóa quốc tế đối với đổi mới/phát triển văn hóa Việt Nam."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Xã hội__batch2",
+      "group": "train_culture__Xã hội",
+      "batch_idx": 2,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 2947,
+          "id2": 2949,
+          "reason": "Cùng hỏi điểm chung trong cách tiếp thu văn hóa Hán/Trung Quốc của Việt Nam và Triều Tiên; khác từ ngữ nhưng ngữ nghĩa trùng."
+        },
+        {
+          "id1": 3030,
+          "id2": 3041,
+          "reason": "Đều hỏi ảnh hưởng/đóng góp của Trang Tử đối với văn học Việt Nam; diễn đạt khác nhau nhưng cùng nội dung."
+        },
+        {
+          "id1": 2862,
+          "id2": 2868,
+          "reason": "Cùng hỏi vì sao/vai trò quan trọng của 'vượt gộp' trong văn hóa Việt Nam; đáp án thực chất giống nhau."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Xã hội__batch1",
+      "group": "train_culture__Xã hội",
+      "batch_idx": 1,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 2575,
+          "id2": 2710,
+          "reason": "Trùng ngữ nghĩa: đều hỏi áo dài biểu trưng/ thể hiện điều gì về văn hóa Việt Nam, đáp án nêu ý nghĩa biểu tượng của áo dài."
+        },
+        {
+          "id1": 2757,
+          "id2": 2801,
+          "reason": "Trùng ngữ nghĩa: cùng hỏi vì sao/vai trò của văn hóa trong việc thúc đẩy phát triển xã hội, đáp án gần như giống nhau."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Xã hội__batch4",
+      "group": "train_culture__Xã hội",
+      "batch_idx": 4,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 3479,
+          "id2": 3495,
+          "reason": "Cùng hỏi về khác biệt lớn/ lớn nhất giữa văn hóa Việt Nam và Trung Quốc; đáp án trùng nội dung."
+        },
+        {
+          "id1": 3489,
+          "id2": 3493,
+          "reason": "Đều hỏi các công trình lớn của văn hóa Hán (như Vạn Lý Trường Thành) phản ánh tư duy/đặc điểm văn hóa Trung Quốc."
+        },
+        {
+          "id1": 3500,
+          "id2": 3592,
+          "reason": "Cùng hỏi cách ứng xử/tiếp thu văn hóa ngoại lai cho phù hợp và giữ bản sắc dân tộc."
+        },
+        {
+          "id1": 3502,
+          "id2": 3587,
+          "reason": "Đều hỏi lý do cần bảo tồn bản sắc/di sản văn hóa; mục đích bảo tồn tương đồng."
+        },
+        {
+          "id1": 3565,
+          "id2": 3570,
+          "reason": "Cùng hướng tới nét đặc biệt/khác biệt của quan hệ giữa các dân tộc ở Việt Nam so với nơi khác."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Xã hội__batch3",
+      "group": "train_culture__Xã hội",
+      "batch_idx": 3,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 3109,
+          "id2": 3352,
+          "reason": "Trùng ngữ nghĩa: cùng hỏi định nghĩa/quan niệm về gia đình trong văn hóa truyền thống Việt Nam."
+        },
+        {
+          "id1": 3329,
+          "id2": 3340,
+          "reason": "Trùng ngữ nghĩa: cùng nội dung về vai trò của gia đình trong hình thành nhân cách (vì sao/ vai trò)."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Xã hội__batch5",
+      "group": "train_culture__Xã hội",
+      "batch_idx": 5,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 3622,
+          "id2": 3637,
+          "reason": "Cùng hỏi cách tiếp thu văn hóa mới/ngoại lai mà vẫn giữ bản sắc dân tộc; khác cách diễn đạt nhưng đáp án tương tự."
+        },
+        {
+          "id1": 3873,
+          "id2": 3875,
+          "reason": "Đều hỏi vai trò của gia đình trong việc duy trì văn hóa Việt Nam (sự ổn định/bền vững); nội dung trả lời trùng lặp."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Xã hội__batch8",
+      "group": "train_culture__Xã hội",
+      "batch_idx": 8,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 5043,
+          "id2": 5342,
+          "reason": "Cùng hỏi cách/nguyên lý dùng văn hóa trong chiến tranh để buộc đối phương từ bỏ xâm lược; chỉ khác cách diễn đạt."
+        },
+        {
+          "id1": 5059,
+          "id2": 5061,
+          "reason": "Đều hỏi văn hóa được xác định/thể hiện rõ nhất ở đâu; nội dung trả lời trùng."
+        },
+        {
+          "id1": 5087,
+          "id2": 5099,
+          "reason": "Đều hỏi cách hiểu chữ 'trung' của người Việt trong quan hệ với Tổ quốc/cá nhân; ý nghĩa trả lời giống nhau."
+        },
+        {
+          "id1": 5180,
+          "id2": 5186,
+          "reason": "Cùng nội dung: lý luận/lý thuyết quân sự Việt Nam phản ánh những giá trị văn hóa nào của dân tộc."
+        },
+        {
+          "id1": 5312,
+          "id2": 5314,
+          "reason": "Đều so sánh đặc điểm/khác biệt tiếp xúc văn hóa Việt Nam với Trung Quốc so với phương Tây/Pháp; trùng ngữ nghĩa."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Xã hội__batch10",
+      "group": "train_culture__Xã hội",
+      "batch_idx": 10,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 5991,
+          "id2": 6015,
+          "reason": "Trùng ngữ nghĩa: cùng khẳng định văn hóa chỉ tồn tại/hình thành trong xã hội loài người."
+        },
+        {
+          "id1": 5987,
+          "id2": 5995,
+          "reason": "Trùng ngữ nghĩa: cùng mô tả/đặc điểm của 'một con người có văn hóa'."
+        },
+        {
+          "id1": 5982,
+          "id2": 5998,
+          "reason": "Trùng ngữ nghĩa: cùng hỏi lý do/yếu tố dẫn đến sự đa dạng trong định nghĩa văn hóa."
+        },
+        {
+          "id1": 6030,
+          "id2": 6050,
+          "reason": "Trùng ngữ nghĩa: cùng hỏi trọng tâm/lĩnh vực mà tiếp cận tâm lý - xã hội tập trung."
+        },
+        {
+          "id1": 6046,
+          "id2": 6054,
+          "reason": "Trùng ngữ nghĩa: cùng hỏi vai trò/lý do cần kết hợp nhiều cách tiếp cận trong nghiên cứu văn hóa."
+        },
+        {
+          "id1": 6047,
+          "id2": 6055,
+          "reason": "Trùng ngữ nghĩa: cùng hỏi mối quan hệ/khác biệt giữa văn minh và văn hóa."
+        },
+        {
+          "id1": 6044,
+          "id2": 6056,
+          "reason": "Trùng ngữ nghĩa: cùng yêu cầu định nghĩa/ý nghĩa bao quát (nghĩa rộng) của văn hóa."
+        },
+        {
+          "id1": 6068,
+          "id2": 6074,
+          "reason": "Trùng ngữ nghĩa: cùng hỏi vai trò/tác dụng của văn vật trong việc lưu giữ/bảo tồn và giới thiệu dấu ấn văn hóa - lịch sử."
+        },
+        {
+          "id1": 6007,
+          "id2": 6053,
+          "reason": "Trùng ngữ nghĩa: cùng hỏi theo nhân học văn hóa hình thành/kết quả từ quá trình nào."
+        },
+        {
+          "id1": 6022,
+          "id2": 6042,
+          "reason": "Trùng ngữ nghĩa: cùng hỏi vai trò của văn hóa/các yếu tố văn hóa theo cách tiếp cận chức năng."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Xã hội__batch9",
+      "group": "train_culture__Xã hội",
+      "batch_idx": 9,
+      "n_items": 100,
+      "duplicate_pairs": [],
+      "error": null
+    },
+    {
+      "key": "train_culture__Xã hội__batch11",
+      "group": "train_culture__Xã hội",
+      "batch_idx": 11,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 6099,
+          "id2": 6105,
+          "reason": "Trùng ngữ nghĩa: đều hỏi vì sao văn hóa mang tính nhân sinh/nhân bản là đặc trưng cơ bản."
+        },
+        {
+          "id1": 6141,
+          "id2": 6144,
+          "reason": "Trùng ngữ nghĩa: đều hỏi vì sao văn hóa là phương tiện/yếu tố quan trọng trong giáo dục và định hình nhân cách."
+        },
+        {
+          "id1": 6106,
+          "id2": 6149,
+          "reason": "Trùng ngữ nghĩa: đều hỏi vai trò của (hệ) giá trị văn hóa trong định hình tư duy, lối sống, cá nhân và cộng đồng."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Xã hội__batch12",
+      "group": "train_culture__Xã hội",
+      "batch_idx": 12,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 6195,
+          "id2": 6197,
+          "reason": "Cùng hỏi tác động/giá trị của triết lý Phật giáo đối với đời sống tinh thần người Việt; khác cách diễn đạt nhưng đáp án trùng."
+        },
+        {
+          "id1": 6217,
+          "id2": 6220,
+          "reason": "Cùng hỏi ảnh hưởng của sự cộng cư đa dân tộc ở đồng bằng Nam Bộ đến văn hóa vùng; một câu hỏi hỏi ‘tạo nên yếu tố nào’, câu kia hỏi ‘ảnh hưởng ra sao’ nhưng nội dung trả lời giống nhau."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Xã hội__batch6",
+      "group": "train_culture__Xã hội",
+      "batch_idx": 6,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 4102,
+          "id2": 4247,
+          "reason": "Cùng yêu cầu định nghĩa/ý nghĩa của 'khúc xạ' trong tiếp thu văn hóa; đáp án trùng nhau."
+        },
+        {
+          "id1": 4187,
+          "id2": 4190,
+          "reason": "Đều hỏi vì sao lúa nước đòi hỏi/tạo ra tổ chức vượt phạm vi gia đình (làng xã); cùng lý do thủy lợi, đê điều, lao động tập thể."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Xã hội__batch7",
+      "group": "train_culture__Xã hội",
+      "batch_idx": 7,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 4514,
+          "id2": 4517,
+          "reason": "Đều hỏi về ý nghĩa/tầm quan trọng của gia phả trong văn hóa gia đình Việt"
+        },
+        {
+          "id1": 4844,
+          "id2": 4846,
+          "reason": "Đều hỏi ý nghĩa/vai trò của ngày Tết trong đời sống văn hóa người Việt"
+        },
+        {
+          "id1": 4844,
+          "id2": 4848,
+          "reason": "Đều hỏi vì sao Tết quan trọng/ý nghĩa đặc biệt với văn hóa Việt"
+        },
+        {
+          "id1": 4846,
+          "id2": 4848,
+          "reason": "Đều hỏi vai trò/tầm quan trọng của Tết trong văn hóa Việt"
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Xã hội__batch13",
+      "group": "train_culture__Xã hội",
+      "batch_idx": 13,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 6339,
+          "id2": 6346,
+          "reason": "Trùng ngữ nghĩa/câu từ: cùng hỏi cách gia đình lớn truyền thụ các giá trị văn hóa cho con cháu."
+        },
+        {
+          "id1": 6354,
+          "id2": 6357,
+          "reason": "Trùng ngữ nghĩa/câu từ: cùng hỏi vì sao gia đình nhỏ giúp giảm xung đột thế hệ so với gia đình lớn."
+        },
+        {
+          "id1": 6333,
+          "id2": 6348,
+          "reason": "Trùng ngữ nghĩa: đều hỏi ai nắm quyền/chịu trách nhiệm trong gia đình lớn (gia trưởng/trưởng họ)."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Xã hội__batch14",
+      "group": "train_culture__Xã hội",
+      "batch_idx": 14,
+      "n_items": 38,
+      "duplicate_pairs": [
+        {
+          "id1": 6431,
+          "id2": 6432,
+          "reason": "Trùng ngữ nghĩa: cùng hỏi tác động của hệ thống quản lý/pháp luật hiện đại lên thiết chế tự trị làng xã, dẫn tới suy giảm tự trị và thay đổi cách quản trị."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "history__batch0",
+      "group": "history",
+      "batch_idx": 0,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 3065,
+          "id2": 3069,
+          "reason": "Cùng nói về câu chuyện Đặng Thúc Hứa và bà cụ và đều yêu cầu rút ra ý nghĩa/tinh thần yêu nước thể hiện; đáp án đều nêu đặt lợi ích Tổ quốc lên trên tình thân, tinh thần hy sinh vì nước."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "history__batch3",
+      "group": "history",
+      "batch_idx": 3,
+      "n_items": 100,
+      "duplicate_pairs": [],
+      "error": null
+    },
+    {
+      "key": "history__batch2",
+      "group": "history",
+      "batch_idx": 2,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 4131,
+          "id2": 4132,
+          "reason": "Cùng hỏi về vai trò/hành động của nhà Nho/trí thức Việt Nam khi đất nước gặp biến cố/lâm nguy; đáp án đều nêu việc đứng ra gánh vác, lãnh đạo, cứu nước."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "history__batch1",
+      "group": "history",
+      "batch_idx": 1,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 3071,
+          "id2": 3080,
+          "reason": "Trùng ngữ nghĩa: đều hỏi vai trò/cách gia đình Việt Nam hỗ trợ các phong trào cách mạng, đáp án giống nhau."
+        },
+        {
+          "id1": 3186,
+          "id2": 3190,
+          "reason": "Trùng ngữ nghĩa: đều yêu cầu liệt kê các hành động của Nguyễn Ái Quốc để nêu vấn đề Việt Nam và quyền tự quyết ra quốc tế (Bản Yêu sách, viết báo, vận động...), nên câu trả lời trùng nội dung."
+        },
+        {
+          "id1": 3675,
+          "id2": 3680,
+          "reason": "Trùng ngữ nghĩa: cùng nội dung về thái độ/quan điểm của Hồ Chí Minh với các học thuyết; câu 3680 chỉ nhấn mạnh tính nhân văn nhưng câu trả lời thực chất giống câu 3675."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "history__batch4",
+      "group": "history",
+      "batch_idx": 4,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 4875,
+          "id2": 4928,
+          "reason": "Trùng ngữ nghĩa: đều hỏi hậu quả/điều gì xảy ra khi từ bỏ truyền thống quân sự, đáp án giống nhau."
+        },
+        {
+          "id1": 4953,
+          "id2": 4954,
+          "reason": "Trùng ngữ nghĩa: đều hỏi ý nghĩa của Chiến thắng Điện Biên Phủ, nội dung trả lời trùng."
+        },
+        {
+          "id1": 4870,
+          "id2": 4962,
+          "reason": "Trùng ngữ nghĩa: đều yêu cầu liệt kê các yếu tố giúp tạo nên thành công quân sự của Việt Nam."
+        },
+        {
+          "id1": 4934,
+          "id2": 4937,
+          "reason": "Trùng ngữ nghĩa: đều lý giải vì sao không đánh trực diện và vì sao dùng du kích khi đối phó Mông Cổ (tránh sở trường kỵ binh, tận dụng địa hình, bảo toàn lực lượng)."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "history__batch6",
+      "group": "history",
+      "batch_idx": 6,
+      "n_items": 100,
+      "duplicate_pairs": [],
+      "error": null
+    },
+    {
+      "key": "history__batch5",
+      "group": "history",
+      "batch_idx": 5,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 5007,
+          "id2": 5010,
+          "reason": "Cùng hỏi về vai trò/đóng góp của đồng bào miền núi trong các cuộc kháng chiến (chiến tranh nhân dân/kháng chiến) nên đáp án trùng nội dung."
+        },
+        {
+          "id1": 5014,
+          "id2": 5185,
+          "reason": "Cùng hỏi vai trò/đóng góp của phụ nữ Việt Nam trong chiến tranh/kháng chiến chống ngoại xâm, nội dung trả lời giống nhau."
+        },
+        {
+          "id1": 5244,
+          "id2": 5253,
+          "reason": "Đều hỏi điểm chung giữa Hồ Chí Minh và Tôn Trung Sơn về (tiếp thu) tư tưởng/đạo Khổng; câu từ gần như tương tự."
+        },
+        {
+          "id1": 5144,
+          "id2": 5255,
+          "reason": "Cùng hỏi các giá trị Nho giáo mà Hồ Chí Minh đề cao/sử dụng; đáp án là cùng một tập giá trị."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "history__batch10",
+      "group": "history",
+      "batch_idx": 10,
+      "n_items": 36,
+      "duplicate_pairs": [],
+      "error": null
+    },
+    {
+      "key": "history__batch9",
+      "group": "history",
+      "batch_idx": 9,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 5766,
+          "id2": 5771,
+          "reason": "Trùng ngữ nghĩa: cùng hỏi các điều kiện tự nhiên/địa lý giúp Giao Châu phát triển giao thương; chỉ khác phạm vi thời gian (thời cổ vs Đông Hán) nhưng đáp án thực chất giống nhau."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "history__batch7",
+      "group": "history",
+      "batch_idx": 7,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 5608,
+          "id2": 5610,
+          "reason": "Trùng ngữ nghĩa: cùng hỏi bước tiến/kỹ thuật làm gốm thời Phùng Nguyên (ví dụ dùng bàn xoay, kỹ thuật nung), đáp án trùng nhau."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Tôn giáo__batch4",
+      "group": "train_culture__Tôn giáo",
+      "batch_idx": 4,
+      "n_items": 9,
+      "duplicate_pairs": [],
+      "error": null
+    },
+    {
+      "key": "history__batch8",
+      "group": "history",
+      "batch_idx": 8,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 5736,
+          "id2": 5752,
+          "reason": "Cùng đề cập nhận định của Mã Viện về khác biệt giữa luật Việt và luật Hán; nội dung trả lời trùng nhau."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Tôn giáo__batch0",
+      "group": "train_culture__Tôn giáo",
+      "batch_idx": 0,
+      "n_items": 100,
+      "duplicate_pairs": [],
+      "error": null
+    },
+    {
+      "key": "train_culture__Tôn giáo__batch2",
+      "group": "train_culture__Tôn giáo",
+      "batch_idx": 2,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 3784,
+          "id2": 4083,
+          "reason": "Trùng ngữ nghĩa: đều hỏi vì sao các khái niệm Nho giáo không cố định và cần điều chỉnh theo thời kỳ."
+        },
+        {
+          "id1": 3879,
+          "id2": 4072,
+          "reason": "Trùng ngữ nghĩa: cùng hỏi quan điểm của Khổng Tử về quỷ thần (kính quỷ thần nhi viễn chi)."
+        },
+        {
+          "id1": 3879,
+          "id2": 3881,
+          "reason": "Trùng ngữ nghĩa: hỏi thái độ/quan điểm của Khổng Tử về siêu nhiên, đáp án đều là 'kính quỷ thần nhi viễn chi'."
+        },
+        {
+          "id1": 4072,
+          "id2": 3881,
+          "reason": "Trùng ngữ nghĩa: thái độ của Khổng Tử với quỷ thần, đều quy về 'kính quỷ thần nhi viễn chi'."
+        },
+        {
+          "id1": 3979,
+          "id2": 4017,
+          "reason": "Trùng ngữ nghĩa: định nghĩa/ý nghĩa chữ 'nhân' theo Khổng Tử."
+        },
+        {
+          "id1": 3979,
+          "id2": 4082,
+          "reason": "Trùng ngữ nghĩa: định nghĩa/ý nghĩa chữ 'nhân' trong Nho giáo."
+        },
+        {
+          "id1": 4017,
+          "id2": 4082,
+          "reason": "Trùng ngữ nghĩa: ý nghĩa chữ 'nhân' theo Nho giáo/Khổng Tử."
+        },
+        {
+          "id1": 3978,
+          "id2": 3979,
+          "reason": "Trùng ngữ nghĩa: 'người có nhân là người như thế nào' ~ định nghĩa chữ 'nhân'."
+        },
+        {
+          "id1": 3978,
+          "id2": 4017,
+          "reason": "Trùng ngữ nghĩa: mô tả người 'có nhân' ~ ý nghĩa chữ 'nhân'."
+        },
+        {
+          "id1": 3978,
+          "id2": 4082,
+          "reason": "Trùng ngữ nghĩa: mô tả người 'có nhân' ~ ý nghĩa chữ 'nhân'."
+        },
+        {
+          "id1": 3774,
+          "id2": 3923,
+          "reason": "Trùng ngữ nghĩa: đều hỏi tác động của Khổng học/Khổng giáo đối với sự ổn định xã hội."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Tôn giáo__batch1",
+      "group": "train_culture__Tôn giáo",
+      "batch_idx": 1,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 3726,
+          "id2": 3729,
+          "reason": "Cùng hỏi bề tôi nên làm gì khi không đồng tình/bất đồng với cấp trên (khuyên can/gián)."
+        },
+        {
+          "id1": 3739,
+          "id2": 3742,
+          "reason": "Đều hỏi phương pháp trị nước/dẫn dắt dân thay cho bạo lực/hình phạt (đức trị, lễ giáo)."
+        },
+        {
+          "id1": 3739,
+          "id2": 3743,
+          "reason": "Đều hỏi cách thu phục lòng dân/trị nước mà không dùng bạo lực (nêu gương đạo đức, đức trị)."
+        },
+        {
+          "id1": 3569,
+          "id2": 3635,
+          "reason": "Đều hỏi tín ngưỡng thờ Mẫu ra đời/tích hợp để đáp ứng nhu cầu tinh thần nào."
+        },
+        {
+          "id1": 3250,
+          "id2": 3338,
+          "reason": "Đều yêu cầu nêu các tôn giáo/phong trào tôn giáo lớn nổi bật ở Nam Bộ thời Pháp thuộc (Cao Đài, Hòa Hảo)."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Tôn giáo__batch3",
+      "group": "train_culture__Tôn giáo",
+      "batch_idx": 3,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 4221,
+          "id2": 4859,
+          "reason": "Cùng hỏi ý nghĩa của tín ngưỡng thờ cây trong dân gian Việt Nam (diễn đạt khác)."
+        },
+        {
+          "id1": 4528,
+          "id2": 4580,
+          "reason": "Đều hỏi về nội dung/điều các bài giáng bút truyền tải (cùng bản chất)."
+        },
+        {
+          "id1": 4530,
+          "id2": 4578,
+          "reason": "Đều hỏi những nhân vật thường xuất hiện/được đề cập trong giáng bút."
+        },
+        {
+          "id1": 4328,
+          "id2": 4394,
+          "reason": "Cùng giải thích hiện tượng thần nhập đồng (thần giáng/ốp đồng), bản chất là một."
+        },
+        {
+          "id1": 4583,
+          "id2": 4584,
+          "reason": "Đều hỏi vai trò/lý do dùng chữ Nôm trong Đạo giáo để truyền bá giáo lý (trùng ngữ nghĩa)."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Phong tục tập quán__batch0",
+      "group": "train_culture__Phong tục tập quán",
+      "batch_idx": 0,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 2577,
+          "id2": 3267,
+          "reason": "Cùng hỏi ý nghĩa Tết Nguyên Đán đối với người Việt; khác cách diễn đạt."
+        },
+        {
+          "id1": 3203,
+          "id2": 3209,
+          "reason": "Cùng hỏi vai trò của hương ước trong làng xã; câu từ gần giống."
+        },
+        {
+          "id1": 3353,
+          "id2": 3357,
+          "reason": "Đều hỏi vai trò/ý nghĩa của ngày giỗ trong gia đình; đáp án tương tự."
+        },
+        {
+          "id1": 2469,
+          "id2": 3353,
+          "reason": "Đều hỏi mục đích/ý nghĩa của lễ giỗ đối với gia đình/con cháu; nội dung trùng."
+        },
+        {
+          "id1": 2406,
+          "id2": 3266,
+          "reason": "Cùng hỏi vai trò của làng/làng xã đối với người Việt; phạm vi diễn đạt khác nhưng đáp án tương đồng."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Giáo dục__batch1",
+      "group": "train_culture__Giáo dục",
+      "batch_idx": 1,
+      "n_items": 27,
+      "duplicate_pairs": [
+        {
+          "id1": 4322,
+          "id2": 4330,
+          "reason": "Trùng ngữ nghĩa: cùng hỏi đặc điểm nổi bật của phương pháp học tập truyền thống ở Việt Nam."
+        },
+        {
+          "id1": 4566,
+          "id2": 4572,
+          "reason": "Trùng ngữ nghĩa: cùng hỏi mục đích chính của việc học tập theo Nho giáo ở Việt Nam thời xưa."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "test_culture_uncategorized__batch0",
+      "group": "test_culture_uncategorized",
+      "batch_idx": 0,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 3099,
+          "id2": 3561,
+          "reason": "Cả hai đều hỏi về 'biểu tượng quan trọng của văn hóa Việt Nam'; câu 3099 yêu cầu nêu công trình cụ thể, câu 3561 hỏi chung nhưng hướng tới cùng đáp án."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Nghệ thuật__batch1",
+      "group": "train_culture__Nghệ thuật",
+      "batch_idx": 1,
+      "n_items": 14,
+      "duplicate_pairs": [],
+      "error": null
+    },
+    {
+      "key": "train_culture__Chính trị__batch1",
+      "group": "train_culture__Chính trị",
+      "batch_idx": 1,
+      "n_items": 14,
+      "duplicate_pairs": [],
+      "error": null
+    },
+    {
+      "key": "test_culture_uncategorized__batch1",
+      "group": "test_culture_uncategorized",
+      "batch_idx": 1,
+      "n_items": 80,
+      "duplicate_pairs": [],
+      "error": null
+    },
+    {
+      "key": "train_culture__Phong tục tập quán__batch1",
+      "group": "train_culture__Phong tục tập quán",
+      "batch_idx": 1,
+      "n_items": 96,
+      "duplicate_pairs": [
+        {
+          "id1": 4787,
+          "id2": 4794,
+          "reason": "Cùng hỏi vì sao lễ hội thường diễn ra sau vụ thu hoạch/vụ mùa (nông nhàn, tạ ơn, mừng mùa)."
+        },
+        {
+          "id1": 4222,
+          "id2": 5344,
+          "reason": "Cùng hỏi những giá trị/điều được coi trọng trong gia đình Việt (hiếu, hòa thuận, tôn ti...)."
+        },
+        {
+          "id1": 4845,
+          "id2": 4847,
+          "reason": "Đều yêu cầu nêu các đặc điểm làm nên nét độc đáo của Tết Việt; đáp án là cùng một bộ đặc trưng/phong tục."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Giáo dục__batch0",
+      "group": "train_culture__Giáo dục",
+      "batch_idx": 0,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 3180,
+          "id2": 3290,
+          "reason": "Cùng hỏi vai trò/tầm quan trọng của giáo dục đối với phát triển xã hội; đáp án sẽ trùng."
+        },
+        {
+          "id1": 3044,
+          "id2": 3562,
+          "reason": "Đều hỏi truyền thống hiếu học của người Việt được thể hiện như thế nào; đáp án liệt kê các hành vi/biểu hiện giống nhau."
+        },
+        {
+          "id1": 3798,
+          "id2": 3801,
+          "reason": "Đều hỏi mục đích/lý do Khổng Tử nhấn mạnh việc học Kinh Thi; đáp án tương đồng."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Kinh tế__batch0",
+      "group": "train_culture__Kinh tế",
+      "batch_idx": 0,
+      "n_items": 89,
+      "duplicate_pairs": [
+        {
+          "id1": 2313,
+          "id2": 2410,
+          "reason": "Cùng hỏi về ảnh hưởng của tiếng Pháp đối với ngữ pháp tiếng Việt (diễn đạt khác nhau)."
+        },
+        {
+          "id1": 2628,
+          "id2": 4045,
+          "reason": "Cùng hỏi lý do nước quan trọng/thiết yếu cho sự sống trên Trái Đất (ngữ nghĩa trùng)."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Nghệ thuật__batch0",
+      "group": "train_culture__Nghệ thuật",
+      "batch_idx": 0,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 2430,
+          "id2": 2432,
+          "reason": "Trùng ngữ nghĩa: cùng hỏi vai trò/đóng góp của Nguyễn Gia Trí với tranh sơn mài."
+        },
+        {
+          "id1": 2426,
+          "id2": 2652,
+          "reason": "Trùng ngữ nghĩa: cùng hỏi vai trò/ý nghĩa của sơn mài Việt Nam trong nghệ thuật thế giới."
+        },
+        {
+          "id1": 2487,
+          "id2": 2680,
+          "reason": "Trùng ngữ nghĩa: đều hỏi lý do/yếu tố giúp nghệ thuật VN vừa hiện đại phương Tây vừa giữ bản sắc dân tộc."
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "train_culture__Chính trị__batch0",
+      "group": "train_culture__Chính trị",
+      "batch_idx": 0,
+      "n_items": 100,
+      "duplicate_pairs": [
+        {
+          "id1": 3048,
+          "id2": 3049,
+          "reason": "Đều hỏi việc các vua chúa dùng/đề cao chữ 'Hiếu' trong trị quốc/chính trị; nội dung và đáp án trùng."
+        },
+        {
+          "id1": 2830,
+          "id2": 2891,
+          "reason": "Cùng xoay quanh ý nghĩa/mục đích của chủ trương 'cách mạng hóa để duy trì và duy trì để cách mạng hóa' trong văn hóa XHCN; đáp án giống nhau."
+        },
+        {
+          "id1": 5049,
+          "id2": 5237,
+          "reason": "Cả hai hỏi cách/bước đầu tiên để cải tạo xã hội và thế giới theo HCM — đều là bắt đầu từ tự cải tạo, tu dưỡng, nêu gương."
+        },
+        {
+          "id1": 3576,
+          "id2": 5229,
+          "reason": "Đều hỏi nhiệm vụ/trách nhiệm cốt lõi của Đảng và Chính phủ đối với đời sống nhân dân theo HCM — lo cho dân có ăn, mặc, ở, học."
+        }
+      ],
+      "error": null
+    }
+  ]
+}

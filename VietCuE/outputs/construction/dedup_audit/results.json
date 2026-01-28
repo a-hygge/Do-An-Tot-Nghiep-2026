@@ -1,0 +1,1739 @@
+{
+  "n_total_items": 5328,
+  "n_flagged_pairs": 172,
+  "n_cross_train_test_pairs": 0,
+  "by_group": {
+    "law": 63,
+    "train_culture__Xã hội": 49,
+    "history": 16,
+    "train_culture__Tôn giáo": 21,
+    "train_culture__Phong tục tập quán": 8,
+    "train_culture__Giáo dục": 5,
+    "test_culture_uncategorized": 1,
+    "train_culture__Kinh tế": 2,
+    "train_culture__Nghệ thuật": 3,
+    "train_culture__Chính trị": 4
+  },
+  "pairs": [
+    {
+      "group": "law",
+      "id1": 42,
+      "question1": "Chức năng của Nhà nước bao gồm những nội dung gì?",
+      "source1": "train",
+      "id2": 167,
+      "question2": "Những chức năng chính của Nhà nước là gì?",
+      "source2": "train",
+      "reason": "Cùng hỏi về các chức năng của Nhà nước; khác cách diễn đạt nhưng đáp án là danh mục chức năng như nhau."
+    },
+    {
+      "group": "law",
+      "id1": 115,
+      "question1": "Tù trưởng đứng đầu thị tộc có đặc quyền gì so với các thành viên khác trong thị tộc không?",
+      "source1": "train",
+      "id2": 118,
+      "question2": "Tù trưởng được hưởng thụ như thế nào trong thị tộc?",
+      "source2": "train",
+      "reason": "Đều xoay quanh việc tù trưởng có đặc quyền/hưởng thụ khác không; đáp án trùng: không đặc quyền, hưởng như mọi người."
+    },
+    {
+      "group": "law",
+      "id1": 105,
+      "question1": "Nhà nước xuất hiện trong điều kiện nào theo quan điểm Mác-Lê nin?",
+      "source1": "train",
+      "id2": 156,
+      "question2": "Các tiền đề kinh tế và xã hội nào dẫn đến sự ra đời của Nhà nước?",
+      "source2": "train",
+      "reason": "Cùng hỏi các điều kiện/tiền đề dẫn đến sự ra đời của Nhà nước theo quan điểm Mác-Lênin; đáp án giống nhau."
+    },
+    {
+      "group": "law",
+      "id1": 121,
+      "question1": "Những tiền đề nào dẫn đến sự tan rã của tổ chức thị tộc và sự ra đời của Nhà nước?",
+      "source1": "train",
+      "id2": 156,
+      "question2": "Các tiền đề kinh tế và xã hội nào dẫn đến sự ra đời của Nhà nước?",
+      "source2": "train",
+      "reason": "Đều hỏi các tiền đề kinh tế - xã hội dẫn tới ra đời Nhà nước; ‘tan rã thị tộc’ là hệ quả của cùng các tiền đề, nên đáp án trùng."
+    },
+    {
+      "group": "law",
+      "id1": 105,
+      "question1": "Nhà nước xuất hiện trong điều kiện nào theo quan điểm Mác-Lê nin?",
+      "source1": "train",
+      "id2": 121,
+      "question2": "Những tiền đề nào dẫn đến sự tan rã của tổ chức thị tộc và sự ra đời của Nhà nước?",
+      "source2": "train",
+      "reason": "Cùng nội dung về điều kiện/tiền đề ra đời Nhà nước (theo Mác-Lênin), chỉ khác cách diễn đạt; đáp án giống."
+    },
+    {
+      "group": "law",
+      "id1": 181,
+      "question1": "Luật phòng chống tham nhũng định nghĩa tham nhũng như thế nào?",
+      "source1": "train",
+      "id2": 185,
+      "question2": "Tham nhũng được định nghĩa là gì theo Luật phòng chống tham nhũng?",
+      "source2": "train",
+      "reason": "Cùng hỏi định nghĩa tham nhũng theo Luật Phòng, chống tham nhũng; câu chữ gần như giống nhau."
+    },
+    {
+      "group": "law",
+      "id1": 180,
+      "question1": "Tham nhũng được định nghĩa là gì theo pháp luật Việt Nam?",
+      "source1": "train",
+      "id2": 218,
+      "question2": "Hành vi tham nhũng được hiểu là gì trong pháp luật Việt Nam?",
+      "source2": "train",
+      "reason": "Đều yêu cầu khái niệm/định nghĩa tham nhũng (hành vi tham nhũng) theo pháp luật Việt Nam."
+    },
+    {
+      "group": "law",
+      "id1": 192,
+      "question1": "Hành vi tham nhũng khác với các hành vi vi phạm pháp luật khác ở điểm nào?",
+      "source1": "train",
+      "id2": 198,
+      "question2": "Điều gì phân biệt hành vi vi phạm pháp luật thông thường với hành vi tham nhũng?",
+      "source2": "train",
+      "reason": "Cùng nội dung: điểm phân biệt hành vi tham nhũng với hành vi vi phạm pháp luật thông thường/khác."
+    },
+    {
+      "group": "law",
+      "id1": 204,
+      "question1": "Pháp luật đóng vai trò gì trong việc phòng ngừa và đấu tranh chống tham nhũng?",
+      "source1": "train",
+      "id2": 228,
+      "question2": "Pháp luật có vai trò như thế nào trong việc kiểm soát tham nhũng?",
+      "source2": "train",
+      "reason": "Đều hỏi vai trò của pháp luật trong kiểm soát/phòng, chống tham nhũng (ngữ nghĩa tương đương)."
+    },
+    {
+      "group": "law",
+      "id1": 209,
+      "question1": "Những hành vi nào được coi là tham nhũng theo Luật phòng chống tham nhũng năm 2005?",
+      "source1": "train",
+      "id2": 263,
+      "question2": "Hành vi nào được coi là tham nhũng khi thực hiện bởi người có chức vụ, quyền hạn?",
+      "source2": "train",
+      "reason": "Cùng yêu cầu liệt kê các hành vi được coi là tham nhũng khi do người có chức vụ, quyền hạn thực hiện (theo luật)."
+    },
+    {
+      "group": "law",
+      "id1": 243,
+      "question1": "Môi giới hối lộ bao gồm những hành vi nào theo quy định pháp luật?",
+      "source1": "train",
+      "id2": 246,
+      "question2": "Môi giới hối lộ được hiểu như thế nào theo pháp luật Việt Nam?",
+      "source2": "train",
+      "reason": "Đều hỏi về khái niệm/nội dung hành vi môi giới hối lộ theo pháp luật Việt Nam (định nghĩa và các hành vi cấu thành)."
+    },
+    {
+      "group": "law",
+      "id1": 303,
+      "question1": "Những hạn chế nào đang tồn tại trong hoạt động tuyên truyền pháp luật về phòng chống tham nhũng?",
+      "source1": "train",
+      "id2": 308,
+      "question2": "Những hạn chế trong việc tuyên truyền phòng, chống tham nhũng là gì?",
+      "source2": "train",
+      "reason": "Cùng hỏi về các hạn chế trong công tác tuyên truyền phòng, chống tham nhũng; cách diễn đạt gần như giống nhau."
+    },
+    {
+      "group": "law",
+      "id1": 304,
+      "question1": "Nguyên nhân nào khiến việc tuyên truyền pháp luật về phòng chống tham nhũng chưa phát huy được sức mạnh toàn dân?",
+      "source1": "train",
+      "id2": 309,
+      "question2": "Nguyên nhân nào khiến việc tuyên truyền phòng, chống tham nhũng chưa đạt hiệu quả cao?",
+      "source2": "train",
+      "reason": "Đều hỏi nguyên nhân khiến tuyên truyền phòng, chống tham nhũng chưa hiệu quả; khác cách diễn đạt nhưng cùng ý."
+    },
+    {
+      "group": "law",
+      "id1": 307,
+      "question1": "Tham nhũng ảnh hưởng như thế nào đến nền kinh tế?",
+      "source1": "train",
+      "id2": 317,
+      "question2": "Tham nhũng ảnh hưởng tiêu cực như thế nào đến nền kinh tế?",
+      "source2": "train",
+      "reason": "Cùng hỏi tác động (tiêu cực) của tham nhũng đến nền kinh tế; khác chút từ ngữ."
+    },
+    {
+      "group": "law",
+      "id1": 318,
+      "question1": "Những tác hại của tham nhũng đối với xã hội là gì?",
+      "source1": "train",
+      "id2": 326,
+      "question2": "Hậu quả của tham nhũng đối với xã hội là gì?",
+      "source2": "train",
+      "reason": "Đều hỏi tác hại/hậu quả của tham nhũng đối với xã hội; ngữ nghĩa trùng."
+    },
+    {
+      "group": "law",
+      "id1": 319,
+      "question1": "Công dân cần làm gì để góp phần phòng, chống tham nhũng?",
+      "source1": "train",
+      "id2": 322,
+      "question2": "Công dân có thể làm gì trong cuộc sống hàng ngày để chống tham nhũng?",
+      "source2": "train",
+      "reason": "Đều hỏi công dân có thể/cần làm gì để chống tham nhũng; ngữ nghĩa trùng."
+    },
+    {
+      "group": "law",
+      "id1": 301,
+      "question1": "Nguyên nhân chính nào góp phần dẫn đến tình trạng tham nhũng tại Việt Nam?",
+      "source1": "train",
+      "id2": 325,
+      "question2": "Nguyên nhân chính dẫn đến tham nhũng là gì?",
+      "source2": "train",
+      "reason": "Đều hỏi nguyên nhân chính dẫn đến tham nhũng; 301 nêu Việt Nam nhưng nội dung trả lời tương đồng."
+    },
+    {
+      "group": "law",
+      "id1": 380,
+      "question1": "Trong trường hợp nào cá nhân có quyền yêu cầu thay đổi họ, tên của mình?",
+      "source1": "train",
+      "id2": 386,
+      "question2": "Những trường hợp nào được pháp luật cho phép thay đổi họ, tên?",
+      "source2": "train",
+      "reason": "Cùng hỏi các trường hợp được phép thay đổi họ, tên theo pháp luật; trùng ngữ nghĩa."
+    },
+    {
+      "group": "law",
+      "id1": 442,
+      "question1": "Những yếu tố nào thể hiện vai trò xã hội của nhà nước?",
+      "source1": "train",
+      "id2": 464,
+      "question2": "Ngoài việc duy trì sự thống trị, nhà nước còn có chức năng nào khác trong xã hội?",
+      "source2": "train",
+      "reason": "Cả hai đều hỏi về chức năng/vai trò xã hội của nhà nước (ngoài chức năng duy trì thống trị), nên đáp án đều liệt kê cùng nhóm chức năng xã hội."
+    },
+    {
+      "group": "law",
+      "id1": 424,
+      "question1": "Năng lực pháp luật dân sự của pháp nhân được xác định ra sao?",
+      "source1": "train",
+      "id2": 428,
+      "question2": "Quyền và nghĩa vụ của pháp nhân được xác định dựa trên yếu tố nào?",
+      "source2": "train",
+      "reason": "Đều truy vấn căn cứ xác định phạm vi quyền, nghĩa vụ/capacity của pháp nhân, cùng trả lời dựa trên mục đích hoạt động, điều lệ và quyết định thành lập theo luật."
+    },
+    {
+      "group": "law",
+      "id1": 521,
+      "question1": "Thời điểm mở thừa kế được xác định như thế nào?",
+      "source1": "train",
+      "id2": 525,
+      "question2": "Thừa kế được mở khi nào theo quy định pháp luật?",
+      "source2": "train",
+      "reason": "Cùng hỏi thời điểm/thời gian mở thừa kế (thừa kế được mở khi nào), đáp án trùng nhau."
+    },
+    {
+      "group": "law",
+      "id1": 743,
+      "question1": "Hình phạt trong luật hình sự được định nghĩa như thế nào?",
+      "source1": "train",
+      "id2": 746,
+      "question2": "Hình phạt trong luật hình sự Việt Nam được định nghĩa như thế nào?",
+      "source2": "train",
+      "reason": "Cùng hỏi định nghĩa hình phạt trong luật hình sự; chỉ khác thêm cụm 'Việt Nam'."
+    },
+    {
+      "group": "law",
+      "id1": 773,
+      "question1": "Luật tố tụng hình sự được định nghĩa như thế nào?",
+      "source1": "train",
+      "id2": 774,
+      "question2": "Luật tố tụng hình sự là gì?",
+      "source2": "train",
+      "reason": "Đều hỏi định nghĩa/khái niệm Luật tố tụng hình sự."
+    },
+    {
+      "group": "law",
+      "id1": 793,
+      "question1": "Các bản án và quyết định đã có hiệu lực pháp luật có thể bị xét lại theo những trình tự nào?",
+      "source1": "train",
+      "id2": 795,
+      "question2": "Hai trình tự xét lại các vụ án hình sự đã có hiệu lực pháp luật là gì?",
+      "source2": "train",
+      "reason": "Đều hỏi hai trình tự xét lại bản án/quyết định đã có hiệu lực (giám đốc thẩm, tái thẩm)."
+    },
+    {
+      "group": "law",
+      "id1": 970,
+      "question1": "Chức năng của nhà nước được quy định bởi yếu tố nào?",
+      "source1": "train",
+      "id2": 1076,
+      "question2": "Chức năng của Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam phụ thuộc vào yếu tố nào?",
+      "source2": "train",
+      "reason": "Cùng hỏi chức năng của nhà nước phụ thuộc/được quy định bởi yếu tố nào (trùng ngữ nghĩa)."
+    },
+    {
+      "group": "law",
+      "id1": 992,
+      "question1": "Chức năng đối nội của nhà nước bao gồm những nội dung cụ thể nào?",
+      "source1": "train",
+      "id2": 1077,
+      "question2": "Chức năng đối nội của Nhà nước Việt Nam bao gồm những lĩnh vực nào?",
+      "source2": "train",
+      "reason": "Cùng hỏi nội dung/lĩnh vực của chức năng đối nội của nhà nước/Nhà nước Việt Nam (trùng ngữ nghĩa)."
+    },
+    {
+      "group": "law",
+      "id1": 1017,
+      "question1": "Theo Luật Phá sản 2014, tiêu chí nào được sử dụng để xác định doanh nghiệp hoặc hợp tác xã mất khả năng thanh toán?",
+      "source1": "train",
+      "id2": 1022,
+      "question2": "Mất khả năng thanh toán được xác định dựa trên tiêu chí nào theo Luật Phá sản 2014?",
+      "source2": "train",
+      "reason": "Cùng hỏi tiêu chí xác định mất khả năng thanh toán theo Luật Phá sản 2014 (trùng ngữ nghĩa và gần trùng câu từ)."
+    },
+    {
+      "group": "law",
+      "id1": 1026,
+      "question1": "Theo Luật Phá sản 2014, những ai có nghĩa vụ nộp đơn yêu cầu mở thủ tục phá sản?",
+      "source1": "train",
+      "id2": 1027,
+      "question2": "Ai có trách nhiệm nộp đơn yêu cầu mở thủ tục phá sản?",
+      "source2": "train",
+      "reason": "Cùng hỏi những ai có nghĩa vụ/trách nhiệm nộp đơn mở thủ tục phá sản (trùng ngữ nghĩa)."
+    },
+    {
+      "group": "law",
+      "id1": 914,
+      "question1": "Người sử dụng lao động có thể lựa chọn những hình thức trả lương nào?",
+      "source1": "train",
+      "id2": 918,
+      "question2": "Lương có thể được trả qua những hình thức nào theo quy định pháp luật?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa/câu từ: cùng hỏi các hình thức trả lương theo pháp luật (tiền mặt, chuyển khoản)."
+    },
+    {
+      "group": "law",
+      "id1": 1080,
+      "question1": "Nguyên tắc nào được Nhà nước Việt Nam tuân thủ trong quan hệ quốc tế?",
+      "source1": "train",
+      "id2": 1106,
+      "question2": "Nguyên tắc nào được Việt Nam áp dụng trong việc thiết lập quan hệ quốc tế?",
+      "source2": "train",
+      "reason": "Cùng hỏi về các nguyên tắc Việt Nam tuân thủ/áp dụng trong quan hệ quốc tế"
+    },
+    {
+      "group": "law",
+      "id1": 1118,
+      "question1": "Điều gì tạo nên sự thống nhất trong hệ thống chính trị Việt Nam?",
+      "source1": "train",
+      "id2": 1130,
+      "question2": "Yếu tố nào đảm bảo sự thống nhất của hệ thống chính trị Việt Nam?",
+      "source2": "train",
+      "reason": "Cùng hỏi yếu tố/điều gì bảo đảm sự thống nhất của hệ thống chính trị Việt Nam"
+    },
+    {
+      "group": "law",
+      "id1": 1121,
+      "question1": "Nhà nước sử dụng pháp luật trong việc thực hiện các chủ trương, chính sách nhằm mục đích gì?",
+      "source1": "train",
+      "id2": 1221,
+      "question2": "Pháp luật có vai trò gì trong việc thực hiện đường lối, chính sách của Đảng Cộng sản Việt Nam?",
+      "source2": "train",
+      "reason": "Cùng hỏi vai trò/mục đích của pháp luật trong việc thực hiện đường lối, chủ trương, chính sách của Đảng/nhà nước"
+    },
+    {
+      "group": "law",
+      "id1": 1163,
+      "question1": "Trong nhà nước pháp quyền, quyền lực nhà nước thuộc về ai?",
+      "source1": "train",
+      "id2": 1227,
+      "question2": "Theo pháp luật Việt Nam, quyền lực trong nước thuộc về ai?",
+      "source2": "train",
+      "reason": "Cùng hỏi quyền lực nhà nước thuộc về ai (nhân dân)"
+    },
+    {
+      "group": "law",
+      "id1": 700,
+      "question1": "Cấu thành tội phạm được định nghĩa như thế nào trong luật hình sự?",
+      "source1": "train",
+      "id2": 702,
+      "question2": "Cấu thành tội phạm trong luật hình sự được định nghĩa như thế nào?",
+      "source2": "train",
+      "reason": "Trùng câu từ/ngữ nghĩa: cùng hỏi định nghĩa 'cấu thành tội phạm' trong luật hình sự."
+    },
+    {
+      "group": "law",
+      "id1": 673,
+      "question1": "Nguyên nhân nào dẫn đến sự ra đời của nhà nước xã hội chủ nghĩa?",
+      "source1": "train",
+      "id2": 684,
+      "question2": "Tại sao sự ra đời của nhà nước xã hội chủ nghĩa được coi là tất yếu khách quan?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: đều hỏi nguyên nhân/tính tất yếu khách quan ra đời của nhà nước xã hội chủ nghĩa."
+    },
+    {
+      "group": "law",
+      "id1": 680,
+      "question1": "Tội phạm theo quy định tại Bộ luật Hình sự 2015 được định nghĩa như thế nào?",
+      "source1": "train",
+      "id2": 686,
+      "question2": "Những dấu hiệu cơ bản nào xác định một hành vi là tội phạm?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: định nghĩa tội phạm theo BLHS tương ứng với các dấu hiệu cơ bản của tội phạm."
+    },
+    {
+      "group": "law",
+      "id1": 686,
+      "question1": "Những dấu hiệu cơ bản nào xác định một hành vi là tội phạm?",
+      "source1": "train",
+      "id2": 718,
+      "question2": "Hành vi phạm tội cần có đặc điểm gì để được coi là tội phạm?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng hỏi các dấu hiệu/đặc điểm để một hành vi được coi là tội phạm."
+    },
+    {
+      "group": "law",
+      "id1": 686,
+      "question1": "Những dấu hiệu cơ bản nào xác định một hành vi là tội phạm?",
+      "source1": "train",
+      "id2": 689,
+      "question2": "Hành vi nguy hiểm được coi là tội phạm khi nào?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng hỏi điều kiện/khi nào hành vi được coi là tội phạm."
+    },
+    {
+      "group": "law",
+      "id1": 1505,
+      "question1": "Pháp luật Việt Nam quy định như thế nào về quyền bất khả xâm phạm chỗ ở?",
+      "source1": "train",
+      "id2": 1510,
+      "question2": "Quyền bất khả xâm phạm chỗ ở của công dân được quy định như thế nào?",
+      "source2": "train",
+      "reason": "Cùng hỏi về quy định quyền bất khả xâm phạm chỗ ở; khác cách diễn đạt nhưng đáp án giống nhau."
+    },
+    {
+      "group": "law",
+      "id1": 1236,
+      "question1": "Ngoài chức năng cưỡng chế và trừng trị, pháp luật còn có vai trò gì trong xã hội?",
+      "source1": "train",
+      "id2": 1237,
+      "question2": "Pháp luật có những chức năng nào ngoài việc trừng trị và cưỡng chế?",
+      "source2": "train",
+      "reason": "Cùng hỏi về chức năng/vai trò của pháp luật ngoài cưỡng chế và trừng trị"
+    },
+    {
+      "group": "law",
+      "id1": 1263,
+      "question1": "Quy phạm pháp luật gồm mấy phần chính?",
+      "source1": "train",
+      "id2": 1272,
+      "question2": "Quy phạm pháp luật thường bao gồm những bộ phận nào?",
+      "source2": "train",
+      "reason": "Cùng hỏi quy phạm pháp luật gồm những bộ phận/phần nào"
+    },
+    {
+      "group": "law",
+      "id1": 1264,
+      "question1": "Bộ phận giả định trong quy phạm pháp luật có chức năng gì?",
+      "source1": "train",
+      "id2": 1266,
+      "question2": "Phần giả định trong quy phạm pháp luật có vai trò gì?",
+      "source2": "train",
+      "reason": "Cùng hỏi chức năng/vai trò của phần giả định trong quy phạm pháp luật"
+    },
+    {
+      "group": "law",
+      "id1": 1276,
+      "question1": "Văn bản quy phạm pháp luật được định nghĩa như thế nào?",
+      "source1": "train",
+      "id2": 1281,
+      "question2": "Văn bản quy phạm pháp luật là gì?",
+      "source2": "train",
+      "reason": "Cùng hỏi định nghĩa/văn bản quy phạm pháp luật là gì"
+    },
+    {
+      "group": "law",
+      "id1": 1311,
+      "question1": "Hiệu lực hồi tố của văn bản quy phạm pháp luật được áp dụng trong trường hợp nào?",
+      "source1": "train",
+      "id2": 1323,
+      "question2": "Văn bản quy phạm pháp luật có quy định hiệu lực trở về trước được áp dụng trong trường hợp nào?",
+      "source2": "train",
+      "reason": "Cùng hỏi khi nào áp dụng hiệu lực hồi tố/hiệu lực trở về trước"
+    },
+    {
+      "group": "law",
+      "id1": 1325,
+      "question1": "Quan hệ pháp luật được hiểu như thế nào?",
+      "source1": "train",
+      "id2": 1327,
+      "question2": "Quan hệ pháp luật được định nghĩa như thế nào?",
+      "source2": "train",
+      "reason": "Cùng hỏi định nghĩa/khái niệm quan hệ pháp luật"
+    },
+    {
+      "group": "law",
+      "id1": 1328,
+      "question1": "Điều kiện nào cần thiết để xuất hiện quan hệ pháp luật?",
+      "source1": "train",
+      "id2": 1333,
+      "question2": "Những điều kiện cần thiết để hình thành quan hệ pháp luật là gì?",
+      "source2": "train",
+      "reason": "Cùng hỏi điều kiện để xuất hiện/hình thành quan hệ pháp luật"
+    },
+    {
+      "group": "law",
+      "id1": 1343,
+      "question1": "Khách thể của quan hệ pháp luật là gì?",
+      "source1": "train",
+      "id2": 1346,
+      "question2": "Khách thể của quan hệ pháp luật được định nghĩa như thế nào?",
+      "source2": "train",
+      "reason": "Cùng hỏi định nghĩa khách thể của quan hệ pháp luật"
+    },
+    {
+      "group": "law",
+      "id1": 1262,
+      "question1": "Quy phạm pháp luật có những đặc điểm nào?",
+      "source1": "train",
+      "id2": 1341,
+      "question2": "Quy phạm pháp luật có đặc điểm gì quan trọng?",
+      "source2": "train",
+      "reason": "Cùng hỏi về đặc điểm của quy phạm pháp luật"
+    },
+    {
+      "group": "law",
+      "id1": 1829,
+      "question1": "Những dấu hiệu đặc trưng nào giúp nhận biết một hành vi vi phạm hành chính?",
+      "source1": "train",
+      "id2": 1835,
+      "question2": "Hành vi vi phạm hành chính cần có dấu hiệu nào để xác định?",
+      "source2": "train",
+      "reason": "Đều hỏi về các dấu hiệu/tiêu chí để nhận biết, xác định hành vi vi phạm hành chính"
+    },
+    {
+      "group": "law",
+      "id1": 1831,
+      "question1": "Hành vi vi phạm hành chính được hiểu như thế nào?",
+      "source1": "train",
+      "id2": 1836,
+      "question2": "Vi phạm hành chính được hiểu là gì?",
+      "source2": "train",
+      "reason": "Cùng yêu cầu định nghĩa vi phạm hành chính (hành vi vi phạm hành chính là gì)"
+    },
+    {
+      "group": "law",
+      "id1": 1840,
+      "question1": "Nguyên tắc áp dụng xử phạt vi phạm hành chính được thực hiện như thế nào?",
+      "source1": "train",
+      "id2": 1841,
+      "question2": "Những nguyên tắc nào cần tuân thủ khi xử lý vi phạm hành chính?",
+      "source2": "train",
+      "reason": "Đều hỏi về các nguyên tắc khi áp dụng xử phạt/xử lý vi phạm hành chính"
+    },
+    {
+      "group": "law",
+      "id1": 1842,
+      "question1": "Hậu quả của vi phạm hành chính cần được giải quyết ra sao?",
+      "source1": "train",
+      "id2": 1845,
+      "question2": "Pháp luật quy định như thế nào về việc khắc phục hậu quả của vi phạm hành chính?",
+      "source2": "train",
+      "reason": "Cùng hỏi về việc khắc phục/giải quyết hậu quả của vi phạm hành chính theo pháp luật"
+    },
+    {
+      "group": "law",
+      "id1": 1870,
+      "question1": "Trách nhiệm hành chính được định nghĩa như thế nào?",
+      "source1": "train",
+      "id2": 1871,
+      "question2": "Trách nhiệm hành chính trong pháp luật hành chính được hiểu là gì?",
+      "source2": "train",
+      "reason": "Cùng yêu cầu định nghĩa trách nhiệm hành chính trong pháp luật hành chính"
+    },
+    {
+      "group": "law",
+      "id1": 1821,
+      "question1": "Viên chức có được phép thoái thác công việc hoặc nhiệm vụ được giao không?",
+      "source1": "train",
+      "id2": 1824,
+      "question2": "Viên chức có được phép trốn tránh trách nhiệm trong công việc không?",
+      "source2": "train",
+      "reason": "Đều hỏi việc né tránh/thoái thác trách nhiệm, nhiệm vụ của viên chức (đều bị cấm)"
+    },
+    {
+      "group": "law",
+      "id1": 1873,
+      "question1": "Hậu quả pháp lý mà chủ thể vi phạm hành chính phải gánh chịu là gì?",
+      "source1": "train",
+      "id2": 1874,
+      "question2": "Phản ứng của nhà nước đối với hành vi vi phạm hành chính được thể hiện như thế nào?",
+      "source2": "train",
+      "reason": "Đều hỏi về hệ quả pháp lý/biện pháp nhà nước áp dụng đối với hành vi vi phạm hành chính"
+    },
+    {
+      "group": "law",
+      "id1": 1397,
+      "question1": "Những dấu hiệu nào cho thấy một hành vi là vi phạm pháp luật?",
+      "source1": "train",
+      "id2": 1401,
+      "question2": "Vi phạm pháp luật cần hội đủ những dấu hiệu nào?",
+      "source2": "train",
+      "reason": "Cùng hỏi về các dấu hiệu/yếu tố nhận diện một hành vi vi phạm pháp luật"
+    },
+    {
+      "group": "law",
+      "id1": 1416,
+      "question1": "Vi phạm pháp luật được xác định dựa trên những yếu tố nào?",
+      "source1": "train",
+      "id2": 1402,
+      "question2": "Cấu thành vi phạm pháp luật gồm những yếu tố nào?",
+      "source2": "train",
+      "reason": "Đều hỏi các yếu tố xác định/cấu thành vi phạm pháp luật"
+    },
+    {
+      "group": "law",
+      "id1": 1416,
+      "question1": "Vi phạm pháp luật được xác định dựa trên những yếu tố nào?",
+      "source1": "train",
+      "id2": 1401,
+      "question2": "Vi phạm pháp luật cần hội đủ những dấu hiệu nào?",
+      "source2": "train",
+      "reason": "Cùng yêu cầu nêu các dấu hiệu/yếu tố để xác định vi phạm pháp luật"
+    },
+    {
+      "group": "law",
+      "id1": 1423,
+      "question1": "Trách nhiệm pháp lý là gì?",
+      "source1": "train",
+      "id2": 1439,
+      "question2": "Trách nhiệm pháp lý được định nghĩa như thế nào?",
+      "source2": "train",
+      "reason": "Đều là câu hỏi định nghĩa khái niệm trách nhiệm pháp lý"
+    },
+    {
+      "group": "law",
+      "id1": 1457,
+      "question1": "Quyền lực nhà nước ở Việt Nam được tổ chức theo nguyên tắc nào?",
+      "source1": "train",
+      "id2": 1473,
+      "question2": "Nhà nước Việt Nam được tổ chức và hoạt động dựa trên nguyên tắc nào?",
+      "source2": "train",
+      "reason": "Cùng hỏi về nguyên tắc tổ chức quyền lực nhà nước/ tổ chức và hoạt động của Nhà nước theo Hiến pháp"
+    },
+    {
+      "group": "law",
+      "id1": 1450,
+      "question1": "Hiến pháp có chức năng gì trong việc tổ chức nhà nước?",
+      "source1": "train",
+      "id2": 1453,
+      "question2": "Luật Hiến pháp điều chỉnh các quan hệ xã hội nhằm mục đích gì trong tổ chức quyền lực nhà nước?",
+      "source2": "train",
+      "reason": "Đều hỏi về chức năng/mục tiêu của Hiến pháp/Luật Hiến pháp trong tổ chức quyền lực nhà nước"
+    },
+    {
+      "group": "law",
+      "id1": 1671,
+      "question1": "Tòa án nhân dân gồm những cơ quan nào theo quy định pháp luật?",
+      "source1": "train",
+      "id2": 1677,
+      "question2": "Tổ chức của Tòa án nhân dân Việt Nam bao gồm những cơ quan nào?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cả hai cùng hỏi hệ thống tổ chức Tòa án nhân dân bao gồm những cơ quan nào."
+    },
+    {
+      "group": "law",
+      "id1": 1759,
+      "question1": "Cán bộ, công chức cần tuân thủ những quy định nào trong cơ quan, tổ chức, đơn vị?",
+      "source1": "train",
+      "id2": 1780,
+      "question2": "Cán bộ, công chức phải tuân thủ những quy định nào?",
+      "source2": "train",
+      "reason": "Cả hai đều hỏi về các quy định mà cán bộ, công chức phải tuân thủ; câu chữ gần giống, đáp án trùng nhau."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 2399,
+      "question1": "Người Việt Nam cần làm gì để vừa thích nghi với thời đại mới vừa giữ được bản sắc văn hóa?",
+      "source1": "train",
+      "id2": 2404,
+      "question2": "Làm thế nào để cân bằng giữa việc giữ gìn bản sắc văn hóa và đáp ứng yêu cầu của thời đại?",
+      "source2": "train",
+      "reason": "Cùng hỏi cách cân bằng giữa thích nghi/yêu cầu thời đại và giữ gìn bản sắc văn hóa, đáp án trùng ý."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 2417,
+      "question1": "Tại sao động cơ tốt không đảm bảo đạt được kết quả tích cực trong phát triển văn hóa?",
+      "source1": "train",
+      "id2": 2420,
+      "question2": "Vì sao cần tập trung vào kết quả thay vì chỉ dựa trên động cơ khi phát triển văn hóa?",
+      "source2": "train",
+      "reason": "Đều nêu lý do vì sao không thể chỉ dựa vào động cơ mà cần chú trọng kết quả trong phát triển văn hóa."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 2402,
+      "question1": "Khi tiếp thu văn hóa mới, người Việt Nam cần chú trọng điều gì?",
+      "source1": "train",
+      "id2": 2419,
+      "question2": "Trong quá trình hội nhập văn hóa, yếu tố nào cần được ưu tiên để bảo tồn văn hóa Việt Nam?",
+      "source2": "train",
+      "reason": "Cùng hỏi trong tiếp thu/hội nhập văn hóa cần ưu tiên/chú trọng yếu tố nào để bảo tồn bản sắc."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 2443,
+      "question1": "Tại sao cần kết hợp yếu tố bản địa với yếu tố mới trong việc bảo tồn văn hóa?",
+      "source1": "train",
+      "id2": 2449,
+      "question2": "Ý nghĩa của việc kết hợp các yếu tố văn hóa mới vào văn hóa Việt Nam là gì?",
+      "source2": "train",
+      "reason": "Đều bàn về ý nghĩa/nhu cầu kết hợp yếu tố bản địa với yếu tố mới trong bảo tồn và phát huy văn hóa."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 2465,
+      "question1": "Tại sao việc tiếp xúc văn hóa lại quan trọng đối với sự đổi mới văn hóa Việt Nam?",
+      "source1": "train",
+      "id2": 2470,
+      "question2": "Ý nghĩa của việc mở rộng giao lưu văn hóa quốc tế đối với văn hóa Việt Nam là gì?",
+      "source2": "train",
+      "reason": "Đều hỏi vai trò/ý nghĩa của giao lưu, tiếp xúc văn hóa quốc tế đối với đổi mới/phát triển văn hóa Việt Nam."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 2947,
+      "question1": "Điểm tương đồng trong cách tiếp thu văn hóa Hán của Việt Nam và Triều Tiên là gì?",
+      "source1": "train",
+      "id2": 2949,
+      "question2": "Cách tiếp thu văn hóa Trung Quốc của Việt Nam và Triều Tiên có điểm gì chung?",
+      "source2": "train",
+      "reason": "Cùng hỏi điểm chung trong cách tiếp thu văn hóa Hán/Trung Quốc của Việt Nam và Triều Tiên; khác từ ngữ nhưng ngữ nghĩa trùng."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 3030,
+      "question1": "Triết học của Trang Tử đã ảnh hưởng như thế nào đến văn học Việt Nam?",
+      "source1": "train",
+      "id2": 3041,
+      "question2": "Tư tưởng của Trang Tử đã góp phần như thế nào vào sự phát triển của văn học Việt Nam?",
+      "source2": "train",
+      "reason": "Đều hỏi ảnh hưởng/đóng góp của Trang Tử đối với văn học Việt Nam; diễn đạt khác nhau nhưng cùng nội dung."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 2862,
+      "question1": "Tại sao vượt gộp được xem là một đặc điểm quan trọng trong văn hóa Việt Nam?",
+      "source1": "train",
+      "id2": 2868,
+      "question2": "Vì sao quá trình vượt gộp đóng vai trò quan trọng đối với sự phát triển văn hóa Việt Nam?",
+      "source2": "train",
+      "reason": "Cùng hỏi vì sao/vai trò quan trọng của 'vượt gộp' trong văn hóa Việt Nam; đáp án thực chất giống nhau."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 2575,
+      "question1": "Áo dài được xem là biểu tượng của văn hóa Việt Nam vì lý do gì?",
+      "source1": "train",
+      "id2": 2710,
+      "question2": "Chiếc áo dài của phụ nữ Việt Nam thể hiện điều gì về văn hóa?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: đều hỏi áo dài biểu trưng/ thể hiện điều gì về văn hóa Việt Nam, đáp án nêu ý nghĩa biểu tượng của áo dài."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 2757,
+      "question1": "Văn hóa đóng vai trò gì trong sự phát triển xã hội?",
+      "source1": "train",
+      "id2": 2801,
+      "question2": "Tại sao văn hóa được xem là yếu tố quan trọng thúc đẩy sự phát triển xã hội?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng hỏi vì sao/vai trò của văn hóa trong việc thúc đẩy phát triển xã hội, đáp án gần như giống nhau."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 3479,
+      "question1": "Điểm khác biệt lớn giữa văn hóa Việt Nam và văn hóa Trung Quốc là gì?",
+      "source1": "train",
+      "id2": 3495,
+      "question2": "Sự khác biệt lớn nhất giữa văn hóa Việt Nam và văn hóa Trung Quốc là gì?",
+      "source2": "train",
+      "reason": "Cùng hỏi về khác biệt lớn/ lớn nhất giữa văn hóa Việt Nam và Trung Quốc; đáp án trùng nội dung."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 3489,
+      "question1": "Các công trình lớn của văn hóa Hán thể hiện điều gì về đặc điểm văn hóa của họ?",
+      "source1": "train",
+      "id2": 3493,
+      "question2": "Các công trình như Vạn Lý Trường Thành cho thấy điều gì về tư duy văn hóa của người Trung Quốc?",
+      "source2": "train",
+      "reason": "Đều hỏi các công trình lớn của văn hóa Hán (như Vạn Lý Trường Thành) phản ánh tư duy/đặc điểm văn hóa Trung Quốc."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 3500,
+      "question1": "Làm thế nào để tiếp thu văn hóa nước ngoài mà vẫn giữ được nét riêng của dân tộc?",
+      "source1": "train",
+      "id2": 3592,
+      "question2": "Làm thế nào để ứng xử với văn hóa ngoại lai một cách phù hợp?",
+      "source2": "train",
+      "reason": "Cùng hỏi cách ứng xử/tiếp thu văn hóa ngoại lai cho phù hợp và giữ bản sắc dân tộc."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 3502,
+      "question1": "Tại sao cần bảo tồn những yếu tố làm nên bản sắc văn hóa của cộng đồng?",
+      "source1": "train",
+      "id2": 3587,
+      "question2": "Tại sao việc bảo tồn di sản văn hóa lại quan trọng?",
+      "source2": "train",
+      "reason": "Đều hỏi lý do cần bảo tồn bản sắc/di sản văn hóa; mục đích bảo tồn tương đồng."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 3565,
+      "question1": "Điều gì khiến mối quan hệ giữa các dân tộc ở Việt Nam trở nên đặc biệt?",
+      "source1": "train",
+      "id2": 3570,
+      "question2": "Điểm khác biệt trong mối quan hệ giữa các dân tộc ở Việt Nam so với nhiều nước khác trên thế giới là gì?",
+      "source2": "train",
+      "reason": "Cùng hướng tới nét đặc biệt/khác biệt của quan hệ giữa các dân tộc ở Việt Nam so với nơi khác."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 3109,
+      "question1": "Gia đình trong văn hóa truyền thống được hiểu như thế nào?",
+      "source1": "train",
+      "id2": 3352,
+      "question2": "Người Việt Nam định nghĩa gia đình như thế nào trong truyền thống văn hóa?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng hỏi định nghĩa/quan niệm về gia đình trong văn hóa truyền thống Việt Nam."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 3329,
+      "question1": "Tại sao việc xây dựng nhân cách con người thường bắt đầu từ gia đình?",
+      "source1": "train",
+      "id2": 3340,
+      "question2": "Gia đình có vai trò gì trong việc hình thành nhân cách của mỗi cá nhân ở Việt Nam?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng nội dung về vai trò của gia đình trong hình thành nhân cách (vì sao/ vai trò)."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 3622,
+      "question1": "Việt Nam đã làm gì để giữ gìn bản sắc khi tiếp nhận văn hóa nước ngoài?",
+      "source1": "train",
+      "id2": 3637,
+      "question2": "Người Việt Nam đã làm thế nào để tiếp thu văn hóa mới mà vẫn giữ được bản sắc dân tộc?",
+      "source2": "train",
+      "reason": "Cùng hỏi cách tiếp thu văn hóa mới/ngoại lai mà vẫn giữ bản sắc dân tộc; khác cách diễn đạt nhưng đáp án tương tự."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 3873,
+      "question1": "Vì sao gia đình được coi là yếu tố quan trọng trong việc duy trì văn hóa Việt Nam?",
+      "source1": "train",
+      "id2": 3875,
+      "question2": "Gia đình có vai trò gì trong việc duy trì sự ổn định của văn hóa xã hội Việt Nam?",
+      "source2": "train",
+      "reason": "Đều hỏi vai trò của gia đình trong việc duy trì văn hóa Việt Nam (sự ổn định/bền vững); nội dung trả lời trùng lặp."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 5043,
+      "question1": "Người Việt Nam đã sử dụng văn hóa để làm đối phương từ bỏ xâm lược như thế nào?",
+      "source1": "train",
+      "id2": 5342,
+      "question2": "Người Việt đã sử dụng nguyên lý văn hóa nào trong chiến tranh để buộc đối phương rút quân?",
+      "source2": "train",
+      "reason": "Cùng hỏi cách/nguyên lý dùng văn hóa trong chiến tranh để buộc đối phương từ bỏ xâm lược; chỉ khác cách diễn đạt."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 5059,
+      "question1": "Theo nghĩa sâu nhất, văn hóa được xác định ở đâu?",
+      "source1": "train",
+      "id2": 5061,
+      "question2": "Văn hóa của một quốc gia được thể hiện rõ nhất ở đâu?",
+      "source2": "train",
+      "reason": "Đều hỏi văn hóa được xác định/thể hiện rõ nhất ở đâu; nội dung trả lời trùng."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 5087,
+      "question1": "Chữ 'trung' thể hiện điều gì trong mối quan hệ của người Việt Nam với Tổ quốc?",
+      "source1": "train",
+      "id2": 5099,
+      "question2": "Người Việt Nam hiểu chữ 'trung' như thế nào trong mối quan hệ với đất nước và cá nhân?",
+      "source2": "train",
+      "reason": "Đều hỏi cách hiểu chữ 'trung' của người Việt trong quan hệ với Tổ quốc/cá nhân; ý nghĩa trả lời giống nhau."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 5180,
+      "question1": "Lý thuyết quân sự của Việt Nam trong các cuộc kháng chiến phản ánh điều gì về văn hóa dân tộc?",
+      "source1": "train",
+      "id2": 5186,
+      "question2": "Lý luận quân sự Việt Nam phản ánh những giá trị văn hóa nào của dân tộc?",
+      "source2": "train",
+      "reason": "Cùng nội dung: lý luận/lý thuyết quân sự Việt Nam phản ánh những giá trị văn hóa nào của dân tộc."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 5312,
+      "question1": "Điểm đặc biệt trong sự tiếp xúc văn hóa giữa Việt Nam và Trung Hoa so với phương Tây là gì?",
+      "source1": "train",
+      "id2": 5314,
+      "question2": "Điểm khác biệt chính giữa sự tiếp xúc văn hóa Việt Nam với Trung Quốc và với Pháp là gì?",
+      "source2": "train",
+      "reason": "Đều so sánh đặc điểm/khác biệt tiếp xúc văn hóa Việt Nam với Trung Quốc so với phương Tây/Pháp; trùng ngữ nghĩa."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 5991,
+      "question1": "Vì sao văn hóa cần có sự hiện diện của con người mới có thể hình thành và phát triển?",
+      "source1": "train",
+      "id2": 6015,
+      "question2": "Tại sao văn hóa không thể tồn tại ngoài xã hội loài người?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng khẳng định văn hóa chỉ tồn tại/hình thành trong xã hội loài người."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 5987,
+      "question1": "Ý nghĩa của thuật ngữ 'một con người có văn hóa' thường bao gồm những đặc điểm nào?",
+      "source1": "train",
+      "id2": 5995,
+      "question2": "Trong thực tiễn xã hội, 'một con người có văn hóa' được miêu tả như thế nào?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng mô tả/đặc điểm của 'một con người có văn hóa'."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 5982,
+      "question1": "Tại sao khái niệm văn hóa được nhận thức và định nghĩa theo nhiều góc độ khác nhau?",
+      "source1": "train",
+      "id2": 5998,
+      "question2": "Yếu tố nào quyết định đến sự khác biệt trong cách định nghĩa văn hóa?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng hỏi lý do/yếu tố dẫn đến sự đa dạng trong định nghĩa văn hóa."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 6030,
+      "question1": "Cách tiếp cận tâm lý - xã hội tập trung vào điều gì để nghiên cứu văn hóa?",
+      "source1": "train",
+      "id2": 6050,
+      "question2": "Cách tiếp cận tâm lý - xã hội tập trung vào những lĩnh vực nào của văn hóa?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng hỏi trọng tâm/lĩnh vực mà tiếp cận tâm lý - xã hội tập trung."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 6046,
+      "question1": "Tại sao cần thiết phải kết hợp nhiều cách tiếp cận trong nghiên cứu văn hóa Việt Nam?",
+      "source1": "train",
+      "id2": 6054,
+      "question2": "Việc kết hợp các cách tiếp cận trong nghiên cứu văn hóa có vai trò gì?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng hỏi vai trò/lý do cần kết hợp nhiều cách tiếp cận trong nghiên cứu văn hóa."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 6047,
+      "question1": "Văn minh khác với văn hóa ở điểm nào?",
+      "source1": "train",
+      "id2": 6055,
+      "question2": "Văn minh được hiểu như thế nào liên quan đến văn hóa?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng hỏi mối quan hệ/khác biệt giữa văn minh và văn hóa."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 6044,
+      "question1": "Theo định nghĩa rộng, văn hóa là gì?",
+      "source1": "train",
+      "id2": 6056,
+      "question2": "Ý nghĩa bao quát của khái niệm văn hóa là gì?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng yêu cầu định nghĩa/ý nghĩa bao quát (nghĩa rộng) của văn hóa."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 6068,
+      "question1": "Văn vật có vai trò thế nào trong việc bảo tồn ký ức và tri thức văn hóa lịch sử?",
+      "source1": "train",
+      "id2": 6074,
+      "question2": "Văn vật có tác dụng gì trong việc lưu giữ và giới thiệu dấu ấn văn hóa - lịch sử?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng hỏi vai trò/tác dụng của văn vật trong việc lưu giữ/bảo tồn và giới thiệu dấu ấn văn hóa - lịch sử."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 6007,
+      "question1": "Theo cách tiếp cận nhân học, văn hóa là kết quả gì?",
+      "source1": "train",
+      "id2": 6053,
+      "question2": "Theo cách tiếp cận nhân học, văn hóa được hình thành như thế nào?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng hỏi theo nhân học văn hóa hình thành/kết quả từ quá trình nào."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 6022,
+      "question1": "Theo cách tiếp cận chức năng, văn hóa đảm nhiệm những vai trò chính nào trong đời sống xã hội?",
+      "source1": "train",
+      "id2": 6042,
+      "question2": "Vai trò của các yếu tố văn hóa được giải thích như thế nào theo cách tiếp cận chức năng?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng hỏi vai trò của văn hóa/các yếu tố văn hóa theo cách tiếp cận chức năng."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 6099,
+      "question1": "Vì sao văn hóa được xem là sản phẩm mang tính nhân sinh?",
+      "source1": "train",
+      "id2": 6105,
+      "question2": "Vì sao tính nhân sinh lại là đặc trưng cơ bản của văn hóa?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: đều hỏi vì sao văn hóa mang tính nhân sinh/nhân bản là đặc trưng cơ bản."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 6141,
+      "question1": "Tại sao văn hóa được xem là phương tiện giáo dục hiệu quả và có chiều sâu?",
+      "source1": "train",
+      "id2": 6144,
+      "question2": "Vì sao văn hóa được xem là một yếu tố quan trọng trong việc giáo dục và định hình nhân cách con người?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: đều hỏi vì sao văn hóa là phương tiện/yếu tố quan trọng trong giáo dục và định hình nhân cách."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 6106,
+      "question1": "Các giá trị văn hóa đóng vai trò gì trong việc định hình cá nhân và cộng đồng?",
+      "source1": "train",
+      "id2": 6149,
+      "question2": "Hệ giá trị có vai trò gì đối với việc định hình tư duy và lối sống trong một nền văn hóa?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: đều hỏi vai trò của (hệ) giá trị văn hóa trong định hình tư duy, lối sống, cá nhân và cộng đồng."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 6195,
+      "question1": "Triết lý Phật giáo đã mang lại những giá trị nào cho đời sống tinh thần của người Việt?",
+      "source1": "train",
+      "id2": 6197,
+      "question2": "Triết lý Phật giáo đã thay đổi đời sống tinh thần của người Việt như thế nào?",
+      "source2": "train",
+      "reason": "Cùng hỏi tác động/giá trị của triết lý Phật giáo đối với đời sống tinh thần người Việt; khác cách diễn đạt nhưng đáp án trùng."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 6217,
+      "question1": "Đặc điểm cộng cư đa dân tộc ở đồng bằng Nam Bộ đã tạo nên những yếu tố văn hóa nào?",
+      "source1": "train",
+      "id2": 6220,
+      "question2": "Sự cộng cư giữa các dân tộc ở đồng bằng Nam Bộ đã ảnh hưởng như thế nào đến văn hóa vùng này?",
+      "source2": "train",
+      "reason": "Cùng hỏi ảnh hưởng của sự cộng cư đa dân tộc ở đồng bằng Nam Bộ đến văn hóa vùng; một câu hỏi hỏi ‘tạo nên yếu tố nào’, câu kia hỏi ‘ảnh hưởng ra sao’ nhưng nội dung trả lời giống nhau."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 4102,
+      "question1": "Ý nghĩa của khái niệm 'khúc xạ' trong văn hóa Việt Nam là gì?",
+      "source1": "train",
+      "id2": 4247,
+      "question2": "Khái niệm 'khúc xạ' trong việc tiếp thu văn hóa được hiểu như thế nào?",
+      "source2": "train",
+      "reason": "Cùng yêu cầu định nghĩa/ý nghĩa của 'khúc xạ' trong tiếp thu văn hóa; đáp án trùng nhau."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 4187,
+      "question1": "Tại sao nông nghiệp lúa nước cần một tổ chức cao hơn gia đình?",
+      "source1": "train",
+      "id2": 4190,
+      "question2": "Tại sao nông nghiệp lúa nước lại dẫn đến sự hình thành tổ chức làng xã?",
+      "source2": "train",
+      "reason": "Đều hỏi vì sao lúa nước đòi hỏi/tạo ra tổ chức vượt phạm vi gia đình (làng xã); cùng lý do thủy lợi, đê điều, lao động tập thể."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 4514,
+      "question1": "Gia phả trong văn hóa Việt Nam có ý nghĩa gì đặc biệt?",
+      "source1": "train",
+      "id2": 4517,
+      "question2": "Tại sao việc viết gia phả được coi là quan trọng trong văn hóa gia đình Việt Nam?",
+      "source2": "train",
+      "reason": "Đều hỏi về ý nghĩa/tầm quan trọng của gia phả trong văn hóa gia đình Việt"
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 4844,
+      "question1": "Ngày Tết có ý nghĩa đặc biệt gì trong văn hóa Việt Nam?",
+      "source1": "train",
+      "id2": 4846,
+      "question2": "Ngày Tết đóng vai trò gì trong đời sống văn hóa của người Việt?",
+      "source2": "train",
+      "reason": "Đều hỏi ý nghĩa/vai trò của ngày Tết trong đời sống văn hóa người Việt"
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 4844,
+      "question1": "Ngày Tết có ý nghĩa đặc biệt gì trong văn hóa Việt Nam?",
+      "source1": "train",
+      "id2": 4848,
+      "question2": "Tại sao ngày Tết được coi là quan trọng trong văn hóa dân tộc Việt Nam?",
+      "source2": "train",
+      "reason": "Đều hỏi vì sao Tết quan trọng/ý nghĩa đặc biệt với văn hóa Việt"
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 4846,
+      "question1": "Ngày Tết đóng vai trò gì trong đời sống văn hóa của người Việt?",
+      "source1": "train",
+      "id2": 4848,
+      "question2": "Tại sao ngày Tết được coi là quan trọng trong văn hóa dân tộc Việt Nam?",
+      "source2": "train",
+      "reason": "Đều hỏi vai trò/tầm quan trọng của Tết trong văn hóa Việt"
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 6339,
+      "question1": "Gia đình lớn ở Việt Nam truyền thống bảo lưu và truyền dạy các giá trị văn hóa cho con cháu bằng cách nào?",
+      "source1": "train",
+      "id2": 6346,
+      "question2": "Gia đình lớn trong xã hội truyền thống Việt Nam đã làm gì để truyền thụ những giá trị văn hóa cho con cháu?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa/câu từ: cùng hỏi cách gia đình lớn truyền thụ các giá trị văn hóa cho con cháu."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 6354,
+      "question1": "Tại sao cấu trúc gia đình nhỏ ở Việt Nam lại giúp giảm thiểu xung đột thế hệ?",
+      "source1": "train",
+      "id2": 6357,
+      "question2": "Vì sao mô hình gia đình nhỏ giúp giảm thiểu xung đột thế hệ so với gia đình lớn?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa/câu từ: cùng hỏi vì sao gia đình nhỏ giúp giảm xung đột thế hệ so với gia đình lớn."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 6333,
+      "question1": "Quyền lực trong gia đình lớn truyền thống Việt Nam thường thuộc về ai?",
+      "source1": "train",
+      "id2": 6348,
+      "question2": "Trong gia đình lớn Việt Nam, ai chịu trách nhiệm quản lý tài sản và duy trì truyền thống?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: đều hỏi ai nắm quyền/chịu trách nhiệm trong gia đình lớn (gia trưởng/trưởng họ)."
+    },
+    {
+      "group": "train_culture__Xã hội",
+      "id1": 6431,
+      "question1": "Làm thế nào hệ thống quản lý hành chính hiện tại ảnh hưởng đến thiết chế tự trị của làng xã?",
+      "source1": "train",
+      "id2": 6432,
+      "question2": "Việc thay thế thiết chế tự trị của làng xã bằng các quy định pháp luật hiện đại đã mang lại những thay đổi như thế nào?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng hỏi tác động của hệ thống quản lý/pháp luật hiện đại lên thiết chế tự trị làng xã, dẫn tới suy giảm tự trị và thay đổi cách quản trị."
+    },
+    {
+      "group": "history",
+      "id1": 3065,
+      "question1": "Lời dặn của bà cụ đối với Đặng Thúc Hứa và cô cháu gái thể hiện điều gì?",
+      "source1": "train",
+      "id2": 3069,
+      "question2": "Tinh thần yêu nước của người Việt Nam được thể hiện như thế nào qua câu chuyện về Đặng Thúc Hứa và bà cụ?",
+      "source2": "train",
+      "reason": "Cùng nói về câu chuyện Đặng Thúc Hứa và bà cụ và đều yêu cầu rút ra ý nghĩa/tinh thần yêu nước thể hiện; đáp án đều nêu đặt lợi ích Tổ quốc lên trên tình thân, tinh thần hy sinh vì nước."
+    },
+    {
+      "group": "history",
+      "id1": 4131,
+      "question1": "Trong các biến cố chính trị lớn ở Việt Nam, các nhà Nho thường đảm nhận vai trò gì?",
+      "source1": "train",
+      "id2": 4132,
+      "question2": "Người trí thức Việt Nam thường làm gì khi đất nước lâm nguy?",
+      "source2": "train",
+      "reason": "Cùng hỏi về vai trò/hành động của nhà Nho/trí thức Việt Nam khi đất nước gặp biến cố/lâm nguy; đáp án đều nêu việc đứng ra gánh vác, lãnh đạo, cứu nước."
+    },
+    {
+      "group": "history",
+      "id1": 3071,
+      "question1": "Gia đình Việt Nam đã hỗ trợ các phong trào cách mạng như thế nào?",
+      "source1": "train",
+      "id2": 3080,
+      "question2": "Gia đình đóng vai trò gì trong việc hỗ trợ các phong trào cách mạng ở Việt Nam?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: đều hỏi vai trò/cách gia đình Việt Nam hỗ trợ các phong trào cách mạng, đáp án giống nhau."
+    },
+    {
+      "group": "history",
+      "id1": 3186,
+      "question1": "Nguyễn Ái Quốc đã thể hiện ý thức về quyền tự quyết của nhân dân Việt Nam như thế nào?",
+      "source1": "train",
+      "id2": 3190,
+      "question2": "Nguyễn Ái Quốc đã làm gì để trình bày tình trạng của Việt Nam trước cộng đồng quốc tế?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: đều yêu cầu liệt kê các hành động của Nguyễn Ái Quốc để nêu vấn đề Việt Nam và quyền tự quyết ra quốc tế (Bản Yêu sách, viết báo, vận động...), nên câu trả lời trùng nội dung."
+    },
+    {
+      "group": "history",
+      "id1": 3675,
+      "question1": "Hồ Chí Minh có thái độ như thế nào đối với các học thuyết triết học khác nhau?",
+      "source1": "train",
+      "id2": 3680,
+      "question2": "Hồ Chí Minh thể hiện tinh thần nhân văn qua quan điểm về các học thuyết như thế nào?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng nội dung về thái độ/quan điểm của Hồ Chí Minh với các học thuyết; câu 3680 chỉ nhấn mạnh tính nhân văn nhưng câu trả lời thực chất giống câu 3675."
+    },
+    {
+      "group": "history",
+      "id1": 4875,
+      "question1": "Điều gì xảy ra khi Việt Nam từ bỏ truyền thống quân sự?",
+      "source1": "train",
+      "id2": 4928,
+      "question2": "Hậu quả của việc từ bỏ truyền thống quân sự dân tộc trong lịch sử là gì?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: đều hỏi hậu quả/điều gì xảy ra khi từ bỏ truyền thống quân sự, đáp án giống nhau."
+    },
+    {
+      "group": "history",
+      "id1": 4953,
+      "question1": "Chiến thắng Điện Biên Phủ năm 1954 có ý nghĩa như thế nào đối với Việt Nam?",
+      "source1": "train",
+      "id2": 4954,
+      "question2": "Chiến thắng Điện Biên Phủ có ý nghĩa gì đối với cuộc kháng chiến chống Pháp?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: đều hỏi ý nghĩa của Chiến thắng Điện Biên Phủ, nội dung trả lời trùng."
+    },
+    {
+      "group": "history",
+      "id1": 4870,
+      "question1": "Những yếu tố nào góp phần giải thích thành tích quân sự của Việt Nam?",
+      "source1": "train",
+      "id2": 4962,
+      "question2": "Những yếu tố nào giúp quân và dân Việt Nam đánh bại các đạo quân nhà nghề mạnh?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: đều yêu cầu liệt kê các yếu tố giúp tạo nên thành công quân sự của Việt Nam."
+    },
+    {
+      "group": "history",
+      "id1": 4934,
+      "question1": "Tại sao quân đội Việt Nam không chọn cách đánh trực diện với quân Mông Cổ?",
+      "source1": "train",
+      "id2": 4937,
+      "question2": "Tại sao chiến thuật đánh du kích lại được sử dụng trong cuộc chiến chống quân Mông Cổ?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: đều lý giải vì sao không đánh trực diện và vì sao dùng du kích khi đối phó Mông Cổ (tránh sở trường kỵ binh, tận dụng địa hình, bảo toàn lực lượng)."
+    },
+    {
+      "group": "history",
+      "id1": 5007,
+      "question1": "Đồng bào miền núi đã đóng vai trò gì trong chiến tranh nhân dân Việt Nam?",
+      "source1": "train",
+      "id2": 5010,
+      "question2": "Đồng bào miền núi đã đóng góp như thế nào trong các cuộc kháng chiến của Việt Nam?",
+      "source2": "train",
+      "reason": "Cùng hỏi về vai trò/đóng góp của đồng bào miền núi trong các cuộc kháng chiến (chiến tranh nhân dân/kháng chiến) nên đáp án trùng nội dung."
+    },
+    {
+      "group": "history",
+      "id1": 5014,
+      "question1": "Phụ nữ Việt Nam đã đóng vai trò gì trong chiến tranh nhân dân?",
+      "source1": "train",
+      "id2": 5185,
+      "question2": "Phụ nữ Việt Nam đã đóng góp như thế nào trong các cuộc kháng chiến chống ngoại xâm?",
+      "source2": "train",
+      "reason": "Cùng hỏi vai trò/đóng góp của phụ nữ Việt Nam trong chiến tranh/kháng chiến chống ngoại xâm, nội dung trả lời giống nhau."
+    },
+    {
+      "group": "history",
+      "id1": 5244,
+      "question1": "Hồ Chí Minh và Tôn Trung Sơn có quan điểm chung nào về đạo Khổng?",
+      "source1": "train",
+      "id2": 5253,
+      "question2": "Hồ Chí Minh và Tôn Trung Sơn có điểm chung nào trong việc tiếp thu tư tưởng Khổng Tử?",
+      "source2": "train",
+      "reason": "Đều hỏi điểm chung giữa Hồ Chí Minh và Tôn Trung Sơn về (tiếp thu) tư tưởng/đạo Khổng; câu từ gần như tương tự."
+    },
+    {
+      "group": "history",
+      "id1": 5144,
+      "question1": "Hồ Chí Minh đánh giá cao điều gì trong học thuyết Khổng Tử?",
+      "source1": "train",
+      "id2": 5255,
+      "question2": "Hồ Chí Minh đã sử dụng những giá trị nào của Nho giáo trong tư tưởng của mình?",
+      "source2": "train",
+      "reason": "Cùng hỏi các giá trị Nho giáo mà Hồ Chí Minh đề cao/sử dụng; đáp án là cùng một tập giá trị."
+    },
+    {
+      "group": "history",
+      "id1": 5766,
+      "question1": "Những yếu tố địa lý nào giúp Giao Châu phát triển kinh tế thương nghiệp thời cổ?",
+      "source1": "train",
+      "id2": 5771,
+      "question2": "Các điều kiện tự nhiên nào giúp Giao Châu trở thành trung tâm giao thương quan trọng thời Đông Hán?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng hỏi các điều kiện tự nhiên/địa lý giúp Giao Châu phát triển giao thương; chỉ khác phạm vi thời gian (thời cổ vs Đông Hán) nhưng đáp án thực chất giống nhau."
+    },
+    {
+      "group": "history",
+      "id1": 5608,
+      "question1": "Cư dân thời Phùng Nguyên đã áp dụng kỹ thuật gì để phát triển nghề làm gốm?",
+      "source1": "train",
+      "id2": 5610,
+      "question2": "Bước tiến nào trong kỹ thuật làm đồ gốm được ghi nhận ở thời kỳ Phùng Nguyên?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng hỏi bước tiến/kỹ thuật làm gốm thời Phùng Nguyên (ví dụ dùng bàn xoay, kỹ thuật nung), đáp án trùng nhau."
+    },
+    {
+      "group": "history",
+      "id1": 5736,
+      "question1": "Những khác biệt lớn giữa luật Việt và luật Hán trong thời Hai Bà Trưng được Mã Viện nhắc đến là gì?",
+      "source1": "train",
+      "id2": 5752,
+      "question2": "Mã Viện đã nhận định như thế nào về sự khác biệt giữa luật Việt và luật Hán?",
+      "source2": "train",
+      "reason": "Cùng đề cập nhận định của Mã Viện về khác biệt giữa luật Việt và luật Hán; nội dung trả lời trùng nhau."
+    },
+    {
+      "group": "train_culture__Tôn giáo",
+      "id1": 3784,
+      "question1": "Vì sao Khổng tử cho rằng các khái niệm cần được điều chỉnh theo từng thời kỳ?",
+      "source1": "train",
+      "id2": 4083,
+      "question2": "Tại sao các khái niệm như hiếu, đễ, trung, tín trong Nho giáo không có nội dung cố định?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: đều hỏi vì sao các khái niệm Nho giáo không cố định và cần điều chỉnh theo thời kỳ."
+    },
+    {
+      "group": "train_culture__Tôn giáo",
+      "id1": 3879,
+      "question1": "Khổng Tử có quan điểm như thế nào về mối quan hệ giữa con người và quỷ thần?",
+      "source1": "train",
+      "id2": 4072,
+      "question2": "Khổng Tử có quan điểm gì về quỷ thần?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng hỏi quan điểm của Khổng Tử về quỷ thần (kính quỷ thần nhi viễn chi)."
+    },
+    {
+      "group": "train_culture__Tôn giáo",
+      "id1": 3879,
+      "question1": "Khổng Tử có quan điểm như thế nào về mối quan hệ giữa con người và quỷ thần?",
+      "source1": "train",
+      "id2": 3881,
+      "question2": "Thái độ của Khổng Tử về thế giới siêu nhiên được gọi là gì?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: hỏi thái độ/quan điểm của Khổng Tử về siêu nhiên, đáp án đều là 'kính quỷ thần nhi viễn chi'."
+    },
+    {
+      "group": "train_culture__Tôn giáo",
+      "id1": 4072,
+      "question1": "Khổng Tử có quan điểm gì về quỷ thần?",
+      "source1": "train",
+      "id2": 3881,
+      "question2": "Thái độ của Khổng Tử về thế giới siêu nhiên được gọi là gì?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: thái độ của Khổng Tử với quỷ thần, đều quy về 'kính quỷ thần nhi viễn chi'."
+    },
+    {
+      "group": "train_culture__Tôn giáo",
+      "id1": 3979,
+      "question1": "Khổng Tử định nghĩa chữ 'nhân' ra sao?",
+      "source1": "train",
+      "id2": 4017,
+      "question2": "Ý nghĩa của chữ 'nhân' trong triết học Khổng Tử là gì?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: định nghĩa/ý nghĩa chữ 'nhân' theo Khổng Tử."
+    },
+    {
+      "group": "train_culture__Tôn giáo",
+      "id1": 3979,
+      "question1": "Khổng Tử định nghĩa chữ 'nhân' ra sao?",
+      "source1": "train",
+      "id2": 4082,
+      "question2": "Chữ 'nhân' trong tư tưởng Nho giáo có ý nghĩa gì?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: định nghĩa/ý nghĩa chữ 'nhân' trong Nho giáo."
+    },
+    {
+      "group": "train_culture__Tôn giáo",
+      "id1": 4017,
+      "question1": "Ý nghĩa của chữ 'nhân' trong triết học Khổng Tử là gì?",
+      "source1": "train",
+      "id2": 4082,
+      "question2": "Chữ 'nhân' trong tư tưởng Nho giáo có ý nghĩa gì?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: ý nghĩa chữ 'nhân' theo Nho giáo/Khổng Tử."
+    },
+    {
+      "group": "train_culture__Tôn giáo",
+      "id1": 3978,
+      "question1": "Con người có nhân theo quan điểm của Khổng Tử là người như thế nào?",
+      "source1": "train",
+      "id2": 3979,
+      "question2": "Khổng Tử định nghĩa chữ 'nhân' ra sao?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: 'người có nhân là người như thế nào' ~ định nghĩa chữ 'nhân'."
+    },
+    {
+      "group": "train_culture__Tôn giáo",
+      "id1": 3978,
+      "question1": "Con người có nhân theo quan điểm của Khổng Tử là người như thế nào?",
+      "source1": "train",
+      "id2": 4017,
+      "question2": "Ý nghĩa của chữ 'nhân' trong triết học Khổng Tử là gì?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: mô tả người 'có nhân' ~ ý nghĩa chữ 'nhân'."
+    },
+    {
+      "group": "train_culture__Tôn giáo",
+      "id1": 3978,
+      "question1": "Con người có nhân theo quan điểm của Khổng Tử là người như thế nào?",
+      "source1": "train",
+      "id2": 4082,
+      "question2": "Chữ 'nhân' trong tư tưởng Nho giáo có ý nghĩa gì?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: mô tả người 'có nhân' ~ ý nghĩa chữ 'nhân'."
+    },
+    {
+      "group": "train_culture__Tôn giáo",
+      "id1": 3774,
+      "question1": "Khổng học có vai trò gì trong việc duy trì sự ổn định xã hội?",
+      "source1": "train",
+      "id2": 3923,
+      "question2": "Khổng giáo có ảnh hưởng như thế nào đến sự ổn định xã hội ở các quốc gia Đông Á?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: đều hỏi tác động của Khổng học/Khổng giáo đối với sự ổn định xã hội."
+    },
+    {
+      "group": "train_culture__Tôn giáo",
+      "id1": 3726,
+      "question1": "Khổng Tử khuyên nên làm gì khi không đồng tình với mệnh lệnh từ cấp trên?",
+      "source1": "train",
+      "id2": 3729,
+      "question2": "Theo Khổng Tử, bề tôi nên làm gì khi bất đồng với chủ nhân?",
+      "source2": "train",
+      "reason": "Cùng hỏi bề tôi nên làm gì khi không đồng tình/bất đồng với cấp trên (khuyên can/gián)."
+    },
+    {
+      "group": "train_culture__Tôn giáo",
+      "id1": 3739,
+      "question1": "Khổng tử chủ trương sử dụng phương pháp trị nước nào thay vì bạo lực?",
+      "source1": "train",
+      "id2": 3742,
+      "question2": "Khổng giáo khuyến khích việc dẫn dắt dân bằng phương pháp nào để đạt hiệu quả tốt hơn so với hình phạt?",
+      "source2": "train",
+      "reason": "Đều hỏi phương pháp trị nước/dẫn dắt dân thay cho bạo lực/hình phạt (đức trị, lễ giáo)."
+    },
+    {
+      "group": "train_culture__Tôn giáo",
+      "id1": 3739,
+      "question1": "Khổng tử chủ trương sử dụng phương pháp trị nước nào thay vì bạo lực?",
+      "source1": "train",
+      "id2": 3743,
+      "question2": "Theo Khổng giáo, làm thế nào mà một người lãnh đạo mẫu mực về đạo đức có thể thu phục lòng dân mà không cần sử dụng bạo lực?",
+      "source2": "train",
+      "reason": "Đều hỏi cách thu phục lòng dân/trị nước mà không dùng bạo lực (nêu gương đạo đức, đức trị)."
+    },
+    {
+      "group": "train_culture__Tôn giáo",
+      "id1": 3569,
+      "question1": "Tín ngưỡng thờ Mẫu trong văn hóa Việt Nam đã tích hợp và đáp ứng điều gì?",
+      "source1": "train",
+      "id2": 3635,
+      "question2": "Tín ngưỡng thờ Mẫu ra đời để đáp ứng nhu cầu gì trong đời sống tinh thần?",
+      "source2": "train",
+      "reason": "Đều hỏi tín ngưỡng thờ Mẫu ra đời/tích hợp để đáp ứng nhu cầu tinh thần nào."
+    },
+    {
+      "group": "train_culture__Tôn giáo",
+      "id1": 3250,
+      "question1": "Những phong trào tôn giáo nào nổi bật ở Nam bộ trong thời Pháp thuộc?",
+      "source1": "train",
+      "id2": 3338,
+      "question2": "Hai tôn giáo lớn nào đã ra đời ở Nam Bộ và thu hút đông đảo tín đồ?",
+      "source2": "train",
+      "reason": "Đều yêu cầu nêu các tôn giáo/phong trào tôn giáo lớn nổi bật ở Nam Bộ thời Pháp thuộc (Cao Đài, Hòa Hảo)."
+    },
+    {
+      "group": "train_culture__Tôn giáo",
+      "id1": 4221,
+      "question1": "Ý nghĩa của việc thờ cây trong tín ngưỡng dân gian là gì?",
+      "source1": "train",
+      "id2": 4859,
+      "question2": "Tín ngưỡng thờ cây trong dân gian Việt Nam mang ý nghĩa gì?",
+      "source2": "train",
+      "reason": "Cùng hỏi ý nghĩa của tín ngưỡng thờ cây trong dân gian Việt Nam (diễn đạt khác)."
+    },
+    {
+      "group": "train_culture__Tôn giáo",
+      "id1": 4528,
+      "question1": "Tín ngưỡng giáng bút ở Việt Nam có nội dung đặc trưng ra sao?",
+      "source1": "train",
+      "id2": 4580,
+      "question2": "Các bài giáng bút thường truyền tải những nội dung gì?",
+      "source2": "train",
+      "reason": "Đều hỏi về nội dung/điều các bài giáng bút truyền tải (cùng bản chất)."
+    },
+    {
+      "group": "train_culture__Tôn giáo",
+      "id1": 4530,
+      "question1": "Những nhân vật nào thường xuất hiện trong tín ngưỡng giáng bút của người Việt?",
+      "source1": "train",
+      "id2": 4578,
+      "question2": "Những nhân vật nào thường được đề cập trong các bài giáng bút?",
+      "source2": "train",
+      "reason": "Đều hỏi những nhân vật thường xuất hiện/được đề cập trong giáng bút."
+    },
+    {
+      "group": "train_culture__Tôn giáo",
+      "id1": 4328,
+      "question1": "Hiện tượng 'thần giáng' trong các buổi hành lễ của tín ngưỡng Việt Nam được hiểu như thế nào?",
+      "source1": "train",
+      "id2": 4394,
+      "question2": "Cụm từ 'vị thần ốp đồng' trong tín ngưỡng Việt Nam có ý nghĩa như thế nào?",
+      "source2": "train",
+      "reason": "Cùng giải thích hiện tượng thần nhập đồng (thần giáng/ốp đồng), bản chất là một."
+    },
+    {
+      "group": "train_culture__Tôn giáo",
+      "id1": 4583,
+      "question1": "Tại sao Đạo giáo thường sử dụng chữ Nôm trong các tài liệu của mình?",
+      "source1": "train",
+      "id2": 4584,
+      "question2": "Chữ Nôm có vai trò gì trong việc truyền bá giáo lý của Đạo giáo?",
+      "source2": "train",
+      "reason": "Đều hỏi vai trò/lý do dùng chữ Nôm trong Đạo giáo để truyền bá giáo lý (trùng ngữ nghĩa)."
+    },
+    {
+      "group": "train_culture__Phong tục tập quán",
+      "id1": 2577,
+      "question1": "Lễ hội Tết Nguyên Đán có ý nghĩa gì đối với người dân Việt Nam?",
+      "source1": "train",
+      "id2": 3267,
+      "question2": "Tết Nguyên Đán có ý nghĩa gì đối với người Việt?",
+      "source2": "train",
+      "reason": "Cùng hỏi ý nghĩa Tết Nguyên Đán đối với người Việt; khác cách diễn đạt."
+    },
+    {
+      "group": "train_culture__Phong tục tập quán",
+      "id1": 3203,
+      "question1": "Hương ước đóng vai trò gì trong việc tổ chức đời sống ở các làng xã Việt Nam?",
+      "source1": "train",
+      "id2": 3209,
+      "question2": "Hương ước có vai trò gì trong việc điều hành làng xã?",
+      "source2": "train",
+      "reason": "Cùng hỏi vai trò của hương ước trong làng xã; câu từ gần giống."
+    },
+    {
+      "group": "train_culture__Phong tục tập quán",
+      "id1": 3353,
+      "question1": "Lễ giỗ trong gia đình Việt Nam có ý nghĩa gì đối với các thành viên?",
+      "source1": "train",
+      "id2": 3357,
+      "question2": "Ngày giỗ có vai trò gì trong việc duy trì văn hóa gia đình?",
+      "source2": "train",
+      "reason": "Đều hỏi vai trò/ý nghĩa của ngày giỗ trong gia đình; đáp án tương tự."
+    },
+    {
+      "group": "train_culture__Phong tục tập quán",
+      "id1": 2469,
+      "question1": "Mục đích của việc tổ chức ngày giỗ cha mẹ trong văn hóa Việt Nam là gì?",
+      "source1": "train",
+      "id2": 3353,
+      "question2": "Lễ giỗ trong gia đình Việt Nam có ý nghĩa gì đối với các thành viên?",
+      "source2": "train",
+      "reason": "Đều hỏi mục đích/ý nghĩa của lễ giỗ đối với gia đình/con cháu; nội dung trùng."
+    },
+    {
+      "group": "train_culture__Phong tục tập quán",
+      "id1": 2406,
+      "question1": "Làng đóng vai trò gì trong tổ chức xã hội truyền thống của người Việt?",
+      "source1": "train",
+      "id2": 3266,
+      "question2": "Làng xã có vai trò gì trong đời sống của người Việt?",
+      "source2": "train",
+      "reason": "Cùng hỏi vai trò của làng/làng xã đối với người Việt; phạm vi diễn đạt khác nhưng đáp án tương đồng."
+    },
+    {
+      "group": "train_culture__Giáo dục",
+      "id1": 4322,
+      "question1": "Phương pháp học tập trong giáo dục truyền thống Việt Nam có đặc điểm gì nổi bật?",
+      "source1": "train",
+      "id2": 4330,
+      "question2": "Phương pháp học tập truyền thống của người Việt có đặc điểm gì nổi bật?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng hỏi đặc điểm nổi bật của phương pháp học tập truyền thống ở Việt Nam."
+    },
+    {
+      "group": "train_culture__Giáo dục",
+      "id1": 4566,
+      "question1": "Người Việt thời xưa học đạo Nho với mục đích chính là gì?",
+      "source1": "train",
+      "id2": 4572,
+      "question2": "Mục đích chính của việc học tập trong xã hội Nho giáo Việt Nam thời xưa là gì?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng hỏi mục đích chính của việc học tập theo Nho giáo ở Việt Nam thời xưa."
+    },
+    {
+      "group": "test_culture_uncategorized",
+      "id1": 3099,
+      "question1": "Công trình nào được xem là biểu tượng quan trọng của văn hóa Việt Nam?",
+      "source1": "test",
+      "id2": 3561,
+      "question2": "Điều gì được xem là biểu tượng quan trọng trong văn hóa Việt Nam?",
+      "source2": "test",
+      "reason": "Cả hai đều hỏi về 'biểu tượng quan trọng của văn hóa Việt Nam'; câu 3099 yêu cầu nêu công trình cụ thể, câu 3561 hỏi chung nhưng hướng tới cùng đáp án."
+    },
+    {
+      "group": "train_culture__Phong tục tập quán",
+      "id1": 4787,
+      "question1": "Tại sao người dân thường tổ chức lễ hội sau vụ thu hoạch lúa?",
+      "source1": "train",
+      "id2": 4794,
+      "question2": "Vì sao các lễ hội truyền thống ở Việt Nam thường được tổ chức sau khi kết thúc vụ mùa?",
+      "source2": "train",
+      "reason": "Cùng hỏi vì sao lễ hội thường diễn ra sau vụ thu hoạch/vụ mùa (nông nhàn, tạ ơn, mừng mùa)."
+    },
+    {
+      "group": "train_culture__Phong tục tập quán",
+      "id1": 4222,
+      "question1": "Gia đình truyền thống Việt Nam thường coi trọng điều gì?",
+      "source1": "train",
+      "id2": 5344,
+      "question2": "Người Việt coi trọng những giá trị nào trong gia đình?",
+      "source2": "train",
+      "reason": "Cùng hỏi những giá trị/điều được coi trọng trong gia đình Việt (hiếu, hòa thuận, tôn ti...)."
+    },
+    {
+      "group": "train_culture__Phong tục tập quán",
+      "id1": 4845,
+      "question1": "Những đặc điểm nổi bật của ngày Tết Việt Nam là gì?",
+      "source1": "train",
+      "id2": 4847,
+      "question2": "Điều gì làm cho ngày Tết Việt Nam trở nên độc đáo so với các ngày lễ khác?",
+      "source2": "train",
+      "reason": "Đều yêu cầu nêu các đặc điểm làm nên nét độc đáo của Tết Việt; đáp án là cùng một bộ đặc trưng/phong tục."
+    },
+    {
+      "group": "train_culture__Giáo dục",
+      "id1": 3180,
+      "question1": "Tại sao giáo dục được coi là nền tảng của sự phát triển xã hội?",
+      "source1": "train",
+      "id2": 3290,
+      "question2": "Giáo dục có vai trò gì trong việc phát triển xã hội?",
+      "source2": "train",
+      "reason": "Cùng hỏi vai trò/tầm quan trọng của giáo dục đối với phát triển xã hội; đáp án sẽ trùng."
+    },
+    {
+      "group": "train_culture__Giáo dục",
+      "id1": 3044,
+      "question1": "Truyền thống hiếu học của người Việt được thể hiện như thế nào qua các thế hệ?",
+      "source1": "train",
+      "id2": 3562,
+      "question2": "Người Việt Nam thể hiện truyền thống hiếu học qua những hành động nào?",
+      "source2": "train",
+      "reason": "Đều hỏi truyền thống hiếu học của người Việt được thể hiện như thế nào; đáp án liệt kê các hành vi/biểu hiện giống nhau."
+    },
+    {
+      "group": "train_culture__Giáo dục",
+      "id1": 3798,
+      "question1": "Khổng Tử nhấn mạnh nội dung của 'Kinh Thi' nhằm đạt được mục đích gì?",
+      "source1": "train",
+      "id2": 3801,
+      "question2": "Vì sao Khổng Tử khuyên học trò nên học 'Kinh Thi'?",
+      "source2": "train",
+      "reason": "Đều hỏi mục đích/lý do Khổng Tử nhấn mạnh việc học Kinh Thi; đáp án tương đồng."
+    },
+    {
+      "group": "train_culture__Kinh tế",
+      "id1": 2313,
+      "question1": "Tiếng Pháp đã tác động như thế nào đến ngữ pháp tiếng Việt?",
+      "source1": "train",
+      "id2": 2410,
+      "question2": "Ngữ pháp tiếng Việt chịu ảnh hưởng như thế nào từ ngữ pháp tiếng Pháp?",
+      "source2": "train",
+      "reason": "Cùng hỏi về ảnh hưởng của tiếng Pháp đối với ngữ pháp tiếng Việt (diễn đạt khác nhau)."
+    },
+    {
+      "group": "train_culture__Kinh tế",
+      "id1": 2628,
+      "question1": "Tại sao nước được coi là yếu tố thiết yếu cho sự sống trên Trái Đất?",
+      "source1": "train",
+      "id2": 4045,
+      "question2": "Tại sao nước được coi là yếu tố quan trọng cho sự sống trên Trái Đất?",
+      "source2": "train",
+      "reason": "Cùng hỏi lý do nước quan trọng/thiết yếu cho sự sống trên Trái Đất (ngữ nghĩa trùng)."
+    },
+    {
+      "group": "train_culture__Nghệ thuật",
+      "id1": 2430,
+      "question1": "Nguyễn Gia Trí đã đóng góp gì cho sự phát triển của tranh sơn mài?",
+      "source1": "train",
+      "id2": 2432,
+      "question2": "Nghệ sĩ Nguyễn Gia Trí có vai trò gì trong sự phát triển của tranh sơn mài?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng hỏi vai trò/đóng góp của Nguyễn Gia Trí với tranh sơn mài."
+    },
+    {
+      "group": "train_culture__Nghệ thuật",
+      "id1": 2426,
+      "question1": "Sơn mài Việt Nam đã đạt được vai trò gì trong nghệ thuật thế giới?",
+      "source1": "train",
+      "id2": 2652,
+      "question2": "Hội họa sơn mài Việt Nam có ý nghĩa gì đối với nghệ thuật thế giới?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: cùng hỏi vai trò/ý nghĩa của sơn mài Việt Nam trong nghệ thuật thế giới."
+    },
+    {
+      "group": "train_culture__Nghệ thuật",
+      "id1": 2487,
+      "question1": "Yếu tố nào giúp nghệ thuật Việt Nam vừa hiện đại vừa giữ được bản sắc dân tộc?",
+      "source1": "train",
+      "id2": 2680,
+      "question2": "Tại sao các tác phẩm nghệ thuật Việt Nam được nhận xét là vừa mang yếu tố hiện đại phương Tây vừa thể hiện bản sắc Việt Nam?",
+      "source2": "train",
+      "reason": "Trùng ngữ nghĩa: đều hỏi lý do/yếu tố giúp nghệ thuật VN vừa hiện đại phương Tây vừa giữ bản sắc dân tộc."
+    },
+    {
+      "group": "train_culture__Chính trị",
+      "id1": 3048,
+      "question1": "Chữ 'Hiếu' được các chế độ vua chúa xưa sử dụng nhằm mục đích gì trong quản lý đất nước?",
+      "source1": "train",
+      "id2": 3049,
+      "question2": "Tại sao các vua chúa xưa coi trọng việc áp dụng chữ 'Hiếu' trong chính trị?",
+      "source2": "train",
+      "reason": "Đều hỏi việc các vua chúa dùng/đề cao chữ 'Hiếu' trong trị quốc/chính trị; nội dung và đáp án trùng."
+    },
+    {
+      "group": "train_culture__Chính trị",
+      "id1": 2830,
+      "question1": "Câu 'cách mạng hóa để duy trì và duy trì để cách mạng hóa' mang ý nghĩa gì?",
+      "source1": "train",
+      "id2": 2891,
+      "question2": "Chủ trương cách mạng hóa và duy trì văn hóa trong chủ nghĩa xã hội nhằm mục đích gì?",
+      "source2": "train",
+      "reason": "Cùng xoay quanh ý nghĩa/mục đích của chủ trương 'cách mạng hóa để duy trì và duy trì để cách mạng hóa' trong văn hóa XHCN; đáp án giống nhau."
+    },
+    {
+      "group": "train_culture__Chính trị",
+      "id1": 5049,
+      "question1": "Người lãnh đạo cần cải tạo thế giới và xã hội bằng cách nào theo quan điểm của Hồ Chí Minh?",
+      "source1": "train",
+      "id2": 5237,
+      "question2": "Hồ Chí Minh nhấn mạnh điều gì là bước đầu tiên trong việc cải tạo xã hội và thế giới?",
+      "source2": "train",
+      "reason": "Cả hai hỏi cách/bước đầu tiên để cải tạo xã hội và thế giới theo HCM — đều là bắt đầu từ tự cải tạo, tu dưỡng, nêu gương."
+    },
+    {
+      "group": "train_culture__Chính trị",
+      "id1": 3576,
+      "question1": "Đảng và Chính phủ có trách nhiệm gì đối với đời sống của nhân dân?",
+      "source1": "train",
+      "id2": 5229,
+      "question2": "Nhiệm vụ quan trọng nhất của Đảng và Chính phủ theo Hồ Chí Minh là gì?",
+      "source2": "train",
+      "reason": "Đều hỏi nhiệm vụ/trách nhiệm cốt lõi của Đảng và Chính phủ đối với đời sống nhân dân theo HCM — lo cho dân có ăn, mặc, ở, học."
+    }
+  ]
+}
