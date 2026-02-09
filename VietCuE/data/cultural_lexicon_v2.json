@@ -1,0 +1,1245 @@
+{
+ "version": "2.0",
+ "description": "Cultural lexicon v2 for CLC. Revised from cultural_lexicon_166.json (v1): generic terms (country/region names, administrative place names, dates, bare article numbers, generic nouns) removed; Vietnam-specific terms extracted from the test-set gold answers added; a few aliases map to a canonical term. Built without looking at any model output.",
+ "n_terms": 175,
+ "terms": [
+  {
+   "term": "hồ chí minh",
+   "domains": [
+    "Culture",
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "phật giáo",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "hai bà trưng",
+   "domains": [
+    "Culture",
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "nguyễn ái quốc",
+   "domains": [
+    "Culture",
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "nho giáo",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": [
+    "khổng giáo"
+   ]
+  },
+  {
+   "term": "giao chỉ",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "nhà hồ",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "bà triệu",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "bộ luật lao động",
+   "domains": [
+    "Law"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "giao châu",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "luật doanh nghiệp",
+   "domains": [
+    "Law"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "nam việt",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "người kinh",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "người mường",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "nhà nguyễn",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "nhà trần",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "nước nam việt",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "trần hưng đạo",
+   "domains": [
+    "Culture",
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "tín ngưỡng thờ cúng tổ tiên",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "tòa án nhân dân",
+   "domains": [
+    "Law"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "văn lang",
+   "domains": [
+    "History"
+   ],
+   "aliases": [
+    "nước văn lang"
+   ]
+  },
+  {
+   "term": "đảng cộng sản",
+   "domains": [
+    "History"
+   ],
+   "aliases": [
+    "đảng cộng sản việt nam"
+   ]
+  },
+  {
+   "term": "an dương vương",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "bài chòi",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "bánh chưng",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "bánh giầy",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "bánh tét",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "bình ngô đại cáo",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "bún bò huế",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "bún chả",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "bộ luật dân sự",
+   "domains": [
+    "Law"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "bộ luật hình sự",
+   "domains": [
+    "Law"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "bộ luật hồng đức",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "ca trù",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "cao lầu",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "chiến tranh việt nam",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "chiến tranh đông dương",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "chèo",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "chùa một cột",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "chả cá lã vọng",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "chầu văn",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "cách mạng tháng tám",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "cải lương",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "cửu chân",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "giỗ tổ hùng vương",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "hiến pháp 1946",
+   "domains": [
+    "Law"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "hiến pháp 1959",
+   "domains": [
+    "Law"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "hiến pháp 1980",
+   "domains": [
+    "Law"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "hiến pháp 1992",
+   "domains": [
+    "Law"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "hiến pháp 2013",
+   "domains": [
+    "Law"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "hoàng thành thăng long",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "hát xoan",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "hùng vương",
+   "domains": [
+    "Culture",
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "hồng đức",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "hội đồng nhân dân",
+   "domains": [
+    "Law"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "khăn đóng",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "luật bảo hiểm",
+   "domains": [
+    "Law"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "luật giáo dục",
+   "domains": [
+    "Law"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "luật hôn nhân và gia đình",
+   "domains": [
+    "Law"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "luật lao động",
+   "domains": [
+    "Law"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "luật đất đai",
+   "domains": [
+    "Law"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "lê lợi",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "lý công uẩn",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "lý thái tổ",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "lý thường kiệt",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "lăng bác",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "lễ hội gióng",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "mì quảng",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "nem rán",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "nguyễn huệ",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "ngô quyền",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "người dao",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "người hmông",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "người nùng",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "người thái",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "người tày",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "nhà lê",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "nhà lý",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "nhà mạc",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "nhã nhạc cung đình",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "nón lá",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "phan bội châu",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "phan châu trinh",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "phở",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "quan họ",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "quang trung",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "quốc tử giám",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "thăng long",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "thục phán",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "triều lê",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "triều lý",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "triều nguyễn",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "triều trần",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "trần quốc tuấn",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "trận bạch đằng",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "trịnh nguyễn phân tranh",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "tuồng",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "tây sơn",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "tết nguyên đán",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "tết trung thu",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "viện kiểm sát nhân dân",
+   "domains": [
+    "Law"
+   ],
+   "aliases": [
+    "viện kiểm sát"
+   ]
+  },
+  {
+   "term": "ví giặm",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "võ nguyên giáp",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "văn miếu",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "áo bà ba",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "áo dài",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "âu lạc",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "đinh tiên hoàng",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "điện biên phủ",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "đàn bầu",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "đàn nguyệt",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "đàn nhị",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "đàn tranh",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "đàn tỳ bà",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "đại la",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "đại việt sử ký",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "đạo mẫu",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "đền hùng",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "đờn ca tài tử",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "đức thánh trần",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "ủy ban nhân dân",
+   "domains": [
+    "Law"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "54 dân tộc",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "văn hóa hòa bình",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "nguyễn trãi",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "lê thánh tông",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "trần thái tông",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "lý nhân tông",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "lê chiêu thống",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "minh mạng",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "ngọc hân",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "lê quý đôn",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "ngô thời nhậm",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "nguyễn thượng hiền",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "kỳ đồng",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "đại việt",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "việt minh",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "lạc tướng",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "lam sơn",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "bắc kỳ",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "nam bộ",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "trung bộ",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "luy lâu",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "phong châu",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "tiên du",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "vũ ninh",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "hang hùm",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "đa bút",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "cồn cổ ngựa",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "sơn vi",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "đảo ngọc vừng",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "trống đồng",
+   "domains": [
+    "History"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "thánh mẫu",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "thờ mẫu",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "tín ngưỡng tứ phủ",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "liễu hạnh công chúa",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "hầu đồng",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "hầu bóng",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "thiên y a na",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "chầu thác bờ",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "thầy mo",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "chữ nôm",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "thọ mai gia lễ",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "hương ước",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "khao vọng",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "phương ngữ nghệ tĩnh",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "nhất linh",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "khái hưng",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "thạch lam",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "nguyên hồng",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "lan khai",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "đồ chiểu",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "nguyễn khắc viện",
+   "domains": [
+    "Culture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "hoàng việt luật lệ",
+   "domains": [
+    "Law"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "bộ luật gia long",
+   "domains": [
+    "Law"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "địa bạ",
+   "domains": [
+    "Law"
+   ],
+   "aliases": []
+  }
+ ]
+}
