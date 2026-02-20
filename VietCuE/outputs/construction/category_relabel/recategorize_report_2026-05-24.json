@@ -1,0 +1,61 @@
+{
+  "train_old_counts": {
+    "geography": 11,
+    "law": 1573,
+    "culture": 3120,
+    "history": 377
+  },
+  "test_old_counts": {
+    "law": 36,
+    "culture": 180,
+    "history": 31
+  },
+  "gpt5_classifications": [
+    {
+      "id": 4678,
+      "question": "Trong bộ Di sản Hán Nôm Việt Nam, tác phẩm 'Việt sử chính biên toát yếu' ghi chép lịch sử trong khoảng thời gian nào?",
+      "label": "Văn hóa"
+    },
+    {
+      "id": 5239,
+      "question": "Trong tác phẩm 'Đường Kách mệnh' (1927), Hồ Chí Minh đã đề ra bốn nguyên lý cơ bản về cải tạo bản thân để làm người cách mạng. Bốn nguyên lý đó là gì?",
+      "label": "Văn hóa"
+    },
+    {
+      "id": 6123,
+      "question": "Giá trị nào đang dần định hình lại mối quan hệ và cách ứng xử trong xã hội Việt Nam hiện đại?",
+      "label": "Xã hội"
+    },
+    {
+      "id": 6296,
+      "question": "Ở vùng đất cao tại Nam Bộ, cư dân thường xây dựng kiểu nhà truyền thống nào?",
+      "label": "Phong tục tập quán"
+    }
+  ],
+  "train_unmatched_count": 526,
+  "test_unmatched_count": 4,
+  "train_new_counts": {
+    "Culture/Kinh tế-Khác": 89,
+    "Law": 1589,
+    "Culture/Văn hóa": 1245,
+    "Culture/Tôn giáo": 409,
+    "History": 1005,
+    "Culture/Phong tục tập quán": 196,
+    "Culture/Xã hội": 193,
+    "Culture/Giáo dục": 127,
+    "Culture/Nghệ thuật": 114,
+    "Culture/Chính trị": 114
+  },
+  "test_new_counts": {
+    "Law": 38,
+    "Culture/Tôn giáo": 24,
+    "Culture/Văn hóa": 61,
+    "Culture/Giáo dục": 10,
+    "Culture/Nghệ thuật": 9,
+    "Culture/Kinh tế-Khác": 4,
+    "Culture/Phong tục tập quán": 14,
+    "Culture/Chính trị": 7,
+    "History": 72,
+    "Culture/Xã hội": 8
+  }
+}
