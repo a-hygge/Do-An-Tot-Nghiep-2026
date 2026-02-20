@@ -1,0 +1,277 @@
+{
+  "n_classified": 1306,
+  "train_new_counts": {
+    "Culture/Kinh tế": 89,
+    "Law": 1589,
+    "Culture/Xã hội": 1438,
+    "Culture/Tôn giáo": 409,
+    "History": 1005,
+    "Culture/Phong tục tập quán": 196,
+    "Culture/Giáo dục": 127,
+    "Culture/Nghệ thuật": 114,
+    "Culture/Chính trị": 114
+  },
+  "test_new_counts": {
+    "Law": 38,
+    "Culture/Tôn giáo": 24,
+    "Culture/Xã hội": 69,
+    "Culture/Giáo dục": 10,
+    "Culture/Nghệ thuật": 9,
+    "Culture/Kinh tế": 4,
+    "Culture/Phong tục tập quán": 14,
+    "Culture/Chính trị": 7,
+    "History": 72
+  },
+  "classifications_sample": [
+    {
+      "kind": "train",
+      "id": 2160,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2161,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2159,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2132,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2128,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2192,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2162,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2185,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2227,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2205,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2230,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2241,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2242,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2243,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2257,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2264,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2263,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2267,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2272,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2270,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2278,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2281,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2304,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2280,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2293,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2322,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2325,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2339,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2344,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2345,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2346,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2350,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2354,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2352,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2357,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2371,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2373,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2362,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2358,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2363,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2375,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2376,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2378,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2383,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2382,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2386,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2388,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2389,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2393,
+      "label": "Xã hội"
+    },
+    {
+      "kind": "train",
+      "id": 2399,
+      "label": "Xã hội"
+    }
+  ]
+}
