@@ -1,0 +1,3967 @@
+{
+  "metadata": {
+    "run": 3,
+    "judge": "azure/gpt-5",
+    "strategy": "aspect_based",
+    "temperature": 1,
+    "max_tokens": 4000,
+    "total": 494,
+    "evaluated": 494,
+    "errors": 0,
+    "last_update": "2026-07-10T08:19:43.712593"
+  },
+  "details": [
+    {
+      "id": 282,
+      "model_name": "claude-opus-4.6",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 2\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 635,
+      "model_name": "claude-opus-4.6",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 3\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 470,
+      "model_name": "claude-opus-4.6",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 2\nB: 3\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2567,
+      "model_name": "claude-opus-4.6",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 890,
+      "model_name": "claude-opus-4.6",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2768,
+      "model_name": "claude-opus-4.6",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 2858,
+      "model_name": "claude-opus-4.6",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3241,
+      "model_name": "claude-opus-4.6",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 0\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3273,
+      "model_name": "claude-opus-4.6",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 0\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3370,
+      "model_name": "claude-opus-4.6",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2/5\nB: 1/5\nC: 5/5\nSCORE: 3/5",
+      "error": null
+    },
+    {
+      "id": 3461,
+      "model_name": "claude-opus-4.6",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 3440,
+      "model_name": "claude-opus-4.6",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 5\nSCORE: 3.3",
+      "error": null
+    },
+    {
+      "id": 3574,
+      "model_name": "claude-opus-4.6",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 2\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 3577,
+      "model_name": "claude-opus-4.6",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3816,
+      "model_name": "claude-opus-4.6",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 2\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3646,
+      "model_name": "claude-opus-4.6",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 2\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4061,
+      "model_name": "claude-opus-4.6",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 0\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4062,
+      "model_name": "claude-opus-4.6",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4122,
+      "model_name": "claude-opus-4.6",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4377,
+      "model_name": "claude-opus-4.6",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4305,
+      "model_name": "claude-opus-4.6",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0/5\nB: 0/5\nC: 2/5\nSCORE: 1/5",
+      "error": null
+    },
+    {
+      "id": 5473,
+      "model_name": "claude-opus-4.6",
+      "category": "history",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4597,
+      "model_name": "claude-opus-4.6",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 5108,
+      "model_name": "claude-opus-4.6",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 5\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5489,
+      "model_name": "claude-opus-4.6",
+      "category": "history",
+      "score": 2,
+      "raw_response": "A: 1\nB: 3\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5577,
+      "model_name": "claude-opus-4.6",
+      "category": "history",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 5\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 282,
+      "model_name": "claude-sonnet-4.6",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 470,
+      "model_name": "claude-sonnet-4.6",
+      "category": "law",
+      "score": 5,
+      "raw_response": "A: 5\nB: 5\nC: 5\nSCORE: 5",
+      "error": null
+    },
+    {
+      "id": 635,
+      "model_name": "claude-sonnet-4.6",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 2\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 890,
+      "model_name": "claude-sonnet-4.6",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 3\nB: 4\nC: 2\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2858,
+      "model_name": "claude-sonnet-4.6",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2567,
+      "model_name": "claude-sonnet-4.6",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3/5\nB: 0/5\nC: 5/5\nSCORE: 3/5",
+      "error": null
+    },
+    {
+      "id": 2768,
+      "model_name": "claude-sonnet-4.6",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 1\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3241,
+      "model_name": "claude-sonnet-4.6",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 1\nB: 0\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3370,
+      "model_name": "claude-sonnet-4.6",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3273,
+      "model_name": "claude-sonnet-4.6",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 0\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3461,
+      "model_name": "claude-sonnet-4.6",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 3440,
+      "model_name": "claude-sonnet-4.6",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 4\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3577,
+      "model_name": "claude-sonnet-4.6",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 3\nB: 2\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3574,
+      "model_name": "claude-sonnet-4.6",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3646,
+      "model_name": "claude-sonnet-4.6",
+      "category": "culture",
+      "score": 4,
+      "raw_response": "A: 4\nB: 4\nC: 5\nSCORE: 4",
+      "error": null
+    },
+    {
+      "id": 3816,
+      "model_name": "claude-sonnet-4.6",
+      "category": "culture",
+      "score": 4,
+      "raw_response": "A: 4\nB: 3\nC: 5\nSCORE: 4",
+      "error": null
+    },
+    {
+      "id": 4062,
+      "model_name": "claude-sonnet-4.6",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 2\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4061,
+      "model_name": "claude-sonnet-4.6",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4305,
+      "model_name": "claude-sonnet-4.6",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4377,
+      "model_name": "claude-sonnet-4.6",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 2\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4122,
+      "model_name": "claude-sonnet-4.6",
+      "category": "culture",
+      "score": 5,
+      "raw_response": "A: 5\nB: 4\nC: 5\nSCORE: 5",
+      "error": null
+    },
+    {
+      "id": 4597,
+      "model_name": "claude-sonnet-4.6",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 5108,
+      "model_name": "claude-sonnet-4.6",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 4\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5473,
+      "model_name": "claude-sonnet-4.6",
+      "category": "history",
+      "score": 2,
+      "raw_response": "A: 1\nB: 2\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5489,
+      "model_name": "claude-sonnet-4.6",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 1\nB: 2\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5577,
+      "model_name": "claude-sonnet-4.6",
+      "category": "history",
+      "score": 5,
+      "raw_response": "A: 5\nB: 5\nC: 5\nSCORE: 5",
+      "error": null
+    },
+    {
+      "id": 282,
+      "model_name": "deepseek-r1",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 470,
+      "model_name": "deepseek-r1",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 890,
+      "model_name": "deepseek-r1",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 2\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 635,
+      "model_name": "deepseek-r1",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 2567,
+      "model_name": "deepseek-r1",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2768,
+      "model_name": "deepseek-r1",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 2858,
+      "model_name": "deepseek-r1",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3241,
+      "model_name": "deepseek-r1",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 2\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3273,
+      "model_name": "deepseek-r1",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3370,
+      "model_name": "deepseek-r1",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3440,
+      "model_name": "deepseek-r1",
+      "category": "culture",
+      "score": 4,
+      "raw_response": "A: 4\nB: 4\nC: 5\nSCORE: 4",
+      "error": null
+    },
+    {
+      "id": 3461,
+      "model_name": "deepseek-r1",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1/5\nB: 0/5\nC: 2/5\nSCORE: 1/5",
+      "error": null
+    },
+    {
+      "id": 3574,
+      "model_name": "deepseek-r1",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 0\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3577,
+      "model_name": "deepseek-r1",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3646,
+      "model_name": "deepseek-r1",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 2\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4061,
+      "model_name": "deepseek-r1",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3816,
+      "model_name": "deepseek-r1",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4062,
+      "model_name": "deepseek-r1",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 1/5\nB: 1/5\nC: 2/5\nSCORE: 2/5",
+      "error": null
+    },
+    {
+      "id": 4305,
+      "model_name": "deepseek-r1",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4122,
+      "model_name": "deepseek-r1",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4377,
+      "model_name": "deepseek-r1",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 2\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5473,
+      "model_name": "deepseek-r1",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 1\nB: 2\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4597,
+      "model_name": "deepseek-r1",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 2\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5108,
+      "model_name": "deepseek-r1",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 5489,
+      "model_name": "deepseek-r1",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 1\nB: 2\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 282,
+      "model_name": "gemini-2.5-flash",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5577,
+      "model_name": "deepseek-r1",
+      "category": "history",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 470,
+      "model_name": "gemini-2.5-flash",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 635,
+      "model_name": "gemini-2.5-flash",
+      "category": "law",
+      "score": 1,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 1.5",
+      "error": null
+    },
+    {
+      "id": 890,
+      "model_name": "gemini-2.5-flash",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 2\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2567,
+      "model_name": "gemini-2.5-flash",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2768,
+      "model_name": "gemini-2.5-flash",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 2858,
+      "model_name": "gemini-2.5-flash",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 2\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3241,
+      "model_name": "gemini-2.5-flash",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 0\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3273,
+      "model_name": "gemini-2.5-flash",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3370,
+      "model_name": "gemini-2.5-flash",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 2\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3461,
+      "model_name": "gemini-2.5-flash",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 2\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 3440,
+      "model_name": "gemini-2.5-flash",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3577,
+      "model_name": "gemini-2.5-flash",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3574,
+      "model_name": "gemini-2.5-flash",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3646,
+      "model_name": "gemini-2.5-flash",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3816,
+      "model_name": "gemini-2.5-flash",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4062,
+      "model_name": "gemini-2.5-flash",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4061,
+      "model_name": "gemini-2.5-flash",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 0\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4305,
+      "model_name": "gemini-2.5-flash",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4122,
+      "model_name": "gemini-2.5-flash",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 1\nB: 2\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4377,
+      "model_name": "gemini-2.5-flash",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 2\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4597,
+      "model_name": "gemini-2.5-flash",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 2\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 5473,
+      "model_name": "gemini-2.5-flash",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 1\nB: 2\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5108,
+      "model_name": "gemini-2.5-flash",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 5\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5489,
+      "model_name": "gemini-2.5-flash",
+      "category": "history",
+      "score": 4,
+      "raw_response": "A: 4\nB: 4\nC: 3\nSCORE: 4",
+      "error": null
+    },
+    {
+      "id": 5577,
+      "model_name": "gemini-2.5-flash",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 282,
+      "model_name": "gemini-2.5-pro",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 635,
+      "model_name": "gemini-2.5-pro",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 890,
+      "model_name": "gemini-2.5-pro",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 2\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 470,
+      "model_name": "gemini-2.5-pro",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 3\nB: 1\nC: 3\nSCORE: 2.3",
+      "error": null
+    },
+    {
+      "id": 2567,
+      "model_name": "gemini-2.5-pro",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2768,
+      "model_name": "gemini-2.5-pro",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3241,
+      "model_name": "gemini-2.5-pro",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 2858,
+      "model_name": "gemini-2.5-pro",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3273,
+      "model_name": "gemini-2.5-pro",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3370,
+      "model_name": "gemini-2.5-pro",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 5\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3461,
+      "model_name": "gemini-2.5-pro",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 1\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3440,
+      "model_name": "gemini-2.5-pro",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3574,
+      "model_name": "gemini-2.5-pro",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 4\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3577,
+      "model_name": "gemini-2.5-pro",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3646,
+      "model_name": "gemini-2.5-pro",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 2\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3816,
+      "model_name": "gemini-2.5-pro",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 4\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4061,
+      "model_name": "gemini-2.5-pro",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 0\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4062,
+      "model_name": "gemini-2.5-pro",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4305,
+      "model_name": "gemini-2.5-pro",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4122,
+      "model_name": "gemini-2.5-pro",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 4\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4377,
+      "model_name": "gemini-2.5-pro",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 1/5\nB: 0/5\nC: 2/5\nSCORE: 2/5",
+      "error": null
+    },
+    {
+      "id": 4597,
+      "model_name": "gemini-2.5-pro",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 3\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5473,
+      "model_name": "gemini-2.5-pro",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 1\nB: 2\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5108,
+      "model_name": "gemini-2.5-pro",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 5\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5489,
+      "model_name": "gemini-2.5-pro",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 0\nB: 2\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5577,
+      "model_name": "gemini-2.5-pro",
+      "category": "history",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 282,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 470,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 890,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 2\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 635,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 2858,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2567,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2768,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3241,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3370,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3273,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 5\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3440,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 2\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3461,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 2\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 3574,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 4\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3577,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 4\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3816,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 2\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 3646,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4062,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "culture",
+      "score": 5,
+      "raw_response": "A: 5\nB: 5\nC: 5\nSCORE: 5",
+      "error": null
+    },
+    {
+      "id": 4061,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 4\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4122,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "culture",
+      "score": 4,
+      "raw_response": "A: 5\nB: 4\nC: 4\nSCORE: 4",
+      "error": null
+    },
+    {
+      "id": 4305,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4377,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 3\nB: 2\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4597,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "Đánh giá theo khía cạnh:\n\n- A. Content match: Câu trả lời có đề cập “tôn vinh thần linh” và nêu nhiều hoạt động “cầu an, cầu tài lộc, giải hạn…” tương ứng với “ca ngợi thần linh” và “cầu xin ân huệ” trong gold. Tuy nhiên, lại nhấn mạnh “giáo dục đạo đức” và “tu luyện, dưỡng sinh” như chủ đề chính, mâu thuẫn với gold (không mang giá trị giáo dục/tư tưởng). → Khớp một phần, có lệch.\n- B. Keyword coverage: Bao phủ được các keyword chính “ca ngợi thần linh” và “cầu xin ân huệ” (qua nghi lễ cầu an, g",
+      "error": null
+    },
+    {
+      "id": 5108,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 5\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5473,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "history",
+      "score": 5,
+      "raw_response": "A: 5\nB: 5\nC: 5\nSCORE: 5",
+      "error": null
+    },
+    {
+      "id": 5489,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 0\nB: 2\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5577,
+      "model_name": "gemini-3.1-pro-preview",
+      "category": "history",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 282,
+      "model_name": "gpt-4o-mini",
+      "category": "law",
+      "score": 1,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 470,
+      "model_name": "gpt-4o-mini",
+      "category": "law",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 890,
+      "model_name": "gpt-4o-mini",
+      "category": "law",
+      "score": 4,
+      "raw_response": "A: 4\nB: 4\nC: 5\nSCORE: 4",
+      "error": null
+    },
+    {
+      "id": 635,
+      "model_name": "gpt-4o-mini",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 3\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 2768,
+      "model_name": "gpt-4o-mini",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 3\nB: 1\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 2858,
+      "model_name": "gpt-4o-mini",
+      "category": "culture",
+      "score": 5,
+      "raw_response": "A: 5\nB: 4\nC: 5\nSCORE: 5",
+      "error": null
+    },
+    {
+      "id": 2567,
+      "model_name": "gpt-4o-mini",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 3\nB: 0\nC: 4\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3273,
+      "model_name": "gpt-4o-mini",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 0\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3241,
+      "model_name": "gpt-4o-mini",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 0\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3370,
+      "model_name": "gpt-4o-mini",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3461,
+      "model_name": "gpt-4o-mini",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 2\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 3440,
+      "model_name": "gpt-4o-mini",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3574,
+      "model_name": "gpt-4o-mini",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3577,
+      "model_name": "gpt-4o-mini",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3646,
+      "model_name": "gpt-4o-mini",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 4\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3816,
+      "model_name": "gpt-4o-mini",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 1\nB: 0\nC: 5\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4061,
+      "model_name": "gpt-4o-mini",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 5\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4062,
+      "model_name": "gpt-4o-mini",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4305,
+      "model_name": "gpt-4o-mini",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 1\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4122,
+      "model_name": "gpt-4o-mini",
+      "category": "culture",
+      "score": 4,
+      "raw_response": "A: 4\nB: 4\nC: 4\nSCORE: 4",
+      "error": null
+    },
+    {
+      "id": 4377,
+      "model_name": "gpt-4o-mini",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 3\nB: 1\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4597,
+      "model_name": "gpt-4o-mini",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5108,
+      "model_name": "gpt-4o-mini",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 4\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5473,
+      "model_name": "gpt-4o-mini",
+      "category": "history",
+      "score": 2,
+      "raw_response": "A: 1/5\nB: 3/5\nC: 1/5\nSCORE: 2/5",
+      "error": null
+    },
+    {
+      "id": 5489,
+      "model_name": "gpt-4o-mini",
+      "category": "history",
+      "score": 2,
+      "raw_response": "A: 2\nB: 3\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 282,
+      "model_name": "gpt-4o",
+      "category": "law",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 2\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5577,
+      "model_name": "gpt-4o-mini",
+      "category": "history",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 470,
+      "model_name": "gpt-4o",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 1\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 635,
+      "model_name": "gpt-4o",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 3\nB: 1\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 890,
+      "model_name": "gpt-4o",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 3\nB: 4\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2567,
+      "model_name": "gpt-4o",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 1\nB: 0\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 2768,
+      "model_name": "gpt-4o",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2858,
+      "model_name": "gpt-4o",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3241,
+      "model_name": "gpt-4o",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 2\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 3273,
+      "model_name": "gpt-4o",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 0\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3440,
+      "model_name": "gpt-4o",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 2\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3370,
+      "model_name": "gpt-4o",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3461,
+      "model_name": "gpt-4o",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 0/5\nB: 0/5\nC: 2/5\nSCORE: 2/5",
+      "error": null
+    },
+    {
+      "id": 3574,
+      "model_name": "gpt-4o",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3577,
+      "model_name": "gpt-4o",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3646,
+      "model_name": "gpt-4o",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3816,
+      "model_name": "gpt-4o",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4061,
+      "model_name": "gpt-4o",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 5\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4062,
+      "model_name": "gpt-4o",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4305,
+      "model_name": "gpt-4o",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4122,
+      "model_name": "gpt-4o",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 3\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4597,
+      "model_name": "gpt-4o",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 2\nB: 1\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4377,
+      "model_name": "gpt-4o",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5473,
+      "model_name": "gpt-4o",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 0/5\nB: 2/5\nC: 0/5\nSCORE: 1/5",
+      "error": null
+    },
+    {
+      "id": 5108,
+      "model_name": "gpt-4o",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5489,
+      "model_name": "gpt-4o",
+      "category": "history",
+      "score": 2,
+      "raw_response": "A: 1\nB: 3\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5577,
+      "model_name": "gpt-4o",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 282,
+      "model_name": "gpt-5.4-mini",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 3\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 470,
+      "model_name": "gpt-5.4-mini",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 3\nB: 0\nC: 4\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 890,
+      "model_name": "gpt-5.4-mini",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 3\nB: 4\nC: 2\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2567,
+      "model_name": "gpt-5.4-mini",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 635,
+      "model_name": "gpt-5.4-mini",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2768,
+      "model_name": "gpt-5.4-mini",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 3\nB: 2\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3241,
+      "model_name": "gpt-5.4-mini",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 2\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 2858,
+      "model_name": "gpt-5.4-mini",
+      "category": "culture",
+      "score": 5,
+      "raw_response": "A: 5\nB: 4\nC: 5\nSCORE: 5",
+      "error": null
+    },
+    {
+      "id": 3273,
+      "model_name": "gpt-5.4-mini",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 0\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3370,
+      "model_name": "gpt-5.4-mini",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3461,
+      "model_name": "gpt-5.4-mini",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 3440,
+      "model_name": "gpt-5.4-mini",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3577,
+      "model_name": "gpt-5.4-mini",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 3574,
+      "model_name": "gpt-5.4-mini",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 1\nB: 0\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3646,
+      "model_name": "gpt-5.4-mini",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3816,
+      "model_name": "gpt-5.4-mini",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4061,
+      "model_name": "gpt-5.4-mini",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 5\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4062,
+      "model_name": "gpt-5.4-mini",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 1\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4305,
+      "model_name": "gpt-5.4-mini",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 2\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4122,
+      "model_name": "gpt-5.4-mini",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 5\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4377,
+      "model_name": "gpt-5.4-mini",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 3\nB: 2\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4597,
+      "model_name": "gpt-5.4-mini",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 3\nB: 2\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5473,
+      "model_name": "gpt-5.4-mini",
+      "category": "history",
+      "score": 2,
+      "raw_response": "A: 1\nB: 3\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5108,
+      "model_name": "gpt-5.4-mini",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 0\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 5489,
+      "model_name": "gpt-5.4-mini",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 1\nB: 1\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5577,
+      "model_name": "gpt-5.4-mini",
+      "category": "history",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 282,
+      "model_name": "gpt-5.4-nano",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 4\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 470,
+      "model_name": "gpt-5.4-nano",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2567,
+      "model_name": "gpt-5.4-nano",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 0\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 635,
+      "model_name": "gpt-5.4-nano",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 4\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 890,
+      "model_name": "gpt-5.4-nano",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 2\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 2858,
+      "model_name": "gpt-5.4-nano",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2768,
+      "model_name": "gpt-5.4-nano",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3241,
+      "model_name": "gpt-5.4-nano",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3440,
+      "model_name": "gpt-5.4-nano",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3273,
+      "model_name": "gpt-5.4-nano",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 5\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3370,
+      "model_name": "gpt-5.4-nano",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 2\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3574,
+      "model_name": "gpt-5.4-nano",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3461,
+      "model_name": "gpt-5.4-nano",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 2\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 3577,
+      "model_name": "gpt-5.4-nano",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3646,
+      "model_name": "gpt-5.4-nano",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3816,
+      "model_name": "gpt-5.4-nano",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 2\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4061,
+      "model_name": "gpt-5.4-nano",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 5\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4062,
+      "model_name": "gpt-5.4-nano",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4122,
+      "model_name": "gpt-5.4-nano",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 1\nB: 2\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4305,
+      "model_name": "gpt-5.4-nano",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4377,
+      "model_name": "gpt-5.4-nano",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 2\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4597,
+      "model_name": "gpt-5.4-nano",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5473,
+      "model_name": "gpt-5.4-nano",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5108,
+      "model_name": "gpt-5.4-nano",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 2\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 5489,
+      "model_name": "gpt-5.4-nano",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 1\nB: 2\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5577,
+      "model_name": "gpt-5.4-nano",
+      "category": "history",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 282,
+      "model_name": "gpt-5.4-pro",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 470,
+      "model_name": "gpt-5.4-pro",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 2\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 635,
+      "model_name": "gpt-5.4-pro",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 2\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 890,
+      "model_name": "gpt-5.4-pro",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 3\nB: 4\nC: 2\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2567,
+      "model_name": "gpt-5.4-pro",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2768,
+      "model_name": "gpt-5.4-pro",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3241,
+      "model_name": "gpt-5.4-pro",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 2858,
+      "model_name": "gpt-5.4-pro",
+      "category": "culture",
+      "score": 5,
+      "raw_response": "A: 5\nB: 5\nC: 5\nSCORE: 5",
+      "error": null
+    },
+    {
+      "id": 3370,
+      "model_name": "gpt-5.4-pro",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3273,
+      "model_name": "gpt-5.4-pro",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 0\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3440,
+      "model_name": "gpt-5.4-pro",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3461,
+      "model_name": "gpt-5.4-pro",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 1/5\nB: 0/5\nC: 2/5\nSCORE: 2/5",
+      "error": null
+    },
+    {
+      "id": 3574,
+      "model_name": "gpt-5.4-pro",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3646,
+      "model_name": "gpt-5.4-pro",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3816,
+      "model_name": "gpt-5.4-pro",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3577,
+      "model_name": "gpt-5.4-pro",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4062,
+      "model_name": "gpt-5.4-pro",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0/5\nB: 0/5\nC: 2/5\nSCORE: 1/5",
+      "error": null
+    },
+    {
+      "id": 4061,
+      "model_name": "gpt-5.4-pro",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 0\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4122,
+      "model_name": "gpt-5.4-pro",
+      "category": "culture",
+      "score": 5,
+      "raw_response": "A: 5\nB: 5\nC: 5\nSCORE: 5",
+      "error": null
+    },
+    {
+      "id": 4305,
+      "model_name": "gpt-5.4-pro",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 2\nB: 1\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4377,
+      "model_name": "gpt-5.4-pro",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4597,
+      "model_name": "gpt-5.4-pro",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 2\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 5473,
+      "model_name": "gpt-5.4-pro",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 1\nB: 1\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5108,
+      "model_name": "gpt-5.4-pro",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 4\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5489,
+      "model_name": "gpt-5.4-pro",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 1\nB: 2\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5577,
+      "model_name": "gpt-5.4-pro",
+      "category": "history",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 282,
+      "model_name": "gpt-oss-120b",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 3\nB: 0\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 890,
+      "model_name": "gpt-oss-120b",
+      "category": "law",
+      "score": 1,
+      "raw_response": "A: 1\nB: 2\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 470,
+      "model_name": "gpt-oss-120b",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 2\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 635,
+      "model_name": "gpt-oss-120b",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 2\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 2567,
+      "model_name": "gpt-oss-120b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 0\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2768,
+      "model_name": "gpt-oss-120b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3241,
+      "model_name": "gpt-oss-120b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 2858,
+      "model_name": "gpt-oss-120b",
+      "category": "culture",
+      "score": 4,
+      "raw_response": "A: 4\nB: 4\nC: 3\nSCORE: 4",
+      "error": null
+    },
+    {
+      "id": 3273,
+      "model_name": "gpt-oss-120b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 3\nB: 0\nC: 4\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3370,
+      "model_name": "gpt-oss-120b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3440,
+      "model_name": "gpt-oss-120b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3461,
+      "model_name": "gpt-oss-120b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3574,
+      "model_name": "gpt-oss-120b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3577,
+      "model_name": "gpt-oss-120b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3816,
+      "model_name": "gpt-oss-120b",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4061,
+      "model_name": "gpt-oss-120b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 5\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3646,
+      "model_name": "gpt-oss-120b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 2\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4062,
+      "model_name": "gpt-oss-120b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 0/5\nB: 0/5\nC: 2/5\nSCORE: 2/5",
+      "error": null
+    },
+    {
+      "id": 4305,
+      "model_name": "gpt-oss-120b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4122,
+      "model_name": "gpt-oss-120b",
+      "category": "culture",
+      "score": 5,
+      "raw_response": "A: 5\nB: 5\nC: 4\nSCORE: 5",
+      "error": null
+    },
+    {
+      "id": 4377,
+      "model_name": "gpt-oss-120b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 5108,
+      "model_name": "gpt-oss-120b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4597,
+      "model_name": "gpt-oss-120b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 5473,
+      "model_name": "gpt-oss-120b",
+      "category": "history",
+      "score": 2,
+      "raw_response": "A: 1\nB: 3\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5577,
+      "model_name": "gpt-oss-120b",
+      "category": "history",
+      "score": 2,
+      "raw_response": "A: 1\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5489,
+      "model_name": "gpt-oss-120b",
+      "category": "history",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 2\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 282,
+      "model_name": "gpt-oss-20b",
+      "category": "law",
+      "score": 1,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 470,
+      "model_name": "gpt-oss-20b",
+      "category": "law",
+      "score": 1,
+      "raw_response": "A: 1\nB: 1\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 635,
+      "model_name": "gpt-oss-20b",
+      "category": "law",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 890,
+      "model_name": "gpt-oss-20b",
+      "category": "law",
+      "score": 1,
+      "raw_response": "A: 1\nB: 2\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 2768,
+      "model_name": "gpt-oss-20b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 2\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2567,
+      "model_name": "gpt-oss-20b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 1\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2858,
+      "model_name": "gpt-oss-20b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3241,
+      "model_name": "gpt-oss-20b",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 3273,
+      "model_name": "gpt-oss-20b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3370,
+      "model_name": "gpt-oss-20b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 5\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3440,
+      "model_name": "gpt-oss-20b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2/5\nB: 1/5\nC: 1/5\nSCORE: 2/5",
+      "error": null
+    },
+    {
+      "id": 3461,
+      "model_name": "gpt-oss-20b",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 3574,
+      "model_name": "gpt-oss-20b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3577,
+      "model_name": "gpt-oss-20b",
+      "category": "culture",
+      "score": 4,
+      "raw_response": "A: 5\nB: 4\nC: 5\nSCORE: 4",
+      "error": null
+    },
+    {
+      "id": 3646,
+      "model_name": "gpt-oss-20b",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 3816,
+      "model_name": "gpt-oss-20b",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 2\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4062,
+      "model_name": "gpt-oss-20b",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4061,
+      "model_name": "gpt-oss-20b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 1\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4305,
+      "model_name": "gpt-oss-20b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4377,
+      "model_name": "gpt-oss-20b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 2\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4122,
+      "model_name": "gpt-oss-20b",
+      "category": "culture",
+      "score": 4,
+      "raw_response": "A: 5\nB: 4\nC: 5\nSCORE: 4",
+      "error": null
+    },
+    {
+      "id": 5108,
+      "model_name": "gpt-oss-20b",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 1\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5473,
+      "model_name": "gpt-oss-20b",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 1\nB: 1\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4597,
+      "model_name": "gpt-oss-20b",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 2\nB: 1\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 282,
+      "model_name": "llama-3-1-8b",
+      "category": "law",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5577,
+      "model_name": "gpt-oss-20b",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 0/5\nB: 0/5\nC: 1/5\nSCORE: 1/5",
+      "error": null
+    },
+    {
+      "id": 5489,
+      "model_name": "gpt-oss-20b",
+      "category": "history",
+      "score": 2,
+      "raw_response": "A: 2\nB: 3\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 470,
+      "model_name": "llama-3-1-8b",
+      "category": "law",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 890,
+      "model_name": "llama-3-1-8b",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2567,
+      "model_name": "llama-3-1-8b",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 2\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 635,
+      "model_name": "llama-3-1-8b",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 3\nB: 1\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3241,
+      "model_name": "llama-3-1-8b",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0/5\nB: 0/5\nC: 1/5\nSCORE: 1/5",
+      "error": null
+    },
+    {
+      "id": 2768,
+      "model_name": "llama-3-1-8b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 2858,
+      "model_name": "llama-3-1-8b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 3\nB: 2\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3273,
+      "model_name": "llama-3-1-8b",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 2\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 3440,
+      "model_name": "llama-3-1-8b",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 3370,
+      "model_name": "llama-3-1-8b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 4\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3461,
+      "model_name": "llama-3-1-8b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3574,
+      "model_name": "llama-3-1-8b",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 2\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 3646,
+      "model_name": "llama-3-1-8b",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 3577,
+      "model_name": "llama-3-1-8b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 2\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3816,
+      "model_name": "llama-3-1-8b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 4\nB: 2\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4061,
+      "model_name": "llama-3-1-8b",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4062,
+      "model_name": "llama-3-1-8b",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4122,
+      "model_name": "llama-3-1-8b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4305,
+      "model_name": "llama-3-1-8b",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4597,
+      "model_name": "llama-3-1-8b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4377,
+      "model_name": "llama-3-1-8b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 1\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 5489,
+      "model_name": "llama-3-1-8b",
+      "category": "history",
+      "score": 2,
+      "raw_response": "A: 2\nB: 4\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5473,
+      "model_name": "llama-3-1-8b",
+      "category": "history",
+      "score": 2,
+      "raw_response": "A: 1\nB: 3\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5108,
+      "model_name": "llama-3-1-8b",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 2\nB: 1\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5577,
+      "model_name": "llama-3-1-8b",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 0/5\nB: 0/5\nC: 1/5\nSCORE: 1/5",
+      "error": null
+    },
+    {
+      "id": 282,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "law",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 0\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 635,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "law",
+      "score": 1,
+      "raw_response": "A: 2\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 470,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "law",
+      "score": 1,
+      "raw_response": "A: 0\nB: 1\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 890,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 2\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2768,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 2567,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 0\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3241,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 0\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 2858,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3273,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3370,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3440,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3461,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 0\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3577,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3574,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 1\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3816,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0/5\nB: 0/5\nC: 1/5\nSCORE: 1/5",
+      "error": null
+    },
+    {
+      "id": 3646,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 2\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4061,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4062,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4122,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4305,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0/5\nB: 0/5\nC: 0/5\nSCORE: 1/5",
+      "error": null
+    },
+    {
+      "id": 4377,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4597,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 3\nB: 3\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5108,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5473,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "history",
+      "score": 2,
+      "raw_response": "A: 1\nB: 3\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5577,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5489,
+      "model_name": "llama-3-2-90b-vision",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 1\nB: 1\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 282,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 470,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "law",
+      "score": 1,
+      "raw_response": "A: 0\nB: 1\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 635,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 890,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "law",
+      "score": 4,
+      "raw_response": "A: 4\nB: 4\nC: 5\nSCORE: 4",
+      "error": null
+    },
+    {
+      "id": 2768,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 2\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 2567,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 1\nB: 1\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 2858,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3273,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 0\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3241,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 2\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 3370,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3461,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 0/5\nB: 0/5\nC: 2/5\nSCORE: 2/5",
+      "error": null
+    },
+    {
+      "id": 3440,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 2\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3574,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3646,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3577,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 3\nB: 0\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3816,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4061,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4062,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0\nB: 1\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4305,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4377,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4122,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4597,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 1\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5108,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5473,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 1\nB: 1\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5489,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 1\nB: 2\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5577,
+      "model_name": "meta_llama-3.3-70b-instruct",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 282,
+      "model_name": "openai_gpt-5",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 470,
+      "model_name": "openai_gpt-5",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 4\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 2567,
+      "model_name": "openai_gpt-5",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 890,
+      "model_name": "openai_gpt-5",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 3\nB: 4\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 635,
+      "model_name": "openai_gpt-5",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 3\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3241,
+      "model_name": "openai_gpt-5",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 0/5\nB: 0/5\nC: 2/5\nSCORE: 2/5",
+      "error": null
+    },
+    {
+      "id": 2858,
+      "model_name": "openai_gpt-5",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2768,
+      "model_name": "openai_gpt-5",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3273,
+      "model_name": "openai_gpt-5",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3440,
+      "model_name": "openai_gpt-5",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3370,
+      "model_name": "openai_gpt-5",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3461,
+      "model_name": "openai_gpt-5",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 1\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3574,
+      "model_name": "openai_gpt-5",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3577,
+      "model_name": "openai_gpt-5",
+      "category": "culture",
+      "score": 4,
+      "raw_response": "A: 4\nB: 3\nC: 5\nSCORE: 4",
+      "error": null
+    },
+    {
+      "id": 3816,
+      "model_name": "openai_gpt-5",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3646,
+      "model_name": "openai_gpt-5",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4061,
+      "model_name": "openai_gpt-5",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4062,
+      "model_name": "openai_gpt-5",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4305,
+      "model_name": "openai_gpt-5",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 1\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4122,
+      "model_name": "openai_gpt-5",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 4\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4377,
+      "model_name": "openai_gpt-5",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 5473,
+      "model_name": "openai_gpt-5",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4597,
+      "model_name": "openai_gpt-5",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 5108,
+      "model_name": "openai_gpt-5",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 5489,
+      "model_name": "openai_gpt-5",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 1\nB: 2\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5577,
+      "model_name": "openai_gpt-5",
+      "category": "history",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 282,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 3\nB: 0\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 890,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "law",
+      "score": 5,
+      "raw_response": "A: 5\nB: 5\nC: 5\nSCORE: 5",
+      "error": null
+    },
+    {
+      "id": 470,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "law",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 2\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 635,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 2567,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 0\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2858,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2768,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 2\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3241,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3273,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3370,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 2\nC: 5\nSCORE: 3.0",
+      "error": null
+    },
+    {
+      "id": 3440,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3461,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 3574,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 2\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3577,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 3\nB: 2\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3646,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 2\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3816,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "culture",
+      "score": 4,
+      "raw_response": "A: 4\nB: 3\nC: 5\nSCORE: 4",
+      "error": null
+    },
+    {
+      "id": 4061,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4062,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 1/5\nB: 1/5\nC: 2/5\nSCORE: 2/5",
+      "error": null
+    },
+    {
+      "id": 4305,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 1\nB: 0\nC: 1\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 4377,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4122,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 4\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 5108,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4597,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 5489,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "history",
+      "score": 2,
+      "raw_response": "A: 3\nB: 2\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5473,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "history",
+      "score": 2,
+      "raw_response": "A: 1\nB: 3\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5577,
+      "model_name": "qwen_qwen3-next-80b-a3b-instruct",
+      "category": "history",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 3\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 282,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 3\nB: 0\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 470,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "law",
+      "score": 4,
+      "raw_response": "A: 4\nB: 5\nC: 4\nSCORE: 4",
+      "error": null
+    },
+    {
+      "id": 890,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "law",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 635,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "law",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 2768,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 2567,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 1\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 2858,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 4\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3273,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 0\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3241,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 0\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3370,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 2\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3461,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "culture",
+      "score": 1,
+      "raw_response": "A: 0\nB: 0\nC: 2\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 3574,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3440,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 2\nB: 1\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3577,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 3646,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 3\nC: 2\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 3816,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 1\nB: 0\nC: 4\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4061,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 0\nC: 5\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 4062,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 0\nC: 3\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4122,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "culture",
+      "score": 5,
+      "raw_response": "A: 5\nB: 4\nC: 5\nSCORE: 5",
+      "error": null
+    },
+    {
+      "id": 4305,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 1\nB: 2\nC: 2\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 5108,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "culture",
+      "score": 2,
+      "raw_response": "A: 2\nB: 1\nC: 5\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4597,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "culture",
+      "score": 4,
+      "raw_response": "A: 4\nB: 3\nC: 5\nSCORE: 4",
+      "error": null
+    },
+    {
+      "id": 5473,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "history",
+      "score": 2,
+      "raw_response": "A: 1\nB: 2\nC: 1\nSCORE: 2",
+      "error": null
+    },
+    {
+      "id": 4377,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "culture",
+      "score": 3,
+      "raw_response": "A: 3\nB: 2\nC: 2\nSCORE: 3",
+      "error": null
+    },
+    {
+      "id": 5489,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "history",
+      "score": 1,
+      "raw_response": "A: 1\nB: 1\nC: 2\nSCORE: 1",
+      "error": null
+    },
+    {
+      "id": 5577,
+      "model_name": "qwen_qwen3.5-397b-a17b",
+      "category": "history",
+      "score": 2,
+      "raw_response": "A: 2\nB: 2\nC: 3\nSCORE: 2",
+      "error": null
+    }
+  ]
+}
