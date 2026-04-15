@@ -1,0 +1,1978 @@
+[
+  {
+    "id": 152,
+    "category": "law",
+    "question": "Tòa án nào có thẩm quyền giải quyết khi người khởi kiện không có nơi cư trú tại Việt Nam?",
+    "gold": "Tòa án nhân dân thành phố Hà Nội hoặc Tòa án nhân dân thành phố Hồ Chí Minh có thẩm quyền giải quyết.",
+    "model_answer": "Tòa án nơi bị đơn cư trú, làm việc hoặc có trụ sở tại Việt Nam. Nếu vụ việc có yếu tố nước ngoài thì thuộc thẩm quyền sơ thẩm của Tòa án nhân dân cấp tỉnh tại nơi bị đơn cư trú, làm việc hoặc có trụ sở.",
+    "lm_match": false
+  },
+  {
+    "id": 157,
+    "category": "law",
+    "question": "Người khởi kiện vụ án hành chính có quyền khởi kiện trong những trường hợp nào liên quan đến địa giới hành chính?",
+    "gold": "Người khởi kiện có quyền khởi kiện khi địa điểm cư trú, nơi làm việc hoặc trụ sở của họ nằm trên cùng phạm vi địa giới hành chính với Tòa án có thẩm quyền.",
+    "model_answer": "Người khởi kiện có quyền khởi kiện khi:\n1) Quyết định hành chính, hành vi hành chính trong quản lý nhà nước về địa giới hành chính (như cắm, di dời, quản lý, bảo vệ mốc; xác định đường địa giới trên thực địa; lập, quản lý, chỉnh lý hồ sơ, bản đồ địa giới hành chính) bị cho là xâm phạm quyền, lợi ích hợp pháp của mình.\n2) Quyết định giải quyết khiếu nại đối với các vấn đề nêu trên.\n\nKhông thuộc phạm vi khởi kiện: các quyết định về thành lập, nhập, chia, điều chỉnh đơn vị hành chính; quyết định giải quyết tranh chấp địa giới hành chính giữa các đơn vị hành chính do cơ quan có thẩm quyền ở trung ương ban hành.",
+    "lm_match": false
+  },
+  {
+    "id": 200,
+    "category": "law",
+    "question": "Nhà nước thực hiện quản lý dân cư theo nguyên tắc nào?",
+    "gold": "Nhà nước thực hiện quản lý dân cư theo lãnh thổ, phân chia dân cư thành các đơn vị hành chính lãnh thổ không phụ thuộc vào huyết thống, nghề nghiệp hoặc giới tính.",
+    "model_answer": "Theo nguyên tắc quản lý theo nhân khẩu gắn với hộ khẩu.",
+    "lm_match": false
+  },
+  {
+    "id": 203,
+    "category": "law",
+    "question": "Trước năm 1993, Việt Nam có quy định cụ thể nào về hành vi tham nhũng không?",
+    "gold": "Trước năm 1993, chưa có văn bản pháp luật nào quy định cụ thể hành vi nào được coi là hành vi tham nhũng.",
+    "model_answer": "Có, nhưng chưa có văn bản chuyên biệt hay định nghĩa pháp lý thống nhất về “tham nhũng”. Trước 1993, các hành vi mang tính tham nhũng đã bị xử lý chủ yếu theo Bộ luật Hình sự 1985 (như tội tham ô, nhận hối lộ, lạm dụng/chức vụ quyền hạn…), cùng một số quy định kỷ luật cán bộ. Văn bản riêng về phòng, chống tham nhũng chỉ xuất hiện sau này với Pháp lệnh chống tham nhũng năm 1998, rồi Luật Phòng, chống tham nhũng năm 2005.",
+    "lm_match": false
+  },
+  {
+    "id": 212,
+    "category": "law",
+    "question": "Theo Luật sửa đổi năm 1997, có bao nhiêu tội danh liên quan đến tham nhũng được sửa đổi trong BLHS năm 1985?",
+    "gold": "Theo Luật sửa đổi năm 1997, có 9 tội danh liên quan đến tham nhũng được sửa đổi trong BLHS năm 1985.",
+    "model_answer": "7 tội danh",
+    "lm_match": false
+  },
+  {
+    "id": 221,
+    "category": "law",
+    "question": "Có bao nhiêu hành vi tham nhũng được kế thừa từ Pháp lệnh phòng chống tham nhũng năm 1998?",
+    "gold": "Có 8 loại hành vi tham nhũng được kế thừa từ các quy định trong Pháp lệnh phòng chống tham nhũng năm 1998.",
+    "model_answer": "7 hành vi",
+    "lm_match": false
+  },
+  {
+    "id": 226,
+    "category": "law",
+    "question": "Luật phòng chống tham nhũng năm 2019 đã bổ sung những hành vi nào?",
+    "gold": "Luật bổ sung các hành vi như đưa hối lộ, môi giới hối lộ bởi người có chức vụ, nhũng nhiễu vì vụ lợi và cản trở việc kiểm tra, thanh tra vì vụ lợi.",
+    "model_answer": "Luật Phòng, chống tham nhũng 2018 (có hiệu lực từ 1/7/2019) bổ sung 2 hành vi tham nhũng trong khu vực nhà nước: nhũng nhiễu vì vụ lợi; lợi dụng chức vụ, quyền hạn gây ảnh hưởng đối với người khác để trục lợi. Đồng thời mở rộng sang khu vực ngoài nhà nước, quy định các hành vi tham nhũng gồm: tham ô tài sản, nhận hối lộ, đưa hối lộ, môi giới hối lộ.",
+    "lm_match": false
+  },
+  {
+    "id": 282,
+    "category": "law",
+    "question": "Quy định xử lý có thể gây ra tâm lý gì cho lãnh đạo cơ quan?",
+    "gold": "Có thể gây tâm lý muốn che giấu hoặc tự giải quyết nội bộ các vụ tham nhũng.",
+    "model_answer": "Tâm lý e ngại, sợ sai và sợ trách nhiệm (ngại va chạm, né tránh quyết định).",
+    "lm_match": false
+  },
+  {
+    "id": 331,
+    "category": "law",
+    "question": "Giáo trình 'Lý luận chung về nhà nước và pháp luật' được xuất bản vào năm nào?",
+    "gold": "Giáo trình được xuất bản vào năm 2002.",
+    "model_answer": "2009. Bản của Trường Đại học Luật Hà Nội được xuất bản năm 2009.",
+    "lm_match": false
+  },
+  {
+    "id": 391,
+    "category": "law",
+    "question": "Khi làm con nuôi của người thuộc dân tộc khác, dân tộc của người chưa thành niên có thể được xác định lại trong trường hợp nào?",
+    "gold": "Dân tộc của người chưa thành niên có thể được xác định lại theo dân tộc của cha đẻ, mẹ đẻ nếu trước đó được xác định theo dân tộc của cha nuôi, mẹ nuôi do không biết cha đẻ, mẹ đẻ là ai.",
+    "model_answer": "Khi người chưa thành niên được nhận làm con nuôi bởi người thuộc dân tộc khác, dân tộc của người đó có thể được xác định lại theo dân tộc của cha hoặc mẹ nuôi nếu có sự thỏa thuận giữa cha mẹ nuôi với cha mẹ đẻ hoặc người giám hộ; nếu người đó từ đủ 15 tuổi trở lên thì còn phải có sự đồng ý của chính người đó.",
+    "lm_match": false
+  },
+  {
+    "id": 398,
+    "category": "law",
+    "question": "Nhà nước đảm nhận vai trò cưỡng chế trong xã hội bằng cách nào?",
+    "gold": "Nhà nước đảm nhận vai trò cưỡng chế bằng cách duy trì sự thống trị giai cấp, đàn áp sự phản kháng của các giai cấp bị thống trị và bảo vệ địa vị, lợi ích của giai cấp thống trị.",
+    "model_answer": "Nhà nước thực hiện vai trò cưỡng chế bằng việc nắm độc quyền bạo lực hợp pháp và quyền lực công: ban hành pháp luật, tổ chức thực thi, và dùng các thiết chế cưỡng chế như công an, quân đội, tòa án, viện kiểm sát, thi hành án, cơ quan hành chính để áp dụng chế tài (phạt, tước tự do, cưỡng chế tài sản...) nhằm buộc tuân thủ và giữ trật tự xã hội.",
+    "lm_match": false
+  },
+  {
+    "id": 403,
+    "category": "law",
+    "question": "Cơ sở khám bệnh, chữa bệnh và pháp nhân có thể nhận mô, bộ phận cơ thể người để thực hiện những mục đích nào?",
+    "gold": "Cơ sở khám bệnh, chữa bệnh và pháp nhân có thể nhận mô, bộ phận cơ thể người để chữa bệnh, thử nghiệm y học, dược học và thực hiện các nghiên cứu khoa học khác.",
+    "model_answer": "Để chữa bệnh cho người (ghép), để nghiên cứu khoa học và để học tập, giảng dạy.",
+    "lm_match": false
+  },
+  {
+    "id": 470,
+    "category": "law",
+    "question": "Luật di sản văn hóa quy định gì về việc mua bán tài sản thuộc di tích lịch sử - văn hóa?",
+    "gold": "Theo Luật di sản văn hóa, khi tài sản thuộc di tích lịch sử - văn hóa được đem bán, Nhà nước có quyền ưu tiên mua.",
+    "model_answer": "Luật Di sản văn hóa quy định nghiêm cấm việc mua bán tài sản thuộc di tích lịch sử – văn hóa, danh lam thắng cảnh. Các di vật, cổ vật, bảo vật quốc gia, hiện vật gắn với di tích không được chuyển nhượng, mua bán, trao đổi, tặng cho; trường hợp chuyển giao chỉ thực hiện theo quy định của pháp luật cho cơ quan nhà nước, bảo tàng, phục vụ bảo vệ và phát huy giá trị di tích. Vi phạm sẽ bị xử lý theo quy định.",
+    "lm_match": false
+  },
+  {
+    "id": 473,
+    "category": "law",
+    "question": "Sở hữu tư nhân được chia thành những hình thức nào?",
+    "gold": "Sở hữu tư nhân bao gồm sở hữu cá thể, sở hữu tiểu chủ và sở hữu tư bản tư nhân.",
+    "model_answer": "Sở hữu tư nhân gồm hai hình thức:\n1) Sở hữu tư nhân nhỏ (cá thể, tiểu chủ), dựa vào lao động của bản thân và gia đình.\n2) Sở hữu tư bản tư nhân, dựa vào bóc lột lao động làm thuê.",
+    "lm_match": true
+  },
+  {
+    "id": 635,
+    "category": "law",
+    "question": "Viện kiểm sát có quyền hạn gì trong thủ tục hòa giải thành trong tố tụng dân sự?",
+    "gold": "Viện kiểm sát nhận bản sao biên bản hòa giải thành và có quyền phản đối sự thỏa thuận của các đương sự trong thời hạn 15 ngày kể từ ngày lập biên bản hòa giải thành nếu thấy không phù hợp với pháp luật hoặc lợi ích chung.",
+    "model_answer": "Viện kiểm sát có các quyền hạn sau:\n\n- Kiểm sát việc tuân theo pháp luật trong toàn bộ quá trình Tòa án thụ lý và giải quyết yêu cầu công nhận hòa giải thành.\n- Tham gia phiên họp xem xét việc công nhận kết quả hòa giải thành ngoài Tòa án và phát biểu ý kiến về tính hợp pháp, tự nguyện, không trái đạo đức xã hội của thỏa thuận.\n- Kiến nghị Tòa án, cơ quan, tổ chức, cá nhân khắc phục vi phạm; yêu cầu cung cấp hồ sơ, tài liệu để phục vụ công tác kiểm sát.\n- Kháng nghị theo thủ tục giám đốc thẩm, tái thẩm đối với quyết định công nhận kết quả hòa giải thành (và đối với quyết định công nhận sự thỏa thuận của đương sự trong hòa giải tại Tòa); các quyết định này có hiệu lực ngay, không bị kháng cáo, kháng nghị theo thủ tục phúc thẩm.\n\nLưu ý: Viện kiểm sát không quyết định việc công nhận mà chỉ thực hiện chức năng kiểm sát và kháng nghị theo luật định.",
+    "lm_match": false
+  },
+  {
+    "id": 659,
+    "category": "law",
+    "question": "Người được thi hành án có quyền yêu cầu thi hành án như thế nào?",
+    "gold": "Người được thi hành án có quyền yêu cầu người phải thi hành án thi hành bản án, quyết định dân sự dựa trên bản sao bản án hoặc quyết định có ghi 'để thi hành'. Nếu người phải thi hành án không tự nguyện thi hành, người được thi hành án có thể gửi đơn yêu cầu đến cơ quan thi hành án trong thời hạn ba năm (đối với cá nhân) hoặc một năm (đối với tổ chức) kể từ ngày bản án, quyết định có hiệu lực pháp luật.",
+    "model_answer": "Người được thi hành án, người đại diện hợp pháp hoặc người được ủy quyền có quyền yêu cầu cơ quan thi hành án dân sự có thẩm quyền ra quyết định thi hành án. Việc yêu cầu được thực hiện bằng đơn, nộp trực tiếp hoặc gửi qua bưu chính; nếu trình bày trực tiếp thì cơ quan thi hành án lập biên bản ghi nhận. Đơn phải ghi rõ: tên cơ quan thi hành án; họ tên, địa chỉ người yêu cầu; họ tên, địa chỉ người phải thi hành án; nội dung yêu cầu; thông tin về tài sản, điều kiện thi hành án nếu biết; kèm theo bản án, quyết định được thi hành (bản chính hoặc bản sao hợp lệ). Nộp tại cơ quan thi hành án dân sự có thẩm quyền theo nơi cư trú, làm việc hoặc nơi có tài sản của người phải thi hành án. Thời hiệu yêu cầu là 5 năm kể từ ngày bản án, quyết định có hiệu lực; nếu bản án ấn định thời hạn thực hiện nghĩa vụ thì 5 năm tính từ ngày nghĩa vụ đến hạn; đối với nghĩa vụ định kỳ, mỗi kỳ có thời hiệu 5 năm; thời gian có trở ngại khách quan, sự kiện bất khả kháng không tính vào thời hiệu. Trong thời hiệu 5 năm, nếu đã yêu cầu mà chưa thi hành xong thì được tiếp tục yêu cầu. Căn cứ: Điều 30, 31 Luật Thi hành án dân sự.",
+    "lm_match": false
+  },
+  {
+    "id": 660,
+    "category": "law",
+    "question": "Thủ trưởng cơ quan thi hành án phải ra quyết định thi hành án trong thời hạn bao lâu kể từ khi nhận được đơn yêu cầu?",
+    "gold": "Thủ trưởng cơ quan thi hành án phải ra quyết định thi hành án trong thời hạn mười ngày kể từ ngày nhận được đơn yêu cầu thi hành án.",
+    "model_answer": "Trong thời hạn 5 ngày làm việc kể từ ngày nhận được đơn yêu cầu.",
+    "lm_match": false
+  },
+  {
+    "id": 841,
+    "category": "law",
+    "question": "Người lao động có thể đơn phương chấm dứt hợp đồng lao động dựa trên điều luật nào?",
+    "gold": "Người lao động có thể đơn phương chấm dứt hợp đồng lao động theo quy định tại Điều 37 của Bộ luật Lao động.",
+    "model_answer": "Điều 35 Bộ luật Lao động năm 2019 (Luật số 45/2019/QH14) quy định quyền đơn phương chấm dứt hợp đồng lao động của người lao động. (Trong Bộ luật Lao động 2012 trước đây là Điều 37.)",
+    "lm_match": false
+  },
+  {
+    "id": 849,
+    "category": "law",
+    "question": "Nhà nước được phân loại theo những hình thức nào?",
+    "gold": "Nhà nước được phân loại theo hai hình thức: hình thức chính thể và hình thức cấu trúc.",
+    "model_answer": "Nhà nước thường được phân loại theo 3 phương diện hình thức:\n- Hình thức chính thể: quân chủ (tuyệt đối, lập hiến) và cộng hòa (tổng thống, đại nghị, hỗn hợp).\n- Hình thức cấu trúc lãnh thổ: nhà nước đơn nhất và nhà nước liên bang.\n- Chế độ chính trị: dân chủ hoặc phản dân chủ/độc tài (với các mức độ, phương pháp cầm quyền khác nhau).",
+    "lm_match": false
+  },
+  {
+    "id": 889,
+    "category": "law",
+    "question": "Người sử dụng lao động cần thông báo trước bao lâu khi chấm dứt hợp đồng lao động xác định thời hạn?",
+    "gold": "Người sử dụng lao động phải thông báo bằng văn bản cho người lao động ít nhất 15 ngày trước ngày hợp đồng lao động xác định thời hạn hết hạn.",
+    "model_answer": "Ít nhất 15 ngày trước ngày hết hạn hợp đồng. Nếu đơn phương chấm dứt trước thời hạn: tối thiểu 30 ngày với hợp đồng từ 12 đến 36 tháng, hoặc tối thiểu 3 ngày làm việc với hợp đồng dưới 12 tháng.",
+    "lm_match": true
+  },
+  {
+    "id": 890,
+    "category": "law",
+    "question": "Hai bên phải hoàn tất việc thanh toán các khoản liên quan trong thời hạn bao lâu sau khi chấm dứt hợp đồng lao động?",
+    "gold": "Trong thời hạn 07 ngày làm việc, kể từ ngày chấm dứt hợp đồng lao động, hai bên phải thanh toán đầy đủ các khoản liên quan; trường hợp đặc biệt có thể kéo dài nhưng không được quá 30 ngày.",
+    "model_answer": "Trong 14 ngày làm việc kể từ ngày chấm dứt hợp đồng lao động; trường hợp đặc biệt có thể kéo dài nhưng không quá 30 ngày.",
+    "lm_match": false
+  },
+  {
+    "id": 915,
+    "category": "law",
+    "question": "Hai phương pháp cai trị chính mà các giai cấp cầm quyền thường sử dụng là gì?",
+    "gold": "Hai phương pháp cai trị chính là phương pháp dân chủ và phương pháp phản dân chủ.",
+    "model_answer": "Thuyết phục và cưỡng bức (bạo lực).",
+    "lm_match": false
+  },
+  {
+    "id": 964,
+    "category": "law",
+    "question": "Người lao động thuộc đối tượng nào sẽ được thanh toán tiền tàu xe và tiền lương những ngày đi đường?",
+    "gold": "Người lao động miền xuôi làm việc ở vùng cao, vùng sâu, vùng xa, biên giới, hải đảo và người lao động ở vùng cao, vùng sâu, vùng xa, biên giới, hải đảo làm việc ở miền xuôi sẽ được người sử dụng lao động thanh toán tiền tàu xe và tiền lương những ngày đi đường.",
+    "model_answer": "",
+    "lm_match": false
+  },
+  {
+    "id": 1002,
+    "category": "law",
+    "question": "Điều gì xảy ra nếu thành viên góp vốn không góp đủ và đúng hạn số vốn đã cam kết?",
+    "gold": "Số vốn chưa góp đủ được coi là khoản nợ của thành viên đó đối với công ty, và thành viên góp vốn có liên quan có thể bị khai trừ khỏi công ty theo quyết định của Hội đồng thành viên.",
+    "model_answer": "- Hết thời hạn góp vốn (thông thường 90 ngày từ ngày được cấp Giấy chứng nhận đăng ký doanh nghiệp) mà không góp đủ:\n  - Người không góp đồng nào: đương nhiên không còn là thành viên.\n  - Người góp chưa đủ: chỉ có quyền, lợi ích và nghĩa vụ tương ứng với phần vốn đã thực góp; phần vốn còn thiếu bị công ty chào bán cho thành viên khác hoặc người khác.\n- Công ty phải đăng ký điều chỉnh vốn điều lệ và danh sách thành viên trong 30 ngày kể từ ngày hết hạn góp vốn.\n- Người không góp đủ, đúng hạn phải chịu trách nhiệm đối với các nghĩa vụ tài chính của công ty phát sinh trong thời gian trước khi công ty đăng ký thay đổi, theo tỷ lệ phần vốn đã cam kết, và bồi thường thiệt hại (nếu có).",
+    "lm_match": false
+  },
+  {
+    "id": 1005,
+    "category": "law",
+    "question": "Giấy chứng nhận phần vốn góp phải có những nội dung chủ yếu nào?",
+    "gold": "Giấy chứng nhận phần vốn góp phải có các nội dung: tên, địa chỉ trụ sở chính của công ty; số và ngày cấp Giấy chứng nhận đăng ký kinh doanh; vốn điều lệ của công ty; thông tin cá nhân của thành viên như tên, địa chỉ thường trú, quốc tịch, số Giấy chứng minh nhân dân, Hộ chiếu hoặc chứng thực cá nhân hợp pháp khác; loại thành viên; giá trị phần vốn góp và loại tài sản góp vốn; số và ngày cấp giấy chứng nhận phần vốn góp; quyền và nghĩa vụ của người sở hữu giấy chứng nhận phần vốn góp; họ, tên, chữ ký của người sở hữu và của các thành viên hợp danh của công ty.",
+    "model_answer": "Giấy chứng nhận phần vốn góp phải có các nội dung chủ yếu sau: tên, mã số doanh nghiệp và địa chỉ trụ sở chính của công ty; vốn điều lệ của công ty; thông tin thành viên góp vốn: đối với cá nhân gồm họ tên, địa chỉ liên lạc, quốc tịch, số giấy tờ pháp lý của cá nhân; đối với tổ chức gồm tên, mã số doanh nghiệp hoặc số giấy tờ pháp lý của tổ chức, địa chỉ trụ sở chính; thông tin người đại diện theo ủy quyền của thành viên là tổ chức gồm họ tên, địa chỉ liên lạc, quốc tịch, số giấy tờ pháp lý của cá nhân; phần vốn góp và giá trị phần vốn góp của thành viên; số và ngày cấp giấy chứng nhận phần vốn góp; họ tên, chữ ký của người đại diện theo pháp luật của công ty.",
+    "lm_match": false
+  },
+  {
+    "id": 1013,
+    "category": "law",
+    "question": "Hợp tác xã và liên hiệp hợp tác xã có thể phát triển thành loại hình doanh nghiệp nào?",
+    "gold": "Khi hợp tác xã và liên hiệp hợp tác xã phát triển đến trình độ cao hơn, chúng sẽ hình thành các doanh nghiệp của hợp tác xã và liên hiệp hợp tác xã, hoạt động theo quy định của Luật doanh nghiệp.",
+    "model_answer": "Công ty cổ phần.",
+    "lm_match": false
+  },
+  {
+    "id": 1037,
+    "category": "law",
+    "question": "Trong trường hợp giá trị tài sản thế chấp lớn hơn số nợ, phần chênh lệch sẽ được xử lý như thế nào?",
+    "gold": "Phần chênh lệch sẽ được nhập vào giá trị tài sản còn lại của doanh nghiệp hoặc hợp tác xã để tiếp tục thanh lý.",
+    "model_answer": "Phần chênh lệch phải được hoàn trả cho bên thế chấp/chủ sở hữu tài sản sau khi đã trừ các chi phí xử lý, thuế phí và thanh toán đầy đủ các nghĩa vụ được bảo đảm (kể cả lãi, phạt) theo thứ tự ưu tiên; nếu còn các chủ nợ có bảo đảm khác thì thanh toán theo thứ tự, sau cùng còn dư mới trả cho bên thế chấp.",
+    "lm_match": false
+  },
+  {
+    "id": 1038,
+    "category": "law",
+    "question": "Doanh nghiệp phải thực hiện nghĩa vụ gì trước khi phân chia tài sản trong thủ tục thanh lý?",
+    "gold": "Doanh nghiệp đã được Nhà nước áp dụng biện pháp đặc biệt về tài sản để phục hồi nhưng không phục hồi được mà phải thanh lý thì phải hoàn trả lại giá trị tài sản đã được áp dụng biện pháp đặc biệt cho Nhà nước trước khi thực hiện việc phân chia tài sản (theo Điều 37 Luật phá sản).",
+    "model_answer": "Phải thanh toán hết các khoản nợ và nghĩa vụ tài chính trước khi chia tài sản, theo thứ tự ưu tiên: chi phí thanh lý/giải thể; tiền lương, trợ cấp thôi việc, bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp và các quyền lợi khác của người lao động; các khoản thuế; các khoản nợ khác. Chỉ phần còn lại mới được phân chia cho chủ sở hữu/thành viên/cổ đông.",
+    "lm_match": false
+  },
+  {
+    "id": 1216,
+    "category": "law",
+    "question": "Pháp luật Việt Nam bảo vệ lợi ích của các giai cấp và dân tộc dựa trên cơ sở nào?",
+    "gold": "Pháp luật Việt Nam bảo vệ lợi ích của các giai cấp và dân tộc dựa trên quan điểm, chủ trương, đường lối, chính sách của Đảng Cộng sản Việt Nam.",
+    "model_answer": "Trên cơ sở sự thống nhất, hài hòa lợi ích giữa giai cấp công nhân và nhân dân lao động với lợi ích chung của toàn dân tộc; lấy liên minh công–nông–trí thức và nguyên tắc bình đẳng, đoàn kết giữa các dân tộc làm nền tảng, dưới sự lãnh đạo của Đảng.",
+    "lm_match": false
+  },
+  {
+    "id": 1353,
+    "category": "law",
+    "question": "Pháp chế xuất hiện đầu tiên trong xã hội nào và phát triển mạnh mẽ trong xã hội nào?",
+    "gold": "Pháp chế xuất hiện đầu tiên trong xã hội tư sản và phát triển mạnh mẽ hơn trong xã hội chủ nghĩa.",
+    "model_answer": "Pháp chế xuất hiện đầu tiên trong xã hội chiếm hữu nô lệ và phát triển mạnh mẽ trong xã hội tư bản chủ nghĩa (xã hội tư sản).",
+    "lm_match": false
+  },
+  {
+    "id": 1370,
+    "category": "law",
+    "question": "Đảm bảo xã hội trong pháp chế xã hội chủ nghĩa được thực hiện thông qua những hình thức nào?",
+    "gold": "Đảm bảo xã hội được thực hiện thông qua sự phát triển của nhiều hình thức hoạt động phong phú mang tính chất xã hội của các tổ chức đoàn thể quần chúng.",
+    "model_answer": "Đảm bảo xã hội trong pháp chế xã hội chủ nghĩa được thực hiện thông qua: giáo dục, tuyên truyền và nâng cao ý thức pháp luật; phát huy dư luận xã hội và các chuẩn mực đạo đức, phong tục, truyền thống tốt đẹp; sự giám sát, vận động của Mặt trận Tổ quốc, các tổ chức chính trị – xã hội, quần chúng và báo chí; nêu gương, phong trào thi đua, khen thưởng và phê bình.",
+    "lm_match": true
+  },
+  {
+    "id": 1372,
+    "category": "law",
+    "question": "Nguyên tắc quan trọng trong xây dựng pháp luật là gì?",
+    "gold": "Pháp luật phải phản ánh đúng những quy luật và nhu cầu khách quan của sự phát triển xã hội.",
+    "model_answer": "Các nguyên tắc quan trọng gồm:\n- Bảo đảm tính hợp hiến, hợp pháp, thống nhất và đồng bộ của hệ thống pháp luật.\n- Công khai, minh bạch, dân chủ; lấy ý kiến rộng rãi.\n- Tôn trọng, bảo vệ quyền con người, quyền công dân; bảo đảm bình đẳng.\n- Quy định rõ ràng, dễ hiểu, ổn định nhưng có khả năng cập nhật.\n- Bảo đảm tính khả thi, hiệu lực, hiệu quả; chi phí tuân thủ hợp lý.\n- Phù hợp thực tiễn, yêu cầu phát triển và hội nhập, đồng thời bảo đảm quốc phòng, an ninh.",
+    "lm_match": true
+  },
+  {
+    "id": 1435,
+    "category": "law",
+    "question": "Trách nhiệm công vụ liên quan đến khiếu nại, khiếu kiện của công dân, tổ chức như thế nào?",
+    "gold": "Trách nhiệm công vụ được áp dụng khi chủ thể (công chức/cơ quan công vụ) vi phạm quy định công vụ, quy chế công chức, gây ra thiệt hại cho quyền, tự do, lợi ích hợp pháp của công dân, tổ chức thông qua quyết định hành chính hoặc hành vi hành chính. Khi đó, công dân/tổ chức bị thiệt hại có quyền khiếu nại, khiếu kiện đòi bồi thường, và cơ quan nhà nước có thẩm quyền sẽ áp dụng trách nhiệm công vụ với chủ thể vi phạm.",
+    "model_answer": "Trách nhiệm công vụ ở đây là nghĩa vụ của cơ quan, người có thẩm quyền trong việc bảo đảm và thực hiện quyền khiếu nại, khởi kiện của công dân, tổ chức. Cụ thể: phải tiếp nhận, thụ lý và giải quyết khiếu nại đúng thẩm quyền, trình tự, thời hạn; tổ chức đối thoại, công khai kết quả, thi hành quyết định giải quyết khiếu nại có hiệu lực; không cản trở, không trù dập người khiếu nại. Khi có vụ án hành chính, phải cung cấp hồ sơ, tham gia tố tụng đầy đủ và chấp hành bản án, quyết định của Tòa án; khôi phục quyền, lợi ích hợp pháp bị xâm phạm. Nếu giải quyết trái luật, chậm trễ hoặc gây thiệt hại thì người có thẩm quyền và cơ quan phải chịu trách nhiệm kỷ luật, hành chính, có thể bị truy cứu trách nhiệm hình sự và phải bồi thường, xin lỗi, cải chính theo quy định.",
+    "lm_match": true
+  },
+  {
+    "id": 1546,
+    "category": "law",
+    "question": "Cơ quan, tổ chức và cá nhân cần thực hiện những nghĩa vụ nào để đảm bảo quản lý nhà nước hiệu quả?",
+    "gold": "Cơ quan, tổ chức, cá nhân phải thực hành tiết kiệm, chống lãng phí, phòng, chống tham nhũng trong hoạt động kinh tế - xã hội và quản lý nhà nước.",
+    "model_answer": "Tuân thủ Hiến pháp, pháp luật; chấp hành quyết định quản lý hợp pháp; tôn trọng, bảo vệ quyền con người, quyền công dân. Thực hiện đúng chức năng, nhiệm vụ, thẩm quyền; đúng quy trình, thời hạn; nâng cao chất lượng phục vụ. Công khai, minh bạch và giải trình; thực hành tiết kiệm, chống tham nhũng, lãng phí; quản lý, sử dụng ngân sách và tài sản công đúng quy định. Phối hợp liên thông; cung cấp, chia sẻ dữ liệu; thực hiện chế độ báo cáo, thống kê; lưu trữ hồ sơ; bảo vệ bí mật nhà nước và an toàn thông tin. Tiếp nhận, giải quyết kịp thời phản ánh, kiến nghị, khiếu nại, tố cáo; bảo đảm quyền giám sát của Nhân dân và cơ quan dân cử. Chịu thanh tra, kiểm tra, kiểm toán; khắc phục sai phạm; chịu trách nhiệm và bồi thường theo luật. Thực hiện nghĩa vụ tài chính (thuế, phí, lệ phí); tuân thủ quy hoạch, tiêu chuẩn, an toàn, môi trường, quốc phòng, an ninh, phòng cháy chữa cháy. Xây dựng đội ngũ liêm chính, chuyên nghiệp; giữ kỷ luật, đạo đức công vụ; đào tạo, bồi dưỡng thường xuyên. Chủ động tham gia góp ý, phản biện, giám sát chính sách; tố giác, đấu tranh với vi phạm pháp luật.",
+    "lm_match": true
+  },
+  {
+    "id": 1614,
+    "category": "law",
+    "question": "Các cơ quan Nhà nước có trách nhiệm gì để tạo điều kiện cho đại biểu Quốc hội thực hiện nhiệm vụ?",
+    "gold": "Ủy ban thường vụ Quốc hội, Thủ tướng Chính phủ, Phó Thủ tướng Chính phủ, Bộ trưởng, Thủ trưởng cơ quan ngang bộ và các cơ quan khác của Nhà nước có trách nhiệm tạo điều kiện để đại biểu Quốc hội làm nhiệm vụ đại biểu.",
+    "model_answer": "Cơ quan nhà nước có trách nhiệm tôn trọng và tạo điều kiện để đại biểu Quốc hội thực hiện nhiệm vụ; kịp thời cung cấp thông tin, tài liệu, số liệu liên quan theo yêu cầu; tiếp, giải trình và trả lời chất vấn, kiến nghị của đại biểu; bố trí thời gian, phương tiện, kinh phí và phối hợp để đại biểu dự kỳ họp, tham gia hoạt động giám sát, tiếp xúc cử tri; bảo đảm chế độ, chính sách, quyền miễn trừ và an toàn cho đại biểu; không được cản trở hoạt động của đại biểu.",
+    "lm_match": true
+  },
+  {
+    "id": 1789,
+    "category": "law",
+    "question": "Công chức lãnh đạo, quản lý phạm tội và bị Toà án kết án sẽ bị xử lý như thế nào?",
+    "gold": "Công chức lãnh đạo, quản lý phạm tội và bị Toà án kết án, khi bản án hoặc quyết định đã có hiệu lực pháp luật, sẽ đương nhiên thôi giữ chức vụ do bổ nhiệm.",
+    "model_answer": "Căn cứ Luật Cán bộ, công chức (sửa đổi 2019) và Nghị định 112/2020/NĐ-CP:\n- Nếu bị Tòa án tuyên phạt tù không cho hưởng án treo hoặc bị cấm đảm nhiệm chức vụ theo bản án/quyết định đã có hiệu lực pháp luật: bị buộc thôi việc.\n- Các trường hợp bị kết án khác (như án treo, cải tạo không giam giữ, phạt tiền…): đương nhiên thôi giữ chức vụ lãnh đạo, quản lý (bị cách chức) kể từ ngày bản án/quyết định có hiệu lực, đồng thời bị xem xét kỷ luật theo quy định.",
+    "lm_match": false
+  },
+  {
+    "id": 2201,
+    "category": "culture",
+    "question": "Ý nghĩa của việc bôi than lên đầu trong ngày lễ bủn than là gì?",
+    "gold": "Việc bôi than lên đầu trong ngày lễ bủn than thể hiện hành động hối lỗi của các tín đồ.",
+    "model_answer": "Đó là dấu sám hối và khiêm hạ: nhắc mỗi người rằng mình là bụi tro và sẽ trở về bụi tro, mời gọi hoán cải, tin vào Tin Mừng và khởi đầu Mùa Chay (trong truyền thống Công giáo).",
+    "lm_match": true
+  },
+  {
+    "id": 2203,
+    "category": "culture",
+    "question": "Khi văn hóa từ bên ngoài du nhập vào Việt Nam mà trong nước chưa có, sự thay đổi thường diễn ra ở khía cạnh nào?",
+    "gold": "Sự thay đổi thường diễn ra ở nội dung, trong khi hình thức vẫn được giữ nguyên.",
+    "model_answer": "Ở bề nổi của văn hóa, chủ yếu phương diện vật chất như ăn, mặc, ở, phương tiện và lối sống; còn các giá trị tinh thần thay đổi chậm hơn.",
+    "lm_match": false
+  },
+  {
+    "id": 2209,
+    "category": "culture",
+    "question": "Tín ngưỡng Việt Nam đã tiếp thu yếu tố nào từ văn hóa Trung Hoa?",
+    "gold": "Tín ngưỡng Việt Nam đã tiếp thu cách thể chế hóa tín ngưỡng từ văn hóa Trung Hoa, trong khi vẫn giữ nguyên các biểu hiện của linh hồn giáo về nội dung.",
+    "model_answer": "Các yếu tố tiêu biểu: Nho, Đạo, Phật (truyền qua Trung Hoa); quan niệm âm dương, ngũ hành; can chi/12 con giáp; phong thủy; và thờ các thần theo hệ thống Hoa như Ngọc Hoàng, Nam Tào Bắc Đẩu, Táo quân, Thổ công, Thần Tài.",
+    "lm_match": false
+  },
+  {
+    "id": 2305,
+    "category": "culture",
+    "question": "Đoản ngữ danh từ trong tiếng Việt có thể bao gồm bao nhiêu yếu tố tối đa?",
+    "gold": "Đoản ngữ danh từ trong tiếng Việt có thể bao gồm tối đa 4 yếu tố: mạo từ, chỉ trỏ, loại từ và danh từ.",
+    "model_answer": "Tối đa 8 yếu tố.",
+    "lm_match": false
+  },
+  {
+    "id": 2319,
+    "category": "culture",
+    "question": "Thơ mới thường được gọi là gì và nó đối lập với thơ cũ như thế nào?",
+    "gold": "Thơ mới thường được gọi là thơ 'hàng hóa' và nó đối lập với thơ cũ, vốn được xem là thơ 'quà tặng'.",
+    "model_answer": "Thơ mới thường được gọi là thơ lãng mạn (tân thơ). Nó đối lập với thơ cũ (thơ trung đại/Đường luật) ở cả nội dung và hình thức: đề cao cái tôi cá nhân, cảm xúc chủ quan, ngôn ngữ gần đời sống, nhịp điệu và vần điệu tự do; phá bỏ khuôn phép niêm luật, đối ngẫu, ước lệ và điển cố của thơ cũ.",
+    "lm_match": false
+  },
+  {
+    "id": 2367,
+    "category": "culture",
+    "question": "Văn học Việt Nam đầu thế kỷ 20 đã tác động đến xã hội như thế nào?",
+    "gold": "Văn học Việt Nam đầu thế kỷ 20 đã tác động đến xã hội thông qua các cuộc tranh luận sôi nổi trên báo chí xung quanh từng tác phẩm quan trọng.",
+    "model_answer": "Văn học Việt Nam đầu thế kỷ 20 góp phần hiện đại hóa đời sống tinh thần và thúc đẩy biến đổi xã hội qua ba hướng chính. Thứ nhất, nó phổ cập chữ Quốc ngữ, mở rộng báo chí, nhà in và hình thành công chúng đọc, tạo một không gian công luận để truyền bá khoa học, tư tưởng dân chủ, tinh thần cải cách giáo dục, bài trừ hủ tục và mê tín. Thứ hai, văn học khơi dậy ý thức dân tộc và tinh thần chống thực dân, cổ vũ canh tân qua các tác phẩm yêu nước đầu thế kỷ, các diễn đàn như Đông Dương tạp chí, Nam Phong, và sau đó là dòng văn học cách mạng gắn với phong trào giải phóng dân tộc. Thứ ba, các trào lưu hiện thực và lãng mạn đã phê phán xã hội thực dân nửa phong kiến, lên án bất công giai cấp, hôn nhân sắp đặt, trọng nam khinh nữ, đồng thời đề cao cái tôi cá nhân, tự do yêu đương, quyền sống và phẩm giá con người, qua đó thúc đẩy thay đổi nếp nghĩ và quan hệ gia đình, vai trò phụ nữ, lối sống đô thị.\n\nSự nở rộ tiểu thuyết, phóng sự, kịch, Thơ Mới… định hình thị hiếu mới, đặt ra các cuộc tranh luận về bản sắc và hiện đại hóa văn hóa, dung hòa di sản truyền thống với ảnh hưởng phương Tây. Nhờ vậy, văn học không chỉ phản ánh mà còn can dự vào đời sống, tạo áp lực cải cách trong giáo dục, pháp lý và phong tục, nâng cao dân trí, và cung cấp nền tảng tinh thần – tư tưởng cho những biến đổi chính trị xã hội dẫn tới Cách mạng Tháng Tám.",
+    "lm_match": true
+  },
+  {
+    "id": 2384,
+    "category": "culture",
+    "question": "Xu hướng nào trong văn học giai đoạn 1930-1945 đã mang lại sự thay đổi tích cực cho không khí văn học?",
+    "gold": "Xu hướng tả thực và bênh vực quần chúng lao động đã mang lại sự thay đổi tích cực cho không khí văn học, làm giảm đi sự buồn chán và cô đơn trước đó.",
+    "model_answer": "Khuynh hướng lãng mạn (tiêu biểu là phong trào Thơ mới và văn xuôi Tự lực văn đoàn), thổi luồng gió mới, đề cao cái tôi cá nhân và làm tươi mới đời sống văn học.",
+    "lm_match": false
+  },
+  {
+    "id": 2387,
+    "category": "culture",
+    "question": "Những nghệ sĩ nào đã thay đổi phong cách sáng tác và tạo ra các tác phẩm lôi cuốn?",
+    "gold": "Những nghệ sĩ như Nguyễn Công Hoan, Ngô Tất Tố và Lan Khai đã thay đổi phong cách sáng tác và tạo ra các tác phẩm lôi cuốn.",
+    "model_answer": "Một số nghệ sĩ nổi bật đã thay đổi phong cách và tạo ra tác phẩm lôi cuốn gồm: Pablo Picasso (từ thời kỳ Xanh/Hồng sang Lập thể, với Les Demoiselles d’Avignon, Guernica); Igor Stravinsky (từ giai đoạn Nga sang Tân cổ điển rồi 12 âm, The Rite of Spring, Pulcinella, Agon); Miles Davis (từ hard bop sang modal rồi jazz điện, Kind of Blue, Bitches Brew); Bob Dylan (từ folk mộc sang rock điện, Highway 61 Revisited, Blonde on Blonde); The Beatles (từ pop đầu thập niên 60 sang thực nghiệm phòng thu, Revolver, Sgt. Pepper’s); David Bowie (từ glam sang soul rồi điện tử giai đoạn Berlin, Low, Heroes); Radiohead (từ guitar alternative sang electronic/experimental, Kid A, In Rainbows); Taylor Swift (từ country sang pop rồi indie folk/alt-pop, 1989, Folklore); James Joyce (từ hiện thực sang dòng ý thức và thử nghiệm, Ulysses, Finnegans Wake); Stanley Kubrick (liên tục đổi mới qua nhiều thể loại, 2001: A Space Odyssey, The Shining).",
+    "lm_match": false
+  },
+  {
+    "id": 2391,
+    "category": "culture",
+    "question": "Những nhà văn Việt Nam nào có tác phẩm truyện ngắn được đánh giá cao trên thế giới?",
+    "gold": "Những nhà văn Việt Nam có tác phẩm truyện ngắn được đánh giá cao trên thế giới bao gồm Nguyễn Công Hoan, Nguyên Hồng và Thạch Lam.",
+    "model_answer": "",
+    "lm_match": false
+  },
+  {
+    "id": 2394,
+    "category": "culture",
+    "question": "Những yếu tố nào được xem xét để khôi phục bản sắc văn hóa dân tộc?",
+    "gold": "Các yếu tố như tổ quốc, gia đình, thân phận và diện mạo được xem xét.",
+    "model_answer": "Các yếu tố cần xem xét gồm: giá trị cốt lõi và biểu tượng đặc trưng của dân tộc; di sản vật thể (di tích, kiến trúc, không gian văn hóa) và phi vật thể (ngôn ngữ, chữ viết, phong tục, lễ hội, tín ngưỡng, văn học nghệ thuật dân gian, nghề truyền thống, ẩm thực, trang phục); thiết chế cộng đồng, lối sống và chuẩn mực đạo đức. Khi khôi phục, cần cân nhắc tính xác thực và nguồn gốc, giá trị lịch sử–nghệ thuật, mức độ mai một, mức độ gắn bó và nhu cầu của cộng đồng, khả năng sống được và truyền dạy, sự thích nghi với đời sống hiện đại, cùng nguồn lực và chính sách hỗ trợ.",
+    "lm_match": false
+  },
+  {
+    "id": 2447,
+    "category": "culture",
+    "question": "Tín ngưỡng thờ cúng tổ tiên của người Việt có nét tương đồng với tín ngưỡng của những nền văn hóa nào?",
+    "gold": "Tín ngưỡng thờ cúng tổ tiên của người Việt có nét tương đồng với người La Mã và người Mélanésie.",
+    "model_answer": "Tín ngưỡng thờ cúng tổ tiên của người Việt tương đồng rõ nhất với:\n- Đông Á: Trung Quốc, Hàn Quốc, Nhật Bản (truyền thống Nho giáo, tế tự gia tiên).\n- Đông Nam Á: Khmer (Campuchia), Thái, Lào, Indonesia (Java, Bali), Philippines (các nghi lễ tưởng niệm tổ tiên).\n- Rộng hơn: nhiều cộng đồng châu Phi (như Yoruba, Akan) và các xã hội đảo ở châu Đại Dương (Polynesia, Melanesia) cũng có tục thờ tổ tiên.",
+    "lm_match": false
+  },
+  {
+    "id": 2471,
+    "category": "culture",
+    "question": "Tiếp xúc kinh tế của người Việt Nam được thể hiện qua những yếu tố nào?",
+    "gold": "Tiếp xúc kinh tế của người Việt Nam được thể hiện qua việc người Việt làm chủ ở nước ngoài, không chỉ bán sức lao động, cùng với sự xuất hiện của các cửa hàng và sản phẩm Việt Nam được đón nhận tại các nước khác.",
+    "model_answer": "Tiếp xúc kinh tế của người Việt Nam thể hiện qua hoạt động trao đổi buôn bán và hệ thống chợ, phố phường, cảng thị; sự lưu hành tiền tệ, đơn vị cân đo và phương thức thanh toán; mạng lưới giao thông đường bộ, đường sông, đường biển gắn với các tuyến thương mại; sự du nhập cây trồng, vật nuôi, nghề và kỹ thuật sản xuất mới; sự hình thành tầng lớp thương nhân, làng nghề, đô thị thương mại cùng các luật lệ và thuế khóa về buôn bán.",
+    "lm_match": false
+  },
+  {
+    "id": 2535,
+    "category": "culture",
+    "question": "Tác phẩm nào đóng vai trò quan trọng trong việc định hình phong tục thờ cúng tổ tiên ở Việt Nam?",
+    "gold": "Tác phẩm 'Thọ Mai Gia Lễ', được soạn bởi Thọ Mai, một nhà Nho Nghệ An sống vào thế kỷ XVIII, đóng vai trò quan trọng trong việc định hình phong tục thờ cúng tổ tiên ở Việt Nam.",
+    "model_answer": "Thọ Mai gia lễ",
+    "lm_match": true
+  },
+  {
+    "id": 2551,
+    "category": "culture",
+    "question": "Nguồn gốc của các đặc điểm cách mạng trong văn hóa Việt Nam bắt nguồn từ đâu?",
+    "gold": "Nguồn gốc của các đặc điểm cách mạng trong văn hóa Việt Nam bắt nguồn từ văn học dân gian, thể hiện qua tình hữu ái giữa người lao động, thái độ sống có tình có nghĩa và tinh thần chống bất công áp bức.",
+    "model_answer": "Từ truyền thống yêu nước và đấu tranh dựng nước, giữ nước của dân tộc; được hiện đại hóa trong các cuộc cách mạng thế kỷ XX dưới sự lãnh đạo của Đảng, trên nền tảng chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh và sự tiếp thu tinh hoa văn hóa nhân loại.",
+    "lm_match": false
+  },
+  {
+    "id": 2567,
+    "category": "culture",
+    "question": "Yếu tố nào chứng minh sự ổn định của chính quyền cách mạng Việt Nam?",
+    "gold": "Chính quyền cách mạng Việt Nam được coi là ổn định nhất trong lịch sử loài người, mặc dù những người nắm chính quyền ban đầu rất ít kinh nghiệm chính trị, quân sự và kinh tế.",
+    "model_answer": "Cuộc Tổng tuyển cử bầu Quốc hội khóa I ngày 6-1-1946 (và việc thành lập Chính phủ chính thức, thông qua Hiến pháp 1946) chứng tỏ chính quyền cách mạng Việt Nam đã ổn định.",
+    "lm_match": false
+  },
+  {
+    "id": 2569,
+    "category": "culture",
+    "question": "Nhân dân Việt Nam đã dựa vào yếu tố nào để đánh bại các thế lực ngoại bang?",
+    "gold": "Nhân dân Việt Nam đã dựa vào nhân cách luận cách mạng để đánh bại các thế lực ngoại bang, bao gồm cá nhân dựa trên võ lực của Pháp và cá nhân luận kinh tế của Mỹ.",
+    "model_answer": "Sức mạnh đại đoàn kết toàn dân tộc, phát huy lòng yêu nước và chiến tranh nhân dân.",
+    "lm_match": false
+  },
+  {
+    "id": 2584,
+    "category": "culture",
+    "question": "Sách về nông nghiệp trong lịch sử văn hóa Việt Nam xưa thường tập trung vào những nội dung nào?",
+    "gold": "Sách về nông nghiệp chủ yếu tập trung vào địa bạ, kê khai ruộng đất, đê điều, việc đóng thuế và các thổ sản, thay vì kinh nghiệm nông nghiệp thực tiễn.",
+    "model_answer": "Các sách nông nghiệp trong văn hóa Việt Nam xưa thường tập trung vào:\n- Nông lịch, tiết khí, thời vụ gieo trồng; dự báo thời tiết, thiên văn dân gian phục vụ canh tác.\n- Kỹ thuật trồng lúa nước là trọng tâm: chọn giống, ươm mạ, cấy, tưới tiêu, làm cỏ, bón phân, thu hoạch.\n- Canh tác cây màu, cây công dụng, vườn tược; kỹ thuật nhân giống, ghép, ươm, luân canh.\n- Thủy lợi và đê điều: đào mương, dẫn thủy nhập điền, trị thủy, phòng lũ, chống hạn, khai hoang.\n- Phòng trừ sâu bệnh, bảo quản nông sản, phơi sấy, dự trữ lương thực.\n- Nông cụ và cải tiến công cụ: cày, bừa, liềm, cuốc; cách sử dụng và bảo dưỡng.\n- Chăn nuôi gia súc gia cầm, thú y dân gian, thức ăn và chuồng trại.\n- Chế độ ruộng đất, phép quân điền, đồn điền; thuế khóa, tô dịch; tổ chức làng xã và hương ước liên quan nông tang.\n- Chính sách khuyến nông của triều đình, điển lệ lễ nghi nông nghiệp (hạ điền, thượng điền), tín ngưỡng phồn thực.\n- Kinh nghiệm dân gian, tục ngữ ca dao về mùa màng, thổ nhưỡng, chọn đất, phân vùng cây trồng và thích nghi thiên tai.",
+    "lm_match": false
+  },
+  {
+    "id": 2588,
+    "category": "culture",
+    "question": "Thay đổi nào được cho là cần thiết để thúc đẩy sự phát triển của đất nước?",
+    "gold": "Cần thay đổi cách nhìn theo con đường kỹ thuật của phương Tây, phá vỡ truyền thống cũ và chỉ chấp nhận tiêu chí cống hiến bằng lao động, sáng tạo và giá trị kinh tế.",
+    "model_answer": "Theo tư tưởng Duy Tân, cần “khai dân trí, chấn dân khí, hậu dân sinh”; rộng hơn là cải cách thể chế và pháp quyền, chống tham nhũng, nâng cao giáo dục và kỹ năng, đầu tư hạ tầng và khoa học–công nghệ, cải thiện môi trường kinh doanh, thúc đẩy chuyển đổi số và xanh, tăng minh bạch và hội nhập để nâng năng suất.",
+    "lm_match": false
+  },
+  {
+    "id": 2600,
+    "category": "culture",
+    "question": "Trong thời Nguyễn trước Pháp thuộc, có bao nhiêu công trình pháp luật được ghi nhận?",
+    "gold": "Có 46 công trình pháp luật được ghi nhận trong thời Nguyễn trước Pháp thuộc.",
+    "model_answer": "2 công trình.",
+    "lm_match": false
+  },
+  {
+    "id": 2658,
+    "category": "culture",
+    "question": "Trí thức Việt Nam cần làm gì để góp phần đổi mới đất nước?",
+    "gold": "Trí thức Việt Nam cần rời bỏ con đường làm quan, lao vào văn hóa, kỹ thuật, sống chết vì nó để đổi mới đất nước, bất chấp khó khăn gian khổ.",
+    "model_answer": "Trí thức có vai trò dẫn dắt tri thức, công nghệ và văn hóa vào phát triển. Để góp phần đổi mới đất nước, cần:\n1. Nâng cao năng lực và liêm chính: học suốt đời, ngoại ngữ, kỹ năng số, chuẩn mực đạo đức.\n2. Sáng tạo tri thức mới: nghiên cứu chất lượng, công bố uy tín, sáng chế, chia sẻ dữ liệu khoa học.\n3. Chuyển giao và thương mại hóa: liên kết viện–trường–doanh nghiệp, ươm tạo startup, spin-off, quản trị sở hữu trí tuệ.\n4. Tư vấn chính sách dựa trên bằng chứng: phản biện có trách nhiệm, cung cấp dữ liệu, đánh giá tác động, đề xuất giải pháp khả thi.\n5. Đổi mới giáo dục: cập nhật chương trình, thúc đẩy tư duy phản biện, liên ngành, STEM, đạo đức nghề nghiệp và năng lực số.\n6. Dẫn dắt chuyển đổi số và AI: hạ tầng dữ liệu, chuẩn mở, an ninh mạng, đạo đức AI; ứng dụng trong y tế, nông nghiệp, giáo dục, quản trị công.\n7. Thúc đẩy chuyển đổi xanh: năng lượng tái tạo, kinh tế tuần hoàn, nông nghiệp bền vững, tài chính xanh, thích ứng khí hậu.\n8. Xây dựng văn hóa khoa học: truyền thông khoa học, nâng cao dân trí số, chống tin giả, nuôi dưỡng tinh thần hoài nghi lành mạnh.\n9. Phát triển hệ sinh thái đổi mới sáng tạo: cố vấn, kết nối quỹ, không gian sáng tạo, cộng đồng maker, tiêu chuẩn và đo lường.\n10. Hội nhập quốc tế và kết nối kiều bào: hợp tác nghiên cứu, đồng hướng dẫn, đồng tài trợ, chuyển giao công nghệ, mạng lưới chuyên gia.\n11. Thu hẹp chênh lệch vùng miền: chuyển giao kỹ thuật cho nông thôn, miền núi; phát triển nguồn nhân lực địa phương; dịch vụ công số cơ bản.\n12. Hoàn thiện thể chế khoa học–công nghệ–giáo dục: tự chủ, tài trợ cạnh tranh, mua sắm R&D, đánh giá theo chất lượng, bảo hộ sở hữu trí tuệ, dữ liệu mở.\n13. Bảo vệ liêm chính học thuật: chống đạo văn, bệnh thành tích, công bố kém chất lượng; minh bạch tài trợ và xung đột lợi ích.\n14. Nâng cao quản trị công và doanh nghiệp: số hóa quy trình, KPI, đo lường tác động, giảm chi phí thủ tục, thúc đẩy dịch vụ công hiệu quả.\n15. Hành động vì cộng đồng: tình nguyện chuyên môn, cố vấn thế hệ trẻ, lan tỏa giá trị nhân văn, đối thoại xây dựng, thượng tôn pháp luật.\n\nCốt lõi là dũng khí phản biện có trách nhiệm, hợp tác liên ngành, tập trung vào kết quả đo được và kiên trì chuyển những tri thức có giá trị thành tác động thực tế.",
+    "lm_match": false
+  },
+  {
+    "id": 2665,
+    "category": "culture",
+    "question": "Điểm chung trong quá trình hình thành các nền văn hóa lớn ở châu Á là gì?",
+    "gold": "Các nền văn hóa lớn ở châu Á như Ấn Độ, Trung Hoa, Nhật Bản, Triều Tiên và Việt Nam đều được hình thành qua hàng ngàn năm lịch sử, nhờ sự đóng góp của nhiều thế hệ con người vượt qua khó khăn.",
+    "model_answer": "Đều hình thành sớm ở lưu vực các con sông lớn, dựa trên nông nghiệp (nhất là lúa nước) và hệ thống thủy lợi.",
+    "lm_match": false
+  },
+  {
+    "id": 2677,
+    "category": "culture",
+    "question": "Văn học nghệ thuật Việt Nam khác biệt như thế nào so với các nước Đông Nam Á khác?",
+    "gold": "Văn học nghệ thuật Việt Nam khác biệt ở chỗ đã thực hiện thành công sự dân tộc hóa từ văn hóa phương Tây, trong khi các nước Đông Nam Á khác chưa làm được điều này.",
+    "model_answer": "Ảnh hưởng nền tảng: Việt Nam chịu ảnh hưởng sâu của Hán học và Tam giáo (Nho–Phật–Lão), trong khi phần lớn Đông Nam Á lục địa thiên về Ấn Độ giáo/Phật giáo Theravada và vùng hải đảo chịu Hồi giáo; vì thế hệ giá trị, biểu tượng và mỹ cảm khác nhau.\n\nChữ viết và thể loại cổ điển: Việt Nam dùng chữ Hán rồi chữ Nôm tạo nên truyền thống văn học bác học và bình dân đặc thù (truyện thơ Nôm), còn Thái–Lào–Khmer dùng hệ chữ Brahmi với sử thi Ramayana bản địa; Mã Lai–Indonesia dùng Jawi/Latin với pantun, syair, hikayat; Philippines mạnh văn học Tây Ban Nha/Anh.\n\nNgôn ngữ và thể thơ: Tiếng Việt đơn âm, giàu thanh điệu hình thành lục bát, song thất lục bát, ca dao; nhiều nước láng giềng nổi trội ở sử thi, kịch thơ và vũ kịch cung đình hơn là truyện thơ lục bát.\n\nChủ đề trung tâm: Văn học Việt nhấn mạnh đạo lý, nghĩa tình, số phận cá nhân gắn với vận mệnh dân tộc và kháng chiến; các nước Theravada thiên về vũ trụ quan – nghiệp báo – sử thi hoàng gia, còn vùng Hồi giáo nhấn mạnh luân lý tôn giáo và sử thi hải hành.\n\nSân khấu và diễn xướng: Việt Nam có chèo, tuồng, cải lương, ca trù, quan họ, nhã nhạc và đặc biệt múa rối nước; Thái–Khmer–Lào nổi bật với khon/lakhon, pinpeat/piphat; Indonesia–Malaysia có wayang, mak yong, gamelan.\n\nNghệ thuật tạo hình: Việt Nam mạnh sơn mài, lụa, tranh dân gian Đông Hồ/Hàng Trống, điêu khắc gỗ đình làng; láng giềng nổi bật với Angkor, Borobudur, batik, điêu khắc đá và, ở vùng Hồi giáo, xu hướng tiết chế hình tượng người.\n\nCấu trúc xã hội nghệ thuật: Việt Nam có nền văn hóa làng xã đậm đặc (hội làng, phường hát) song song nghệ thuật cung đình Huế; Thái duy trì mạnh mẽ mô hình cung đình, Khmer–Lào gắn chặt chùa tháp và nghi lễ Theravada.\n\nHiện đại hóa: Chữ quốc ngữ giúp Việt Nam hiện đại hóa sớm, hình thành Thơ mới, Tự Lực Văn Đoàn và văn học cách mạng–kháng chiến; các nước khác hiện đại hóa theo những đường hướng khác (Indonesia–Malaysia qua Hồi giáo và quốc gia dân tộc, Philippines qua Tây phương hóa, Thái qua hoàng cung và nhà nước).",
+    "lm_match": false
+  },
+  {
+    "id": 2685,
+    "category": "culture",
+    "question": "Đặc điểm nổi bật của hình thức văn hóa mới ở Việt Nam là gì?",
+    "gold": "Hình thức văn hóa mới ở Việt Nam: (1) mang tính dân tộc, rất Việt Nam; (2) tất yếu có nội dung dân tộc trong hình thức ấy (dù nội dung có lệch lạc); (3) thế hệ mới đã vượt gộp thành công thế hệ cũ; (4) văn hóa sau đó không phải mò mẫm, hướng đi đã vạch được.",
+    "model_answer": "Tính công khai, hợp pháp của các hoạt động văn hóa (báo chí, xuất bản, kịch nói, diễn thuyết bằng quốc ngữ phát triển mạnh ở đô thị).",
+    "lm_match": false
+  },
+  {
+    "id": 2691,
+    "category": "culture",
+    "question": "Yếu tố nào đã góp phần tạo nên bề dày văn hóa hơn một ngàn năm của Việt Nam?",
+    "gold": "Yếu tố góp phần tạo nên bề dày văn hóa hơn một ngàn năm của Việt Nam là sự phát triển liên tục của người Kinh cùng với sự đoàn kết với các tộc người khác trên đất Việt Nam.",
+    "model_answer": "Bề dày văn hóa hơn một ngàn năm của Việt Nam được tạo nên bởi lịch sử dựng nước và giữ nước liên tục, nền văn minh lúa nước và cơ cấu làng xã, ý thức cộng đồng gia đình và quê hương, sự đa dạng 54 tộc người, quá trình giao lưu tiếp biến với Trung Hoa, Ấn Độ, các nền văn hóa Đông Nam Á và phương Tây, ảnh hưởng của Nho, Phật, Đạo cùng tín ngưỡng dân gian. Sự kế thừa và bảo tồn di sản qua các triều đại như chữ viết Hán, Nôm, Quốc ngữ, văn học nghệ thuật, lễ hội, cùng điều kiện địa lý sông ngòi và biển cũng góp phần định hình và bồi đắp bản sắc văn hóa.",
+    "lm_match": true
+  },
+  {
+    "id": 2693,
+    "category": "culture",
+    "question": "Điểm đặc trưng nào thường thấy trong lịch sử văn hóa Đông Nam Á?",
+    "gold": "Điểm đặc trưng thường thấy trong lịch sử văn hóa Đông Nam Á là các cuộc chiến tranh giữa các tộc người, sự chia rẽ và sự nổi lên rồi sụp đổ của các trung tâm văn hóa khác nhau.",
+    "model_answer": "Sự giao lưu và tiếp biến văn hóa mạnh mẽ, dung hợp ảnh hưởng từ các nền văn hóa lớn với truyền thống bản địa.",
+    "lm_match": false
+  },
+  {
+    "id": 2705,
+    "category": "culture",
+    "question": "Hai hướng phát triển văn hóa được đặt ra trong bối cảnh hiện đại là gì?",
+    "gold": "Hai hướng phát triển là Tây phương hóa hoàn toàn hoặc xây dựng một nền văn hóa dân tộc có tính chất Tây phương.",
+    "model_answer": "Giữ gìn, phát huy bản sắc văn hóa dân tộc; và mở cửa hội nhập, tiếp thu có chọn lọc tinh hoa văn hóa nhân loại để hiện đại hóa.",
+    "lm_match": false
+  },
+  {
+    "id": 2718,
+    "category": "culture",
+    "question": "Yếu tố nào giúp văn hóa Việt Nam dễ dàng tiếp cận Đông Nam Á?",
+    "gold": "Yếu tố giúp văn hóa Việt Nam dễ dàng tiếp cận Đông Nam Á là tiểu thuyết Trung Hoa, một cầu nối văn hóa đã được thiết lập từ trước.",
+    "model_answer": "Vị trí địa lí: Việt Nam nằm ngay trong Đông Nam Á, ở cầu nối lục địa–hải đảo, bờ biển dài trên các tuyến hàng hải nên giao lưu văn hóa với khu vực rất thuận lợi.",
+    "lm_match": false
+  },
+  {
+    "id": 2768,
+    "category": "culture",
+    "question": "Văn hóa được hiểu như thế nào theo quan điểm thao tác luận?",
+    "gold": "Văn hóa không phải là một đồ vật, mà là một quan hệ, có mặt ở mọi tộc người và chỉ tồn tại ở con người.",
+    "model_answer": "Theo quan điểm thao tác luận, văn hóa được hiểu như tập hợp những thao tác, kỹ năng, kỹ thuật và khuôn mẫu hành vi đã học và được chia sẻ mà con người sử dụng để tổ chức đời sống và thích nghi với môi trường. Nói gọn, văn hóa là cái con người làm trong thực tiễn, có thể quan sát và xác định bằng các thao tác đo lường nghiên cứu.",
+    "lm_match": false
+  },
+  {
+    "id": 2772,
+    "category": "culture",
+    "question": "Định nghĩa thao tác luận về văn hóa hỗ trợ con người trong những lĩnh vực nào?",
+    "gold": "Định nghĩa này giúp con người nhận diện khía cạnh văn hóa trong các hiện tượng, đổi mới và bảo tồn văn hóa, cũng như tạo ra giá trị văn hóa phục vụ kinh doanh.",
+    "model_answer": "Theo định nghĩa thao tác luận, văn hóa hỗ trợ con người trong ba lĩnh vực cơ bản:\n1) Quan hệ với tự nhiên (thích nghi và cải biến môi trường tự nhiên)\n2) Quan hệ với xã hội (tổ chức, điều chỉnh các quan hệ xã hội)\n3) Quan hệ với chính bản thân (hình thành, bồi dưỡng và hoàn thiện nhân cách)",
+    "lm_match": false
+  },
+  {
+    "id": 2784,
+    "category": "culture",
+    "question": "Bản sắc văn hóa được hình thành từ yếu tố nào?",
+    "gold": "Bản sắc văn hóa được hình thành từ những yêu cầu và mục đích bất biến, không phụ thuộc vào các biểu hiện thay đổi của các kiểu lựa chọn.",
+    "model_answer": "Bản sắc văn hóa hình thành từ các giá trị vật chất và tinh thần do cộng đồng sáng tạo, tích lũy qua lịch sử, gắn với điều kiện tự nhiên, kinh tế–xã hội, tộc người/vùng miền và quá trình giao lưu, tiếp biến văn hóa.",
+    "lm_match": false
+  },
+  {
+    "id": 2812,
+    "category": "culture",
+    "question": "Văn hóa học sử dụng phương pháp nào để nghiên cứu văn hóa?",
+    "gold": "Văn hóa học sử dụng phương pháp thực chứng, không dựa trên các hệ thống như âm dương, ngũ hành hay sự phân chia văn hóa theo tiêu chuẩn du mục hoặc nông nghiệp.",
+    "model_answer": "Văn hóa học tiếp cận liên ngành, chủ yếu dùng: phương pháp lịch sử và so sánh; hệ thống–cấu trúc và chức năng; loại hình; địa – sinh thái/vùng văn hóa; ký hiệu học, biểu tượng học, phân tích diễn ngôn và văn bản; dân tộc học – điền dã (quan sát tham dự, phỏng vấn); cùng các kỹ thuật định tính và định lượng (khảo sát, thống kê).",
+    "lm_match": true
+  },
+  {
+    "id": 2844,
+    "category": "culture",
+    "question": "Kết quả của những cuộc tiếp xúc văn hóa dựa trên bạo lực, kinh tế và kỹ thuật là gì?",
+    "gold": "Những cuộc tiếp xúc văn hóa dựa trên bạo lực, kinh tế và kỹ thuật thường không để lại giá trị bền vững và sẽ dần phai nhạt theo thời gian.",
+    "model_answer": "Sự áp đặt và đồng hóa một chiều: bên mạnh dùng ưu thế bạo lực, kinh tế, kỹ thuật để thống trị, khiến bên yếu lệ thuộc, dẫn tới phai nhạt hoặc mất bản sắc văn hóa bản địa, thậm chí bị tiêu vong.",
+    "lm_match": false
+  },
+  {
+    "id": 2847,
+    "category": "culture",
+    "question": "Kant dùng thuật ngữ nào để mô tả những cá nhân âm thầm nỗ lực thay đổi thế giới?",
+    "gold": "Kant dùng thuật ngữ 'nhiệt tình lạnh' để mô tả những cá nhân âm thầm nỗ lực thay đổi thế giới.",
+    "model_answer": "Công dân thế giới (Weltbürger, cosmopolitan).",
+    "lm_match": false
+  },
+  {
+    "id": 2858,
+    "category": "culture",
+    "question": "Nhân cách luận cách mạng trong văn hóa Việt Nam tập trung vào những bổn phận nào?",
+    "gold": "Nhân cách luận cách mạng tập trung vào các bổn phận cá nhân phải thực hiện đối với Tổ quốc và gia đình, nhằm góp phần vào sự ổn định thân phận cá nhân và sự tôn trọng diện mạo cá nhân trong xã hội.",
+    "model_answer": "Ba bổn phận chính: đối với mình, đối với người và đối với việc (gắn với trung với nước, hiếu với dân).",
+    "lm_match": false
+  },
+  {
+    "id": 2869,
+    "category": "culture",
+    "question": "Quá trình vượt gộp thường trải qua những giai đoạn nào?",
+    "gold": "Quá trình vượt gộp thường trải qua ba giai đoạn: giai đoạn đầu là bắt chước máy móc; giai đoạn kết hợp yếu tố nước ngoài với yếu tố bản địa nhưng dễ gây cảm giác lai căng; và giai đoạn cuối là sự vượt gộp thành công, phù hợp với tâm thức dân tộc.",
+    "model_answer": "Thường gồm ba giai đoạn: học hỏi/tiếp thu (nhập khẩu công nghệ, bắt chước), làm chủ và cải tiến (hấp thụ, nội địa hóa, nâng cấp), rồi sáng tạo và dẫn dắt (đổi mới ở trình độ cao để vượt lên).",
+    "lm_match": true
+  },
+  {
+    "id": 2873,
+    "category": "culture",
+    "question": "Xã hội học được kỳ vọng đóng vai trò gì trong việc hỗ trợ xây dựng văn hóa mới?",
+    "gold": "Xã hội học được kỳ vọng giúp giảm bớt khó khăn bằng cách cung cấp những con người có nhiệt tình cách mạng, ý thức tổ chức và tinh thần cầu thị, không giáo điều.",
+    "model_answer": "Xã hội học được kỳ vọng cung cấp cơ sở khoa học cho xây dựng văn hóa mới: khảo sát và chẩn đoán thực trạng đời sống văn hóa; lý giải cơ chế hình thành giá trị, chuẩn mực và lệch chuẩn; dự báo xu hướng biến đổi; đề xuất chính sách, mô hình thiết chế và giải pháp can thiệp; hỗ trợ truyền thông, giáo dục, huy động cộng đồng và đánh giá hiệu quả chương trình. Qua đó định hình hệ giá trị, chuẩn mực và hành vi phù hợp, hiện đại, nhân văn mà vẫn kế thừa bản sắc.",
+    "lm_match": false
+  },
+  {
+    "id": 2884,
+    "category": "culture",
+    "question": "Điều gì tạo thành tính bất biến của các hệ thống quan hệ trong văn hóa Việt Nam?",
+    "gold": "Tính bất biến của các hệ thống quan hệ trong văn hóa Việt Nam được tạo thành từ các nhu cầu của tâm thức con người Việt Nam.",
+    "model_answer": "Đó là những nguyên tắc quan hệ hằng định dựa trên huyết tộc và cộng đồng địa vực, vận hành theo tôn ti trật tự. Cốt lõi là ba cặp chuẩn mực: trên–dưới (thứ bậc), trong–ngoài (nội–ngoại, làng–nước) và thân–sơ (mức độ gắn bó), thể hiện qua hệ thống xưng hô, vai vế và nghĩa vụ. Chính các chuẩn tắc này tạo nên tính bất biến của các hệ thống quan hệ trong văn hóa Việt.",
+    "lm_match": false
+  },
+  {
+    "id": 2885,
+    "category": "culture",
+    "question": "Các nhu cầu của tâm thức con người Việt Nam có đặc điểm gì?",
+    "gold": "Các nhu cầu của tâm thức con người Việt Nam về cơ bản là như nhau ở mọi tầng lớp, mọi lứa tuổi, không liên quan tới tài sản hay học vấn và khá ổn định.",
+    "model_answer": "Nhu cầu của tâm thức người Việt vừa phong phú đa tầng (vật chất lẫn tinh thần) vừa mang đậm tính cộng đồng và tình cảm: coi trọng gia đình–làng xóm, quan hệ và danh dự/“thể diện”, ưa ổn định an cư, hòa hiếu hài hòa với người và thiên nhiên; hiếu học nhưng thiên về kinh nghiệm, linh hoạt dung hòa; nhu cầu tín ngưỡng–tâm linh khá mạnh. Khái quát: tổng hợp, linh hoạt, hướng cộng đồng, trọng tình hơn lý.",
+    "lm_match": false
+  },
+  {
+    "id": 2909,
+    "category": "culture",
+    "question": "Lá số tử vi bắt nguồn từ nền văn hóa nào trong lịch sử?",
+    "gold": "Lá số tử vi bắt nguồn từ văn hóa Lưỡng Hà, từ ba ngàn năm trước Công nguyên.",
+    "model_answer": "Lá số tử vi bắt nguồn từ văn hóa Trung Hoa cổ đại, cụ thể là hệ thống chiêm tinh Tử Vi Đẩu Số (được hệ thống hóa vào thời Tống) và sau đó truyền sang Việt Nam.",
+    "lm_match": false
+  },
+  {
+    "id": 2942,
+    "category": "culture",
+    "question": "Tử vi và bói toán của Việt Nam chịu ảnh hưởng từ những nền văn hóa nào?",
+    "gold": "Tử vi và bói toán của Việt Nam chịu ảnh hưởng từ văn hóa Trung Quốc và văn hóa Lưỡng Hà cổ đại.",
+    "model_answer": "Chủ yếu chịu ảnh hưởng sâu đậm từ văn hóa Trung Hoa (Kinh Dịch, âm dương ngũ hành, can chi, 12 con giáp, phong thủy, Tử Vi Đẩu Số, tướng số). Bên cạnh đó là ảnh hưởng từ Ấn Độ và vùng Ấn Độ hóa (chiêm tinh Ấn Độ, xem chỉ tay, các yếu tố qua Champa/Khmer và Phật giáo/Bà-la-môn). Đồng thời hòa trộn với tín ngưỡng bản địa Việt và các tộc người (thờ cúng tổ tiên, Đạo Mẫu, lên đồng, shaman). Từ thời cận–hiện đại còn chịu ảnh hưởng phương Tây (chiêm tinh 12 cung hoàng đạo, Tarot, bói bài tây, thần số học).",
+    "lm_match": false
+  },
+  {
+    "id": 3084,
+    "category": "culture",
+    "question": "Tiêu chí nào được người dân Việt Nam ưu tiên khi chọn lãnh đạo?",
+    "gold": "Người dân ưu tiên chọn lãnh đạo dựa trên sự hy sinh lớn nhất để bảo vệ đất nước, không quan tâm đến gia thế, tài sản hay nguồn gốc xuất thân.",
+    "model_answer": "Phẩm chất đạo đức (liêm chính, trung thực, vì dân) là tiêu chí được ưu tiên hàng đầu; sau đó mới đến năng lực, uy tín và hiệu quả công việc.",
+    "lm_match": false
+  },
+  {
+    "id": 3097,
+    "category": "culture",
+    "question": "Trong văn học Việt Nam, Nho giáo được thể hiện qua lăng kính nào?",
+    "gold": "Nho giáo bị khúc xạ qua lăng kính tâm thức dân gian, thể hiện qua các tác phẩm văn học mang tính giễu cợt và phê phán.",
+    "model_answer": "Qua lăng kính nhập thế hành đạo của nhà nho, đề cao đạo lý và lễ giáo (trung hiếu, tiết nghĩa), lý tưởng tu thân – tề gia – trị quốc – bình thiên hạ.",
+    "lm_match": false
+  },
+  {
+    "id": 3098,
+    "category": "culture",
+    "question": "Điểm khác biệt trong cách cai trị của vua chúa Việt Nam là gì?",
+    "gold": "Vua chúa Việt Nam không thể làm bất cứ điều gì dựa trên một bộ máy quan liêu chỉ biết vâng dạ.",
+    "model_answer": "Điểm khác biệt nổi bật là mô hình quân chủ tập quyền nhưng bám rễ vào làng xã: nhà vua cai trị đến tận cấp thôn, kết hợp luật pháp với hương ước, khoan sức dân, trọng nông (quân điền, ngụ binh ư nông), tuyển dụng qua khoa cử, dung hòa Tam giáo và mềm dẻo với các cộng đồng dân tộc. So với Trung Hoa, cách trị nước này gần dân, linh hoạt theo phong tục bản địa và không tuyệt đối hóa Nho giáo.",
+    "lm_match": false
+  },
+  {
+    "id": 3099,
+    "category": "culture",
+    "question": "Công trình nào được xem là biểu tượng quan trọng của văn hóa Việt Nam?",
+    "gold": "Hệ thống đê điều ở miền Bắc và hệ thống kênh mương ở miền Nam.",
+    "model_answer": "Văn Miếu – Quốc Tử Giám ở Hà Nội (đặc biệt là Khuê Văn Các) được xem là một biểu tượng quan trọng của văn hóa Việt Nam.",
+    "lm_match": false
+  },
+  {
+    "id": 3106,
+    "category": "culture",
+    "question": "Hai cách giải tán công xã trong lịch sử Việt Nam là gì và mỗi cách có hệ quả ra sao?",
+    "gold": "Hai cách là sử dụng thương nghiệp, chuyển kinh tế tự cung tự cấp thành kinh tế hàng hóa, nhưng cách này có thể dẫn tới sự nổi lên của tầng lớp thương nhân mạnh mẽ; và dùng bạo lực, nhưng cách này sẽ gây ra sự nổi dậy của toàn dân và tạo cơ hội cho ngoại xâm.",
+    "model_answer": "- Con đường nội sinh: Công xã tan rã dần từ bên trong khi sản xuất phát triển, phân công lao động sâu hơn, của cải dư thừa và tư hữu hóa ruộng đất diễn ra; các hộ tách ra, ruộng công bị chia lâu dài. Hệ quả: hình thành xã hội phong kiến bản địa với nông dân tiểu nông, địa chủ, địa tô; làng xã vẫn tồn tại như đơn vị tự trị nhưng yếu tố cộng đồng suy giảm.\n\n- Con đường cưỡng bức: Công xã bị phá vỡ từ trên xuống hoặc bởi ngoại lực (chiến tranh, nhà nước tập quyền, địa chủ, thực dân) thông qua cướp đoạt ruộng công lập thái ấp, điền trang, đồn điền, hợp thức hóa tư hữu. Hệ quả: phân hóa giai cấp đột ngột, nông dân mất đất, bị lệ thuộc/nô dịch, khởi nghĩa gia tăng và tiến trình phát triển bị lệch lạc, lệ thuộc kéo dài.",
+    "lm_match": false
+  },
+  {
+    "id": 3134,
+    "category": "culture",
+    "question": "Phụ nữ Việt Nam thời xưa có vị trí ra sao trong gia đình và xã hội?",
+    "gold": "Phụ nữ Việt Nam thời xưa không bị lép vế quá mức, được pháp luật bênh vực và có sự gắn bó mật thiết với cha mẹ.",
+    "model_answer": "Nhìn chung trong xã hội nông nghiệp chịu ảnh hưởng Nho giáo, phụ nữ ở vị thế thấp hơn nam giới: gia đình theo phụ quyền, đề cao tam tòng tứ đức và công dung ngôn hạnh, hôn nhân phần lớn do sắp đặt, đa thê tồn tại ở tầng lớp trên. Họ gánh cả sinh nở, nội trợ lẫn sản xuất nông nghiệp, buôn bán chợ và làng nghề; xuất hiện nhiều bà chủ, nữ thương nhân, nữ thợ, nhưng ít cơ hội học hành, không dự khoa cử và hầu như không nắm quyền lực chính trị chính thức. Pháp luật thời Lê (Hồng Đức) thừa nhận tài sản chung vợ chồng, của hồi môn, một số quyền thừa kế và ly hôn, có tam bất khứ bảo vệ người vợ; thời Nguyễn phụ quyền siết chặt hơn nhưng phụ nữ vẫn giữ vài quyền tài sản và quản lý điền sản khi goá. Chuẩn mực trinh tiết nghiêm khắc, ngoại tình bị phạt nặng; tuy vậy Việt Nam không bó chân và mức độ bế môn không khắt khe như Trung Hoa, nên phụ nữ hiện diện mạnh ở chợ và cộng đồng. Trong lịch sử có những trường hợp nổi bật như Hai Bà Trưng, Bà Triệu, các nữ thi sĩ, cùng tín ngưỡng thờ Mẫu tôn vinh vai trò sinh dưỡng. Ở một số tộc người như Chăm, Êđê, Mnông tồn tại mẫu hệ hoặc mẫu cư, phụ nữ có quyền sở hữu và vị thế cao hơn. Tóm lại, địa vị phụ nữ thời xưa bị ràng buộc bởi phụ quyền và lễ giáo, nhưng họ vẫn có không gian thực dụng về kinh tế, tài sản và ảnh hưởng cộng đồng, nổi bật hơn một số xã hội Nho giáo khác dù vẫn hạn chế trong con đường quan trường và quyền lực nhà nước.",
+    "lm_match": true
+  },
+  {
+    "id": 3149,
+    "category": "culture",
+    "question": "Thái độ của các nhà văn Tự lực văn đoàn đối với minh triết dân gian như thế nào?",
+    "gold": "Các nhà văn Tự lực văn đoàn như Nhất Linh và Khái Hưng vừa phê phán một số khía cạnh nhưng vẫn tôn vinh các giá trị minh triết dân gian, đặc biệt là lễ giáo và lòng tận tụy với gia đình.",
+    "model_answer": "Nhìn chung, các nhà văn Tự lực văn đoàn có thái độ chọn lọc và phê phán đối với minh triết dân gian. Họ giải thiêng, bác bỏ những tục ngữ và quan niệm dân gian củng cố gia trưởng, an phận, định mệnh và mê tín vì coi đó là lực cản của cá nhân và xã hội hiện đại. Đồng thời, họ vẫn giữ thái độ kế thừa có phê phán: tiếp nhận những hạt nhân nhân bản và chất ngôn ngữ bình dân, đôi khi vận dụng hay giễu nhại chất liệu dân gian để phục vụ mục tiêu khai minh và hiện đại hóa.",
+    "lm_match": true
+  },
+  {
+    "id": 3195,
+    "category": "culture",
+    "question": "Kỳ Đồng đã làm gì để phù hợp với lời sấm của Trạng Trình Nguyễn Bỉnh Khiêm?",
+    "gold": "Kỳ Đồng để răng trắng và tự xưng là Bạch Xỉ, phù hợp với lời sấm 'Bạch xỉ sinh, thiên hạ bình'.",
+    "model_answer": "Ông tự lấy hiệu Kỳ Đồng, xưng là “đứa trẻ kỳ lạ” ứng với sấm Trạng Trình về “kỳ đồng xuất thế” để chiêu tập quần chúng chống Pháp.",
+    "lm_match": false
+  },
+  {
+    "id": 3200,
+    "category": "culture",
+    "question": "Marcel Ner đã so sánh làng xã Việt Nam với hình mẫu nào trong lịch sử thế giới?",
+    "gold": "Marcel Ner đã so sánh làng xã Việt Nam với xã hội dân chủ ở Hy Lạp cổ đại được mô tả trong 'Thành bang Cổ đại' của Pustel de Coulanges.",
+    "model_answer": "Thành bang Hy Lạp cổ đại (polis).",
+    "lm_match": true
+  },
+  {
+    "id": 3204,
+    "category": "culture",
+    "question": "Nguyên nhân nào khiến nông dân Việt Nam dễ dàng gắn bó với Đảng và chủ nghĩa xã hội?",
+    "gold": "Nông dân Việt Nam dễ dàng gắn bó với Đảng và chủ nghĩa xã hội vì họ đã quen sống theo cách tổ chức riêng do chính mình sáng tạo, không phụ thuộc vào chính quyền nhà vua, điều này hòa hợp với tư tưởng của chủ nghĩa xã hội.",
+    "model_answer": "Vì lợi ích căn bản của nông dân trùng với mục tiêu của Đảng và chủ nghĩa xã hội: độc lập dân tộc, người cày có ruộng, xóa áp bức bóc lột, thực hiện công bằng và an sinh. Lịch sử cho thấy Đảng lãnh đạo cách mạng thành công, mang lại quyền làm chủ và nhiều chính sách ưu tiên nông nghiệp, nông thôn, nông dân, nên tạo niềm tin. Tâm lý yêu nước, trọng cộng đồng của nông dân phù hợp với lý tưởng đoàn kết, bình đẳng của chủ nghĩa xã hội và qua các tổ chức quần chúng, quyền lợi của họ được tập hợp, bảo vệ, nên họ dễ gắn bó.",
+    "lm_match": false
+  },
+  {
+    "id": 3210,
+    "category": "culture",
+    "question": "Theo Từ Chi, bộ máy hành chính ở cấp xã Việt Nam lặp lại mô hình nào?",
+    "gold": "Theo Từ Chi, bộ máy hành chính ở cấp xã Việt Nam lặp lại mô hình bộ máy quản lý làng trong thể chế công xã nông thôn cổ xưa, từ châu Phi đến châu Á, châu Đại Dương, châu Mỹ.",
+    "model_answer": "Mô hình gia đình theo nguyên tắc gia trưởng (phụ quyền).",
+    "lm_match": false
+  },
+  {
+    "id": 3212,
+    "category": "culture",
+    "question": "Nguyên tắc dân chủ trong hương ước được thể hiện như thế nào?",
+    "gold": "Nguyên tắc dân chủ trong hương ước được thể hiện qua việc người trên phải chịu trách nhiệm thực hiện đúng giao kèo, nếu không sẽ bị người dưới phê bình và có thể mất chức.",
+    "model_answer": "Nguyên tắc dân chủ trong hương ước được thể hiện ở chỗ: hương ước do cộng đồng tự nguyện thảo ra, bàn bạc công khai; mọi người dân đều được tham gia góp ý, thảo luận, đề xuất; nội dung chỉ được thông qua khi có sự đồng thuận theo đa số và được công khai để dân biết, giám sát; việc thực hiện theo phương châm dân biết, dân bàn, dân làm, dân kiểm tra, dân giám sát, dân thụ hưởng; định kỳ sửa đổi, bổ sung cũng theo quy trình dân chủ; bảo đảm bình đẳng, tôn trọng quyền, lợi ích hợp pháp, không trái Hiến pháp và pháp luật.",
+    "lm_match": false
+  },
+  {
+    "id": 3217,
+    "category": "culture",
+    "question": "Những phong trào nông dân nào đã để lại dấu ấn trong lịch sử Việt Nam?",
+    "gold": "Các phong trào nổi bật gồm phong trào của Nguyễn Bổ ở Bắc Giang, Trần Đức Huy chống nhà Hồ, và các phong trào chống Pháp của Mạc Đình Phúc và Kỳ Đồng.",
+    "model_answer": "Một số phong trào nông dân tiêu biểu: khởi nghĩa Mai Thúc Loan (thế kỉ VIII), khởi nghĩa Phùng Hưng (thế kỉ VIII), khởi nghĩa Trần Cảo (1516–1517); phong trào nông dân thế kỉ XVIII ở Đàng Ngoài (Nguyễn Hữu Cầu, Nguyễn Danh Phương, Hoàng Công Chất, Lê Duy Mật); phong trào Tây Sơn (1771–1802); khởi nghĩa Nông Văn Vân và Lê Văn Khôi (1833–1835); khởi nghĩa Mỹ Lương của Cao Bá Quát (1854–1856); phong trào Cần Vương (Ba Đình, Bãi Sậy, Hương Khê, 1885–1896); khởi nghĩa Yên Thế (1884–1913); Xô viết Nghệ-Tĩnh (1930–1931); khởi nghĩa Nam Kỳ (1940); phong trào Đồng khởi ở miền Nam (1960).",
+    "lm_match": false
+  },
+  {
+    "id": 3218,
+    "category": "culture",
+    "question": "Tổ chức tư võ trong làng xã Việt Nam có nhiệm vụ gì?",
+    "gold": "Tổ chức tư võ tập hợp những người yêu thích võ nghệ và quân sự, thường gắn liền với các lò vật nổi tiếng trong làng.",
+    "model_answer": "Tổ chức tư võ lo việc võ bị của làng: tổ chức và luyện tập võ nghệ, quản lý lực lượng dân binh/tuần phòng, giữ gìn trị an và bảo vệ làng, đồng thời huy động nhân lực khi có quân dịch hay biến cố.",
+    "lm_match": false
+  },
+  {
+    "id": 3240,
+    "category": "culture",
+    "question": "Người vợ có vai trò gì trong gia đình sau khi kết hôn?",
+    "gold": "Sau khi kết hôn, người vợ có trách nhiệm xây dựng mối quan hệ với họ hàng nhà chồng và góp phần quyết định sự kính nể, yêu thương mà gia đình chồng nhận được từ cộng đồng.",
+    "model_answer": "Sau khi kết hôn, người vợ là người bạn đời bình đẳng với chồng, cùng gánh trách nhiệm gia đình: quản lý, sử dụng tài sản chung; nuôi dưỡng, giáo dục con; cùng quyết định các vấn đề quan trọng. Tùy hoàn cảnh, vợ có thể đóng góp thu nhập, quản lý chi tiêu, chăm sóc gia đình, duy trì quan hệ họ hàng và tạo môi trường tinh thần ổn định. Vợ chồng có nghĩa vụ yêu thương, tôn trọng, chung thủy, hỗ trợ nhau và chia sẻ việc nhà, chăm con. Vai trò cụ thể do hai bên thỏa thuận dựa trên năng lực và điều kiện; pháp luật Việt Nam quy định vợ chồng bình đẳng, không có phân công cứng nhắc theo giới.",
+    "lm_match": false
+  },
+  {
+    "id": 3241,
+    "category": "culture",
+    "question": "Ai là nhân vật chính trong hệ thống tín ngưỡng Đạo giáo ở Việt Nam?",
+    "gold": "Các Mẫu như Mẫu Thượng Thiên, Mẫu Thoải, Mẫu Thượng Ngàn là nhân vật chính trong hệ thống tín ngưỡng Đạo giáo ở Việt Nam.",
+    "model_answer": "Lão Tử (Lão Đam), tức Thái Thượng Lão Quân/Đạo Đức Thiên Tôn.",
+    "lm_match": false
+  },
+  {
+    "id": 3244,
+    "category": "culture",
+    "question": "Vai trò của nam giới và nữ giới được phân chia ra sao trong xã hội Việt Nam?",
+    "gold": "Nam giới thường đảm nhận vai trò trong chính trị, còn nữ giới giữ vai trò chủ đạo trong lĩnh vực tâm linh.",
+    "model_answer": "Trong truyền thống Việt Nam chịu ảnh hưởng Nho giáo và phụ hệ, vai trò thường phân tách: nam giới được kỳ vọng là trụ cột kinh tế, đại diện và quyết định việc lớn của gia đình, còn nữ giới gắn với sinh nở, chăm sóc, nội trợ và gìn giữ nề nếp; tâm lý trọng nam khinh nữ từng khá phổ biến. Hiện nay pháp luật bảo đảm bình đẳng giới và phụ nữ có mức tham gia lao động, giáo dục, chính trị ngày càng cao, nhiều gia đình đô thị chia sẻ việc nhà và nuôi dạy con hơn trước. Dù vậy, trong thực tế phụ nữ vẫn gánh phần lớn công việc chăm sóc không lương, chịu rào cản thăng tiến, chênh lệch thu nhập và ít hiện diện ở vị trí lãnh đạo cao; định kiến nghề nghiệp và bạo lực trên cơ sở giới vẫn tồn tại, cùng hiện tượng lệch tỷ số giới tính khi sinh phản ánh ưa thích con trai ở một số nơi. Vai trò của nam giới cũng đang dịch chuyển: ngoài vai trò kiếm tiền, ngày càng được khuyến khích tham gia chăm sóc con cái và việc nhà (ví dụ chế độ nghỉ cho cha), nhưng kỳ vọng “trụ cột” vẫn còn mạnh. Mức độ thay đổi khác nhau theo vùng miền, đô thị – nông thôn và nhóm dân tộc: khu vực đô thị, trẻ và có học vấn cao thường bình đẳng hơn. Xu hướng chung là từ phân vai cứng nhắc sang linh hoạt và chia sẻ trách nhiệm kinh tế lẫn chăm sóc, song chuẩn mực giới truyền thống tiếp tục tác động đáng kể.",
+    "lm_match": false
+  },
+  {
+    "id": 3273,
+    "category": "culture",
+    "question": "Chế độ thực dân đã ảnh hưởng như thế nào đến đời sống tinh thần của người dân lao động?",
+    "gold": "Người dân lao động sống trong cảnh cô độc, không nhà, không họ hàng, không có bàn thờ để thờ tổ tiên và không nhận được bất kỳ sự an ủi nào.",
+    "model_answer": "Chế độ thực dân bóc lột và đàn áp đã làm đời sống tinh thần của người lao động kiệt quệ: chính sách ngu dân và khủng bố khiến họ sống trong sợ hãi, tăm tối, tự ti, mất tiếng nói và phẩm giá; gia đình, cộng đồng rạn nứt, đạo đức băng hoại, mê tín và tệ nạn lan rộng, niềm vui và ước mơ bị bóp nghẹt. Tuy vậy, trong sâu thẳm cũng nhen nhóm nỗi căm phẫn và khát vọng giải phóng, ý thức đấu tranh đòi quyền sống.",
+    "lm_match": false
+  },
+  {
+    "id": 3311,
+    "category": "culture",
+    "question": "Những yếu tố nào góp phần củng cố diện mạo của một người trong xã hội Việt Nam thời quân chủ?",
+    "gold": "Những yếu tố góp phần củng cố diện mạo bao gồm khao vọng, ăn mừng, tiệc tùng, nghi lễ, ngôi thứ, cùng với các quy chế về quần áo, xưng hô, cách đối xử và cách ăn nói.",
+    "model_answer": "Các yếu tố chủ yếu gồm xuất thân và huyết thống (dòng họ, quê quán), vị thế trong tứ dân với ưu thế của sĩ, học vấn và bằng cấp khoa cử, chức tước phẩm hàm và công lao do triều đình ghi nhận, tài sản và quyền sở hữu ruộng đất, vai trò và chức dịch trong làng xã cùng mạng lưới quan hệ thân tộc – đồng hương – môn sinh, hôn nhân liên minh giữa các dòng họ, đạo đức và sự tuân thủ lễ nghi Nho giáo, giới tính và tuổi tác với ưu thế nam quyền và trọng lão, tín ngưỡng và danh phận tôn giáo, cùng các dấu hiệu biểu trưng địa vị như danh xưng, áo mũ phẩm phục, nghi trượng, nhà cửa, hoành phi câu đối, bia ký và các hình thức ghi nhận như sắc phong, gia phả, thần phả, văn bia.",
+    "lm_match": true
+  },
+  {
+    "id": 3327,
+    "category": "culture",
+    "question": "Những nhà Nho nào đã đứng ra chủ trương phong trào thiện đản để bảo vệ truyền thống yêu nước?",
+    "gold": "Những nhà Nho yêu nước như Đặng Xuân Bảng và Nguyễn Thượng Hiền đã chủ trương phong trào thiện đản để bảo vệ truyền thống yêu nước.",
+    "model_answer": "Phan Châu Trinh, Huỳnh Thúc Kháng và Trần Quý Cáp.",
+    "lm_match": false
+  },
+  {
+    "id": 3332,
+    "category": "culture",
+    "question": "Những giá trị nào cần được giáo dục cho trẻ em để xây dựng nhân cách tốt?",
+    "gold": "Trẻ em cần được giáo dục các giá trị như lễ, nghĩa, liêm, sỉ. Lễ là giữ đúng cương vị, nghĩa là làm điều đúng đắn, liêm là không tham lam, và sỉ là biết xấu hổ trước hành động sai trái.",
+    "model_answer": "Những giá trị cốt lõi nên giáo dục cho trẻ gồm: nhân ái và đồng cảm; trung thực, liêm chính; trách nhiệm và tinh thần chủ động; tôn trọng bản thân, người khác, luật lệ và sự khác biệt; kỷ luật, tự kiểm soát; kiên trì và tư duy phát triển; dũng cảm, chính trực; công bằng; hợp tác và giao tiếp; tự lập, tự chăm sóc; khiêm tốn, biết ơn, hiếu thảo; tư duy phản biện và giải quyết vấn đề; đạo đức số và an toàn công nghệ; ý thức công dân, phục vụ cộng đồng và bảo vệ môi trường; bình đẳng giới và tôn trọng đa dạng.",
+    "lm_match": false
+  },
+  {
+    "id": 3335,
+    "category": "culture",
+    "question": "Nghệ thuật truyền thống Việt Nam được duy trì nhờ yếu tố nào?",
+    "gold": "Nghệ thuật truyền thống Việt Nam tồn tại nhờ phục vụ nhân cách luận, đề cao những nhân cách phù hợp với văn hóa, bất chấp hoàn cảnh khó khăn.",
+    "model_answer": "Nhờ sự truyền thừa dân gian qua gia đình và phường hội (cha truyền con nối, sư truyền đệ tử), gắn với sinh hoạt tín ngưỡng – lễ hội của cộng đồng, và ngày nay có thêm sự bảo tồn, hỗ trợ của Nhà nước và xã hội.",
+    "lm_match": false
+  },
+  {
+    "id": 3370,
+    "category": "culture",
+    "question": "Những yếu tố nào đóng vai trò quan trọng trong việc xây dựng nhân cách con người hiện đại?",
+    "gold": "Các yếu tố quan trọng bao gồm thông thạo khoa học - kỹ thuật, giỏi quản lý xã hội, thạo kinh doanh, biết sử dụng tiền hợp lý, tuân thủ pháp luật, chấp nhận cạnh tranh và hiểu quyền tư hữu trong pháp luật.",
+    "model_answer": "Nhân cách con người hiện đại được định hình bởi sự tương tác giữa yếu tố bẩm sinh và môi trường sống, trong đó cả giá trị đạo đức lẫn năng lực thích ứng đều quan trọng.\n\nCác yếu tố then chốt gồm di truyền, khí chất và năng lực nhận thức; gia đình với tình yêu thương, kỷ luật và nêu gương; giáo dục nhà trường chú trọng năng lực, giá trị, kỹ năng sống và trải nghiệm; môi trường xã hội, pháp luật và văn hóa, bao gồm niềm tin và đời sống tinh thần; nhóm bạn bè và cộng đồng qua hợp tác và hoạt động xã hội; truyền thông và môi trường số, đòi hỏi năng lực số, tư duy phản biện, đạo đức số và quản lý sức khỏe tâm thần; kinh tế và môi trường lao động, văn hóa doanh nghiệp và an sinh; trải nghiệm cá nhân trước thành công và thất bại, nuôi dưỡng bản lĩnh và kiên cường; toàn cầu hóa và giao lưu liên văn hóa, thúc đẩy tôn trọng đa dạng và trách nhiệm công dân; vai trò gương sáng và cố vấn tích cực; cùng với tự giáo dục, xác lập hệ giá trị, mục tiêu sống, thói quen tốt và học tập suốt đời.\n\nCốt lõi là kết hợp nền tảng giá trị đạo đức, trí tuệ cảm xúc, tư duy phản biện, năng lực số, tinh thần công dân và khả năng thích ứng để hình thành nhân cách vững vàng trước đổi thay.",
+    "lm_match": false
+  },
+  {
+    "id": 3373,
+    "category": "culture",
+    "question": "Nguyên nhân nào khiến văn hóa Việt Nam khó duy trì tính đồng nhất?",
+    "gold": "Nguyên nhân là do sự phát triển của kỹ thuật như điện thoại, vô tuyến, lưới điện và giao thông, khiến con người tiếp xúc với cả nước và thế giới, dẫn đến sự giao lưu và thỏa hiệp văn hóa từ cả hai phía.",
+    "model_answer": "Văn hóa Việt Nam khó duy trì tính đồng nhất vì cấu trúc đa tộc người (54 thành phần) và cư trú đan xen. Địa hình trải dài Bắc–Trung–Nam với khí hậu, sinh kế khác nhau tạo sắc thái vùng miền rõ rệt. Lịch sử tiếp biến và giao lưu mạnh với Trung Hoa, Champa–Khmer, Pháp, phương Tây cùng quá trình Nam tiến làm tăng tầng lớp văn hóa. Tín ngưỡng – tôn giáo đa dạng (Phật, Nho, Đạo, Công giáo, tín ngưỡng dân gian) chồng lớp. Truyền thống làng xã và “lệ làng” nuôi dưỡng bản sắc địa phương, phương ngữ khác biệt. Chiến tranh, chia cắt và các dòng di cư lớn làm lệch pha văn hóa giữa cộng đồng và vùng miền. Thời kỳ Đổi mới, đô thị hóa và toàn cầu hóa tiếp tục phân hóa lối sống, giá trị giữa đô thị – nông thôn và giữa các thế hệ.",
+    "lm_match": false
+  },
+  {
+    "id": 3404,
+    "category": "culture",
+    "question": "Những yêu cầu cơ bản mà tín ngưỡng Việt Nam cần đáp ứng là gì?",
+    "gold": "Những yêu cầu cơ bản đó là Tổ quốc, gia đình, thân phận và diện mạo.",
+    "model_answer": "Tín ngưỡng ở Việt Nam cần đáp ứng nhu cầu tâm linh chính đáng, hướng con người tới chân – thiện – mỹ; phù hợp với truyền thống, thuần phong mỹ tục và bản sắc dân tộc; tuân thủ Hiến pháp và pháp luật, hoạt động văn minh, không xâm hại trật tự an toàn xã hội và môi trường; không mê tín dị đoan, không bị lợi dụng để trục lợi hay chia rẽ. Qua đó góp phần củng cố đoàn kết, bồi dưỡng đạo đức xã hội, bảo tồn di sản văn hóa và phục vụ xây dựng, bảo vệ Tổ quốc.",
+    "lm_match": false
+  },
+  {
+    "id": 3421,
+    "category": "culture",
+    "question": "Hệ thống chữ viết được quy phạm hóa theo cách nào?",
+    "gold": "Hệ thống chữ viết được quy phạm hóa dựa trên mười nét cơ bản, và việc quy phạm hóa này chỉ thực hiện một lần nhưng áp dụng cho toàn bộ lịch sử của hệ chữ viết đó.",
+    "model_answer": "Bằng việc xây dựng và ban hành một chuẩn chính tả thống nhất: quy định bảng chữ cái và dấu, quy tắc tương ứng âm–chữ, cách viết tiếng/từ (phân cách, gạch nối), viết hoa, viết tắt, phiên âm/từ mượn, dùng dấu câu và trình bày văn bản. Các quy tắc này được thể chế hóa trong văn bản pháp quy, từ điển, chuẩn biên tập, sách giáo khoa và được triển khai qua giáo dục, xuất bản, truyền thông, hành chính.",
+    "lm_match": false
+  },
+  {
+    "id": 3440,
+    "category": "culture",
+    "question": "Người học thư pháp cần cầm bút như thế nào để đảm bảo sự chính xác và linh hoạt?",
+    "gold": "Người học thư pháp cần cầm bút bằng ba ngón tay, bên ngoài trông có vẻ lỏng nhẹ nhưng thực chất phải rất chặt, đến nỗi không ai có thể giật được bút khỏi tay mình.",
+    "model_answer": "Cầm bút theo lối thẳng bút, ngũ chỉ: ngón cái và ngón giữa kẹp hai bên thân bút, ngón trỏ đè và điều khiển ở phía trước, ngón áp út và ngón út ôm đỡ phía sau để ổn định. Giữ bút gần vuông góc mặt giấy, vai thả lỏng, cổ tay treo mềm, khuỷu hơi nâng; lực ở đầu ngón phối hợp cổ tay, xoay bút bằng các ngón để giữ tâm bút và đổi hướng. Không bóp quá chặt; chữ nhỏ có thể tỳ nhẹ cổ tay, chữ lớn thì nâng tay và di chuyển từ cánh tay để vừa chính xác vừa linh hoạt.",
+    "lm_match": false
+  },
+  {
+    "id": 3444,
+    "category": "culture",
+    "question": "Tại sao việc tiếp thu văn hóa Hán ở Việt Nam không giống với cách người Trung Quốc tiếp thu văn hóa của chính họ?",
+    "gold": "Việc tiếp thu văn hóa Hán ở Việt Nam không giống với Trung Quốc vì học vấn Hán chủ yếu dành cho tầng lớp quý tộc, trong khi người Việt đa phần là con nhà nghèo, không có đủ thời gian và điều kiện kinh tế để học tập văn hóa Hán một cách đầy đủ.",
+    "model_answer": "Vì ở Việt Nam văn hóa Hán là yếu tố ngoại sinh du nhập trong bối cảnh bị đô hộ rồi giành độc lập, nên được tiếp nhận có chọn lọc và bản địa hóa, chứ không phải di sản nội sinh như ở Trung Quốc. Người Việt dùng Hán học như công cụ trị quốc, xây dựng nhà nước và ngoại giao (thi cử, luật lệ, điển chế), đồng thời “Việt hóa” để phù hợp xã hội làng xã, tập quán và tâm thức bản địa. Tiếng Việt và nhiều thiết chế, tín ngưỡng bản địa (làng xã, hương ước, thờ Mẫu, tục lệ) được bảo toàn và hòa trộn với Nho–Phật–Đạo, tạo nên một tổng hợp khác biệt. Quá trình thẩm thấu cũng không đồng đều: chủ yếu ở tầng elite và hành chính, còn dân gian tiếp biến theo lối riêng; chữ Hán là văn tự của giới trí thức, chữ Nôm dùng để ghi tiếng Việt. Trái lại, ở Trung Quốc văn hóa Hán hình thành nội sinh, liên tục và là dòng chính, thấm sâu, nên người Trung Quốc tiếp thu như bản sắc của chính họ chứ không phải sự chọn lọc một nền văn hóa ngoại lai.",
+    "lm_match": true
+  },
+  {
+    "id": 3454,
+    "category": "culture",
+    "question": "Trong truyền thống Việt Nam, yếu tố nào được đánh giá là có tính quy chế chặt chẽ?",
+    "gold": "Quy chế thầy trò xưa trong truyền thống Việt Nam được đánh giá là chặt chẽ.",
+    "model_answer": "Hệ thống xưng hô trong giao tiếp (cách xưng hô)",
+    "lm_match": false
+  },
+  {
+    "id": 3461,
+    "category": "culture",
+    "question": "Danh bút trong nghệ thuật thư pháp được hiểu như thế nào?",
+    "gold": "Danh bút trong nghệ thuật thư pháp là khi viết lối chữ mà cái trắng (khoảng trống) phải bay, chứ không phải cái đen (mực) bay.",
+    "model_answer": "Danh bút trong nghệ thuật thư pháp là chỉ nhà thư pháp nổi tiếng (cây bút danh tiếng), người có tay nghề và phong cách bút pháp riêng, được giới chuyên môn và công chúng thừa nhận.",
+    "lm_match": false
+  },
+  {
+    "id": 3494,
+    "category": "culture",
+    "question": "Văn hóa Việt Nam đề cao những giá trị nào?",
+    "gold": "Văn hóa Việt Nam đề cao sự bình thường, vừa phải, gần gũi, quen thuộc và tránh mọi cực đoan.",
+    "model_answer": "Văn hóa Việt Nam đề cao lòng yêu nước; tinh thần cộng đồng và đoàn kết; nhân ái, nghĩa tình, khoan dung; hiếu thảo, kính trên nhường dưới, thủy chung; tôn sư trọng đạo, hiếu học, trọng tri thức; đức tính cần cù, tiết kiệm, kiên cường, sáng tạo; tôn trọng truyền thống và yêu chuộng hòa bình.",
+    "lm_match": false
+  },
+  {
+    "id": 3514,
+    "category": "culture",
+    "question": "Câu hỏi cơ bản mà người Việt thường đặt ra trong lĩnh vực tôn giáo là gì?",
+    "gold": "Câu hỏi cơ bản mà người Việt thường đặt ra trong lĩnh vực tôn giáo là: có cần hay không.",
+    "model_answer": "“Sống thế nào cho phải đạo?”",
+    "lm_match": false
+  },
+  {
+    "id": 3532,
+    "category": "culture",
+    "question": "Bề dày văn hóa của người Việt Nam được ví như điều gì?",
+    "gold": "Bề dày văn hóa của người Việt Nam được ví như một kho vàng, cần vất vả khai thác và đào bới để có được.",
+    "model_answer": "Như những lớp trầm tích được bồi đắp qua ngàn năm.",
+    "lm_match": false
+  },
+  {
+    "id": 3534,
+    "category": "culture",
+    "question": "Những khó khăn nào thường gặp trong việc khai thác bề dày văn hóa Việt Nam?",
+    "gold": "Khó khăn bao gồm việc cần vất vả đào bới, có người cố tình duy trì hoặc đổ thêm đất đá che lấp, và bản thân mỗi cá nhân phải tự mình làm việc này.",
+    "model_answer": "1) Đa dạng và phân tán theo vùng miền và 54 tộc người, khó hệ thống hóa và kể chuyện nhất quán.\n2) Tư liệu hóa yếu: thiếu nghiên cứu sâu, số hóa, chuẩn hóa và tài liệu ngoại ngữ.\n3) Mâu thuẫn giữa bảo tồn và khai thác: dễ thương mại hóa, dàn dựng, làm mất tính xác thực.\n4) Thiếu nhân lực chất lượng cao về bảo tồn, giám tuyển, thiết kế trải nghiệm và sản xuất nội dung.\n5) Hạ tầng và thuyết minh kém, ứng dụng công nghệ số còn hạn chế, khó tiếp cận công chúng rộng.\n6) Khung pháp lý và thực thi về di sản, sở hữu trí tuệ và chia sẻ lợi ích với cộng đồng chưa rõ ràng.\n7) Phối hợp liên ngành yếu, hoạt động manh mún giữa trung ương, địa phương, cộng đồng và doanh nghiệp.\n8) Nguồn lực tài chính hạn chế, khó xã hội hóa; khó đo lường giá trị và hiệu quả kinh tế của văn hóa.\n9) Khác biệt thị hiếu giữa thế hệ và khán giả quốc tế; rào cản ngôn ngữ và chất lượng dịch thuật.\n10) Nhạy cảm về lịch sử, tôn giáo, bản sắc dẫn tới thận trọng trong diễn giải, dễ gây tranh cãi.\n11) Xuống cấp do đô thị hóa, quá tải du lịch, biến đổi khí hậu; thất thoát, buôn bán cổ vật trái phép.\n12) Sản phẩm văn hóa – du lịch trùng lặp, sáo mòn; thiếu đổi mới sáng tạo trên nền giá trị gốc.",
+    "lm_match": false
+  },
+  {
+    "id": 3555,
+    "category": "culture",
+    "question": "Người Việt duy trì truyền thống văn hóa gì trong những hoàn cảnh khó khăn?",
+    "gold": "Người Việt duy trì truyền thống sáng tác và sử dụng thơ, văn, giai thoại, câu tục ngữ để thể hiện tinh thần chính nghĩa và giữ vững khí tiết trong những hoàn cảnh khó khăn.",
+    "model_answer": "Truyền thống đoàn kết, tương thân tương ái, đùm bọc và giúp nhau vượt qua gian khó.",
+    "lm_match": false
+  },
+  {
+    "id": 3557,
+    "category": "culture",
+    "question": "Người Việt Nam thể hiện sự yêu thích văn hóa qua những hành động cụ thể nào?",
+    "gold": "Người Việt Nam thể hiện sự yêu thích văn hóa qua việc ghi chép các bài thơ, bài hát, giai thoại, câu tục ngữ mới học được và chia sẻ chúng với đồng bào trong các buổi gặp gỡ.",
+    "model_answer": "Người Việt Nam thể hiện tình yêu văn hóa qua các hành động cụ thể như: tìm hiểu và trân trọng lịch sử, tiếng Việt, phong tục; tham gia và tổ chức lễ hội, giữ nếp sống văn minh trong Tết, cưới, tang; mặc và quảng bá áo dài, trang phục truyền thống; bảo tồn di sản vật thể và phi vật thể (thăm, giữ gìn di tích, quyên góp trùng tu, truyền dạy nghệ thuật dân gian như quan họ, ca trù, đờn ca tài tử, múa rối nước); ủng hộ sản phẩm văn hóa trong nước (đọc sách Việt, xem phim, nghe nhạc, đến bảo tàng, nhà hát, mua vé ủng hộ nghệ sĩ); gìn giữ làng nghề, ẩm thực truyền thống, ưu tiên dùng sản phẩm Việt; ứng xử văn minh, tôn trọng cộng đồng, xây dựng gia đình và khu dân cư văn hóa, phê phán hành vi phản văn hóa, bài trừ hủ tục; tiếp thu tinh hoa thế giới có chọn lọc và quảng bá văn hóa Việt ra quốc tế (dạy tiếng Việt cho con em, tổ chức Tết cộng đồng, giới thiệu ẩm thực, sáng tạo nội dung tích cực trên mạng).",
+    "lm_match": false
+  },
+  {
+    "id": 3561,
+    "category": "culture",
+    "question": "Điều gì được xem là biểu tượng quan trọng trong văn hóa Việt Nam?",
+    "gold": "Biểu tượng quan trọng trong văn hóa Việt Nam là chữ viết, được thể hiện qua các câu đối, hoành phi, gia phả và trí nhớ của cộng đồng.",
+    "model_answer": "Áo dài và nón lá là những biểu tượng tiêu biểu của văn hóa Việt Nam; ngoài ra còn có trống đồng Đông Sơn, cây tre, hoa sen, con rồng, bánh chưng ngày Tết và con trâu.",
+    "lm_match": false
+  },
+  {
+    "id": 3574,
+    "category": "culture",
+    "question": "Điểm yếu trong tư duy lao động truyền thống của người Việt Nam là gì?",
+    "gold": "Điểm yếu trong tư duy lao động truyền thống của người Việt Nam là bị ảnh hưởng bởi địa vị xã hội và thiếu ý thức vững vàng về giá trị con người trong lao động.",
+    "model_answer": "Đó là tư duy tiểu nông: thiên về kinh nghiệm, làm ăn manh mún và ngắn hạn, coi nhẹ khoa học, kỷ luật và tác phong công nghiệp.",
+    "lm_match": false
+  },
+  {
+    "id": 3577,
+    "category": "culture",
+    "question": "Con đường đổi mới đất nước được so sánh với điều gì và ý nghĩa của sự so sánh này?",
+    "gold": "Con đường đổi mới đất nước được so sánh với con đường ngàn dặm, hàm ý rằng đổi mới đất nước là một hành trình dài và cần sự kiên trì, quyết tâm từ mỗi cá nhân.",
+    "model_answer": "Con đường đổi mới đất nước được so sánh với một con đường không trải đầy hoa hồng, phải vừa đi vừa mở lối. So sánh này nhấn mạnh đổi mới là sự nghiệp khó khăn, nhiều thử thách, chưa có tiền lệ, đòi hỏi bản lĩnh, ý chí, sáng tạo và nỗ lực chung của toàn dân để vượt qua và đi tới thành công.",
+    "lm_match": false
+  },
+  {
+    "id": 3598,
+    "category": "culture",
+    "question": "Văn hóa Việt Nam được ví như hình ảnh nào để thể hiện sự hòa hợp và bản sắc riêng?",
+    "gold": "Văn hóa Việt Nam được ví như một cây đại thụ mọc từ mảnh đất Đông Nam Á, tiếp nhận và hòa hợp với những ảnh hưởng văn hóa khác mà vẫn giữ được bản sắc riêng.",
+    "model_answer": "Vườn hoa muôn sắc: mỗi dân tộc như một bông hoa có bản sắc riêng, cùng hòa hợp thành khu vườn chung.",
+    "lm_match": false
+  },
+  {
+    "id": 3605,
+    "category": "culture",
+    "question": "Yếu tố nào giúp giao lưu văn hóa quốc tế đạt được hiệu quả cao?",
+    "gold": "Yếu tố giúp giao lưu văn hóa quốc tế đạt hiệu quả cao là sự tin tưởng rằng quá trình giao lưu không chứa đựng âm mưu chính trị, không có sự đe dọa từ vũ lực hay áp lực.",
+    "model_answer": "Trước hết là sự tôn trọng và hiểu biết lẫn nhau, bình đẳng trong đối thoại; đồng thời giữ gìn bản sắc văn hóa và tiếp thu tinh hoa quốc tế một cách chọn lọc, cởi mở.",
+    "lm_match": false
+  },
+  {
+    "id": 3606,
+    "category": "culture",
+    "question": "Giao lưu văn hóa được công nhận là nền tảng của quan hệ quốc tế từ thời điểm nào?",
+    "gold": "Giao lưu văn hóa được công nhận là nền tảng của quan hệ quốc tế trong khoảng hai thập kỷ gần đây.",
+    "model_answer": "Từ cuối thế kỷ XX, đặc biệt sau Chiến tranh Lạnh.",
+    "lm_match": false
+  },
+  {
+    "id": 3609,
+    "category": "culture",
+    "question": "Hai vị vua nào đã nổi bật trong việc tiếp thu và phát triển văn hóa Hán?",
+    "gold": "Hai vị vua nổi bật trong việc tiếp thu và phát triển văn hóa Hán là Lê Thánh Tông và Minh Mạng.",
+    "model_answer": "Lý Nhân Tông và Lê Thánh Tông.",
+    "lm_match": false
+  },
+  {
+    "id": 3629,
+    "category": "culture",
+    "question": "Trong giai đoạn thứ ba của giao lưu văn hóa, tính dân tộc được thể hiện ra sao?",
+    "gold": "Trong giai đoạn thứ ba, tính dân tộc được nâng lên tầm thế giới, tạo ra sản phẩm văn hóa vừa mang tinh thần dân tộc vừa có thể trở thành tiếng vọng cho nỗi khao khát của các nền văn hóa khác.",
+    "model_answer": "Tính dân tộc được khẳng định rõ và chủ động hơn: tiếp thu có chọn lọc tinh hoa ngoại lai, Việt hóa sâu các yếu tố mới, phát triển theo nhu cầu dân tộc (như đề cao ngôn ngữ, bản sắc và truyền thống), đồng thời giữ vững bản lĩnh, chống đồng hóa văn hóa.",
+    "lm_match": false
+  },
+  {
+    "id": 3646,
+    "category": "culture",
+    "question": "Điểm chung trong cuộc sống của các Thánh Mẫu trong tín ngưỡng thờ Mẫu là gì?",
+    "gold": "Các Thánh Mẫu đều trải qua cuộc sống bình thường với nhiều bất hạnh của phụ nữ Việt Nam, sống đạo đức, thương người và không có tu luyện gì đặc biệt.",
+    "model_answer": "Họ đều là những phụ nữ tài đức nhưng chịu nhiều truân chuyên, luôn thương dân cứu khổ cứu nạn, có công với cộng đồng nên khi hóa mất được nhân dân tôn thờ làm Thánh Mẫu.",
+    "lm_match": true
+  },
+  {
+    "id": 3670,
+    "category": "culture",
+    "question": "Thách thức nào xuất hiện khi xây dựng chế độ kinh tế mới trong một xã hội chưa có tiền tệ?",
+    "gold": "Thách thức là người dân chưa có khái niệm rõ ràng về cách sản xuất, lưu thông, phân phối và tiêu dùng, dẫn đến việc các khâu này dễ bị ảnh hưởng bởi tư duy cũ và chế độ quan liêu bao cấp.",
+    "model_answer": "- Thiếu thước đo giá trị chung và tín hiệu giá, khó phân bổ nguồn lực hiệu quả\n- Trao đổi hàng đổi hàng đòi hỏi trùng hợp nhu cầu kép, chi phí giao dịch cao, thị trường khó hình thành\n- Khó hạch toán, định giá, lập kế hoạch và đánh giá hiệu quả; dễ rơi vào phân phối hành chính, bao cấp\n- Hạn chế huy động tiết kiệm, vốn và tín dụng; khó đầu tư dài hạn, mở rộng quy mô và chuyên môn hóa\n- Thiết kế trả công và khuyến khích lao động thiếu minh bạch; nguy cơ tham nhũng và bất công ngầm\n- Tổ chức thu thuế, ngân sách và thanh toán công khó khăn; thương mại đối ngoại, thanh toán liên vùng bị cản trở\n- Quản trị rủi ro, bảo hiểm, hợp đồng và thực thi pháp lý yếu; rủi ro xung đột xã hội khi chuyển sang cơ chế tiền tệ",
+    "lm_match": true
+  },
+  {
+    "id": 3678,
+    "category": "culture",
+    "question": "Hồ Chí Minh đã so sánh Khổng Tử với ai vào năm 1923?",
+    "gold": "Năm 1923, Hồ Chí Minh (dưới tên Nguyễn Ái Quốc) đã so sánh Khổng Tử ngang hàng với Mác.",
+    "model_answer": "Giê-su, Các Mác và Tôn Dật Tiên.",
+    "lm_match": true
+  },
+  {
+    "id": 3701,
+    "category": "culture",
+    "question": "Nhân vật nữ nào được đồng nhất hóa với nữ thần Chăm Thiên Y A Na ở Trung Bộ?",
+    "gold": "Nhân vật nữ được đồng nhất hóa với nữ thần Chăm Thiên Y A Na ở Trung Bộ là Liễu Hạnh Công Chúa.",
+    "model_answer": "Bà Chúa Ngọc (Thiên Y A Na Diễn Phi Chúa Ngọc Thánh Mẫu).",
+    "lm_match": false
+  },
+  {
+    "id": 3767,
+    "category": "culture",
+    "question": "Ngũ hành được biểu hiện qua các ông quan như thế nào trong tín ngưỡng thờ Mẫu?",
+    "gold": "Ngũ hành được biểu hiện qua năm ông quan: Quan lớn đệ nhất đại diện Thánh Mẫu Thượng Thiên (mặc áo đỏ), Quan lớn đệ nhị đại diện Thánh Mẫu Thượng Ngàn (mặc áo lục), Quan lớn đệ tam đại diện Thánh Mẫu Thoải (mặc áo lam), Quan lớn đệ tứ đại diện Thánh Mẫu Địa Phủ (mặc áo vàng), và Quan lớn đệ ngũ còn được gọi là Quan Tuần Tranh.",
+    "model_answer": "Trong thờ Mẫu, ngũ hành được quy chiếu vào Ngũ vị Tôn quan: Quan Lớn Đệ Nhất Thượng Thiên ứng Hỏa (đỏ), Quan Lớn Đệ Nhị Thượng Ngàn ứng Mộc (xanh), Quan Lớn Đệ Tam Thoải ứng Thủy (đạo Mẫu thường dùng trắng), Quan Lớn Đệ Tứ Khâm Sai ứng Thổ (vàng), Quan Lớn Đệ Ngũ Tuần Tranh ứng Kim (màu sắc tùy chi phái). Tổng quát, ngũ vị tương ứng ngũ hành, ngũ phương và ngũ sắc, song chi tiết màu có thể khác nhau theo vùng/truyền phái.",
+    "lm_match": true
+  },
+  {
+    "id": 3778,
+    "category": "culture",
+    "question": "Truyền thuyết về Trịnh Thường gắn liền với sự kiện nào đặc biệt?",
+    "gold": "Truyền thuyết kể rằng Trịnh Thường, quan tri phủ Ninh Giang, có vợ hai bị cậu con Long Vương kéo xuống nước, ông đã nhờ tiên Quỷ Cốc giúp đòi lại vợ từ Long Vương.",
+    "model_answer": "",
+    "lm_match": false
+  },
+  {
+    "id": 3814,
+    "category": "culture",
+    "question": "Mối quan hệ giữa lãnh đạo và dân chúng thời Xuân Thu - Chiến Quốc có đặc điểm gì?",
+    "gold": "Mối quan hệ giữa lãnh đạo và dân chúng thời Xuân Thu - Chiến Quốc là trực tiếp, chưa có bộ máy quan lại đông đúc.",
+    "model_answer": "Quan hệ vừa công cụ vừa phụ thuộc. Do chiến tranh liên miên, các chư hầu coi dân là nguồn lực nông–chiến: tăng thuế, lao dịch, binh dịch, quản lý hộ tịch và thưởng phạt nghiêm để huy động tối đa (khuynh hướng Pháp gia). Đồng thời cạnh tranh buộc họ tranh thủ dân tâm: tư tưởng Nho, Mặc, Đạo đề cao “dân vi bản”, nhân chính, dưỡng dân, hạn chế bạo chính; dùng hiền tài, cải cách ruộng đất, khuyến nông để ổn định lòng dân. Quan hệ vì thế chuyển từ ràng buộc lễ nhạc quý tộc sang quan hệ nhà nước–pháp luật và hiệu quả, trong thực tiễn dân bị huy động và kiểm soát mạnh, nhưng trong lý luận chính trị vị thế của dân được nâng cao và trở thành cơ sở chính danh của quyền lực.",
+    "lm_match": false
+  },
+  {
+    "id": 3816,
+    "category": "culture",
+    "question": "Yếu tố nào được dùng để điều chỉnh các mối quan hệ xã hội trong chế độ phong kiến phân quyền?",
+    "gold": "Yếu tố 'lễ' được dùng để điều chỉnh các mối quan hệ xã hội, bao gồm nghi thức cống nạp, tế tự, quần áo, xe cộ và số người tham dự điệu vũ.",
+    "model_answer": "Tôn giáo, cụ thể là giáo luật của Giáo hội, được dùng để điều chỉnh các quan hệ xã hội.",
+    "lm_match": false
+  },
+  {
+    "id": 3822,
+    "category": "culture",
+    "question": "Tiên Quỷ Cốc đóng vai trò gì trong truyền thuyết về Trịnh Thường?",
+    "gold": "Tiên Quỷ Cốc là người giúp Trịnh Thường gặp Long Vương để đòi lại vợ.",
+    "model_answer": "",
+    "lm_match": false
+  },
+  {
+    "id": 3886,
+    "category": "culture",
+    "question": "Vì sao nội dung của 'Kinh Xuân Thu' không được cho là phù hợp với quan điểm của Khổng Tử?",
+    "gold": "Nội dung của 'Kinh Xuân Thu' bao gồm những chuyện quái dị, cướp ngôi và tôi giết vua, trong khi Khổng Tử không bàn về những chuyện không thuộc địa vị của mình.",
+    "model_answer": "Vì bản kinh Xuân Thu chỉ là sử biên niên của nước Lỗ: ghi chép khô khan các cuộc chiến, liên minh, tranh bá, nhiều chỗ chấp nhận thực tiễn “bá đạo” và việc chư hầu vượt lễ, chứ không trình bày rõ ràng lý tưởng nhân, lễ, vương đạo và chính danh mà Khổng Tử chủ trương. Do đó nội dung nguyên kinh bị xem là không ăn khớp với quan điểm của ông; sắc thái khen chê theo tinh thần Khổng học chủ yếu do các hệ chú giải về sau (Tả, Công Dương, Cốc Lương) diễn giải thêm.",
+    "lm_match": false
+  },
+  {
+    "id": 3909,
+    "category": "culture",
+    "question": "Từ 'tân' trong cụm từ 'Duy tân' có nghĩa là gì?",
+    "gold": "Từ 'tân' trong 'Duy tân' có nghĩa là 'cái đầu tiên', không có nghĩa là 'mới'.",
+    "model_answer": "“Tân” nghĩa là “mới”.",
+    "lm_match": false
+  },
+  {
+    "id": 3931,
+    "category": "culture",
+    "question": "Nguyễn Khắc Viện cho rằng giữa Khổng giáo và văn hóa hiện đại có mối quan hệ như thế nào?",
+    "gold": "Nguyễn Khắc Viện cho rằng giữa Khổng giáo và văn hóa hiện đại có những điểm giống nhau căn bản, còn những điểm khác nhau chỉ là thứ yếu và có thể khắc phục dễ dàng.",
+    "model_answer": "Nguyễn Khắc Viện cho rằng Khổng giáo và văn hóa hiện đại vừa mâu thuẫn vừa có thể bổ sung nhau. Khổng giáo không thể làm nền tảng cho xã hội hiện đại, nhưng cần được phê phán và kế thừa chọn lọc: giữ những giá trị nhân nghĩa, hiếu học, kỷ cương, trách nhiệm… để bồi dưỡng đạo đức hiện đại, đồng thời loại bỏ tính tôn ti, gia trưởng, trọng nam khinh nữ và bảo thủ chống khoa học, dân chủ.",
+    "lm_match": false
+  },
+  {
+    "id": 3932,
+    "category": "culture",
+    "question": "Lý thuyết đầu thai được sử dụng để giải thích điều gì trong tín ngưỡng Việt Nam?",
+    "gold": "Lý thuyết đầu thai được sử dụng để giải thích việc các Thánh Mẫu hóa thân thành những nhân vật lịch sử như Hai Bà Trưng, Bà Triệu, Ỷ Lan và Ngọc Hân.",
+    "model_answer": "Để lý giải số phận con người (sướng khổ, giàu nghèo, thọ yểu…), cho rằng đó là kết quả nghiệp báo và luân hồi giữa kiếp trước, kiếp này và kiếp sau.",
+    "lm_match": false
+  },
+  {
+    "id": 3936,
+    "category": "culture",
+    "question": "Người Việt Nam theo truyền thống Khổng giáo có đặc điểm gì trong việc tiếp nhận sự thay đổi?",
+    "gold": "Người Việt Nam theo truyền thống Khổng giáo rất ham học, thông minh, tháo vát và nhạy bén với mọi thay đổi.",
+    "model_answer": "Người Việt theo truyền thống Khổng giáo thường trọng ổn định và trật tự nên dè dặt với đổi thay đột ngột, ưu tiên biến đổi tiệm tiến. Họ tiếp nhận cái mới một cách chọn lọc và thực dụng: điều gì hữu ích, không xung đột đạo lý, tôn ti và hòa khí cộng đồng thì dễ chấp nhận. Sự thay đổi thường cần được hợp thức hóa bởi người có uy tín và có đồng thuận của gia đình, làng xã để giữ thể diện và tránh va chạm. Vì vậy xu hướng là hòa nhập mà không hòa tan, dung hợp cái mới vào khung giá trị truyền thống.",
+    "lm_match": false
+  },
+  {
+    "id": 3954,
+    "category": "culture",
+    "question": "Thờ ông Lốt trong tín ngưỡng Tứ Phủ mang ý nghĩa gì?",
+    "gold": "Thờ ông Lốt thể hiện sự tôn kính và tín ngưỡng đối với ông, với nghi thức khi ông nhập vào, người đông nằm dài ra đất và lấy khăn đỏ phủ lên người.",
+    "model_answer": "Ông Lốt là xà thần trong tín ngưỡng Tứ Phủ, nhất là thuộc Thoải phủ, biểu tượng cho linh lực của nước, sự sinh sôi và khả năng tái sinh, biến hóa. Thờ ông Lốt để cầu bình an, tài lộc, mùa màng, con cái, sức khỏe; đồng thời trừ tà, trấn trạch và tránh tai ương sông nước, rắn rết. Việc thờ còn phản ánh dấu vết vật linh cổ, bày tỏ sự kính nể trước sức mạnh tự nhiên và nguyên khí đất trời. Trong đền phủ, tượng ông Lốt thường đặt dưới hoặc trước ban Mẫu như thần hộ vệ.",
+    "lm_match": true
+  },
+  {
+    "id": 3985,
+    "category": "culture",
+    "question": "Điều gì khiến khái niệm tiến bộ dựa trên sản xuất vật chất trở nên lỗi thời?",
+    "gold": "Khái niệm tiến bộ dựa trên sản xuất vật chất trở nên lỗi thời vì năng suất của máy móc vượt xa khả năng lao động của con người, tạo ra sự chênh lệch lớn trong hiệu quả sản xuất và làm giảm ý nghĩa của tiến bộ theo cách hiểu truyền thống.",
+    "model_answer": "Vì cơ cấu kinh tế đã chuyển mạnh sang tri thức, dịch vụ và số hóa, nơi giá trị chủ yếu đến từ thông tin, thiết kế và phần mềm chứ không từ khối lượng vật chất; vì các giới hạn sinh thái, biến đổi khí hậu và chi phí ngoại lai khiến tăng trưởng vật chất không còn bền vững; vì nhu cầu cơ bản dần bão hòa nên phúc lợi và hạnh phúc không tỷ lệ với sản lượng hay GDP; và vì thước đo tiến bộ hiện nay ưu tiên chất lượng sống, công bằng, quyền con người và phát triển bền vững hơn là sản xuất vật chất thuần túy.",
+    "lm_match": false
+  },
+  {
+    "id": 4010,
+    "category": "culture",
+    "question": "Việc thừa kế một phần tâm thức mang dấu ấn Nho giáo có ý nghĩa gì đối với người Việt?",
+    "gold": "Việc thừa kế một phần tâm thức Nho giáo là điều tự nhiên và không bị coi là thiệt thòi, tương tự như tư tưởng phương Tây không thể thoát khỏi ảnh hưởng của Platông và Thiên Chúa giáo.",
+    "model_answer": "Nó cung cấp cho người Việt một nền tảng giá trị và chuẩn mực ứng xử bền vững: hiếu học, hiếu thảo, nghĩa tình, tôn sư trọng đạo, đề cao kỷ cương và trách nhiệm cộng đồng, qua đó giữ gìn bản sắc và gắn kết gia đình – xã hội. Đồng thời, ý nghĩa của việc thừa kế là tiếp biến có chọn lọc: phát huy nhân, nghĩa, lễ, trí, tín và tinh thần học tập suốt đời, đồng thời khắc phục các hạn chế như trọng nam khinh nữ, tôn ti cứng nhắc, hình thức chủ nghĩa để phù hợp với thời hiện đại. Điều này tạo nền tảng văn hóa cho phát triển và hội nhập bền vững.",
+    "lm_match": false
+  },
+  {
+    "id": 4014,
+    "category": "culture",
+    "question": "Lịch sử khoa học tiến bộ nhờ yếu tố nào?",
+    "gold": "Lịch sử khoa học tiến bộ nhờ vào các công cụ, trong đó khái niệm được xem là công cụ của tư duy.",
+    "model_answer": "Chủ yếu nhờ nhu cầu thực tiễn của xã hội thúc đẩy, cùng sự kế thừa tích lũy tri thức và phương pháp thực nghiệm ngày càng hoàn thiện.",
+    "lm_match": false
+  },
+  {
+    "id": 4058,
+    "category": "culture",
+    "question": "Các nhà tư tưởng thời Chiến quốc có điểm chung nào trong cách tiếp cận tư tưởng?",
+    "gold": "Các nhà tư tưởng thời Chiến quốc như Mạnh Tử, Trang Tử, Tuân Tử, Hàn Phi Tử đều chịu ảnh hưởng mạnh mẽ từ truyền thống, thường sử dụng cách tâng bốc hoặc mạt sát mà không mang lại cách nhìn khách quan về đối tượng.",
+    "model_answer": "Họ đều xuất phát từ khủng hoảng chính trị–xã hội và cùng tìm một đạo/chuẩn tắc để lập lại trật tự; coi trọng tính thực tiễn trong trị quốc và tu thân; lý luận chặt chẽ, tranh biện mạnh, dùng điển cố lịch sử để thuyết phục; chính danh hóa quan điểm bằng “thiên/đạo” hoặc mô phạm cổ thánh; hệ thống hóa thành học thuyết; và về cuối có xu hướng dung hợp, vay mượn lẫn nhau giữa các phái.",
+    "lm_match": false
+  },
+  {
+    "id": 4061,
+    "category": "culture",
+    "question": "Nguyễn Trãi và Hồ Chí Minh có điểm chung nào với Khổng Tử trong tư tưởng?",
+    "gold": "Nguyễn Trãi và Hồ Chí Minh có điểm chung với Khổng Tử ở chỗ cả ba đều thể hiện sự nhất quán trong việc lựa chọn và thực hành tư tưởng của mình.",
+    "model_answer": "Điểm chung là cùng đề cao nhân nghĩa làm gốc của đạo trị nước và xử thế; coi dân là gốc, mục tiêu của chính trị là yên dân, vì dân; chủ trương đức trị, nêu gương đạo đức và tu thân của người cầm quyền; coi trọng giáo dục, học tập và cảm hóa; hướng tới hòa mục, hòa bình, lấy chính nghĩa thắng bạo tàn.",
+    "lm_match": false
+  },
+  {
+    "id": 4062,
+    "category": "culture",
+    "question": "'Đạo nhà' được liên hệ với ai trong tư tưởng Việt Nam?",
+    "gold": "'Đạo nhà' được liên hệ với cụ Đồ Chiểu và được xem như một biểu tượng cho tư tưởng lựa chọn tiêu biểu của Việt Nam.",
+    "model_answer": "Với người cha.",
+    "lm_match": false
+  },
+  {
+    "id": 4119,
+    "category": "culture",
+    "question": "Làm thế nào một người được cho là trở thành 'lính' của một vị thần?",
+    "gold": "Một người trở thành 'lính' của một vị thần khi họ có đặc điểm phù hợp với thần, như về diện mạo, tính tình hoặc cách ăn mặc, và được thần chọn trong buổi hầu bóng.",
+    "model_answer": "Thông thường, một người “trở thành lính” của một vị thần khi họ tự nguyện thệ nguyện phục vụ và trải qua nghi lễ nhập môn chính thống của tín ngưỡng/giáo phái đó, chấp nhận giới luật và nhiệm vụ phụng sự. Trong tín ngưỡng dân gian Việt Nam (Đạo Mẫu, Đức Thánh Trần), người “có căn số” có thể “bị bắt lính”; để hợp thức, họ phải trình đồng mở phủ, từ đó được coi là con nhang đệ tử (lính thánh) của vị thần mình hầu. Ở nhiều truyền thống khác, việc trở thành “lính” cũng gắn với việc thọ giới, nhận pháp danh/ký hiệu và gắn bó trọn đời với việc thờ tự và phục vụ cộng đồng của thần.",
+    "lm_match": true
+  },
+  {
+    "id": 4121,
+    "category": "culture",
+    "question": "Ý nghĩa của việc nước Việt Nam được gọi là 'nước lá cái' là gì?",
+    "gold": "Việc nước Việt Nam được gọi là 'nước lá cái' thể hiện sự gắn bó mật thiết giữa đất nước và sự sống của con người, nơi mà không ai có thể chọn lựa hay tách rời.",
+    "model_answer": "“Lá cái” trong cách nói dân gian là chiếc lá lớn, lá mẹ, bọc ngoài cùng (như khi gói bánh), tượng trưng cho cái đứng đầu, che chở. Gọi Việt Nam là “nước lá cái” là ẩn dụ coi Việt Nam như nước mẹ/đầu đàn, giữ vai trò trung tâm, dẫn dắt và chở che trong một cộng đồng (nhất là trong không gian Đông Dương), chứ không phải tên gọi chính thức.",
+    "lm_match": false
+  },
+  {
+    "id": 4122,
+    "category": "culture",
+    "question": "Trong thời kỳ Trịnh - Nguyễn phân tranh, đất nước Việt Nam được nhìn nhận như thế nào?",
+    "gold": "Trong thời kỳ Trịnh - Nguyễn phân tranh, mặc dù có sự tranh giành giữa hai thế lực quan liêu, đất nước vẫn chỉ có một quốc gia duy nhất là Đại Việt.",
+    "model_answer": "Trên danh nghĩa vẫn là một nước Đại Việt dưới triều Lê, nhưng thực tế bị chia cắt thành hai miền đối địch: Đàng Ngoài (Bắc Hà/Tonkin) do Lê–Trịnh cầm quyền và Đàng Trong (Nam Hà/Cochinchina) do chúa Nguyễn, ranh giới chủ yếu quanh sông Gianh.",
+    "lm_match": true
+  },
+  {
+    "id": 4124,
+    "category": "culture",
+    "question": "Ngô Thời Nhậm đã sử dụng cụm từ nào để mô tả thời kỳ Trịnh - Nguyễn phân tranh?",
+    "gold": "Ngô Thời Nhậm đã gọi thời kỳ Trịnh - Nguyễn phân tranh bằng cụm từ 'Thê Chiến quốc, thế Xuân Thu'.",
+    "model_answer": "Đàng Trong – Đàng Ngoài.",
+    "lm_match": false
+  },
+  {
+    "id": 4126,
+    "category": "culture",
+    "question": "Người Việt Nam và người Trung Hoa xưa có quan niệm khác nhau như thế nào về 'lẽ trời'?",
+    "gold": "Người Trung Hoa xưa quan niệm 'lẽ trời' là sự hợp rồi tan, tan rồi hợp của thiên hạ, trong khi người Việt Nam không chấp nhận việc chia cắt đất nước và xem đó là điều không thể xảy ra.",
+    "model_answer": "Tổng quát, người Trung Hoa cổ hiểu “lẽ trời” chủ yếu như một trật tự đạo–lý vũ trụ phi nhân cách (Thiên), nền tảng cho Thiên mệnh, Thiên nhân hợp nhất và chính danh vương quyền; Nho gia nhấn mạnh thiên lý, tu thân để hợp Thiên, Đạo gia nói Đạo pháp tự nhiên, và chu kỳ mất–được Thiên mệnh giải thích thay triều đổi đại. Người Việt truyền thống lại thường nhân cách hóa Trời như “Ông Trời”, gắn lẽ trời với công lý báo ứng đời thường (“trời có mắt”), hòa trộn mạnh với nhân quả Phật giáo và tín ngưỡng bản địa; nhấn mạnh sống thuận mùa vụ, linh hoạt thực tiễn và niềm tin “đức năng thắng số” hơn là một vũ trụ luận chặt chẽ. Về chính trị, Trung Hoa hệ thống hóa sâu khái niệm Thiên mệnh để hợp thức hóa và phế truất vương triều; Việt Nam có tiếp thu ngôn ngữ Thuận thiên/Thiên mệnh nhưng bản địa hóa thành chính nghĩa, lòng dân, ít mang tính học thuyết toàn diện. Về đạo đức, Trung Hoa đặt trọng tâm vào lý–lễ như biểu hiện của Thiên; Việt Nam thiên về nhân quả, phúc đức và sự can thiệp của Trời trong đời sống hằng ngày. Hai truyền thống giao thoa mạnh, nhưng khác ở mức độ nhân cách hóa, tính hệ thống và chức năng chính trị–đạo đức của “lẽ trời”.",
+    "lm_match": false
+  },
+  {
+    "id": 4136,
+    "category": "culture",
+    "question": "Điểm nổi bật trong tư duy của người Việt Nam so với Khổng giáo là gì?",
+    "gold": "Điểm nổi bật trong tư duy của người Việt Nam là tinh thần gắn bó với Tổ quốc, trong khi Khổng giáo không đề cập đến khái niệm này.",
+    "model_answer": "Trọng tình hơn trọng lý: ứng xử linh hoạt, thực tiễn, ít câu nệ lễ nghi tôn ti như Khổng giáo.",
+    "lm_match": false
+  },
+  {
+    "id": 4141,
+    "category": "culture",
+    "question": "Sau khi được thần chọn, người 'lính' phải làm gì tiếp theo?",
+    "gold": "Sau khi được thần chọn, người 'lính' phải thực hiện việc 'khất', tức là chuẩn bị lễ vật và nghi lễ, việc này thường mất thời gian và chi phí đáng kể.",
+    "model_answer": "Làm lễ trình đồng mở phủ, chính thức theo hầu Thánh và phụng sự (làm việc nhà Thánh).",
+    "lm_match": false
+  },
+  {
+    "id": 4205,
+    "category": "culture",
+    "question": "Người Việt Nam được mô tả như thế nào trong lịch sử và văn hóa truyền thống?",
+    "gold": "Người Việt Nam vừa là thần dân của một quốc gia độc lập, vừa là người dân công xã gắn bó mật thiết với làng xã.",
+    "model_answer": "Trong lịch sử và văn hóa truyền thống, người Việt thường được mô tả là yêu nước, đoàn kết, kiên cường trước ngoại xâm; cần cù, chịu khó, linh hoạt và sáng tạo trong môi trường nông nghiệp lúa nước. Họ coi trọng gia đình và cộng đồng làng xã, “lá lành đùm lá rách”, trọng nghĩa tình, chữ tín, hiếu khách; đề cao “uống nước nhớ nguồn”, tôn kính tổ tiên, hiếu học và tôn sư trọng đạo. Lối sống giản dị, tiết kiệm, khiêm nhường đi kèm tinh thần tương trợ, “thương người như thể thương thân”. Phụ nữ được ngợi ca là đảm đang, chịu thương chịu khó; nam giới trọng nghĩa khí, trách nhiệm. Bên cạnh ưu điểm, các nhận xét truyền thống cũng tự phê bình một số hạn chế như tâm lý làng xã, nể nang, sĩ diện, trọng tình hơn lý, manh mún và nóng vội trong tổ chức, đôi khi linh hoạt thành tùy tiện. Tổng hòa lại, hình ảnh người Việt vừa nhân ái và gắn kết, vừa kiên cường và thích ứng cao, với nền tảng đạo lý gia đình – cộng đồng sâu đậm.",
+    "lm_match": true
+  },
+  {
+    "id": 4217,
+    "category": "culture",
+    "question": "Nguyên nhân nào dẫn đến sự thay đổi trong cách tiếp nhận Nho giáo tại Việt Nam?",
+    "gold": "Nguyên nhân dẫn đến sự thay đổi trong cách tiếp nhận Nho giáo tại Việt Nam là do ảnh hưởng của cơ tầng văn hóa Đông Nam Á, dù đã bị xáo trộn nhưng vẫn không mất đi hoàn toàn.",
+    "model_answer": "Chủ yếu do biến động lịch sử – chính trị và nhu cầu của nhà nước ở từng thời kỳ (từ Bắc thuộc đến các triều độc lập, khi cần củng cố tập quyền thì đề cao Nho giáo, khi ổn định thì dung hòa với Phật–Đạo), do quá trình tiếp biến với tín ngưỡng bản địa và Tam giáo làm nội dung thực hành linh hoạt, do cơ chế khoa cử và vị thế sĩ phu thay đổi theo con đường tiến thân, do tác động của giao lưu bên ngoài (quan hệ với Trung Hoa rồi ảnh hưởng phương Tây, giáo dục mới, chữ Quốc ngữ, bãi bỏ khoa cử) khiến Nho học mất tính độc tôn, cùng với chuyển đổi kinh tế – xã hội (mở rộng lãnh thổ, đô thị hóa, thương nghiệp) làm nhu cầu quản trị và hệ giá trị biến đổi.",
+    "lm_match": false
+  },
+  {
+    "id": 4227,
+    "category": "culture",
+    "question": "Người vợ Việt Nam có quyền gì khi chồng bỏ nhà đi lâu ngày?",
+    "gold": "Người vợ có quyền lấy chồng khác nếu chồng bỏ nhà đi năm tháng mà không có con, hoặc một năm nếu có con.",
+    "model_answer": "",
+    "lm_match": false
+  },
+  {
+    "id": 4229,
+    "category": "culture",
+    "question": "Điều gì đã góp phần làm cho trang phục trở nên lộng lẫy hơn?",
+    "gold": "Hoàn cảnh sống đặc biệt của các bà, các cô, như việc bị tách khỏi quan hệ quen thuộc, đã khiến họ chú trọng hơn đến trang phục, làm cho trang phục trở nên lộng lẫy hơn.",
+    "model_answer": "Các đồ trang sức như vòng cổ, vòng tay, khuyên tai bằng đồng, đá, vàng đã góp phần làm trang phục trở nên lộng lẫy hơn.",
+    "lm_match": false
+  },
+  {
+    "id": 4237,
+    "category": "culture",
+    "question": "Chính trị sáng suốt trong lịch sử Việt Nam được thể hiện qua điều gì?",
+    "gold": "Chính trị sáng suốt được thể hiện qua việc biết dừng lại đúng lúc, tránh những tham vọng ngắn hạn có thể gây ra hậu quả nghiêm trọng trong tương lai.",
+    "model_answer": "Qua tư tưởng lấy dân làm gốc: yên dân, khoan thư sức dân và trọng dụng hiền tài.",
+    "lm_match": false
+  },
+  {
+    "id": 4238,
+    "category": "culture",
+    "question": "Việt Nam đã áp dụng chiến lược nào để duy trì độc lập trước sức ép từ Trung Quốc?",
+    "gold": "Việt Nam áp dụng chiến lược 'cúi mình để giữ độc lập', tức là học hỏi văn hóa và chính trị Trung Quốc nhưng vẫn bảo vệ sự tự chủ của mình.",
+    "model_answer": "Việt Nam áp dụng chiến lược hedging/cân bằng mềm: đối ngoại độc lập, tự chủ, đa phương hóa, đa dạng hóa; vừa hợp tác vừa đấu tranh với Trung Quốc, đồng thời tăng cường quan hệ với các nước lớn và ASEAN, dựa vào luật pháp quốc tế và nâng cao năng lực quốc phòng, nhưng tránh liên minh quân sự chống bất kỳ nước nào (chính sách “bốn không”).",
+    "lm_match": false
+  },
+  {
+    "id": 4276,
+    "category": "culture",
+    "question": "Chế độ tổ chức kỳ thi ba năm một lần được áp dụng từ triều đại nào ở Việt Nam?",
+    "gold": "Chế độ tổ chức kỳ thi ba năm một lần được áp dụng từ triều đại nhà Hồ.",
+    "model_answer": "Từ thời Lê sơ, đặc biệt được định lệ dưới triều Lê Thánh Tông.",
+    "lm_match": false
+  },
+  {
+    "id": 4287,
+    "category": "culture",
+    "question": "Vì sao người Việt xưa coi trọng việc học dăm ba chữ cho con cái?",
+    "gold": "Người Việt xưa coi trọng việc học dăm ba chữ để con cái có thể khấn ông bà tổ tiên bằng chữ Hán, đọc gia phả và biết cách đối xử lễ độ với họ hàng.",
+    "model_answer": "Vì trong xã hội xưa, chữ nghĩa là vốn quý: có chữ mới hiểu đạo lý, biết phép tắc, đọc viết giấy tờ để khỏi bị thiệt thòi, và con đường học hành, khoa cử là cách đổi đời, làm rạng danh gia đình, dòng họ. Do đó, dù nghèo, cha mẹ vẫn gắng cho con học dăm ba chữ để mở lối tương lai.",
+    "lm_match": false
+  },
+  {
+    "id": 4303,
+    "category": "culture",
+    "question": "Thứ tự học các sách trong 'Tứ thư' là gì?",
+    "gold": "Thứ tự học các sách trong 'Tứ thư' là 'Luận ngữ', 'Mạnh tử', 'Đại học', và 'Trung Dung'.",
+    "model_answer": "Đại Học → Trung Dung → Luận Ngữ → Mạnh Tử",
+    "lm_match": false
+  },
+  {
+    "id": 4305,
+    "category": "culture",
+    "question": "Giấy nào thường được dùng để tập ám tả?",
+    "gold": "Giấy khổ nhỏ, chia thành tám hàng trên một trang, thường được dùng để tập ám tả.",
+    "model_answer": "Giấy dầu.",
+    "lm_match": false
+  },
+  {
+    "id": 4317,
+    "category": "culture",
+    "question": "Thứ tự nhập của các vị thần linh trong buổi hầu bóng thường diễn ra như thế nào?",
+    "gold": "Thứ tự nhập của các vị thần linh thường là 12 cô, 10 cậu, 5 Quan lớn, 10 ông Hoàng và cuối cùng là 4 Mẫu.",
+    "model_answer": "Thông thường các giá trong một buổi hầu bóng được sắp theo thứ bậc Tứ phủ, từ cao xuống thấp: trình thánh, cáo Mẫu; Ngũ vị Tôn Quan (Đệ Nhất, Đệ Nhị, Đệ Tam, Đệ Tứ, Đệ Ngũ); các Chầu Bà; các Ông Hoàng; các Thánh Cô; các Thánh Cậu; Trần triều (Đức Thánh Trần và bộ tướng); Ngũ Hổ, Ông Lốt; cuối cùng hầu Mẫu các phủ và tạ. Trình tự có thể gia giảm hoặc thay đổi theo từng vùng, từng đền và mục đích nghi lễ.",
+    "lm_match": false
+  },
+  {
+    "id": 4321,
+    "category": "culture",
+    "question": "Người Việt Nam tiếp thu văn hóa Hán khác gì so với người Triều Tiên và Nhật Bản?",
+    "gold": "Người Việt Nam thường chỉ giao tiếp bằng văn bản với người Trung Quốc và không học cách nói tiếng Trung, điều này khác với người Triều Tiên và Nhật Bản, những người có xu hướng học cả ngôn ngữ và văn hóa Trung Quốc.",
+    "model_answer": "1. Điều kiện tiếp thu: Việt Nam từng bị đô hộ trực tiếp gần 1000 năm nên Hán hóa sâu và ban đầu mang tính áp đặt; Triều Tiên phần lớn độc lập (trừ các quận Hán đầu Công nguyên), Nhật chưa từng bị đô hộ, tiếp thu chủ động và chọn lọc.\n2. Thể chế: Việt Nam và Triều Tiên xây dựng nhà nước Nho giáo với khoa cử, điển chế mô phỏng Trung Hoa; Nhật không áp dụng khoa cử kiểu Trung Hoa, duy trì cấu trúc quý tộc/ võ sĩ và cải biên luật ritsuryō theo nhu cầu bản địa.\n3. Chữ viết: Việt dùng chữ Hán làm văn ngôn, sáng tạo chữ Nôm rồi chuyển sang quốc ngữ Latin; Triều Tiên dùng Hanja và sáng tạo Hangul (thế kỷ XV); Nhật dùng Kanji và sớm sáng tạo kana, phát triển văn học thuần Nhật từ thời Heian.\n4. Tôn giáo – tư tưởng: Việt dung hợp Tam giáo với tín ngưỡng bản địa (thờ Mẫu, thần linh) và truyền thống làng xã; Triều Tiên thời Joseon đề cao Tân Nho giáo, quy phạm nghiêm, hạn chế Phật giáo; Nhật dung hợp Thần đạo – Phật giáo, Nho học thiên về đạo đức hơn là mô hình trị quốc duy nhất.\n5. Quan hệ với Trung Hoa: Cả ba đều triều cống, nhưng Triều Tiên phát triển ý thức “tiểu Trung Hoa” sau Minh; Việt triều cống để giữ hòa hiếu song nhiều lần chống đồng hóa và can thiệp; Nhật giao lưu gián tiếp, nhiều thời kỳ tự chủ đóng cửa và tiếp thu có chọn lọc.",
+    "lm_match": false
+  },
+  {
+    "id": 4324,
+    "category": "culture",
+    "question": "Phương pháp học tập truyền thống được hiểu như thế nào?",
+    "gold": "Phương pháp học tập truyền thống được hiểu là ghi nhớ nhiều câu có sẵn và sử dụng chúng để diễn đạt ý tưởng bằng cách thay đổi một hoặc hai chữ.",
+    "model_answer": "Phương pháp học tập truyền thống là cách học lấy giáo viên làm trung tâm, kiến thức được truyền đạt một chiều chủ yếu qua thuyết giảng; người học nghe giảng, ghi chép, đọc sách giáo khoa, học thuộc và luyện tập theo mẫu; đánh giá bằng kiểm tra, thi; ít chú trọng tương tác, tự học, trải nghiệm và tư duy phản biện.",
+    "lm_match": true
+  },
+  {
+    "id": 4327,
+    "category": "culture",
+    "question": "Tại sao phương pháp dạy học truyền thống vẫn có giá trị?",
+    "gold": "Phương pháp dạy học truyền thống vẫn có giá trị vì nó mang lại hiệu quả tương tự cách dạy mẫu câu trong ngôn ngữ học hiện đại, giúp người học thực hành và ghi nhớ ngôn ngữ.",
+    "model_answer": "Phương pháp dạy học truyền thống vẫn có giá trị vì đảm bảo tính hệ thống và chuẩn mực của nội dung, giúp truyền đạt lượng kiến thức lớn trong thời gian ngắn, đặc biệt hiệu quả với lớp học đông và mục tiêu thi cử. Nó tạo nền tảng kiến thức cốt lõi, kỷ luật và thói quen học tập, đồng thời cho phép giáo viên định hướng, mô hình hóa và sửa sai trực tiếp. Phương pháp này dễ triển khai trong điều kiện hạn chế về thiết bị và thời gian, bảo đảm độ phủ và tính công bằng giữa học sinh, chi phí thấp và dễ đánh giá. Nó cũng phù hợp với nội dung cần độ chính xác cao hoặc nhạy cảm, hỗ trợ học sinh còn yếu cần dẫn dắt, và đóng vai trò nền tảng để kết hợp với các phương pháp dạy học tích cực, phân hóa hay học kết hợp.",
+    "lm_match": false
+  },
+  {
+    "id": 4340,
+    "category": "culture",
+    "question": "Vào thời nhà Nguyễn, các kỳ thi thử cho học sinh trong một tỉnh diễn ra vào thời gian nào?",
+    "gold": "Vào thời nhà Nguyễn, các kỳ thi thử cho học sinh trong một tỉnh diễn ra vào tháng 11, kéo dài trong mười ngày giữa tháng.",
+    "model_answer": "Mỗi năm hai lần, vào mùa xuân và mùa thu (thường tháng 3 và tháng 9 âm lịch).",
+    "lm_match": false
+  },
+  {
+    "id": 4354,
+    "category": "culture",
+    "question": "Có bao nhiêu binh sĩ được phân bổ để trông coi trường thi cho mỗi 1.000 thí sinh?",
+    "gold": "Cứ trung bình 1.000 thí sinh sẽ có 300 lính cùng với voi ngựa trông coi trường thi.",
+    "model_answer": "100 binh sĩ.",
+    "lm_match": false
+  },
+  {
+    "id": 4355,
+    "category": "culture",
+    "question": "Kỳ thi Hương thường được tổ chức vào mùa nào?",
+    "gold": "Kỳ thi Hương thường được tổ chức vào mùa hạ.",
+    "model_answer": "Mùa thu.",
+    "lm_match": false
+  },
+  {
+    "id": 4369,
+    "category": "culture",
+    "question": "Người giỏi làm phú trong thời phong kiến Việt Nam được đánh giá như thế nào?",
+    "gold": "Người giỏi làm phú được xem là người hay chữ, còn người giỏi làm thơ chỉ được coi là người có tài nhưng không xuất sắc bằng người giỏi làm phú.",
+    "model_answer": "Trong xã hội phong kiến Việt Nam, người giỏi làm phú được coi là kẻ sĩ học vấn uyên bác, văn chương điêu luyện, được trọng vọng và có lợi thế lớn trong thi cử, dễ đỗ đạt làm quan.",
+    "lm_match": true
+  },
+  {
+    "id": 4375,
+    "category": "culture",
+    "question": "Người xưa đã sử dụng phương pháp nào để ghi nhớ các vần dễ nhầm lẫn trong thi cử?",
+    "gold": "Người xưa thường chép các vần dễ nhầm lẫn bằng lối chữ nhỏ xíu gọi là chữ kiến và giấu đi để có thể kiểm tra khi cần.",
+    "model_answer": "Họ đặt các vần thành những bài vè/thi ca (văn vần, lục bát) làm mẹo ghi nhớ và học thuộc lòng.",
+    "lm_match": false
+  },
+  {
+    "id": 4377,
+    "category": "culture",
+    "question": "Hậu quả của việc sử dụng chữ kiến trong kỳ thi là gì?",
+    "gold": "Nếu bị phát hiện sử dụng chữ kiến trong kỳ thi, thí sinh sẽ bị coi là phạm tội gian lận và bị cấm thi suốt đời.",
+    "model_answer": "Bài thi bị coi là phạm quy và bị đánh hỏng (chấm 0), nặng có thể bị đình chỉ và hủy kết quả kỳ thi.",
+    "lm_match": false
+  },
+  {
+    "id": 4378,
+    "category": "culture",
+    "question": "Trong kỳ thi Đệ Tam, thí sinh phải làm bài thi ở những môn nào?",
+    "gold": "Trong kỳ thi Đệ Tam, thí sinh phải làm bài thi ở các môn văn sách, chế, biểu và chiếu.",
+    "model_answer": "Thơ và phú (làm thơ cổ/cận thể và làm bài phú).",
+    "lm_match": false
+  },
+  {
+    "id": 4383,
+    "category": "culture",
+    "question": "Nguồn gốc của nghi lễ hầu bóng trong tín ngưỡng Việt Nam là gì?",
+    "gold": "Nghi lễ hầu bóng có nguồn gốc từ sa-man giáo, một tín ngưỡng phổ biến ở Xibêri và Trung Á.",
+    "model_answer": "Hầu bóng bắt nguồn từ tín ngưỡng dân gian bản địa thờ Mẫu (Đạo Mẫu, Tứ phủ) ở vùng đồng bằng Bắc Bộ, hình thành rõ nét từ khoảng thế kỷ XVI gắn với tục thờ Mẫu Liễu Hạnh và các thực hành đồng cốt, shaman của người Việt và một số tộc miền núi. Về sau, nghi lễ được hệ thống hóa cùng hát chầu văn, tiếp thu yếu tố Đạo giáo, Phật giáo, Nho giáo và văn hóa cung đình, tạo nên hình thức hầu thánh/lên đồng quen biết hiện nay.",
+    "lm_match": false
+  },
+  {
+    "id": 4391,
+    "category": "culture",
+    "question": "Lệnh kiêng húy ở Việt Nam được áp dụng từ triều đại nào?",
+    "gold": "Lệnh kiêng húy ở Việt Nam được áp dụng từ triều đại nhà Trần, trong khi đời Lý và trước đó không có lệnh kiêng húy.",
+    "model_answer": "Triều Lý.",
+    "lm_match": false
+  },
+  {
+    "id": 4401,
+    "category": "culture",
+    "question": "Điểm khác biệt giữa tú tài và cử nhân trong cách sử dụng chữ là gì?",
+    "gold": "Tú tài thường sử dụng chữ theo cách quen thuộc, trong khi cử nhân biết sử dụng chữ điển cố mới mẻ và bóng bẩy hơn.",
+    "model_answer": "- Nghĩa: Tú tài là bậc đỗ thấp (Nho học) và về sau dùng cho văn bằng trung học (bằng tú tài); cử nhân là bậc cao hơn (Nho học) và nay là học vị đại học.\n- Cách dùng từ: \n  • Tú tài thường dùng để gọi văn bằng/kỳ thi (đỗ tú tài, bằng tú tài). Trong văn cảnh cổ có thể làm danh xưng đứng trước tên người (Ông Tú, Tú Xương) nên khi là danh xưng thì viết hoa.  \n  • Cử nhân vừa chỉ người vừa chỉ văn bằng (một cử nhân luật; bằng Cử nhân Luật). Trong giao tiếp hiện đại hầu như không dùng “Cử nhân” như danh xưng trước tên người; khi dùng chung viết thường (cử nhân kinh tế), khi là tên văn bằng cụ thể viết hoa chữ cái đầu (Bằng Cử nhân Luật).",
+    "lm_match": false
+  },
+  {
+    "id": 4422,
+    "category": "culture",
+    "question": "Trong giai đoạn 1821-1850, số lượng người đỗ tiến sĩ ở Việt Nam khác gì so với Trung Quốc?",
+    "gold": "Trong 15 kỳ thi hội, Trung Quốc có 3.269 người đỗ tiến sĩ, trong khi Việt Nam chỉ có 124 người đỗ, trung bình mỗi kỳ thi tuyển được mười người.",
+    "model_answer": "Trong giai đoạn 1821–1850, ở Việt Nam số người đỗ tiến sĩ tăng rõ rệt, trong khi ở Trung Quốc lại giảm, tức xu hướng trái ngược nhau.",
+    "lm_match": false
+  },
+  {
+    "id": 4441,
+    "category": "culture",
+    "question": "Có bao nhiêu quyển sách về thi cử được liệt kê trong bộ 'Di sản Hán Nôm Việt Nam, thư mục đề yếu'?",
+    "gold": "Có 194 quyển sách về thi cử được liệt kê trong bộ 'Di sản Hán Nôm Việt Nam, thư mục đề yếu'.",
+    "model_answer": "68 quyển.",
+    "lm_match": false
+  },
+  {
+    "id": 4443,
+    "category": "culture",
+    "question": "Văn xuôi và văn biền ngẫu trong bộ 'Di sản Hán Nôm Việt Nam, thư mục đề yếu' có điểm gì đặc biệt?",
+    "gold": "Văn xuôi và văn biền ngẫu chủ yếu là những bài văn của tiền nhân viết theo phong cách thi cử, mặc dù không phải trực tiếp làm trong các trường thi.",
+    "model_answer": "Trong bộ này, văn xuôi và văn biền ngẫu được gộp thành một mục vì ranh giới hai lối văn nhiều khi đan xen. Phần biên mục bao quát các dạng văn chức năng như chiếu, biểu, cáo, hịch, sắc, dụ, văn sách, văn tế, cùng các bài tựa, bạt, ký, chí, truyện…; nhiều bài viết theo lối biền ngẫu. Mỗi mục tập trung cung cấp dữ liệu văn bản (tác giả, niên đại, nguồn, ký hiệu, câu đầu/câu cuối, tóm lược nội dung) hơn là bình luận văn học, và chủ yếu chọn giới thiệu văn bản tiêu biểu do số lượng tư liệu rất lớn.",
+    "lm_match": false
+  },
+  {
+    "id": 4463,
+    "category": "culture",
+    "question": "Văn hóa chữ viết của Việt Nam có điểm gì nổi bật so với các nước Đông Nam Á?",
+    "gold": "Điểm nổi bật là Việt Nam sở hữu một kho sách phong phú kéo dài từ thế kỷ X đến nay, cùng với số lượng lớn người tham gia viết sách.",
+    "model_answer": "Điểm nổi bật là Việt Nam có quỹ đạo chữ viết rất đặc thù: chịu ảnh hưởng Hán mạnh nhất trong Đông Nam Á, nhiều thế kỷ dùng chữ Hán làm văn tự chính thống và khoa cử; đồng thời sáng tạo chữ Nôm để ghi tiếng Việt, hình thành một truyền thống văn học bản địa lớn. Từ thế kỷ XVII và nhất là đầu thế kỷ XX, Việt Nam chuyển hẳn sang chữ Quốc ngữ La-tinh, một hệ chữ ghi âm với dấu thanh thể hiện đầy đủ 6 thanh điệu, được phổ cập sớm và triệt để. Nhờ đó, Việt Nam có chuỗi Hán – Nôm – Quốc ngữ hiếm thấy trong khu vực, kết hợp ảnh hưởng Đông Á và châu Âu; trong khi đa số nước Đông Nam Á dùng các hệ chữ nguồn gốc Ấn Độ hoặc Ả Rập và không trải qua giai đoạn hành chính hóa chữ Hán hay có một hệ chữ ngữ tố như Nôm cho tiếng bản địa.",
+    "lm_match": false
+  },
+  {
+    "id": 4496,
+    "category": "culture",
+    "question": "Vì sao y học và dược học có vai trò quan trọng trong lịch sử khoa học Việt Nam?",
+    "gold": "Y học và dược học có vai trò quan trọng vì chúng gắn liền với công việc của nhà Nho, những người không làm quan thường chuyển sang làm thầy thuốc.",
+    "model_answer": "Vì đây là lĩnh vực đáp ứng nhu cầu sống còn của xã hội Việt Nam thường xuyên đối mặt bệnh nhiệt đới, dịch và chiến tranh, trực tiếp bảo vệ dân số và sức lao động. Y học và dược học là những ngành sớm hình thành tri thức có hệ thống (từ Tuệ Tĩnh, Hải Thượng Lãn Ông đến y học hiện đại), dựa trên nguồn dược liệu phong phú và thực hành lâm sàng, nên sớm tạo ra văn bản, phương pháp quan sát, phân loại, thử nghiệm. Trong thời cận–hiện đại, y tế là cửa ngõ du nhập phương pháp khoa học, phòng thí nghiệm, dịch tễ và thống kê; các trường y và viện Pasteur, viện vệ sinh dịch tễ mở đường cho đào tạo và nghiên cứu hiện đại. Ngành còn là cầu nối giữa tri thức bản địa và khoa học phương Tây, góp phần hình thành sinh học, hóa học, dược liệu học, công nghệ sinh học, đồng thời tạo các thành tựu thiết thực như phòng chống sốt rét, đậu mùa, bại liệt, sản xuất kháng sinh và vắc-xin. Nhờ tác động trực tiếp tới sức khỏe cộng đồng, chất lượng dân số và an ninh y tế, y học và dược học giữ vị trí trung tâm trong lịch sử khoa học Việt Nam.",
+    "lm_match": false
+  },
+  {
+    "id": 4503,
+    "category": "culture",
+    "question": "Khổng giáo đã được tiếp thu như thế nào trong văn hóa Việt Nam?",
+    "gold": "Khổng giáo được tiếp thu trong văn hóa Việt Nam dưới hình thức lợi dụng học thuyết này nhưng không giữ được tinh thần cốt lõi như chữ 'thời', thuyết 'trung dung' hay nguyên lý hòa hợp.",
+    "model_answer": "Khổng giáo vào Việt Nam chủ yếu qua con đường Hán học thời Bắc thuộc, rồi được các triều tự chủ tiếp thu để xây dựng bộ máy nhà nước và giáo dục. Thời Lý Trần, Nho giáo dung hòa với Phật Đạo và tín ngưỡng dân gian; sang Lê sơ trở thành hệ tư tưởng chính thống với khoa cử, Văn Miếu Quốc Tử Giám, luật Hồng Đức, lễ nhạc, chế độ tông pháp và tôn ti trật tự. Trong đời sống, các chuẩn mực trung, hiếu, lễ, nghĩa, tôn sư trọng đạo gắn với truyền thống thờ tổ tiên, làng xã và hương ước; được Việt hóa theo tinh thần trọng tình, đề cao nghĩa khí, nên vừa tiếp thu vừa điều chỉnh cho hợp cộng đồng làng. Nho giáo góp phần hình thành tầng lớp sĩ phu và truyền thống hiếu học, khuôn mẫu đạo đức gia đình và văn hóa ứng xử, nhưng cũng củng cố gia trưởng, trọng nam khinh nữ và sự gò bó cá nhân; nảy sinh thế cân bằng giữa phép vua và lệ làng. Cuối thế kỷ XIX đầu XX, Nho học suy tàn, khoa cử bãi bỏ năm 1919; tuy vậy nhiều giá trị Nho giáo vẫn còn ảnh hưởng trong gia đình, giáo dục và quan hệ xã hội ở Việt Nam, được tiếp nhận có chọn lọc trong bối cảnh hiện đại.",
+    "lm_match": false
+  },
+  {
+    "id": 4512,
+    "category": "culture",
+    "question": "Điểm đặc biệt của các hương ước và khoán lệ Việt Nam so với Trung Quốc là gì?",
+    "gold": "Điểm đặc biệt là các nhà Nho Việt Nam xây dựng hương ước và khoán lệ, điều này không có ở Trung Quốc.",
+    "model_answer": "Ở Việt Nam, hương ước và khoán lệ là luật tục thành văn của làng, do cộng đồng lập, có chế tài xử phạt rõ ràng, điều chỉnh thực tế mọi mặt đời sống (nhất là quản lý ruộng công, thuế dịch) và thường được nhà nước thừa nhận. Ở Trung Quốc, “hương ước” chủ yếu là cam kết đạo đức do sĩ phu khởi xướng, thiên về giáo hóa, ít tính pháp quy và cưỡng chế.",
+    "lm_match": false
+  },
+  {
+    "id": 4524,
+    "category": "culture",
+    "question": "Những yếu tố nào được chú trọng trong văn hóa làng xã Việt Nam?",
+    "gold": "Những yếu tố được chú trọng trong văn hóa làng xã Việt Nam bao gồm làng, sự phân bố dòng họ, những nhân vật có công với làng và nước, những người được phong tước, các nhà thờ, và những người phụ nữ có công và tiếng tăm.",
+    "model_answer": "Các yếu tố được chú trọng gồm: tính cộng đồng và cố kết họ tộc, tinh thần tương trợ láng giềng; tính tự trị tự quản qua hương ước, lệ làng và nề nếp tôn ti; dân chủ làng xã gắn với vai trò người cao niên, chức sắc; gắn bó với nông nghiệp lúa nước và hợp tác thủy lợi; tín ngưỡng dân gian như thờ cúng tổ tiên, Thành hoàng, Thổ công, sinh hoạt ở đình chùa miếu; lễ hội và các phong tục cưới hỏi, tang ma, giỗ chạp; đề cao danh dự, dư luận cộng đồng, truyền thống và kỷ cương nếp sống.",
+    "lm_match": false
+  },
+  {
+    "id": 4525,
+    "category": "culture",
+    "question": "Đặc điểm nổi bật trong tâm thức của trí thức Việt Nam xưa là gì?",
+    "gold": "Đặc điểm nổi bật trong tâm thức của trí thức Việt Nam xưa là vẫn mang tính dân gian quen thuộc của Đông Nam Á, dù họ học chữ Hán và Nho học để đi thi, làm quan.",
+    "model_answer": "Sự dung hợp linh hoạt Nho–Phật–Lão, hướng tới lý tưởng nhập thế: lấy nhân nghĩa, vì dân vì nước làm cốt, gắn vận mệnh cá nhân với quốc gia và đề cao khí tiết.",
+    "lm_match": false
+  },
+  {
+    "id": 4540,
+    "category": "culture",
+    "question": "Hình thức bói nào được sử dụng để dự đoán kết quả của chiến tranh?",
+    "gold": "Hình thức bói lục nhâm được sử dụng để dự đoán kết quả của chiến tranh.",
+    "model_answer": "Belomancy (bói bằng mũi tên).",
+    "lm_match": false
+  },
+  {
+    "id": 4551,
+    "category": "culture",
+    "question": "Tại sao nghề pháp sư ở Việt Nam không được phát triển chuyên sâu?",
+    "gold": "Nghề pháp sư ở Việt Nam không được phát triển chuyên sâu vì nghề này không mang lại thu nhập đáng kể cho những người theo đuổi nó.",
+    "model_answer": "Vì đây là lĩnh vực gắn với tín ngưỡng dân gian, khó kiểm chứng và không có nền tảng khoa học nên không thể chuẩn hóa đào tạo và đánh giá năng lực. Nhà nước và xã hội có xu hướng kiểm soát, hạn chế hoạt động bị coi là mê tín dị đoan để tránh trục lợi và gây hại, dẫn đến rủi ro pháp lý nếu thương mại hóa. Kiến thức chủ yếu truyền nghề, bí truyền, manh mún theo vùng, thiếu tổ chức nghề nghiệp, tiêu chuẩn hành nghề và cơ chế kiểm định. Hình ảnh bị ảnh hưởng bởi các trường hợp lừa đảo, làm suy giảm niềm tin công chúng. Cùng với quá trình hiện đại hóa, giáo dục, y tế và tâm lý học đáp ứng nhiều nhu cầu mà trước kia người dân tìm đến thầy pháp, khiến cầu thị trường nhỏ và bấp bênh. Vì vậy, thực hành pháp sư chủ yếu tồn tại như sinh hoạt văn hóa tín ngưỡng địa phương chứ không phát triển thành một ngành nghề chuyên sâu theo nghĩa hiện đại.",
+    "lm_match": false
+  },
+  {
+    "id": 4561,
+    "category": "culture",
+    "question": "Thầy mo ở miền núi Việt Nam có đặc điểm gì nổi bật trong việc học tập và sử dụng tri thức?",
+    "gold": "Thầy mo ở miền núi Việt Nam thường có học vấn vững chãi hơn về Hán học nhờ tiếp cận một số sách từ Trung Quốc.",
+    "model_answer": "Thầy mo học theo kiểu sư đồ, gia truyền và truyền khẩu, vào nghề qua nghi lễ nhập môn rồi theo thầy nhiều năm; nơi có chữ viết thì dùng sách mo (Hán Nôm, chữ Dao, Tày, Thái…) nhưng vẫn dựa chủ yếu vào ghi nhớ và diễn xướng. Tri thức của họ mang tính tổng hợp: văn cúng, huyền thuật và bùa chú chịu ảnh hưởng Đạo–Phật, tín ngưỡng bản địa, lịch pháp chọn ngày, phong thủy, y dược dân gian và hiểu biết môi trường. Việc sử dụng tri thức gắn chặt với thực hành nghi lễ vòng đời, nông nghiệp, chữa bệnh, bói toán, giải quyết xung đột và củng cố trật tự tinh thần cộng đồng; tiêu chí hiệu quả là linh nghiệm theo đánh giá của cộng đồng. Tri thức thường bí truyền, truyền có chọn lọc kèm hệ thống kiêng kỵ và quy phạm, vừa bảo tồn cái cũ vừa tiếp biến yếu tố mới. Họ có khả năng ghi nhớ khối lượng lớn văn mo, trình diễn (đọc/hát mo, nhạc cụ, vũ đạo) và ứng tác linh hoạt theo hoàn cảnh, cá nhân hóa nghi lễ. Học đi đôi với hành, tích lũy kinh nghiệm qua thực hành lâu dài, thiên về kinh nghiệm và biểu tượng hơn là khái quát hóa lý thuyết.",
+    "lm_match": false
+  },
+  {
+    "id": 4568,
+    "category": "culture",
+    "question": "Ý nghĩa của các mã số và ký hiệu như 'n', 'giải', 'm' trong tài liệu Nho giáo của Việt Nam là gì?",
+    "gold": "Các mã số dùng để chỉ tài liệu cụ thể, còn các ký hiệu như 'n' là bản dịch ra chữ Nôm, 'giải' là giảng giải, 'm' là bài văn mẫu để tiện cho thi cử.",
+    "model_answer": "- n.: năm sinh (viết theo lối Pháp “né” = sinh)\n- m.: năm mất (viết theo lối Pháp “mort” = mất)\n- giải: đỗ Giải, tức đỗ kỳ thi Hương (Cử nhân); nếu ghi “Giải nguyên” là thủ khoa kỳ thi Hương. Các con số đi kèm thường là năm/khoa thi tương ứng.",
+    "lm_match": false
+  },
+  {
+    "id": 4593,
+    "category": "culture",
+    "question": "Danh nho nào là tác giả của quyển sách 'Âm chất văn chú'?",
+    "gold": "Danh nho Lê Quý Đôn là tác giả của quyển sách 'Âm chất văn chú'.",
+    "model_answer": "",
+    "lm_match": false
+  },
+  {
+    "id": 4597,
+    "category": "culture",
+    "question": "Nội dung chính của các bài kinh trong đạo giáo Việt Nam là gì?",
+    "gold": "Các bài kinh trong đạo giáo Việt Nam chủ yếu là những bài ca ngợi các thần linh và cầu xin ân huệ, không mang giá trị giáo dục hay tư tưởng như kinh trong Phật giáo hoặc Thiên Chúa giáo.",
+    "model_answer": "Các bài kinh Đạo giáo ở Việt Nam chủ yếu là kinh tán tụng và khẩn cầu, nêu danh và thỉnh các thần (Tam Thanh, Ngọc Hoàng, Thái Thượng Lão Quân, Thành hoàng, Thổ công…) để cầu phúc, cầu an, cầu mưa thuận gió hòa, tài lộc, trường thọ. Chúng bao gồm chú thuật và nghi văn dùng trong pháp sự như lập đàn, trấn trạch, giải hạn, trừ tà, trị bệnh, hộ thân, cùng các văn cầu siêu, tế độ cô hồn. Đồng thời truyền dạy đạo lý Đạo gia: thuận Đạo, tu thân dưỡng tính, tích thiện, hòa hợp âm dương ngũ hành. Nội dung và hình thức mang tính dung hợp mạnh với Phật giáo, Nho giáo và tín ngưỡng dân gian Việt Nam.",
+    "lm_match": false
+  },
+  {
+    "id": 4610,
+    "category": "culture",
+    "question": "Phật giáo Việt Nam đóng vai trò gì trong đời sống tâm linh của người dân?",
+    "gold": "Phật giáo Việt Nam giữ vai trò khiêm tốn, không có công trình chính trị hay lý luận đề cao Phật giáo hơn các tôn giáo khác, và người dân thường đến chùa để thỏa mãn nhu cầu tâm linh.",
+    "model_answer": "Phật giáo là một nền tảng tinh thần quan trọng của người Việt, vừa là chỗ dựa tâm linh vừa là hệ giá trị đạo đức dựa trên nhân quả, từ bi, hiếu hạnh. Chùa chiền là không gian cho lễ Phật, cầu an cầu siêu, tu tập, tìm an tĩnh và sẻ chia. Nghi lễ và phong tục Phật giáo thấm vào đời sống và các mốc vòng đời như Rằm, mồng Một, Vu Lan báo hiếu, tang lễ, ăn chay, làm phúc. Phật giáo ở Việt Nam dung hợp với tín ngưỡng dân gian và Nho–Lão, nên cả người không quy y vẫn thực hành và chịu ảnh hưởng. Ngoài nuôi dưỡng nội tâm, Phật giáo còn gắn kết cộng đồng, khuyến thiện và thúc đẩy từ thiện, giáo dục, cứu trợ. Lịch sử và văn hóa Việt Nam cũng mang dấu ấn Phật giáo trong nghệ thuật, kiến trúc và tinh thần hòa hiếu.",
+    "lm_match": false
+  },
+  {
+    "id": 4611,
+    "category": "culture",
+    "question": "Điểm khác biệt chính giữa Phật giáo Việt Nam và Phật giáo Trung Quốc là gì?",
+    "gold": "Phật giáo Việt Nam khác Phật giáo Trung Quốc về số lượng các giáo phái, với Thiền Tông gần như làm bá chủ tại Việt Nam, trong khi Phật giáo Trung Quốc có ảnh hưởng sâu rộng hơn đến văn hóa như thơ, văn, ngôn ngữ, tư tưởng và nghệ thuật.",
+    "model_answer": "Cả hai đều là Phật giáo Đại thừa và có ảnh hưởng qua lại, nhưng khác biệt chính là mức độ bản địa hóa và thành phần hệ phái.\nViệt Nam: tính hỗn dung và bản địa hóa mạnh, kết hợp Thiền–Tịnh–Mật, gắn chặt với tín ngưỡng dân gian (thờ tổ tiên, Thánh–Mẫu ngay trong chùa), đồng thời có cộng đồng Theravada rõ nét ở Nam Bộ; có dòng Thiền Trúc Lâm và truyền thống Phật giáo dấn thân.\nTrung Quốc: hầu như thuần Đại thừa với các tông phái nội sinh (Thiền Lâm Tế/Tào Động, Thiên Thai, Hoa Nghiêm, Tịnh Độ), nghi lễ Hán văn, rất ít Theravada và ít thờ tín ngưỡng Mẫu trong chùa; hệ thống tự viện lớn, mang tính học phái và chế độ tự viện chặt chẽ hơn.",
+    "lm_match": false
+  },
+  {
+    "id": 4613,
+    "category": "culture",
+    "question": "Những công trình nào được xem là tiêu biểu về tư tưởng Phật giáo Việt Nam?",
+    "gold": "Một số công trình tiêu biểu về tư tưởng Phật giáo Việt Nam là 'Lập Đoan Pháp' (1844) của Huệ Thanh Diệu nói về chữ Tâm, chữ Tính, và 'Khóa Hư lục' của Trần Thái Tông.",
+    "model_answer": "Một số công trình tiêu biểu về tư tưởng Phật giáo Việt Nam: Lý hoặc luận (Mâu Tử); Thiền Uyển Tập Anh; Khóa Hư Lục, Lục thời sám hối khoa nghi, Thiền tông chỉ nam tự (Trần Thái Tông); Thượng Sĩ Ngữ Lục, thơ văn Tuệ Trung Thượng Sĩ; Cư Trần Lạc Đạo Phú, Đắc Thú Lâm Tuyền Thành Đạo Ca (Trần Nhân Tông); Thiền Tông Bản Hạnh, Tam Tổ Thực Lục; Trúc Lâm Tông Chỉ Nguyên Thanh (Chân Nguyên).",
+    "lm_match": false
+  },
+  {
+    "id": 4621,
+    "category": "culture",
+    "question": "Truyền thống trọng văn khinh võ trong văn hóa Việt Nam được thể hiện qua câu tục ngữ nào?",
+    "gold": "Truyền thống này được thể hiện qua câu tục ngữ 'Quan văn thất phẩm đã sang, quan võ thất phẩm còn mang đai cờ.'",
+    "model_answer": "Nhất sĩ, nhì nông, tam công, tứ thương.",
+    "lm_match": false
+  },
+  {
+    "id": 4624,
+    "category": "culture",
+    "question": "Tài liệu quân sự nào được Nguyễn Trãi nhắc đến trong một câu nói nổi tiếng?",
+    "gold": "Nguyễn Trãi đã nhắc đến tài liệu quân sự 'Vũ Kinh' trong câu nói 'Nhớ xưa ở Lam Sơn đọc Vũ Kinh.'",
+    "model_answer": "Binh pháp Tôn Tử",
+    "lm_match": false
+  },
+  {
+    "id": 4649,
+    "category": "culture",
+    "question": "Các nhà Nho thời xưa thường quan tâm đến những khía cạnh nào trong văn hóa của các tộc người miền núi?",
+    "gold": "Các nhà Nho thường quan tâm đến mặt thơ ca, cúng tế và phù phép trong văn hóa của các tộc người miền núi.",
+    "model_answer": "Họ chủ yếu ghi chép các phong tục tập quán đặc trưng như cách ăn ở và trang phục; hôn nhân, gia đình (cưới xin, cư trú); tang ma; lễ nghi, tín ngưỡng và cúng bái; cùng với luật tục, tổ chức bản mường và đôi khi cả nghề nghiệp, canh tác, trao đổi.",
+    "lm_match": false
+  },
+  {
+    "id": 4669,
+    "category": "culture",
+    "question": "Đặc điểm nổi bật của múa trong hầu đồng về hình thức trình diễn là gì?",
+    "gold": "Múa trong hầu đồng là múa đơn, ngay cả khi nhiều người cùng nhập đồng thì cũng không có sự phối hợp, mà chỉ là múa cá nhân.",
+    "model_answer": "Múa hầu đồng là diễn xướng nghi lễ gắn với hát chầu văn, trình diễn theo từng giá đồng; mỗi giá có trang phục và đạo cụ riêng, động tác ước lệ – biểu trưng mô phỏng phẩm chất của thánh, dựa trên khuôn múa truyền thống nhưng linh hoạt, ngẫu hứng theo nhịp văn. Nó diễn trong không gian điện thờ, phạm vi hẹp, thiên về động tác tay–vai và tương tác cộng đồng (phát lộc, giao đãi), không theo vũ đạo sân khấu cố định.",
+    "lm_match": false
+  },
+  {
+    "id": 4678,
+    "category": "culture",
+    "question": "Trong bộ Di sản Hán Nôm Việt Nam, tác phẩm 'Việt sử chính biên toát yếu' ghi chép lịch sử trong khoảng thời gian nào?",
+    "gold": "'Việt sử chính biên toát yếu' ghi chép lịch sử từ thời Lý Nhân Tông đến Lê Chiêu Thống.",
+    "model_answer": "Từ thời Hồng Bàng đến cuối thời Lê mạt, kết thúc ở Lê Chiêu Thống (1789).",
+    "lm_match": false
+  },
+  {
+    "id": 4722,
+    "category": "culture",
+    "question": "Dân luật Bắc Kỳ được dịch ra chữ Nôm vào thời điểm nào?",
+    "gold": "Dân luật Bắc Kỳ được dịch ra chữ Nôm vào năm 1923.",
+    "model_answer": "",
+    "lm_match": false
+  },
+  {
+    "id": 4725,
+    "category": "culture",
+    "question": "Thuế môn bài ở Bắc Kỳ được quy định trong nghị định ban hành vào năm nào?",
+    "gold": "Thuế môn bài ở Bắc Kỳ được quy định trong nghị định ban hành vào năm 1920.",
+    "model_answer": "Năm 1898.",
+    "lm_match": false
+  },
+  {
+    "id": 4728,
+    "category": "culture",
+    "question": "Sắc luật thời Minh Mạng tập trung chấn chỉnh những vấn đề gì trong xã hội?",
+    "gold": "Sắc luật thời Minh Mạng tập trung chấn chỉnh các phong tục nông thôn như ăn uống, ma chay và các thói quen không phù hợp.",
+    "model_answer": "Chủ yếu nhằm siết chặt kỉ cương và trật tự xã hội theo Nho giáo: kiện toàn bộ máy và kỷ luật quan lại; quản lý hộ khẩu, ruộng đất, thuế và lao dịch; bảo đảm trị an, trừng trị trộm cướp, tham nhũng, cờ bạc, thuốc phiện; quy định hôn nhân, gia đình, tang ma, y phục; kiểm soát tôn giáo và cấm đạo Thiên Chúa.",
+    "lm_match": false
+  },
+  {
+    "id": 4731,
+    "category": "culture",
+    "question": "Bộ luật Gia Long được ban hành vào năm nào?",
+    "gold": "Bộ luật Gia Long, hay Hoàng Việt Luật Lệ, được ban hành vào năm 1813.",
+    "model_answer": "Năm 1815.",
+    "lm_match": false
+  },
+  {
+    "id": 4755,
+    "category": "culture",
+    "question": "Trang phục đặc trưng của Chầu Thác Bờ khi nhập đồng được miêu tả như thế nào?",
+    "gold": "Trang phục của Chầu Thác Bờ khi nhập đồng gồm váy đen, cạp váy thêu hoa, đầu chít khăn trắng, và cổ đeo vòng bạc, thể hiện đặc trưng văn hóa của người Mường.",
+    "model_answer": "Thường mặc trang phục mang sắc nước xanh và dáng dấp Mường: áo chàm/váy đen, thắt lưng xanh, đội khăn hoặc mũ chầu, đeo xà tích; khi hầu thường cầm mái chèo để phát lộc.",
+    "lm_match": false
+  },
+  {
+    "id": 4757,
+    "category": "culture",
+    "question": "Trong tín ngưỡng Tứ Phủ, các điệu nhạc và điệu vũ được gọi chung là gì?",
+    "gold": "Trong tín ngưỡng Tứ Phủ, các điệu nhạc được gọi chung là điệu xá, như Xá Bằng, Xá Bắc, Xá Quảng, và các điệu vũ cũng mang tên tương tự.",
+    "model_answer": "Chầu văn (hát văn)",
+    "lm_match": false
+  },
+  {
+    "id": 4761,
+    "category": "culture",
+    "question": "Các bà mẹ làm gì trong nghi lễ trừ tà để cầu mong sinh con khỏe mạnh?",
+    "gold": "Các bà mẹ quỳ trước bàn thờ, che mặt, bị thôi miên, giãy giụa và điểm chỉ vào tờ cam kết.",
+    "model_answer": "",
+    "lm_match": false
+  },
+  {
+    "id": 4831,
+    "category": "culture",
+    "question": "Lễ hội ở xã Nga Hoàng, Hà Bắc có phong tục đặc biệt nào?",
+    "gold": "Lễ hội ở xã Nga Hoàng, Hà Bắc có phong tục 'Hội Chen', nơi nam nữ, già trẻ chen nhau ở đền và trên đường rước thần, thể hiện ước mơ về mùa màng tốt và cuộc sống bình đẳng thời xa xưa.",
+    "model_answer": "Tục “tắt đèn” vào lúc thiêng trong đêm hội: tắt hết đèn để trai gái tự do giao duyên, cầu sinh sôi nảy nở.",
+    "lm_match": false
+  },
+  {
+    "id": 4864,
+    "category": "culture",
+    "question": "Tín ngưỡng thờ Mẫu trong văn hóa Việt Nam được thể hiện qua tác phẩm nào của Đặng Văn Lung?",
+    "gold": "Tín ngưỡng thờ Mẫu trong văn hóa Việt Nam được thể hiện qua tác phẩm 'Tam Tòa Thánh Mẫu' của Đặng Văn Lung.",
+    "model_answer": "Hầu đồng",
+    "lm_match": false
+  },
+  {
+    "id": 4899,
+    "category": "culture",
+    "question": "Ý nghĩa của các từ 'vua nác' và 'tướng nác' trong văn hóa người Tày - Thái là gì?",
+    "gold": "Trong tiếng Tày-Thái (và phương ngữ Nghệ Tĩnh), 'nác' nghĩa là 'nước'. 'Vua nác' (= vua của nước) chính là lạc vương, 'tướng nác' (= tướng của nước) chính là lạc tướng trong sử Hán. Các tên gọi này cho thấy 'lạc vương/lạc tướng' trong sử Trung Quốc thực chất là phiên âm Hán của tiếng địa phương Tày-Thái, chứng tỏ Việt Nam thời tiền sử thuộc khối văn hóa Đông Nam Á.",
+    "model_answer": "Trong tiếng Tày – Thái, “nác” là “nước”. \n“Vua nác” là thần/chúa tể của nước, vị thần tối cao cai quản sông suối, ao hồ, mưa nguồn.\n“Tướng nác” là các thần bề tôi của vua nước, trông coi từng nguồn, khe, khúc sông, mương phai… giúp điều hòa nước, bảo hộ việc tưới tiêu, đánh bắt và trừng phạt việc làm ô uế nguồn nước. \nHai khái niệm này thể hiện quan niệm tôn thờ hệ thống thần linh của nước và được cúng trong các lễ như xên mương, cầu mưa để mong mùa màng thuận lợi, tránh lũ hạn.",
+    "lm_match": false
+  },
+  {
+    "id": 4924,
+    "category": "culture",
+    "question": "Trần Hưng Đạo đã cảnh báo điều gì về chiến lược của quân địch?",
+    "gold": "Trần Hưng Đạo cảnh báo rằng quân địch tấn công ồ ạt thì không đáng sợ, nhưng nếu chúng sử dụng chiến lược 'tằm ăn lá dâu' thì rất đáng sợ.",
+    "model_answer": "Ông cảnh báo quân Nguyên–Mông sẽ dựa vào sở trường kỵ binh và “trường trận”, đánh nhanh ở đồng bằng, phối hợp thủy bộ, tìm cách chia cắt và cắt đường lương để buộc ta quyết chiến ở chỗ mạnh của chúng.",
+    "lm_match": false
+  },
+  {
+    "id": 4969,
+    "category": "culture",
+    "question": "Yếu tố nào được coi là quan trọng hơn cả kỷ luật thép trong quân đội Việt Nam?",
+    "gold": "Tình nghĩa được coi là quan trọng hơn cả kỷ luật thép trong quân đội Việt Nam.",
+    "model_answer": "Tình nghĩa quân dân.",
+    "lm_match": true
+  },
+  {
+    "id": 4972,
+    "category": "culture",
+    "question": "Điều gì là yếu tố chính thu hút người Việt Nam gia nhập quân đội?",
+    "gold": "Yếu tố chính thu hút người Việt Nam gia nhập quân đội là sự nêu gương, chứ không phải quyền lợi vật chất hay sự đãi ngộ.",
+    "model_answer": "Lòng yêu nước và ý thức trách nhiệm bảo vệ Tổ quốc.",
+    "lm_match": false
+  },
+  {
+    "id": 5108,
+    "category": "culture",
+    "question": "Nguyễn Ái Quốc có quan điểm gì về mối liên hệ giữa văn hóa và đấu tranh giai cấp?",
+    "gold": "Nguyễn Ái Quốc không coi văn hóa chỉ là biểu hiện của đấu tranh giai cấp, mà còn nhấn mạnh giá trị to lớn của văn hóa truyền thống, điều này khác biệt với quan điểm của nhiều người cộng sản sau này.",
+    "model_answer": "Nguyễn Ái Quốc coi văn hóa là bộ phận của kiến trúc thượng tầng và mang tính giai cấp; trong xã hội còn đối kháng giai cấp, văn hóa không thể trung lập. Vì thế, văn hóa là một mặt trận, là vũ khí tư tưởng của cách mạng, phải đặt dưới sự lãnh đạo của Đảng, phục vụ nhiệm vụ độc lập dân tộc gắn với chủ nghĩa xã hội. Trên mặt trận ấy diễn ra cuộc đấu tranh giữa văn hóa thực dân, phong kiến phản động và nền văn hóa mới dân tộc, khoa học, đại chúng của nhân dân lao động. Nhiệm vụ là chống và loại bỏ văn hóa nô dịch, lạc hậu; xây dựng con người và lối sống mới của giai cấp công nông, nâng cao dân trí, đạo đức, lối sống để thúc đẩy thắng lợi của cách mạng.",
+    "lm_match": false
+  },
+  {
+    "id": 5140,
+    "category": "culture",
+    "question": "Nguyễn Ái Quốc nhận xét như thế nào về sự tiến triển xã hội theo học thuyết Mác?",
+    "gold": "Nguyễn Ái Quốc nhận xét rằng sự tiến triển xã hội theo học thuyết Mác trải qua ba giai đoạn: chế độ nô lệ, chế độ nông nô và chế độ tư bản, nhưng ông đặt câu hỏi liệu các dân tộc Viễn Đông có trải qua các giai đoạn này hay không.",
+    "model_answer": "Nguyễn Ái Quốc khẳng định theo học thuyết Mác, sự tiến triển xã hội tuân theo quy luật khách quan của đấu tranh giai cấp: lịch sử loài người đã và sẽ lần lượt trải qua các hình thái kinh tế – xã hội từ cộng xã nguyên thủy, chiếm hữu nô lệ, phong kiến, tư bản chủ nghĩa, tất yếu tiến lên chủ nghĩa xã hội và chủ nghĩa cộng sản.",
+    "lm_match": false
+  },
+  {
+    "id": 5156,
+    "category": "culture",
+    "question": "Tại sao cách mạng Việt Nam không cần dựa nhiều vào bạo lực như ở các nước khác?",
+    "gold": "Cách mạng Việt Nam không cần dựa nhiều vào bạo lực vì khi thực dân Pháp sụp đổ, hệ thống của họ cũng sụp đổ theo, và những người ủng hộ thực dân không có đủ sức mạnh để duy trì quyền lực.",
+    "model_answer": "Vì cách mạng Việt Nam trước hết là cách mạng giải phóng dân tộc, mâu thuẫn chủ yếu là với ách thống trị ngoại bang chứ không phải nội chiến giai cấp sâu sắc, nên có thể tập hợp được khối đại đoàn kết toàn dân, lấy sức mạnh chính trị của quần chúng là chủ yếu, kết hợp bạo lực khi cần. Đảng biết tận dụng thời cơ kẻ thù khủng hoảng (như Nhật đầu hàng 8/1945, chính quyền tay sai tê liệt) và kết hợp đấu tranh chính trị, binh vận, ngoại giao, thương lượng, nên việc giành chính quyền diễn ra nhanh, ít đổ máu hơn. Sau đó, nhiều nhiệm vụ cách mạng tiếp tục được thực hiện bằng cải cách, hòa bình khi có điều kiện.",
+    "lm_match": true
+  },
+  {
+    "id": 5190,
+    "category": "culture",
+    "question": "Hồ Chí Minh cho rằng điểm chung cơ bản trong văn hóa của các dân tộc là gì?",
+    "gold": "Hồ Chí Minh cho rằng điểm chung cơ bản trong văn hóa của các dân tộc là mọi dân tộc đều yêu chuộng sự lành và ghét sự dữ.",
+    "model_answer": "Tính nhân văn: đều vì con người, hướng tới chân – thiện – mỹ, hòa bình và tiến bộ.",
+    "lm_match": true
+  },
+  {
+    "id": 5232,
+    "category": "culture",
+    "question": "Quan điểm của Hồ Chí Minh về xóa bỏ giai cấp và cách mạng thế giới là gì?",
+    "gold": "Hồ Chí Minh không coi việc xóa bỏ giai cấp hay làm cách mạng thế giới là mục tiêu lớn nhất, mà tập trung vào những nhu cầu thiết thực của nhân dân.",
+    "model_answer": "Hồ Chí Minh coi xóa bỏ giai cấp là mục tiêu lâu dài của chủ nghĩa cộng sản, ở Việt Nam phải qua hai bước: cách mạng dân tộc dân chủ nhân dân chống đế quốc, phong kiến để giành độc lập, rồi quá độ lên chủ nghĩa xã hội nhằm xóa bỏ bóc lột và từng bước xóa phân hóa giai cấp. Trong thời kỳ quá độ, các giai cấp và đấu tranh giai cấp còn tồn tại nhưng phải xử lý linh hoạt, đặt lợi ích dân tộc lên trên hết, xây dựng khối đại đoàn kết toàn dân, nòng cốt là liên minh công nông trí thức; dùng nhà nước dân chủ nhân dân để trấn áp phản cách mạng, đồng thời cải tạo kinh tế xã hội, nâng cao dân trí và đời sống để dần dần xóa bỏ khác biệt giai cấp.\n\nVề cách mạng thế giới, Người khẳng định cách mạng Việt Nam là một bộ phận của cách mạng vô sản thế giới; độc lập dân tộc gắn liền với chủ nghĩa xã hội; kết hợp sức mạnh dân tộc với sức mạnh thời đại, gắn bó đoàn kết với phe xã hội chủ nghĩa và phong trào giải phóng dân tộc, vì hòa bình, độc lập, dân chủ. Mỗi nước phải tự làm cách mạng của mình trên cơ sở tự lực tự cường, nhưng cần có sự phối hợp và giúp đỡ quốc tế; giúp bạn là tự giúp mình.",
+    "lm_match": false
+  },
+  {
+    "id": 5239,
+    "category": "culture",
+    "question": "Trong tác phẩm 'Đường Kách mệnh' (1927), Hồ Chí Minh đã đề ra bốn nguyên lý cơ bản về cải tạo bản thân để làm người cách mạng. Bốn nguyên lý đó là gì?",
+    "gold": "Bốn nguyên lý cơ bản mà Hồ Chí Minh nhấn mạnh gồm: cần, kiệm, liêm, chính; chí công, vô tư; lo trước vui sau; làm đầy tớ nhân dân lao động.",
+    "model_answer": "1) Nói đi đôi với làm, nêu gương.\n2) Xây đi đôi với chống: xây cái đúng, cái tốt và kiên quyết chống cái sai, cái xấu, nhất là chủ nghĩa cá nhân.\n3) Tu dưỡng, rèn luyện đạo đức thường xuyên, suốt đời.\n4) Rèn luyện trong thực tiễn lao động, học tập, công tác và trong tập thể, gắn bó với nhân dân.",
+    "lm_match": false
+  },
+  {
+    "id": 5473,
+    "category": "history",
+    "question": "Niên đại của lớp trầm tích và xương răng người hiện đại được phát hiện tại hang Hùm, Yên Bái là bao lâu?",
+    "gold": "Niên đại của lớp trầm tích và xương răng ở hang Hùm được đoán định khoảng từ 8 đến 14 vạn năm cách ngày nay.",
+    "model_answer": "Khoảng 20.000 năm trước.",
+    "lm_match": false
+  },
+  {
+    "id": 5475,
+    "category": "history",
+    "question": "Các công cụ đá của giai đoạn hậu kỳ đá cũ xuất hiện sớm nhất được phát hiện ở đâu và vào năm nào?",
+    "gold": "Các công cụ đó được phát hiện tại xã Sơn Vi, huyện Phong Châu, Phú Thọ vào năm 1965.",
+    "model_answer": "Ở Sơn Vi (Lâm Thao, Phú Thọ), vào năm 1968.",
+    "lm_match": false
+  },
+  {
+    "id": 5476,
+    "category": "history",
+    "question": "Di vật thời đá cũ trên tầng nền Tectit ở Sa Thầy, Kon Tum được phát hiện vào thời điểm nào?",
+    "gold": "Các di vật thời đá cũ trên tầng nền Tectit ở Sa Thầy, Kon Tum được phát hiện vào năm 2000.",
+    "model_answer": "Tháng 3 năm 2024.",
+    "lm_match": false
+  },
+  {
+    "id": 5489,
+    "category": "history",
+    "question": "Niên đại sớm nhất của Văn hóa Hòa Bình được xác định là bao nhiêu năm trước?",
+    "gold": "Niên đại sớm nhất của Văn hóa Hòa Bình là 11.365 ± 80 năm cách ngày nay.",
+    "model_answer": "Khoảng 18.000 năm cách ngày nay.",
+    "lm_match": false
+  },
+  {
+    "id": 5490,
+    "category": "history",
+    "question": "Người Đa Bút đã sáng tạo ra những loại công cụ mới nào từ đá và các công cụ này mang lại lợi ích gì trong lao động?",
+    "gold": "Người Đa Bút đã chế tạo các công cụ mới như cuốc, đục, cưa, chày, cối, bàn nghiền, chì lưới. Các công cụ này giúp cải thiện năng suất lao động, hỗ trợ trong sản xuất nông nghiệp và chế biến thực phẩm.",
+    "model_answer": "Người Đa Bút đã biết mài đá và sáng tạo các công cụ có thể tra cán như rìu, bôn, đục (nhiều chiếc có vai, lưỡi mài sắc). Nhờ có lưỡi mài và tra cán chắc, công cụ sắc, bền và phát huy lực tốt hơn, giúp chặt cây, đẽo gỗ, làm thuyền, nhà, chế tác nông–ngư cụ. Điều đó làm tăng rõ rệt hiệu quả và năng suất lao động, mở rộng khả năng khai thác và sản xuất.",
+    "lm_match": false
+  },
+  {
+    "id": 5496,
+    "category": "history",
+    "question": "Những công cụ lao động nào từ đá đã được tìm thấy tại cồn Cổ Ngựa và chúng được chế tác từ vật liệu gì?",
+    "gold": "Những công cụ như rìu đá, đục đá được tìm thấy tại cồn Cổ Ngựa, chủ yếu được chế tác từ đá cuội.",
+    "model_answer": "Các công cụ đá phát hiện ở cồn Cổ Ngựa gồm rìu, bôn, đục, dao/mảnh tước, bàn mài và chày nghiền; chúng được chế tác từ cuội đá cứng như quartzit, đá cát kết và đá xanh (andezit).",
+    "lm_match": true
+  },
+  {
+    "id": 5512,
+    "category": "history",
+    "question": "Trước đó, tên gọi khác của hòn đảo Ngọc Vừng là gì?",
+    "gold": "Tên gọi khác của hòn đảo Ngọc Vừng là Danh Do La.",
+    "model_answer": "Ngọc Châu",
+    "lm_match": false
+  },
+  {
+    "id": 5519,
+    "category": "history",
+    "question": "Phương thức sinh sống chính của cộng đồng người Thạch Lạc là gì?",
+    "gold": "Người Thạch Lạc sống chủ yếu nhờ vào khai thác biển, bao gồm đánh bắt hải sản và khai thác sò điệp ven bờ.",
+    "model_answer": "Đánh bắt và khai thác thủy hải sản ven biển (săn bắt, hái lượm nhuyễn thể) là chính.",
+    "lm_match": true
+  },
+  {
+    "id": 5526,
+    "category": "history",
+    "question": "Tại các hang động ở vùng cao Thanh - Nghệ, người nguyên thủy đã chế tạo những loại công cụ lao động và đồ trang sức nào?",
+    "gold": "Người nguyên thủy đã chế tạo rìu đá mài, rìu tứ giác, vòng tay, khuyên tai đá và các vật dụng khác từ vỏ ốc biển đục lỗ.",
+    "model_answer": "Họ ghè đẽo cuội và mài lưỡi làm rìu, dao nạo, mũi nhọn, chày, bàn mài; đồng thời chế tác công cụ bằng xương, sừng như dùi, lao. Đồ trang sức gồm vòng và chuỗi hạt làm từ vỏ ốc, răng thú, đá.",
+    "lm_match": false
+  },
+  {
+    "id": 5557,
+    "category": "history",
+    "question": "Nước Văn Lang được chia thành bao nhiêu bộ? Kể tên các bộ",
+    "gold": "Nước Văn Lang được chia thành 15 bộ. Ba bộ tiêu biểu là Giao Chi, Chu Diên và Vũ Ninh.",
+    "model_answer": "Nước Văn Lang được chia thành 15 bộ: Giao Chỉ, Chu Diên, Vũ Ninh, Vũ Định, Phúc Lộc, Tân Hưng, Lục Hải, Ninh Hải, Dương Tuyền, Cửu Chân, Hoài Hoan, Bình Văn, Việt Thường, Gia Ninh, Văn Lang.",
+    "lm_match": true
+  },
+  {
+    "id": 5577,
+    "category": "history",
+    "question": "Kỹ năng chế tác nào của cư dân Phùng Nguyên tạo ra các công cụ đá tinh xảo?",
+    "gold": "Kỹ năng chế tác là khoan và tiện đá.",
+    "model_answer": "Kỹ thuật mài (đánh bóng) đá.",
+    "lm_match": false
+  },
+  {
+    "id": 5607,
+    "category": "history",
+    "question": "Những nguyên liệu nào được sử dụng để dệt vải trong thời Hùng Vương?",
+    "gold": "Các nguyên liệu bao gồm lanh, gai, và tơ tằm.",
+    "model_answer": "Chủ yếu là sợi gai và tơ tằm; ngoài ra ở một số nơi còn dùng đay, sợi chuối (vỏ cây) để dệt vải.",
+    "lm_match": false
+  },
+  {
+    "id": 5612,
+    "category": "history",
+    "question": "Nhiệt độ nấu chảy đồng để đúc vật dụng nhỏ và để đúc trống đồng đông khác biệt như thế nào?",
+    "gold": "Để đúc vật dụng nhỏ cần nhiệt độ khoảng 1.100°C, trong khi để đúc trống đồng có kích thước lớn và họa tiết phức tạp, nhiệt độ phải đạt khoảng 1.200-1.250°C.",
+    "model_answer": "Về bản chất, nhiệt độ nóng chảy do thành phần hợp kim quyết định chứ không do kích thước vật đúc: đồng nguyên chất ~1085°C, đồng thiếc truyền thống có hiệu nhiệt nóng chảy khoảng 950–1050°C (có chì thì thấp hơn đôi chút và chảy loãng hơn).\nKhác biệt chủ yếu nằm ở nhiệt độ rót (siêu nhiệt so với điểm lỏng): vật dụng nhỏ thường rót chỉ cao hơn điểm lỏng 50–100°C (xấp xỉ 1000–1100°C với đồng thiếc thông dụng), còn trống đồng Đông Sơn là khối lớn, thành mỏng nên cần siêu nhiệt lớn hơn, thường cao hơn điểm lỏng 100–200°C (thực tế khoảng 1100–1200°C) và khuôn được nung nóng để bảo đảm kim loại điền đầy.",
+    "lm_match": true
+  },
+  {
+    "id": 5634,
+    "category": "history",
+    "question": "Tên gọi Dạ Lang xuất phát từ địa danh thời cổ nào theo sách An Thuận phủ chí?",
+    "gold": "Tên gọi Dạ Lang xuất phát từ tên địa danh Dạ Sơn thời cổ.",
+    "model_answer": "Từ tên sông Dạ Lang (Dạ Lang giang) thời cổ.",
+    "lm_match": false
+  },
+  {
+    "id": 5682,
+    "category": "history",
+    "question": "Nước Nam Việt được thành lập khi nào?",
+    "gold": "Nước Nam Việt được thành lập năm 206 TCN",
+    "model_answer": "Năm 207 TCN (Triệu Đà lập nước; ông xưng Nam Việt Vương chính thức năm 204 TCN).",
+    "lm_match": false
+  },
+  {
+    "id": 5685,
+    "category": "history",
+    "question": "Triều Tây Hán được Lưu Bang thành lập vào năm nào?",
+    "gold": "Triều Tây Hán được thành lập vào năm 206 TCN.",
+    "model_answer": "Năm 202 TCN.",
+    "lm_match": false
+  },
+  {
+    "id": 5701,
+    "category": "history",
+    "question": "Nhà Hán thu phục các bộ lạc ở Côn Minh trong khoảng thời gian nào?",
+    "gold": "Nhà Hán thu phục các bộ lạc ở Côn Minh từ năm 86 TCN đến năm 82 TCN.",
+    "model_answer": "Khoảng năm 109–106 TCN.",
+    "lm_match": false
+  },
+  {
+    "id": 5702,
+    "category": "history",
+    "question": "Ai là người lên làm vua Nam Việt sau cái chết của Triệu Minh vương?",
+    "gold": "Người lên làm vua Nam Việt sau cái chết của Triệu Minh vương là Thuật Dương hầu Kiến Đức.",
+    "model_answer": "Triệu Hưng (tức Triệu Ai Vương).",
+    "lm_match": false
+  },
+  {
+    "id": 5703,
+    "category": "history",
+    "question": "Nhà Hán phát động cuộc tấn công Mân Việt vào thời gian nào?",
+    "gold": "Nhà Hán phát động cuộc tấn công Mân Việt vào khoảng năm 135 TCN.",
+    "model_answer": "Năm 138 TCN.",
+    "lm_match": false
+  },
+  {
+    "id": 5712,
+    "category": "history",
+    "question": "Lương của Thứ sử châu Giao Chi thay đổi thế nào từ thời điểm ban đầu cho đến năm 106 TCN?",
+    "gold": "Ban đầu, Thứ sử châu Giao Chi nhận lương 600 thạch, nhưng từ năm 106 TCN, mức lương tăng lên 2.000 thạch.",
+    "model_answer": "Trước đó chưa có chức Thứ sử nên không có lương; đến năm 106 TCN khi Hán Vũ Đế đặt 13 châu và đặt chức Thứ sử, lương của Thứ sử châu Giao Chỉ được ấn định ở bậc 600 thạch.",
+    "lm_match": false
+  },
+  {
+    "id": 5717,
+    "category": "history",
+    "question": "Ai là người đã cướp ngôi nhà Tây Hán và việc này diễn ra vào năm nào?",
+    "gold": "Vương Mãng đã cướp ngôi nhà Tây Hán vào năm 8.",
+    "model_answer": "Vương Mãng, vào năm 9 sau Công nguyên.",
+    "lm_match": false
+  },
+  {
+    "id": 5720,
+    "category": "history",
+    "question": "Chính quyền Đông Hán đã thực hiện chính sách kinh tế nào tại Giao Chỉ để chinh phục vùng đất này?",
+    "gold": "Chính quyền Đông Hán thực hiện chính sách 'di dân khẩn thực' để khai phá Giao Chỉ.",
+    "model_answer": "Chính sách đồn điền: lập các đồn điền quân sự, chiếm đất và đưa quân dân khai khẩn để tự túc lương thực nuôi quân, qua đó vừa kinh tế vừa giữ đất và củng cố cai trị.",
+    "lm_match": true
+  },
+  {
+    "id": 5733,
+    "category": "history",
+    "question": "Cuộc khởi nghĩa Hai Bà Trưng khởi phát vào thời gian nào và từ địa điểm nào?",
+    "gold": "Cuộc khởi nghĩa Hai Bà Trưng diễn ra vào mùa Xuân năm Canh Tý (năm 40) và bắt đầu từ đất Phong Châu.",
+    "model_answer": "Mùa xuân năm 40 sau Công nguyên, khởi phát ở Hát Môn (cửa sông Hát), thuộc Mê Linh.",
+    "lm_match": false
+  },
+  {
+    "id": 5734,
+    "category": "history",
+    "question": "Theo thần tích, số quân tham gia cuộc khởi nghĩa Hai Bà Trưng được ước lượng là bao nhiêu người?",
+    "gold": "Số quân tham gia cuộc khởi nghĩa Hai Bà Trưng được ước lượng có thể lên đến 3 vạn người.",
+    "model_answer": "Khoảng 80.000 người (8 vạn).",
+    "lm_match": false
+  },
+  {
+    "id": 5740,
+    "category": "history",
+    "question": "Bà Man Thiện, mẹ của Hai Bà Trưng, đã đóng quân ở đâu?",
+    "gold": "Bà Man Thiện đã lập đồn riêng tại Nam Nguyễn.",
+    "model_answer": "Hát Môn.",
+    "lm_match": false
+  },
+  {
+    "id": 5742,
+    "category": "history",
+    "question": "Vị trí chiến lược nào giúp quân Hán kiểm soát khu vực Long Biên và hành lang giao thông nối liền Giao Chỉ với Trung Hoa?",
+    "gold": "Vị trí chiến lược là Tiên Du, nơi quân Hán có thể kiểm soát một vùng rộng lớn bao gồm Long Biên và hành lang giao thông nối Giao Chỉ với Trung Hoa qua các khu vực Móng Cái, Tiên Yên, Uông Bí, Đông Triều, Phả Lại, và Luy Lâu.",
+    "model_answer": "Mê Linh",
+    "lm_match": false
+  },
+  {
+    "id": 5760,
+    "category": "history",
+    "question": "Người Giao Châu đã áp dụng cải tiến nào từ người phương Bắc để tăng năng suất nông nghiệp?",
+    "gold": "Người Giao Châu đã học cách sử dụng phân để bón ruộng từ người phương Bắc, giúp tăng năng suất nông nghiệp.",
+    "model_answer": "Dùng cày lưỡi sắt (kết hợp sức kéo trâu bò) – kỹ thuật cày bừa học từ người Hán – để tăng năng suất nông nghiệp.",
+    "lm_match": false
+  },
+  {
+    "id": 5783,
+    "category": "history",
+    "question": "Theo sách 'Khâm định Việt sử thông giám cương mục', chính quyền phong kiến Trung Quốc đã làm gì để đồng hóa dân bản thổ Giao Châu?",
+    "gold": "Chính quyền phong kiến Trung Quốc dạy dân bản thổ viết và biết sơ lược ngôn ngữ Trung Quốc.",
+    "model_answer": "Theo Khâm định Việt sử thông giám cương mục, các triều đại đô hộ Trung Quốc thi hành chính sách Hán hóa: chia Giao Châu thành quận huyện, đặt quan cai trị, đưa người Hán sang cư trú; mở trường học, dạy chữ Hán, truyền bá Nho giáo, lập miếu thờ Khổng; buộc dân dùng văn tự Hán, theo luật pháp, lễ nghi, y phục và phong tục Hán, đổi tên đơn vị hành chính và dùng niên hiệu, nhằm đồng hóa dân bản thổ.",
+    "lm_match": true
+  },
+  {
+    "id": 5813,
+    "category": "history",
+    "question": "Mặt trận Việt Minh được thành lập vào thời gian nào và nhằm mục tiêu gì?",
+    "gold": "Mặt trận Việt Minh được thành lập ngày 25-10-1941 nhằm đáp ứng nguyện vọng cứu nước của đồng bào.",
+    "model_answer": "Mặt trận Việt Minh (Việt Nam Độc lập Đồng minh) được thành lập ngày 19-5-1941, nhằm tập hợp các lực lượng yêu nước để tiến hành cách mạng giải phóng dân tộc, đánh đuổi thực dân Pháp và phát xít Nhật, giành độc lập cho Việt Nam.",
+    "lm_match": false
+  },
+  {
+    "id": 5831,
+    "category": "history",
+    "question": "Chủ trương hiệu triệu nhân dân Nam Bộ kháng chiến chống Pháp ngày 23-09-1945 được đề ra bởi tổ chức nào?",
+    "gold": "Ủy ban kháng chiến và đại diện Tổng bộ Việt Minh đã đưa ra chủ trương này.",
+    "model_answer": "Xứ ủy Nam Bộ",
+    "lm_match": false
+  },
+  {
+    "id": 5862,
+    "category": "history",
+    "question": "Có bao nhiêu quốc gia tham gia Hội nghị Giơnevơ về chấm dứt chiến tranh ở Đông Dương?",
+    "gold": "8 quốc gia.",
+    "model_answer": "9 quốc gia",
+    "lm_match": false
+  },
+  {
+    "id": 6123,
+    "category": "culture",
+    "question": "Giá trị nào đang dần định hình lại mối quan hệ và cách ứng xử trong xã hội Việt Nam hiện đại?",
+    "gold": "Giá trị 'công bằng, dân chủ' đang ngày càng ảnh hưởng sâu rộng đến các mối quan hệ và cách ứng xử trong xã hội Việt Nam hiện đại.",
+    "model_answer": "Bình đẳng giới.",
+    "lm_match": false
+  },
+  {
+    "id": 6296,
+    "category": "culture",
+    "question": "Ở vùng đất cao tại Nam Bộ, cư dân thường xây dựng kiểu nhà truyền thống nào?",
+    "gold": "Ở vùng đất cao hơn, cư dân Nam Bộ thường xây dựng kiểu nhà ba gian hai chái.",
+    "model_answer": "Nhà trệt (nhà nền đất).",
+    "lm_match": false
+  }
+]
