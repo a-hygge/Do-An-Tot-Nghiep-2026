@@ -1,0 +1,270 @@
+%% ============================================================================
+%% Đồ án tốt nghiệp: VietCuE
+%% Biên dịch bằng pdfLaTeX (mặc định Overleaf) hoặc XeLaTeX.
+%% Tài liệu tham khảo dùng biblatex với backend=bibtex, nên Overleaf hoặc
+%% latexmk sẽ tự chạy bibtex. Không cần biber.
+%% ============================================================================
+%% Lớp extreport không có cỡ 13pt, nên dùng 12pt rồi phóng phông lên 13/12
+%% (xem \setmainfont bên dưới). Mọi cỡ chữ tương đối được phóng theo.
+\documentclass[a4paper,12pt,oneside]{extreport}
+
+%% ---------------------------------------------------------------------------
+%% Thông tin đồ án: sửa ở đây
+%% ---------------------------------------------------------------------------
+%% Tên đề tài phải trùng khớp với tên đã đăng ký trên hệ thống
+\newcommand{\TenDeTai}{Nghiên cứu và xây dựng bộ đánh giá năng lực hiểu biết văn hóa Việt Nam cho các mô hình ngôn ngữ lớn}
+\newcommand{\GVHD}{TS. Nguyễn Duy Phương}
+\newcommand{\SVa}{Nguyễn Thị Tú Anh}
+\newcommand{\MSSVa}{B22DCCN034}
+\newcommand{\SVb}{Nguyễn Thu Hà}
+\newcommand{\MSSVb}{B22DCCN259}
+\newcommand{\SVc}{Ngô Đức Sơn}
+\newcommand{\MSSVc}{B22DCCN693}
+\newcommand{\NoiNam}{Hà Nội - 2026}
+\newcommand{\RepoURL}{\url{https://github.com/a-hygge/Vietnamese-Culture-Eval-VietCuE}}
+
+%% ---------------------------------------------------------------------------
+%% Phông chữ, lề, giãn dòng
+%% ---------------------------------------------------------------------------
+\usepackage{amsmath,amssymb}
+%% Chạy được với cả pdfLaTeX (mặc định của Overleaf, nhanh) và XeLaTeX/LuaLaTeX,
+%% giống cấu hình của bản thảo IPM.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}        % T5 = bảng mã tiếng Việt (gói vntex)
+  \usepackage{mathptmx}           % toán kiểu Times
+  \renewcommand{\rmdefault}{utm}  % Times có dấu tiếng Việt (vntex)
+  \renewcommand{\ttdefault}{lmtt} % Latin Modern Mono, có bảng mã T5 tiếng Việt
+\else
+  \usepackage{fontspec}
+  %% Gọi phông theo tên file để không phải quét phông hệ thống.
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Scale=1.0833]
+  %% Latin Modern Mono cho prompt và mã, giống đồ án tham khảo main.pdf
+  \setmonofont{lmmono10-regular}[Extension=.otf, BoldFont=lmmonolt10-bold,
+    ItalicFont=lmmono10-italic, Scale=1.0]
+\fi
+
+%% Lề theo QĐ 4228: trên/dưới/phải 2 cm, trái 3 cm; header/footer cách mép 1 cm
+\usepackage[a4paper,left=3cm,right=2cm,top=2cm,bottom=2cm,headheight=14pt,headsep=14.5pt,footskip=28.5pt]{geometry}
+\usepackage{setspace}
+\setstretch{1.24} % giãn dòng tương đương multiple 1,2 của Word với Times 13 (QĐ 4228)
+\usepackage{indentfirst}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{6pt} % spacing before/after 3 pt (QĐ 4228)
+
+%% ---------------------------------------------------------------------------
+%% Bảng, hình, danh sách
+%% ---------------------------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+%% Cột X của tabularx căn giữa theo chiều dọc (kiểu m thay cho p)
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{longtable}
+\usepackage[table]{xcolor}
+%% Sơ đồ TikZ được dựng sẵn thành PDF trong figures/ (mã nguồn ở figures/src/)
+\usepackage{eso-pic}
+\usepackage{pifont}
+%% Tên hình/bảng theo mẫu đồ án của khoa: "Hình 3.1: Tên ngắn", căn giữa, nhãn in đậm.
+%% Tên bảng đặt trên bảng, tên hình đặt dưới hình; giải thích ký hiệu để ở \ghichu{}.
+\usepackage[font=small,labelfont=bf,skip=6pt,labelsep=period,justification=centering]{caption}
+\newcommand{\ghichu}[1]{\par\vspace{4pt}{\small\setstretch{1.1}\justifying\noindent\textit{Ghi chú:} #1\par}}
+\usepackage{ragged2e}
+\usepackage{float}
+\usepackage{pdfpages}
+%% Nới tham số đặt float để hình/bảng vừa phải nằm cùng trang với chữ,
+%% tránh trang chỉ có một hình và nhiều khoảng trắng
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlist[itemize]{label=-}
+\usepackage{fancyvrb}
+\usepackage{fvextra}
+%% Khung cho lời nhắc / mã: dùng khung của fancyvrb (nhẹ hơn tcolorbox)
+%% Không đóng khung, thụt lề trái như đồ án tham khảo main.pdf
+\newenvironment{promptbox}[1][]{\par\setstretch{1.0}\fvset{frame=none,xleftmargin=0.5cm,fontsize=\footnotesize,breaksymbolleft={},breaksymbolindentleft=0pt}}{\par}
+
+%% ---------------------------------------------------------------------------
+%% Tiêu đề chương, mục
+%% ---------------------------------------------------------------------------
+\usepackage{titlesec}
+\titleformat{\chapter}[block]{\bfseries\fontsize{13.85}{19}\selectfont\filcenter}{CHƯƠNG~\thechapter.}{0.5em}{\MakeUppercase}
+%% Cỡ chữ thực tế sau khi phóng 13/12: chương 15 pt, mục 14 pt, tiểu mục 13 pt.
+%% Tiêu đề không đánh số (Lời cảm ơn, Mục lục, Danh mục, Tài liệu tham khảo): căn giữa
+\titleformat{name=\chapter,numberless}[block]{\bfseries\fontsize{13.85}{19}\selectfont\filcenter}{}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\bfseries\normalsize}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\bfseries\normalsize}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\bfseries\normalsize}{\thesubsubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{14pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+%% Mục lục
+\usepackage{tocloft}
+%% Tiêu đề Mục lục, Danh mục hình, Danh mục bảng: căn giữa, cùng kiểu với các tiêu đề khác
+\renewcommand{\cfttoctitlefont}{\hfill\bfseries\fontsize{13.85}{19}\selectfont}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\bfseries\fontsize{13.85}{19}\selectfont}
+\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\bfseries\fontsize{13.85}{19}\selectfont}
+\renewcommand{\cftafterlottitle}{\hfill}
+\renewcommand{\cftchapfont}{\bfseries}
+%% Mục lục: "CHƯƠNG 1. TÊN CHƯƠNG"
+\renewcommand{\cftchappresnum}{CHƯƠNG~}
+\renewcommand{\cftchapaftersnum}{.}
+\setlength{\cftchapnumwidth}{6.6em}
+\renewcommand{\cftchappagefont}{\bfseries}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforechapskip}{6pt}
+\renewcommand{\cftfigpresnum}{Hình~}
+\renewcommand{\cfttabpresnum}{Bảng~}
+\setlength{\cftfignumwidth}{5em}
+\setlength{\cfttabnumwidth}{5em}
+
+%% Đầu trang, chân trang: số trang ở giữa chân trang"D:\dichdata\vietnamese-culture-eval-2\TACL\custom.bib"
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+%% Header: tên chương ở góc trái, kẻ một đường dưới (theo mẫu đồ án của khoa).
+%% Phần đầu (lời cảm ơn, mục lục, danh mục) chưa có header; header bật từ Lời nói đầu.
+\newif\ifcoheader \coheaderfalse
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\ifcoheader\footnotesize\leftmark\fi}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{\chaptertitlename}~\thechapter. #1}{}}
+\newcommand{\batheader}{\coheadertrue\renewcommand{\headrulewidth}{0.4pt}}
+%% Trang mở đầu chương cũng có header như các trang khác
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\fancyhead[L]{\ifcoheader\footnotesize\leftmark\fi}}
+
+%% Tên gọi tiếng Việt
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH ẢNH}
+\renewcommand{\listtablename}{DANH MỤC BẢNG BIỂU}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\appendixname}{Phụ lục}
+\renewcommand{\chaptername}{Chương}
+
+%% ---------------------------------------------------------------------------
+%% Tài liệu tham khảo
+%% ---------------------------------------------------------------------------
+%% Trích dẫn dạng số [1], [2], danh mục xếp theo abc tên tác giả (sorting=nyt, QĐ 4228);
+%% numeric-comp gộp các số liền nhau, ví dụ [3–5].
+%% Danh mục tài liệu theo chuẩn IEEE: tên viết tắt + họ, tiêu đề trong ngoặc kép,
+%% tên hội nghị/tạp chí in thường (không in nghiêng vì báo cáo không dùng chữ nghiêng)
+\usepackage[backend=bibtex,style=ieee,citestyle=numeric-comp,sorting=nyt,
+            maxbibnames=99,doi=false,url=false,isbn=false,eprint=true]{biblatex}
+\addbibresource{references.bib}
+%% Số trang không chèn dấu cách nhóm nghìn (11495, không phải 11 495)
+\DeclareFieldFormat{pages}{\mkpageprefix[bookpagination]{#1}}
+%% Trong câu văn tiếng Việt: "Landis và Koch [45]", "Naous và cộng sự [19]";
+%% danh mục tài liệu vẫn giữ "and", "et al." theo chuẩn IEEE
+\DefineBibliographyStrings{english}{%
+  andothers={\ifbibliography{et\addabbrvspace al\adddot}{và cộng sự}},%
+  and={\ifbibliography{and}{và}}}
+
+\usepackage{xurl}
+\usepackage[hidelinks,unicode]{hyperref}
+
+%% ---------------------------------------------------------------------------
+%% Lệnh tiện ích
+%% ---------------------------------------------------------------------------
+%% \sit{...}: sít chữ một tiêu đề để chữ lẻ ở dòng 2 kéo lên dòng 1
+%% (thu hẹp khoảng trắng giữa các từ và khoảng cách giữa các chữ cái một chút)
+\ifXeTeX
+  \newcommand{\sit}[1]{{\spaceskip=0.7\fontdimen2\font plus 0.05em minus 0.1em\relax\addfontfeature{LetterSpace=-3}#1}}
+\else
+  \newcommand{\sit}[1]{{\spaceskip=0.7\fontdimen2\font plus 0.05em minus 0.1em\relax#1}}
+\fi
+\newcommand{\vietcue}{VietCuE}
+\newcommand{\csat}{CSAT}
+\newcommand{\clc}{CLC}
+%% Dấu tích vẽ bằng TikZ (Times New Roman không có ký tự U+2713)
+\newcommand{\ccheck}{\ding{51}}
+\newcommand{\eng}[1]{\textit{#1}}
+\setlength{\emergencystretch}{4em}
+\tolerance=2000 % cho phép giãn chữ để tránh tràn lề (tên mã, trích dẫn dài)
+\renewcommand{\arraystretch}{1.15}
+%% Tránh dòng cuối đoạn chỉ có 1 chữ: dòng cuối phải dài ít nhất khoảng 1/5 dòng;
+%% TeX tự sít hoặc giãn khoảng trắng các dòng trên để kéo chữ lẻ lên
+\setlength{\parfillskip}{0pt plus 0.8\textwidth}
+
+%% Overleaf miễn phí giới hạn thời gian biên dịch. Khi đang sửa một chương, bỏ dấu %
+%% ở dòng dưới để chỉ biên dịch chương đó; các chương khác giữ nguyên số trang và tham chiếu.
+% \includeonly{chapters/04_thuc_nghiem}
+
+%% Không dùng chữ nghiêng trong toàn bộ báo cáo (tiêu đề, chú thích, tài liệu tham khảo...).
+%% Ký hiệu toán học vẫn giữ kiểu chữ toán bình thường.
+\AtBeginDocument{%
+  \let\itshape\upshape
+  \let\slshape\upshape
+  \renewcommand{\textit}[1]{#1}%
+  \renewcommand{\textsl}[1]{#1}%
+  \renewcommand{\emph}[1]{#1}%
+}
+
+\begin{document}
+
+%% ===========================================================================
+%% BÌA
+%% ===========================================================================
+\input{chapters/00_cover}
+
+\pagenumbering{roman}
+\setcounter{page}{2}
+
+%% Phê duyệt, giao nhiệm vụ đề tài (phiếu in từ hệ thống quản lý tốt nghiệp)
+\cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{PHÊ DUYỆT, GIAO NHIỆM VỤ ĐỀ TÀI}
+\includepdf[pages=-,pagecommand={\thispagestyle{empty}}]{papers/PhieuGiaoDeTai.pdf}
+\input{chapters/00_phan_cong}
+\input{chapters/00_cam_doan}
+\input{chapters/00_front}
+
+%% ===========================================================================
+%% NỘI DUNG
+%% ===========================================================================
+\clearpage\pagenumbering{arabic}
+\include{chapters/00_mo_dau}
+\include{chapters/01_gioi_thieu}
+\include{chapters/02_co_so_ly_thuyet}
+\include{chapters/03_phuong_phap}
+\include{chapters/04_thuc_nghiem}
+\include{chapters/05_he_thong}
+\include{chapters/05_ket_luan}
+
+%% ===========================================================================
+%% TÀI LIỆU THAM KHẢO
+%% ===========================================================================
+\chapter*{Tài liệu tham khảo}
+\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+\markboth{TÀI LIỆU THAM KHẢO}{}
+%% QĐ 4228: xếp theo abc, chia Tiếng Việt / Tiếng Anh / Website (presort trong references.bib)
+\defbibheading{nhom}[]{\par\vspace{4pt}\noindent\textbf{#1}\par\vspace{2pt}}
+\printbibliography[heading=nhom,title={Tiếng Việt:},keyword=vi]
+\printbibliography[heading=nhom,title={Tiếng Anh:},notkeyword=vi,notkeyword=web]
+\printbibliography[heading=nhom,title={Danh mục các Website tham khảo:},keyword=web]
+
+%% ===========================================================================
+%% PHỤ LỤC
+%% ===========================================================================
+\appendix
+\titleformat{\chapter}[block]{\bfseries\fontsize{13.85}{19}\selectfont\filcenter}{PHỤ LỤC~\thechapter.}{0.5em}{\MakeUppercase}
+\include{chapters/06_phu_luc}
+
+
+\end{document}
