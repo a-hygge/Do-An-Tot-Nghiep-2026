@@ -1,0 +1,15 @@
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam ArrowColor #000000
+skinparam ParticipantBackgroundColor #7ACFF5
+skinparam ParticipantBorderColor #3B8DB5
+skinparam ActorBackgroundColor #FFFFFF
+skinparam ActorBorderColor #000000
+skinparam SequenceLifeLineBorderColor #555555
+skinparam ActivityBackgroundColor #7ACFF5
+skinparam ActivityBorderColor #3B8DB5
+skinparam ActivityDiamondBackgroundColor #7ACFF5
+skinparam ActivityDiamondBorderColor #3B8DB5
+skinparam ActivityStartColor #000000
+skinparam ActivityEndColor #000000
