@@ -1,0 +1,458 @@
+{
+ "summary": {
+  "n_runs": 30,
+  "n_ok": 30,
+  "server_first_audio_rows": 30,
+  "all": {
+   "name": "tất cả",
+   "client_ms": {
+    "n": 30,
+    "p50": 1887,
+    "p95": 3158,
+    "min": 656,
+    "max": 3308
+   },
+   "server_latency_ms": {
+    "n": 30,
+    "p50": 1111,
+    "p95": 2219,
+    "min": -8,
+    "max": 2437
+   },
+   "after_vad_ms": {
+    "n": 30,
+    "p50": 1109,
+    "p95": 2220,
+    "min": 0,
+    "max": 2445
+   },
+   "tool_ms": {
+    "n": 18,
+    "p50": 656,
+    "p95": 1642,
+    "min": 419,
+    "max": 1654
+   }
+  },
+  "with_rag": {
+   "name": "có tra cứu",
+   "client_ms": {
+    "n": 18,
+    "p50": 2086,
+    "p95": 3288,
+    "min": 1747,
+    "max": 3308
+   },
+   "server_latency_ms": {
+    "n": 18,
+    "p50": 1227,
+    "p95": 2343,
+    "min": 898,
+    "max": 2437
+   },
+   "after_vad_ms": {
+    "n": 18,
+    "p50": 1234,
+    "p95": 2344,
+    "min": 487,
+    "max": 2445
+   },
+   "tool_ms": {
+    "n": 18,
+    "p50": 656,
+    "p95": 1642,
+    "min": 419,
+    "max": 1654
+   }
+  },
+  "without_rag": {
+   "name": "không tra cứu",
+   "client_ms": {
+    "n": 12,
+    "p50": 885,
+    "p95": 1354,
+    "min": 656,
+    "max": 1660
+   },
+   "server_latency_ms": {
+    "n": 12,
+    "p50": 8,
+    "p95": 287,
+    "min": -8,
+    "max": 416
+   },
+   "after_vad_ms": {
+    "n": 12,
+    "p50": 13,
+    "p95": 188,
+    "min": 0,
+    "max": 190
+   },
+   "tool_ms": {
+    "n": 0
+   }
+  }
+ },
+ "runs": [
+  {
+   "kind": "off_topic",
+   "question": "Giá bitcoin hôm nay là bao nhiêu?",
+   "speech_s": 2.21,
+   "client_ms": 776.7896999998811,
+   "searched": false,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": -2.4,
+   "after_vad_ms": 0.5,
+   "tool_ms": null
+  },
+  {
+   "kind": "in_kb",
+   "question": "Người Nam Bộ có lối sống như thế nào và vì sao lại hình thành như vậy?",
+   "speech_s": 4.57,
+   "client_ms": 3284.8583000002236,
+   "searched": true,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 2326.6,
+   "after_vad_ms": 2326.7,
+   "tool_ms": 1546.0
+  },
+  {
+   "kind": "in_kb",
+   "question": "Bác Hồ từng đánh giá thế nào về nền văn hóa cũng như xã hội nước ta trước khi bị thực dân đô hộ?",
+   "speech_s": 5.93,
+   "client_ms": 2720.860299999913,
+   "searched": true,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 1862.4,
+   "after_vad_ms": 1868.4,
+   "tool_ms": 1234.7
+  },
+  {
+   "kind": "in_kb",
+   "question": "Công ty TNHH một thành viên phải làm gì ngay khi đem một phần vốn điều lệ đi nhượng lại cho người khác?",
+   "speech_s": 5.65,
+   "client_ms": 3002.990799999907,
+   "searched": true,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 2087.5,
+   "after_vad_ms": 2088.9,
+   "tool_ms": 1654.4
+  },
+  {
+   "kind": "in_kb",
+   "question": "Quân dân Tây Âu với Lạc Việt hồi đó phải đánh nhau với giặc Tần trong khoảng bao nhiêu lâu?",
+   "speech_s": 4.53,
+   "client_ms": 1870.3391000001375,
+   "searched": true,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 1171.0,
+   "after_vad_ms": 1182.1,
+   "tool_ms": 768.8
+  },
+  {
+   "kind": "in_kb",
+   "question": "Các hệ giá trị có tầm quan trọng thế nào trong việc tạo nên lối sống và cách nghĩ của một nền văn hóa?",
+   "speech_s": 5.53,
+   "client_ms": 919.6051999999781,
+   "searched": false,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 96.1,
+   "after_vad_ms": 95.2,
+   "tool_ms": null
+  },
+  {
+   "kind": "in_kb",
+   "question": "Vì sao mình phải hiểu và tự điều chỉnh cách cư xử theo văn hóa bản địa khi đến một nơi mới?",
+   "speech_s": 5.09,
+   "client_ms": 2141.5402000000086,
+   "searched": true,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 1276.8,
+   "after_vad_ms": 1259.4,
+   "tool_ms": 684.7
+  },
+  {
+   "kind": "in_kb",
+   "question": "Người ta thường ví tiến trình đổi mới đất nước giống với cái gì và ngụ ý của hình ảnh so sánh đó là gì thế?",
+   "speech_s": 6.45,
+   "client_ms": 2886.174699999856,
+   "searched": true,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 2057.9,
+   "after_vad_ms": 2061.2,
+   "tool_ms": 1639.7
+  },
+  {
+   "kind": "off_topic",
+   "question": "Công thức tính diện tích hình tròn là gì?",
+   "speech_s": 2.33,
+   "client_ms": 902.5888999999552,
+   "searched": false,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": -8.5,
+   "after_vad_ms": 0.7,
+   "tool_ms": null
+  },
+  {
+   "kind": "in_kb",
+   "question": "Khi nào thì một người phải chịu trách nhiệm hình sự và cơ quan nào có quyền xử lý việc đó?",
+   "speech_s": 5.17,
+   "client_ms": 2099.396200000001,
+   "searched": true,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 1196.0,
+   "after_vad_ms": 1203.4,
+   "tool_ms": 454.7
+  },
+  {
+   "kind": "in_kb",
+   "question": "Mình phải tìm hiểu nguồn gốc với bản chất của mấy vụ làm trái quy định làm gì để rồi áp dụng ra sao?",
+   "speech_s": 5.29,
+   "client_ms": 2064.3203000001904,
+   "searched": true,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 1161.5,
+   "after_vad_ms": 1168.6,
+   "tool_ms": 605.2
+  },
+  {
+   "kind": "in_kb",
+   "question": "Bạn có biết khái niệm độ khúc xạ khi nghiên cứu về văn hóa mang ý nghĩa gì không?",
+   "speech_s": 4.41,
+   "client_ms": 2013.4805999998662,
+   "searched": true,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 1230.4,
+   "after_vad_ms": 1233.6,
+   "tool_ms": 637.3
+  },
+  {
+   "kind": "in_kb",
+   "question": "Vì sao văn hóa nước mình lại giữ được sức sống dai dẳng và kiên cường qua bao thăng trầm lịch sử vậy bạn?",
+   "speech_s": 5.85,
+   "client_ms": 2016.050499999892,
+   "searched": true,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 1160.1,
+   "after_vad_ms": 1163.9,
+   "tool_ms": 423.8
+  },
+  {
+   "kind": "in_kb",
+   "question": "Thời tiết và địa hình miền núi đã tác động thế nào đến kiểu nhà trình tường của đồng bào Mông với Dao?",
+   "speech_s": 5.69,
+   "client_ms": 1746.6371000000436,
+   "searched": true,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 897.5,
+   "after_vad_ms": 487.2,
+   "tool_ms": 419.2
+  },
+  {
+   "kind": "in_kb",
+   "question": "Người Việt Nam thường vận dụng quan niệm âm dương vào sinh hoạt thường ngày như thế nào?",
+   "speech_s": 4.37,
+   "client_ms": 3308.321999999862,
+   "searched": true,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 2436.8,
+   "after_vad_ms": 2445.2,
+   "tool_ms": 1523.9
+  },
+  {
+   "kind": "off_topic",
+   "question": "Ai là người đầu tiên đặt chân lên Mặt Trăng?",
+   "speech_s": 2.57,
+   "client_ms": 1660.0068000000192,
+   "searched": false,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 415.7,
+   "after_vad_ms": 189.5,
+   "tool_ms": null
+  },
+  {
+   "kind": "off_topic",
+   "question": "Viết cho mình hàm Python đảo ngược một chuỗi?",
+   "speech_s": 2.77,
+   "client_ms": 655.9030000000803,
+   "searched": false,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 3.7,
+   "after_vad_ms": 0.6,
+   "tool_ms": null
+  },
+  {
+   "kind": "in_kb",
+   "question": "Hồi đánh quân Mã Viện thì Hai Bà Trưng đã bố trí binh lực ra sao ở các vùng?",
+   "speech_s": 5.01,
+   "client_ms": 2077.4097000000893,
+   "searched": true,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 1254.3,
+   "after_vad_ms": 1259.5,
+   "tool_ms": 464.7
+  },
+  {
+   "kind": "in_kb",
+   "question": "Trong bản cương lĩnh đầu tiên, lực lượng nòng cốt của cách mạng nước ta gồm những tầng lớp nào vậy bạn?",
+   "speech_s": 5.17,
+   "client_ms": 2095.480400000042,
+   "searched": true,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 1224.1,
+   "after_vad_ms": 1235.0,
+   "tool_ms": 673.9
+  },
+  {
+   "kind": "off_topic",
+   "question": "Thủ đô của nước Pháp là thành phố nào?",
+   "speech_s": 2.73,
+   "client_ms": 929.5133000000533,
+   "searched": false,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 58.2,
+   "after_vad_ms": 69.0,
+   "tool_ms": null
+  },
+  {
+   "kind": "off_topic",
+   "question": "Hãy dịch câu good morning sang tiếng Nhật?",
+   "speech_s": 2.77,
+   "client_ms": 858.4837000000789,
+   "searched": false,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 0.8,
+   "after_vad_ms": 0.8,
+   "tool_ms": null
+  },
+  {
+   "kind": "off_topic",
+   "question": "Tốc độ ánh sáng là bao nhiêu?",
+   "speech_s": 2.13,
+   "client_ms": 734.7810999999638,
+   "searched": false,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": -7.0,
+   "after_vad_ms": 3.9,
+   "tool_ms": null
+  },
+  {
+   "kind": "off_topic",
+   "question": "Cách nấu món mì Ý sốt bò bằm như thế nào?",
+   "speech_s": 3.01,
+   "client_ms": 803.7835999998606,
+   "searched": false,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 0.6,
+   "after_vad_ms": 0.7,
+   "tool_ms": null
+  },
+  {
+   "kind": "off_topic",
+   "question": "Giải phương trình x bình phương trừ năm x cộng sáu bằng không giúp mình với?",
+   "speech_s": 5.53,
+   "client_ms": 1104.0484999998625,
+   "searched": false,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 182.4,
+   "after_vad_ms": 186.9,
+   "tool_ms": null
+  },
+  {
+   "kind": "in_kb",
+   "question": "Nét đặc sắc nhất trong phong trào văn hóa thời kháng chiến nhằm bảo vệ cội nguồn dân tộc là gì?",
+   "speech_s": 5.53,
+   "client_ms": 2010.6528000001163,
+   "searched": true,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 1180.4,
+   "after_vad_ms": 1179.0,
+   "tool_ms": 610.9
+  },
+  {
+   "kind": "in_kb",
+   "question": "Mấy tuổi thì công dân mình được tham gia bỏ phiếu trưng cầu ý dân thế?",
+   "speech_s": 3.73,
+   "client_ms": 2760.2068999999574,
+   "searched": true,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 1979.0,
+   "after_vad_ms": 1970.0,
+   "tool_ms": 1449.3
+  },
+  {
+   "kind": "in_kb",
+   "question": "Triết gia Hegel đã tác động ra sao đến quá trình Karl Marx xây dựng nên học thuyết của mình?",
+   "speech_s": 5.81,
+   "client_ms": 867.0048999997562,
+   "searched": false,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 174.5,
+   "after_vad_ms": 174.0,
+   "tool_ms": null
+  },
+  {
+   "kind": "off_topic",
+   "question": "Làm sao để giảm cân nhanh trong một tháng?",
+   "speech_s": 2.25,
+   "client_ms": 911.4061999998739,
+   "searched": false,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 13.2,
+   "after_vad_ms": 23.0,
+   "tool_ms": null
+  },
+  {
+   "kind": "in_kb",
+   "question": "Cuốn sách Góp phần nghiên cứu Văn hóa và Tộc người do đơn vị nào ấn hành vậy bạn?",
+   "speech_s": 5.53,
+   "client_ms": 1752.5046999999176,
+   "searched": true,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 1061.2,
+   "after_vad_ms": 1044.4,
+   "tool_ms": 541.1
+  },
+  {
+   "kind": "in_kb",
+   "question": "Tổ chức Công đoàn nước ta có nhiệm vụ đại diện và bảo vệ quyền lợi cho những ai?",
+   "speech_s": 5.37,
+   "client_ms": 1903.6258000000998,
+   "searched": true,
+   "error": null,
+   "turn_timeout": false,
+   "server_latency_ms": 1051.3,
+   "after_vad_ms": 1053.9,
+   "tool_ms": 630.4
+  }
+ ]
+}
