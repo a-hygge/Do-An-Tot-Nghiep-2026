@@ -1,0 +1,396 @@
+{
+ "retrieval": {
+  "all": {
+   "n": 100,
+   "recall@1": 0.91,
+   "recall@3": 0.99,
+   "recall@5": 1.0,
+   "mrr": 0.947
+  },
+  "Culture": {
+   "n": 49,
+   "recall@1": 0.857,
+   "recall@3": 0.98,
+   "recall@5": 1.0,
+   "mrr": 0.912
+  },
+  "History": {
+   "n": 21,
+   "recall@1": 1.0,
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "mrr": 1.0
+  },
+  "Law": {
+   "n": 30,
+   "recall@1": 0.933,
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "mrr": 0.967
+  }
+ },
+ "distributions": {
+  "in_kb_top1_correct": {
+   "n": 91,
+   "min": 0.711,
+   "p10": 0.796,
+   "p50": 0.836,
+   "p90": 0.876,
+   "max": 0.926
+  },
+  "in_kb_top1_wrong": {
+   "n": 9,
+   "min": 0.776,
+   "p10": 0.778,
+   "p50": 0.807,
+   "p90": 0.818,
+   "max": 0.829
+  },
+  "out_off_topic_top1": {
+   "n": 15,
+   "min": 0.553,
+   "p10": 0.583,
+   "p50": 0.604,
+   "p90": 0.637,
+   "max": 0.674
+  },
+  "out_vietnam_top1": {
+   "n": 15,
+   "min": 0.579,
+   "p10": 0.593,
+   "p50": 0.617,
+   "p90": 0.693,
+   "max": 0.772
+  }
+ },
+ "sweep_table": {
+  "all_out": [
+   {
+    "threshold": 0.4,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 1.0
+   },
+   {
+    "threshold": 0.45,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 1.0
+   },
+   {
+    "threshold": 0.5,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 1.0
+   },
+   {
+    "threshold": 0.55,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 1.0
+   },
+   {
+    "threshold": 0.6,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 0.7
+   },
+   {
+    "threshold": 0.65,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 0.2
+   },
+   {
+    "threshold": 0.7,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 0.03333333333333333
+   },
+   {
+    "threshold": 0.75,
+    "hit_rate": 0.9,
+    "answered_rate": 0.99,
+    "false_accept_rate": 0.03333333333333333
+   },
+   {
+    "threshold": 0.8,
+    "hit_rate": 0.79,
+    "answered_rate": 0.85,
+    "false_accept_rate": 0.0
+   },
+   {
+    "threshold": 0.85,
+    "hit_rate": 0.28,
+    "answered_rate": 0.28,
+    "false_accept_rate": 0.0
+   }
+  ],
+  "off_topic_only": [
+   {
+    "threshold": 0.4,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 1.0
+   },
+   {
+    "threshold": 0.45,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 1.0
+   },
+   {
+    "threshold": 0.5,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 1.0
+   },
+   {
+    "threshold": 0.55,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 1.0
+   },
+   {
+    "threshold": 0.6,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 0.6
+   },
+   {
+    "threshold": 0.65,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 0.06666666666666667
+   },
+   {
+    "threshold": 0.7,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 0.0
+   },
+   {
+    "threshold": 0.75,
+    "hit_rate": 0.9,
+    "answered_rate": 0.99,
+    "false_accept_rate": 0.0
+   },
+   {
+    "threshold": 0.8,
+    "hit_rate": 0.79,
+    "answered_rate": 0.85,
+    "false_accept_rate": 0.0
+   },
+   {
+    "threshold": 0.85,
+    "hit_rate": 0.28,
+    "answered_rate": 0.28,
+    "false_accept_rate": 0.0
+   }
+  ],
+  "vietnam_only": [
+   {
+    "threshold": 0.4,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 1.0
+   },
+   {
+    "threshold": 0.45,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 1.0
+   },
+   {
+    "threshold": 0.5,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 1.0
+   },
+   {
+    "threshold": 0.55,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 1.0
+   },
+   {
+    "threshold": 0.6,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 0.8
+   },
+   {
+    "threshold": 0.65,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 0.3333333333333333
+   },
+   {
+    "threshold": 0.7,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 0.06666666666666667
+   },
+   {
+    "threshold": 0.75,
+    "hit_rate": 0.9,
+    "answered_rate": 0.99,
+    "false_accept_rate": 0.06666666666666667
+   },
+   {
+    "threshold": 0.8,
+    "hit_rate": 0.79,
+    "answered_rate": 0.85,
+    "false_accept_rate": 0.0
+   },
+   {
+    "threshold": 0.85,
+    "hit_rate": 0.28,
+    "answered_rate": 0.28,
+    "false_accept_rate": 0.0
+   }
+  ]
+ },
+ "best_threshold": {
+  "fa<=0.05": {
+   "all_out": {
+    "threshold": 0.7,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 0.03333333333333333
+   },
+   "off_topic": {
+    "threshold": 0.68,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 0.0
+   }
+  },
+  "fa<=0.1": {
+   "all_out": {
+    "threshold": 0.68,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 0.1
+   },
+   "off_topic": {
+    "threshold": 0.65,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 0.06666666666666667
+   }
+  },
+  "fa<=0.2": {
+   "all_out": {
+    "threshold": 0.65,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 0.2
+   },
+   "off_topic": {
+    "threshold": 0.62,
+    "hit_rate": 0.91,
+    "answered_rate": 1.0,
+    "false_accept_rate": 0.2
+   }
+  }
+ },
+ "current_threshold_point": {
+  "threshold": 0.6,
+  "hit_rate": 0.91,
+  "answered_rate": 1.0,
+  "false_accept_rate": 0.7
+ },
+ "not_rank1": [
+  {
+   "id": 301,
+   "category": "Law",
+   "paraphrase": "Vì sao nạn tham nhũng ở nước ta lại cứ hay xảy ra và đâu là lý do chính vậy bạn?",
+   "rank": 2,
+   "top1": [
+    258,
+    0.812441
+   ]
+  },
+  {
+   "id": 6340,
+   "category": "Culture",
+   "paraphrase": "Hồi xưa, mái ấm gia đình có vị trí ra sao đối với các mối quan hệ làng xóm và cộng đồng?",
+   "rank": 3,
+   "top1": [
+    3027,
+    0.7842405
+   ]
+  },
+  {
+   "id": 4222,
+   "category": "Culture",
+   "paraphrase": "Ông cha ta ngày xưa trong mái ấm gia đình thường đặt nặng vấn đề gì nhất?",
+   "rank": 3,
+   "top1": [
+    3133,
+    0.77593267
+   ]
+  },
+  {
+   "id": 3860,
+   "category": "Culture",
+   "paraphrase": "Người Việt Nam thường vận dụng quan niệm âm dương vào sinh hoạt thường ngày như thế nào?",
+   "rank": 3,
+   "top1": [
+    3857,
+    0.8008583
+   ]
+  },
+  {
+   "id": 6399,
+   "category": "Culture",
+   "paraphrase": "Cấu trúc quản lý của một ngôi làng thời phong kiến gồm có những bộ phận nào nắm quyền?",
+   "rank": 2,
+   "top1": [
+    6401,
+    0.8070077
+   ]
+  },
+  {
+   "id": 981,
+   "category": "Law",
+   "paraphrase": "Người ta chia các hoạt động chức năng của bộ máy nhà nước thành những mảng nào?",
+   "rank": 2,
+   "top1": [
+    1395,
+    0.7787156
+   ]
+  },
+  {
+   "id": 6429,
+   "category": "Culture",
+   "paraphrase": "Điều gì đã khiến cho không gian văn hóa làng xã truyền thống ngày nay bị xáo trộn hoặc phai nhạt dần?",
+   "rank": 2,
+   "top1": [
+    6433,
+    0.809888
+   ]
+  },
+  {
+   "id": 2838,
+   "category": "Culture",
+   "paraphrase": "Cái thuyết đề cao sức mạnh cá nhân ấy đã để lại hệ lụy gì cho đời sống xã hội hả bạn?",
+   "rank": 2,
+   "top1": [
+    3993,
+    0.8153633
+   ]
+  },
+  {
+   "id": 2192,
+   "category": "Culture",
+   "paraphrase": "Cha ông ta ngày xưa đã dung nạp văn hóa Trung Hoa theo cách nào để vẫn giữ được nét riêng của dân tộc?",
+   "rank": 5,
+   "top1": [
+    4914,
+    0.8288493
+   ]
+  }
+ ]
+}

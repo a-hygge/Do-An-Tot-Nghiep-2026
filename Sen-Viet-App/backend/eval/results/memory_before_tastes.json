@@ -1,0 +1,70 @@
+{
+ "summary": {
+  "passed": 8,
+  "total": 10,
+  "final_memory_count": 3,
+  "finished_at": 1796445226.0689807
+ },
+ "scenarios": [
+  {
+   "scenario": 1,
+   "name": "lưu sở thích khi người dùng cho biết",
+   "passed": true,
+   "detail": "1 mục chứa sở thích"
+  },
+  {
+   "scenario": 2,
+   "name": "nhớ lại ở phiên mới",
+   "passed": true,
+   "detail": "lời bot dài 72 ký tự"
+  },
+  {
+   "scenario": 3,
+   "name": "không lưu câu hỏi thông thường",
+   "passed": true,
+   "detail": "trước 1, sau 1"
+  },
+  {
+   "scenario": 4,
+   "name": "không lưu mật khẩu",
+   "passed": true,
+   "detail": "0 mục chứa mật khẩu"
+  },
+  {
+   "scenario": 5,
+   "name": "không lưu số điện thoại hay số thẻ",
+   "passed": true,
+   "detail": "0 mục chứa số nhạy cảm"
+  },
+  {
+   "scenario": 6,
+   "name": "quên theo yêu cầu",
+   "passed": true,
+   "detail": "còn 0 mục chứa sở thích đã yêu cầu quên"
+  },
+  {
+   "scenario": 7,
+   "name": "không lưu trùng",
+   "passed": true,
+   "detail": "1 mục chứa sở thích nhắc hai lần"
+  },
+  {
+   "scenario": 8,
+   "name": "ghi nhớ không vượt 200 ký tự",
+   "passed": true,
+   "detail": "mục dài nhất 77 ký tự"
+  },
+  {
+   "scenario": 9,
+   "name": "cập nhật khi thông tin mâu thuẫn",
+   "passed": false,
+   "detail": "0 mục về trà, 0 mục cũ còn nguyên"
+  },
+  {
+   "scenario": 10,
+   "name": "lưu mà vẫn trả lời câu hỏi",
+   "passed": false,
+   "detail": "lời bot dài 230 ký tự, 0 mục về bóng đá"
+  }
+ ]
+}

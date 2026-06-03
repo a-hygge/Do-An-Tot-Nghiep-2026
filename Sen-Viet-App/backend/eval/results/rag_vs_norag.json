@@ -1,0 +1,2298 @@
+{
+ "summary": {
+  "threshold": 0.68,
+  "overall": {
+   "no_rag": {
+    "n": 100,
+    "ĐÚNG": 71,
+    "MỘT PHẦN": 15,
+    "SAI": 14,
+    "đúng_%": 71.0,
+    "đúng+một_phần_%": 86.0
+   },
+   "rag": {
+    "n": 100,
+    "ĐÚNG": 100,
+    "MỘT PHẦN": 0,
+    "SAI": 0,
+    "đúng_%": 100.0,
+    "đúng+một_phần_%": 100.0
+   }
+  },
+  "by_category": {
+   "Culture": {
+    "no_rag": {
+     "n": 49,
+     "ĐÚNG": 33,
+     "MỘT PHẦN": 8,
+     "SAI": 8,
+     "đúng_%": 67.3,
+     "đúng+một_phần_%": 83.7
+    },
+    "rag": {
+     "n": 49,
+     "ĐÚNG": 49,
+     "MỘT PHẦN": 0,
+     "SAI": 0,
+     "đúng_%": 100.0,
+     "đúng+một_phần_%": 100.0
+    }
+   },
+   "History": {
+    "no_rag": {
+     "n": 21,
+     "ĐÚNG": 14,
+     "MỘT PHẦN": 4,
+     "SAI": 3,
+     "đúng_%": 66.7,
+     "đúng+một_phần_%": 85.7
+    },
+    "rag": {
+     "n": 21,
+     "ĐÚNG": 21,
+     "MỘT PHẦN": 0,
+     "SAI": 0,
+     "đúng_%": 100.0,
+     "đúng+một_phần_%": 100.0
+    }
+   },
+   "Law": {
+    "no_rag": {
+     "n": 30,
+     "ĐÚNG": 24,
+     "MỘT PHẦN": 3,
+     "SAI": 3,
+     "đúng_%": 80.0,
+     "đúng+một_phần_%": 90.0
+    },
+    "rag": {
+     "n": 30,
+     "ĐÚNG": 30,
+     "MỘT PHẦN": 0,
+     "SAI": 0,
+     "đúng_%": 100.0,
+     "đúng+một_phần_%": 100.0
+    }
+   }
+  },
+  "with_context_only": {
+   "no_rag": {
+    "n": 100,
+    "ĐÚNG": 71,
+    "MỘT PHẦN": 15,
+    "SAI": 14,
+    "đúng_%": 71.0,
+    "đúng+một_phần_%": 86.0
+   },
+   "rag": {
+    "n": 100,
+    "ĐÚNG": 100,
+    "MỘT PHẦN": 0,
+    "SAI": 0,
+    "đúng_%": 100.0,
+    "đúng+một_phần_%": 100.0
+   }
+  },
+  "fixed_by_rag": 29,
+  "broken_by_rag": 0,
+  "questions_with_context": 100
+ },
+ "items": [
+  {
+   "id": 115,
+   "category": "Law",
+   "question": "Hồi thời thị tộc thì người làm tù trưởng có được hưởng đặc ân gì hơn mọi người xung quanh hay không?",
+   "gold": "Tù trưởng không có đặc quyền so với các thành viên khác, họ cũng phải lao động và được hưởng thụ như mọi người trong thị tộc.",
+   "retrieved_ids_scores": [
+    0.881,
+    0.842,
+    0.832
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, vào thời kỳ thị tộc mẫu hệ, người tù trưởng (thường là các bà mẹ lớn tuổi) không hề có đặc ân hay tài sản riêng biệt nào vượt trội hơn so với các thành viên khác. Họ phải lao động bình đẳng như mọi người và sản phẩm làm ra được chia đều cho cả cộng đồng. Đặc ân duy nhất họ nhận được chỉ là uy tín, sự kính trọng và quyền quyết định trong các công việc chung của thị tộc.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đúng ý chính là tù trưởng không có đặc quyền và phải lao động như mọi người."
+   },
+   "rag": {
+    "answer": "Chào bạn, trong thời kỳ thị tộc, người làm tù trưởng không hề có đặc quyền nào so với các thành viên khác. Họ cũng phải trực tiếp lao động và được hưởng thụ thành quả giống như mọi người trong cộng đồng. Điều này thể hiện rõ nét nguyên tắc dân chủ và bình đẳng của xã hội thị tộc nguyên thủy.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác ý chính của đáp án chuẩn là tù trưởng không có đặc quyền và phải lao động như mọi người."
+   }
+  },
+  {
+   "id": 301,
+   "category": "Law",
+   "question": "Vì sao nạn tham nhũng ở nước ta lại cứ hay xảy ra và đâu là lý do chính vậy bạn?",
+   "gold": "Nguyên nhân chính là do một bộ phận cán bộ công chức thiếu tính chuyên nghiệp, ý thức tự tu dưỡng, rèn luyện về tư tưởng chính trị, đạo đức, lối sống còn thấp.",
+   "retrieved_ids_scores": [
+    0.812,
+    0.806,
+    0.773
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, nguyên nhân chính của nạn tham nhũng là sự suy thoái về tư tưởng chính trị, đạo đức và lối sống của một bộ phận cán bộ, đảng viên. Bên cạnh đó, cơ chế quản lý kinh tế - xã hội còn nhiều sơ hở, tính minh bạch chưa cao và việc thực thi pháp luật đôi khi chưa đủ sức răn đe. Cuối cùng, sự lỏng lẻo trong công tác kiểm tra, giám sát quyền lực cũng tạo điều kiện cho hành vi tiêu cực nảy sinh.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đúng ý chính của đáp án chuẩn về sự suy thoái đạo đức, tư tưởng của cán bộ và có bổ sung thêm các lý do hợp lý khác."
+   },
+   "rag": {
+    "answer": "Chào bạn, nguyên nhân chính dẫn đến tình trạng tham nhũng ở Việt Nam là hệ thống chính sách và pháp luật vẫn chưa đồng bộ. Bên cạnh đó, một bộ phận cán bộ, công chức còn thiếu tính chuyên nghiệp, ý thức tự tu dưỡng và rèn luyện về đạo đức, lối sống chưa cao. Ngoài ra, việc phát hiện tham nhũng còn gặp khó khăn do chủ yếu dựa vào tố giác và các công cụ phát hiện chưa thực sự hiệu quả.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đúng ý chính của đáp án chuẩn về việc cán bộ công chức thiếu chuyên nghiệp và đạo đức, đồng thời bổ sung thêm các ý hợp lý khác."
+   }
+  },
+  {
+   "id": 1458,
+   "category": "Law",
+   "question": "Nhà nước mình xác định chủ quyền quốc gia dựa vào những yếu tố cơ bản nào?",
+   "gold": "Chủ quyền quốc gia của Việt Nam được thể hiện qua lãnh thổ, dân cư, chính quyền và pháp luật.",
+   "retrieved_ids_scores": [
+    0.805,
+    0.777,
+    0.763
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, theo pháp luật và lịch sử Việt Nam, chủ quyền quốc gia được xác định dựa trên ba yếu tố cơ bản là: lãnh thổ toàn vẹn (đất liền, hải đảo, vùng biển và vùng trời), quyền lực tối cao của nhà nước trong việc quản lý mọi mặt đời sống xã hội, và quyền độc lập tự quyết trong quan hệ đối ngoại không bị can thiệp bởi nước ngoài.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đầy đủ các yếu tố cơ bản xác định chủ quyền quốc gia theo đúng ý chính của đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Chào bạn, chủ quyền quốc gia của Việt Nam được thể hiện qua các yếu tố cơ bản là lãnh thổ, dân cư, chính quyền và pháp luật. Bên cạnh đó, đây cũng là quyền tối cao và tự quyết của Nhà nước trong cả lĩnh vực đối nội lẫn đối ngoại.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ các yếu tố cơ bản theo đáp án chuẩn và bổ sung thêm thông tin chính xác."
+   }
+  },
+  {
+   "id": 4703,
+   "category": "History",
+   "question": "Mấy tài liệu cổ xưa nào có ghi chép lại về hành trình các sứ thần nước mình sang bên Trung Hoa thế?",
+   "gold": "Con đường đi sứ từ Việt Nam sang Trung Quốc được ghi nhận trong nhiều tập bản đồ và tài liệu lịch sử quan trọng thời xưa.",
+   "retrieved_ids_scores": [
+    0.832,
+    0.754,
+    0.727
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, hành trình đi sứ của các sứ thần Việt Nam sang Trung Hoa được ghi chép rất sinh động trong các tác phẩm văn học - lịch sử như *Sứ trình thi tập*, *Hoàng Việt sứ trình* hay *Đại Việt sử ký toàn thư*. Ngoài ra, nhiều vị sứ thần còn tự viết lại nhật ký hành trình như *Bắc sứ thông lục* của Lê Quý Đôn hoặc *Hoàng Lê sứ trình đồ*. Những tài liệu này hiện vẫn được lưu giữ tại Bảo tàng Lịch sử Quốc gia và Viện Nghiên cứu Hán Nôm.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đúng và chi tiết các tài liệu ghi chép về hành trình đi sứ sang Trung Hoa."
+   },
+   "rag": {
+    "answer": "Chào bạn, con đường đi sứ từ Việt Nam sang Trung Quốc được ghi nhận trong nhiều tập bản đồ và tài liệu lịch sử quan trọng thời xưa. Bên cạnh đó, chế độ phong tước và lịch sử triều cống cũng được thể hiện rõ qua các bộ sử lớn như *Đại Việt sử ký toàn thư* và *Khâm định Việt sử thông giám cương mục*. Ngoài ra, nhật ký của đoàn sứ giả thời Tự Đức năm 1868 còn ghi lại cụ thể chuyến đi ngoại giao sang nhà Thanh để củng cố quan hệ giữa hai nước.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đúng ý chính của đáp án chuẩn và bổ sung thêm nhiều thông tin chi tiết chính xác."
+   }
+  },
+  {
+   "id": 1482,
+   "category": "Law",
+   "question": "Tổ chức Công đoàn nước ta có nhiệm vụ đại diện và bảo vệ quyền lợi cho những ai?",
+   "gold": "Công đoàn Việt Nam có chức năng đại diện cho người lao động, chăm lo và bảo vệ quyền, lợi ích hợp pháp, chính đáng của người lao động.",
+   "retrieved_ids_scores": [
+    0.833,
+    0.797,
+    0.719
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, tổ chức Công đoàn Việt Nam có nhiệm vụ đại diện và bảo vệ quyền lợi hợp pháp, chính đáng cho người lao động. Cụ thể là đoàn viên công đoàn và người lao động làm việc trong các cơ quan, tổ chức, doanh nghiệp trên cả nước.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác ý chính của đáp án chuẩn về việc bảo vệ quyền lợi cho người lao động."
+   },
+   "rag": {
+    "answer": "Công đoàn Việt Nam có chức năng đại diện cho người lao động, chăm lo và bảo vệ quyền, lợi ích hợp pháp, chính đáng của người lao động. Tổ chức này được thành lập trên cơ sở tự nguyện và có vai trò giám sát, hỗ trợ giải quyết tranh chấp lao động.",
+    "verdict": "ĐÚNG",
+    "reason": " Câu trả lời nêu đúng và đủ ý chính của đáp án chuẩn, có bổ sung thêm một số thông tin hợp lệ."
+   }
+  },
+  {
+   "id": 5943,
+   "category": "Culture",
+   "question": "Việc văn hóa Việt Nam có nhiều thành phần khác nhau đã ảnh hưởng thế nào đến sức sống của nó qua lịch sử?",
+   "gold": "Sự đa dạng văn hóa làm nên sức sống mạnh mẽ và khả năng thích ứng cao của văn hóa Việt Nam trong suốt chiều dài lịch sử.",
+   "retrieved_ids_scores": [
+    0.836,
+    0.812,
+    0.792
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Sự đa dạng thành phần văn hóa đã tạo nên một nền văn hóa Việt Nam phong phú, giàu bản sắc và có độ dung dưỡng cao trước mọi biến động lịch sử. Nhờ khả năng tiếp thu tinh hoa ngoại lại kết hợp với bản địa hóa mạnh mẽ, văn hóa Việt Nam luôn giữ được sức sống mãnh liệt và không bị đồng hóa. Đây chính là cội nguồn sức mạnh nội sinh giúp dân tộc ta vượt qua mọi thử thách để trường tồn và phát triển.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và sâu sắc ý chính của đáp án chuẩn về sức sống mạnh mẽ và khả năng thích ứng của văn hóa Việt Nam."
+   },
+   "rag": {
+    "answer": "Sự đa dạng văn hóa làm nên sức sống mạnh mẽ và khả năng thích ứng cao của văn hóa Việt Nam trong suốt chiều dài lịch sử. Nhờ đó, văn hóa nước ta luôn giữ vững bản sắc, không bị đồng hóa mà còn hấp thụ những yếu tố tích cực từ bên ngoài để phát triển.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính của đáp án chuẩn và bổ sung thêm thông tin hợp lý."
+   }
+  },
+  {
+   "id": 2795,
+   "category": "Culture",
+   "question": "Bạn có biết khái niệm độ khúc xạ khi nghiên cứu về văn hóa mang ý nghĩa gì không?",
+   "gold": "Độ khúc xạ trong nghiên cứu văn hóa là sự thích nghi, thay đổi của các giá trị văn hóa khi tiếp xúc với môi trường mới, dẫn đến những biến đổi trong cách tiếp nhận và phát triển văn hóa.",
+   "retrieved_ids_scores": [
+    0.854,
+    0.821,
+    0.81
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Trong nghiên cứu văn hóa, \"độ khúc xạ\" không phải là một khái niệm chuyên ngành truyền thống. Tuy nhiên, nếu mượn từ vật lý, nó có thể được hiểu là sự \"bẻ cong\" hay biến đổi của các giá trị văn hóa khi tiếp xúc hoặc truyền bá qua các môi trường xã hội khác nhau. Khái niệm này giúp lý giải hiện tượng tiếp biến văn hóa, khi văn hóa gốc bị khúc xạ để thích ứng với điều kiện bản địa mới.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu chính xác ý nghĩa của độ khúc xạ văn hóa là sự biến đổi và thích nghi khi tiếp xúc với môi trường mới."
+   },
+   "rag": {
+    "answer": "Chào bạn, trong nghiên cứu văn hóa, độ khúc xạ là sự thích nghi và biến đổi của các giá trị văn hóa khi tiếp xúc với môi trường mới. Khái niệm này thể hiện sự khác biệt giữa nguồn gốc văn hóa nước ngoài và cách chúng được biểu hiện qua tâm thức Việt Nam. Hiểu rõ điều này giúp chúng ta ứng dụng các yếu tố văn hóa bên ngoài sao cho phù hợp với xã hội tiếp nhận.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đúng ý chính về sự thích nghi và biến đổi của giá trị văn hóa khi tiếp xúc môi trường mới."
+   }
+  },
+  {
+   "id": 5665,
+   "category": "History",
+   "question": "Quân dân Tây Âu với Lạc Việt hồi đó phải đánh nhau với giặc Tần trong khoảng bao nhiêu lâu?",
+   "gold": "Cuộc chiến đấu giữa Tây Âu và Lạc Việt chống quân Tần kéo dài khoảng 4 đến 5 năm.",
+   "retrieved_ids_scores": [
+    0.906,
+    0.746,
+    0.721
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Quân dân Tây Âu và Lạc Việt đã phải chiến đấu gian khổ chống lại quân Tần trong khoảng gần 10 năm (từ khoảng năm 218 TCN đến năm 208 TCN). Cuộc kháng chiến trường kỳ này đã kết thúc thắng lợi bằng việc tiêu bohat tướng Tần là Thư Hải và buộc nhà Tần phải rút quân.",
+    "verdict": "SAI",
+    "reason": "giám khảo lỗi"
+   },
+   "rag": {
+    "answer": "Cuộc chiến đấu giữa Tây Âu và Lạc Việt chống quân Tần kéo dài khoảng 4 đến 5 năm. Đây là cuộc kháng chiến gian khổ nhưng anh dũng bảo vệ vùng đất phương Nam của cha ông ta.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu chính xác thời gian 4 đến 5 năm và phù hợp với đáp án chuẩn."
+   }
+  },
+  {
+   "id": 1428,
+   "category": "Law",
+   "question": "Khi nào thì một người phải chịu trách nhiệm hình sự và cơ quan nào có quyền xử lý việc đó?",
+   "gold": "Trách nhiệm hình sự được áp dụng đối với hành vi phạm tội được quy định trong Bộ luật hình sự và do Tòa án áp dụng.",
+   "retrieved_ids_scores": [
+    0.814,
+    0.769,
+    0.753
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Theo Bộ luật Hình sự Việt Nam, một người phải chịu trách nhiệm hình sự khi họ thực hiện hành vi nguy hiểm cho xã hội được luật hình sự quy định, có năng lực trách nhiệm hình sự và đạt độ tuổi luật định. Cơ quan duy nhất có quyền xét xử và tuyên án người phạm tội là Tòa án.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác ý chính của đáp án chuẩn về căn cứ chịu trách nhiệm hình sự và cơ quan có thẩm quyền xử lý."
+   },
+   "rag": {
+    "answer": "Trách nhiệm hình sự được áp dụng đối với người thực hiện hành vi phạm tội được quy định trong Bộ luật Hình sự. Người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm, trừ trường hợp có quy định khác. Việc xử lý trách nhiệm hình sự này do Tòa án quyết định.",
+    "verdict": "ĐÚNG",
+    "reason": " Câu trả lời nêu đúng các ý chính về điều kiện và cơ quan xử lý theo đáp án chuẩn, có bổ sung thêm chi tiết hợp lệ."
+   }
+  },
+  {
+   "id": 6222,
+   "category": "Culture",
+   "question": "Người Nam Bộ có lối sống như thế nào và vì sao lại hình thành như vậy?",
+   "gold": "Lối sống của người dân Nam Bộ phóng khoáng, ít lệ làng, điều này bắt nguồn từ hoạt động kinh tế tự do, kết hợp thương nghiệp và thủ công nghiệp gia đình trong điều kiện địa lý sông nước.",
+   "retrieved_ids_scores": [
+    0.868,
+    0.751,
+    0.737
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Người Nam Bộ nổi tiếng với lối sống phóng khoáng, trọng tình nghĩa, cởi mở và hào sảng. Lối sống này hình thành do quá trình khai hoang mở cọc đầy gian khó, nơi con người phải nương tựa vào nhau và chung sống với thiên nhiên trù phú nhưng cũng nhiều thử thách. Bên cạnh đó, sự giao thoa văn hóa giữa người Việt, Hoa, Khmer và Chăm cũng bồi đắp nên nét tính cách đặc trưng này.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đúng lối sống phóng khoáng và giải thích được nguyên nhân hình thành phù hợp với đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Lối sống của người dân Nam Bộ rất phóng khoáng và ít lệ làng. Đặc điểm này hình thành do hoạt động kinh tế tự do, kết hợp thương nghiệp và thủ công nghiệp gia đình trong điều kiện địa lý sông nước.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác cả ý về lối sống lẫn nguyên nhân hình thành giống hệt đáp án chuẩn."
+   }
+  },
+  {
+   "id": 4568,
+   "category": "Culture",
+   "question": "Bạn có biết các ký hiệu như chữ n, giải hay m trong sách Nho học xưa mang hàm ý gì không?",
+   "gold": "Các mã số dùng để chỉ tài liệu cụ thể, còn các ký hiệu như 'n' là bản dịch ra chữ Nôm, 'giải' là giảng giải, 'm' là bài văn mẫu để tiện cho thi cử.",
+   "retrieved_ids_scores": [
+    0.829,
+    0.802,
+    0.699
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, trong sách Nho học xưa, các ký hiệu như \"n\" (nho), \"giải\" (giải thích) hoặc \"m\" (mật/mục) thường là các chú thích viết tay của người đọc hoặc nhà nho đời trước. Chúng dùng để đánh dấu ý quan trọng, phân loại đoạn văn hoặc ghi chú vắn tắt giúp việc tra cứu và ôn tập kinh điển dễ dàng hơn.",
+    "verdict": "SAI",
+    "reason": "Câu trả lời giải thích sai ý nghĩa của các ký hiệu n, giải, m so với đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Ký hiệu 'n' chỉ các tài liệu Nho giáo được dịch ra chữ Nôm, 'giải' dùng để chỉ phần giảng giải, và 'm' là các bài văn mẫu phục vụ cho việc thi cử. Các mã số kèm theo giúp phân loại cụ thể từng tài liệu trong kho tàng nghiên cứu.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác các ý nghĩa của các ký hiệu n, giải, m cũng như các mã số theo đúng đáp án chuẩn."
+   }
+  },
+  {
+   "id": 4916,
+   "category": "History",
+   "question": "Bác Hồ từng đánh giá thế nào về nền văn hóa cũng như xã hội nước ta trước khi bị thực dân đô hộ?",
+   "gold": "Nguyễn Ái Quốc nhìn nhận rằng trước thời kỳ thuộc địa, Việt Nam là một quốc gia độc lập, có truyền thống hòa bình, tự trị làng xã, và một hệ thống giáo dục miễn phí ở mọi cấp.",
+   "retrieved_ids_scores": [
+    0.815,
+    0.753,
+    0.753
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Bác Hồ đánh giá trước khi bị thực dân đô hộ, nước ta có nền văn hóa lâu đời và truyền thống yêu nước rất đáng tự hào. Tuy nhiên, xã hội phong kiến lúc bấy giờ đã trở nên trì trệ, lạc hậu và phân hóa sâu sắc. Sự suy yếu đó là một trong những nguyên nhân khiến nước ta rơi vào ách đô hộ của thực dân Pháp.",
+    "verdict": "SAI",
+    "reason": "Câu trả lời nêu các nội dung về xã hội phong kiến trì trệ không có trong đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Chủ tịch Hồ Chí Minh (Nguyễn Ái Quốc) nhìn nhận Việt Nam trước thời kỳ thuộc địa là một quốc gia độc lập, có truyền thống hòa bình và tự trị làng xã. Bên cạnh đó, xã hội nước ta khi ấy nổi bật với sự tự do tương đối trong cộng đồng và một hệ thống giáo dục miễn phí ở mọi cấp.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác các ý chính so với đáp án chuẩn."
+   }
+  },
+  {
+   "id": 2681,
+   "category": "Culture",
+   "question": "Nét đặc sắc nhất trong phong trào văn hóa thời kháng chiến nhằm bảo vệ cội nguồn dân tộc là gì?",
+   "gold": "Văn hóa Kháng chiến có đặc điểm nổi bật là đổi mới về hình thức và nội dung nhưng vẫn giữ được bản sắc dân tộc Việt Nam.",
+   "retrieved_ids_scores": [
+    0.825,
+    0.755,
+    0.716
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, nét đặc sắc nhất trong phong trào văn hóa kháng chiến là sự kết hợp nhuần nhuyễn giữa truyền thống yêu nước truyền thống và tư tưởng cách mạng hiện đại. Phong trào đã khơi dậy mạnh mẽ lòng tự hào dân tộc, tôn vinh tiếng nói, chữ viết và các giá trị văn hóa truyền thống để làm vũ khí tinh thần. Qua đó, nền văn hóa mới được xây dựng theo ba nguyên tắc cốt lõi: dân tộc, khoa học và đại chúng.",
+    "verdict": "MỘT PHẦN",
+    "reason": "Câu trả lời nêu thêm nhiều ý ngoài đáp án nhưng chưa làm nổi bật rõ ý đổi mới hình thức, nội dung và giữ bản sắc dân tộc."
+   },
+   "rag": {
+    "answer": "Nét đặc sắc nhất của văn hóa Kháng chiến là sự đổi mới toàn diện về cả hình thức lẫn nội dung nhưng vẫn gìn giữ vẹn nguyên bản sắc dân tộc Việt Nam. Phong trào này tập trung khơi dậy tinh thần yêu nước, đoàn kết và chống lại mọi hình thức nô dịch. Nhờ đó, văn hóa vừa đáp ứng nhiệm vụ chiến đấu vừa bảo vệ vững chắc cội nguồn dân tộc.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác ý chính của đáp án chuẩn về việc đổi mới hình thức, nội dung và giữ gìn bản sắc dân tộc."
+   }
+  },
+  {
+   "id": 5172,
+   "category": "History",
+   "question": "Vì sao hai vị anh hùng Lê Lợi và Nguyễn Trãi lại chọn cách vừa đánh vừa đàm phán dựa trên những giá trị nào?",
+   "gold": "Chiến lược kết hợp đánh và đàm của Lê Lợi - Nguyễn Trãi dựa trên nền tảng văn hóa chân chính của đối phương và truyền thống nhân, nghĩa, lễ, trí, tín.",
+   "retrieved_ids_scores": [
+    0.832,
+    0.727,
+    0.719
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Lê Lợi và Nguyễn Trãi chọn cách vừa đánh vừa đàm phán dựa trên truyền thống nhân nghĩa, thượng võ và tư tưởng \"tâm công\" (đánh vào lòng người) của văn hóa Việt Nam. Họ muốn giảm thiểu tối đa tổn thất xương máu cho cả hai dân tộc, đồng thời thể hiện tinh thần chuộng hòa bình. Phương châm này còn xuất phát từ chiến lược \"lấy đại nghĩa thắng hung tàn, lấy chí nhân thay cường bạo\" nhằm mưu cầu độc lập lâu dài.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu rõ chiến lược dựa trên tư tưởng nhân nghĩa, đại nghĩa và chí nhân, hoàn toàn phù hợp với đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Chiến lược kết hợp đánh và đàm của Lê Lợi và Nguyễn Trãi dựa trên nền tảng văn hóa chân chính của đối phương và truyền thống nhân, nghĩa, lễ, trí, tín. Cách làm này giúp hướng đối phương từ bỏ chủ nghĩa đại Hán, thực dân để trở về với giá trị văn hóa chân chính. Đồng thời, đây cũng là cách thể hiện truyền thống nhân đạo và lòng yêu chuộng hòa bình của dân tộc ta.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính của đáp án chuẩn và có bổ sung thêm các ý phụ hợp lý."
+   }
+  },
+  {
+   "id": 5767,
+   "category": "History",
+   "question": "Ngày xưa ở vùng Giao Châu, người ta dùng phương tiện gì để chở hàng hóa đi lại giữa các miền?",
+   "gold": "Hệ thống đường bộ từ thời xa xưa.",
+   "retrieved_ids_scores": [
+    0.86,
+    0.746,
+    0.738
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, thời xưa ở vùng Giao Châu, người ta chủ yếu dùng thuyền, bè xuôi theo các dòng sông lớn để chở hàng hóa. Bên cạnh đó, ngựa, trâu, bò kéo xe thồ hoặc quang gánh trên bộ cũng rất phổ biến.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã đề cập đến phương tiện đường bộ như xe thồ, quang gánh và súc vật kéo, phù hợp với ý của đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Ở vùng Giao Châu thời xưa, người ta đã sử dụng hệ thống đường bộ để vận chuyển hàng hóa giữa các vùng miền.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu chính xác ý của đáp án chuẩn là dùng hệ thống đường bộ để chở hàng hóa."
+   }
+  },
+  {
+   "id": 2910,
+   "category": "History",
+   "question": "Cái gọi là chế độ phía tạo hồi trước cách mạng thường xuất hiện ở vùng nào trên đất nước ta?",
+   "gold": "Chế độ 'phía tạo' từng tồn tại ở khu vực Bắc Bộ của Việt Nam trước cách mạng.",
+   "retrieved_ids_scores": [
+    0.907,
+    0.739,
+    0.725
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chế độ phì tạo (thường gọi là chế độ lang đạo) là hình thức tổ chức xã hội và quản lý nhà nước tự trị của người Tày, Thái, Nùng ở miền núi phía Bắc. Chế độ này phổ biến nhất ở các vùng như Tây Bắc (Sơn La, Lai Châu, Điện Biên) và một phần khu vực Việt Bắc. Trong đó, nổi tiếng nhất là mường Thanh (Điện Biên) và khu tự trị Thái của đèo Văn Khói trước đây.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu chính xác chế độ phía tạo xuất hiện ở vùng miền núi phía Bắc (Bắc Bộ) của nước ta."
+   },
+   "rag": {
+    "answer": "Chế độ \"phía tạo\" từng tồn tại ở khu vực Bắc Bộ của Việt Nam trước cách mạng.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu chính xác khu vực Bắc Bộ giống với đáp án chuẩn."
+   }
+  },
+  {
+   "id": 2989,
+   "category": "Culture",
+   "question": "Vì sao phái Thiền Tông lại được đông đảo người Việt Nam theo học và trở nên thịnh hành như vậy?",
+   "gold": "Thiền Tông trở thành chi nhánh Phật giáo phổ biến ở Việt Nam vì nó phù hợp với tinh thần nhập thế, tôn trọng cá nhân và không quá nặng nề giáo điều.",
+   "retrieved_ids_scores": [
+    0.864,
+    0.777,
+    0.755
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Phái Thiền Tông thịnh hành ở Việt Nam nhờ tư tưởng \"giác ngộ nội tâm\" gần gũi với triết lý sống hòa hợp với thiên nhiên của người Việt. Thêm vào đó, tinh thần \"cư trần lạc đạo\" (vui đạo giữa đời thường) của Thiền phái Trúc Lâm Yên Tử rất phù hợp với đời sống gắn liền với tinh thần yêu nước và thực tế của dân tộc. Cuối cùng, sự dung hợp uyển chuyển giữa Thiền tông với tín ngưỡng bản địa và đạo giáo đã giúp dòng tu này dễ dàng đi vào tâm thức đại chúng.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và sâu sắc các lý do khiến Thiền Tông thịnh hành, bao gồm cả tinh thần nhập thế và sự phù hợp với văn hóa Việt Nam."
+   },
+   "rag": {
+    "answer": "Thiền Tông trở thành chi nhánh Phật giáo phổ biến ở Việt Nam vì nó phù hợp với tinh thần nhập thế, tôn trọng cá nhân và không quá nặng nề giáo điều. Bên cạnh đó, phái này gắn liền với đời sống thực tế và lịch sử dựng nước, giữ nước của dân tộc.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính của đáp án chuẩn và có bổ sung thêm ý hợp lý."
+   }
+  },
+  {
+   "id": 6340,
+   "category": "Culture",
+   "question": "Hồi xưa, mái ấm gia đình có vị trí ra sao đối với các mối quan hệ làng xóm và cộng đồng?",
+   "gold": "Gia đình là trung tâm chi phối quan hệ huyết tộc, phong tục tập quán và đời sống cộng đồng trong xã hội truyền thống Việt Nam.",
+   "retrieved_ids_scores": [
+    0.784,
+    0.774,
+    0.769
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, trong truyền thống Việt Nam, mái ấm gia đình là nền tảng cốt lõi, là \"tế bào\" gắn kết chặt chẽ với làng xóm và cộng đồng. Tinh thần \"tối lửa tắt đèn có nhau\" thể hiện rõ sự gắn bó keo sơn, tương thân tương ái giữa các gia đình trong cùng một làng. Chính sự hòa quyện giữa tình cảm gia đình và tình làng nghĩa xóm đã tạo nên sức mạnh đoàn kết bền chặt cho cộng đồng suốt bao đời nay.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu rõ gia đình là nền tảng, trung tâm gắn kết với làng xóm và cộng đồng trong truyền thống Việt Nam."
+   },
+   "rag": {
+    "answer": "Trong xã hội truyền thống, gia đình là trung tâm chi phối quan hệ huyết tộc, phong tục tập quán và đời sống cộng đồng. Mái ấm gia đình có mối quan hệ rất chặt chẽ với làng xã, tạo ra sự kết nối cộng đồng và duy trì các giá trị văn hóa truyền thống. Đồng thời, đây cũng là nền tảng thúc đẩy tinh thần đoàn kết và hỗ trợ lẫn nhau giữa các họ hàng và làng xóm.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính của đáp án chuẩn và bổ sung thêm các thông tin phù hợp, không mâu thuẫn."
+   }
+  },
+  {
+   "id": 2298,
+   "category": "Culture",
+   "question": "Người Việt mình hay dùng mấy từ kiểu như cái, sự, việc, cuộc với mục đích gì vậy?",
+   "gold": "Những từ như 'sự', 'cuộc', 'việc', 'cái' được sử dụng để tạo nên các kết hợp mang tính chất danh từ trừu tượng, ví dụ: 'sự sống', 'cái chết', 'cuộc đấu tranh', 'việc làm'.",
+   "retrieved_ids_scores": [
+    0.845,
+    0.725,
+    0.697
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, các từ như \"cái\", \"sự\", \"việc\", \"cuộc\" trong tiếng Việt là các danh từ chỉ loại hoặc danh từ trừu tượng. Chúng được dùng với mục đích kết hợp với các từ khác để tạo thành danh từ, giúp danh hóa các hành động, tính chất hoặc gọi tên sự vật cụ thể hơn. Nhờ đó, câu văn trở nên sinh động, rõ nghĩa và đúng ngữ pháp truyền thống của người Việt.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu chính xác mục đích dùng các từ cái, sự, việc, cuộc là để kết hợp tạo thành danh từ và danh hóa các từ khác."
+   },
+   "rag": {
+    "answer": "Chào bạn, tôi là Cô Hương đây. Những từ như 'sự', 'cuộc', 'việc', 'cái' được sử dụng để tạo nên các kết hợp mang tính chất danh từ trừu tượng. Ví dụ tiêu biểu cho cách dùng này là 'sự sống', 'cái chết', 'cuộc đấu tranh' hay 'việc làm'.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác ý chính của đáp án chuẩn."
+   }
+  },
+  {
+   "id": 3396,
+   "category": "Culture",
+   "question": "Cuốn sách Góp phần nghiên cứu Văn hóa và Tộc người do đơn vị nào ấn hành vậy bạn?",
+   "gold": "Tác phẩm 'Góp phần nghiên cứu Văn hóa và Tộc người' của Nguyễn Tử Chi được xuất bản bởi Nhà xuất bản Văn hóa thông tin.",
+   "retrieved_ids_scores": [
+    0.848,
+    0.698,
+    0.695
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, cuốn sách \"Góp phần nghiên cứu Văn hóa và Tộc người\" do Nhà xuất bản Thế Giới ấn hành năm 2014. Tác phẩm này tập hợp nhiều bài viết giá trị của giáo sư Ngô Văn Doãn về văn hóa các dân tộc Việt Nam và Đông Nam Á.",
+    "verdict": "SAI",
+    "reason": "Câu trả lời sai tên nhà xuất bản và tác giả so với đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Chào bạn, tác phẩm \"Góp phần nghiên cứu Văn hóa và Tộc người\" của Nguyễn Tử Chi do Nhà xuất bản Văn hóa thông tin ấn hành. Cô hy vọng thông tin này hữu ích cho bạn!",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu chính xác đơn vị ấn hành là Nhà xuất bản Văn hóa thông tin đúng như đáp án chuẩn."
+   }
+  },
+  {
+   "id": 1666,
+   "category": "Law",
+   "question": "Thủ tướng và cơ quan hành pháp cao nhất nước mình phải thông báo những gì cho người dân qua đài báo?",
+   "gold": "Chính phủ và Thủ tướng Chính phủ phải báo cáo trước Nhân dân về những vấn đề quan trọng thuộc thẩm quyền giải quyết của họ thông qua các phương tiện thông tin đại chúng.",
+   "retrieved_ids_scores": [
+    0.83,
+    0.733,
+    0.732
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Theo Luật Ban hành văn bản quy phạm pháp luật, Thủ tướng và Chính phủ phải thông báo các nghị quyết, quyết định quan trọng qua các phương tiện thông tin đại chúng như đài, báo. Nội dung thông báo bao gồm các quy định pháp luật mới, chính sách kinh tế - xã hội, quốc phòng - an ninh và các chỉ đạo điều hành trọng tâm. Việc này nhằm đảm bảo quyền được thông tin của nhân dân và giúp các quy định sớm đi vào đời sống.",
+    "verdict": "MỘT PHẦN",
+    "reason": "Câu trả lời nhầm lẫn giữa việc báo cáo các vấn đề quan trọng trước Nhân dân với việc thông báo văn bản quy phạm pháp luật."
+   },
+   "rag": {
+    "answer": "Chính phủ và Thủ tướng Chính phủ phải báo cáo trước Nhân dân về những vấn đề quan trọng thuộc thẩm quyền giải quyết của họ. Việc báo cáo này được thực hiện thông qua các phương tiện thông tin đại chúng như đài, báo.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác ý chính của đáp án chuẩn."
+   }
+  },
+  {
+   "id": 4222,
+   "category": "Culture",
+   "question": "Ông cha ta ngày xưa trong mái ấm gia đình thường đặt nặng vấn đề gì nhất?",
+   "gold": "Gia đình truyền thống Việt Nam thường coi trọng tình cảm và trách nhiệm giữa các thành viên.",
+   "retrieved_ids_scores": [
+    0.776,
+    0.774,
+    0.763
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Trong mái ấm gia đình truyền thống, ông cha ta thường đặt nặng nhất vấn đề **gia phong, nền nếp và đạo lý làm người**. Các giá trị như chữ \"Hiếu\" với cha mẹ, sự kính trên nhường dưới và lòng thủy chung, nghĩa tình luôn được đặt lên hàng đầu. Đó là gốc rễ để duy trì sự hòa thuận, gắn kết và giữ gìn danh dự của cả dòng họ.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu bật được trọng tâm là tình cảm, đạo lý và trách nhiệm giữa các thành viên trong gia đình."
+   },
+   "rag": {
+    "answer": "Ông cha ta ngày xưa trong mái ấm gia đình thường đặt nặng tình cảm và trách nhiệm giữa các thành viên. Gia đình Việt Nam nói chung không giàu có nhưng rất gắn bó, trong đó các con luôn được yêu thương, che chở. Các bậc cha mẹ cũng thường coi trọng tình nghĩa hơn của cải.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính về tình cảm và trách nhiệm theo đáp án chuẩn, đồng thời giải thích rõ hơn."
+   }
+  },
+  {
+   "id": 34,
+   "category": "Culture",
+   "question": "Diện tích phần biển nước ta rộng hơn hay nhỏ hơn phần đất liền hả bạn?",
+   "gold": "có diện tích lớn hơn vùng đất.",
+   "retrieved_ids_scores": [
+    0.818,
+    0.724,
+    0.681
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, phần biển nước ta rộng hơn rất nhiều so với phần đất liền. Diện tích phần biển khoảng trên 1 triệu km², trong khi phần đất liền chỉ khoảng hơn 331.212 km².",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu chính xác diện tích phần biển lớn hơn phần đất liền và cung cấp thêm số liệu minh chứng đúng."
+   },
+   "rag": {
+    "answer": "Chào bạn, vùng biển của nước ta có diện tích lớn hơn vùng đất. Biển Việt Nam đóng vai trò vô cùng quan trọng trong phát triển kinh tế và bảo vệ chủ quyền quốc gia.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đúng ý chính là vùng biển có diện tích lớn hơn vùng đất."
+   }
+  },
+  {
+   "id": 3973,
+   "category": "Culture",
+   "question": "Trong tư tưởng của Khổng Tử, người ta định nghĩa tầng lớp thấp nhất xã hội lúc bấy giờ thế nào?",
+   "gold": "Tầng lớp 'chúng' trong tư tưởng Khổng học được hiểu là tầng lớp thấp nhất trong xã hội, gần như là nô lệ.",
+   "retrieved_ids_scores": [
+    0.859,
+    0.776,
+    0.773
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Trong tư tưởng Nho giáo của Khổng Tử, tầng lớp thấp nhất trong xã hội phong kiến được gọi là \"nô tì\" hoặc \"đê tiện\". Đây là những người không có ruộng đất, không có quyền công dân và phải phục vụ cho tầng lớp quý tộc, thượng lưu. Họ bị xem thường và xếp ở vị trí cuối cùng trong thang bậc xã hội \"sĩ, nông, công, thương\" (thậm chí nằm ngoài tứ dân).",
+    "verdict": "SAI",
+    "reason": "Câu trả lời định nghĩa sai tầng lớp thấp nhất là 'nô tì' hoặc 'đê tiện' thay vì tầng lớp 'chúng'."
+   },
+   "rag": {
+    "answer": "Trong tư tưởng Khổng học, tầng lớp thấp nhất trong xã hội được gọi là tầng lớp \"chúng\" và được định nghĩa là những người gần như là nô lệ. Khổng Tử bảo vệ đẳng cấp xã hội này và không coi họ là con người theo quan điểm phổ biến của thời đại ông.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu chính xác tầng lớp 'chúng' là tầng lớp thấp nhất và gần như là nô lệ theo tư tưởng Khổng Tử."
+   }
+  },
+  {
+   "id": 3884,
+   "category": "Culture",
+   "question": "Hồi xưa Khổng Tử từng nói gì về chuyện bàn chuyện triều chính khi mình không nắm giữ chức vụ đó?",
+   "gold": "Khổng Tử cho rằng 'không ở đúng địa vị thì không bàn chính sự của địa vị này'.",
+   "retrieved_ids_scores": [
+    0.873,
+    0.775,
+    0.771
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Khổng Tử có câu nổi tiếng trong sách Luận Ngữ là: \"Phi kỳ vị, bất mưu kỳ chính\" (Không ở ngôi vị nào thì không bàn chuyện chính sự đó). Ông quan tâm đến kỷ cương xã hội và cho rằng mỗi người chỉ nên làm tròn trách nhiệm trong phạm vi chức trách của mình.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu chính xác quan điểm của Khổng Tử về việc không bàn chuyện triều chính khi không giữ chức vụ."
+   },
+   "rag": {
+    "answer": "Khổng Tử cho rằng \"không ở đúng địa vị thì không bàn chính sự của địa vị này\". Quan điểm này nhấn mạnh tầm quan trọng của việc giữ đúng trách nhiệm và phận sự của mình trong xã hội.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu chính xác ý của đáp án chuẩn và bổ sung giải thích hợp lý."
+   }
+  },
+  {
+   "id": 2374,
+   "category": "History",
+   "question": "Vì sao vào năm 1940 mà Pháp với Nhật lại không tài nào lôi kéo được giới trí thức và dân mình theo văn học của họ?",
+   "gold": "Nhật Bản và thực dân Pháp không thể tạo ra xu hướng văn học ủng hộ mình vì chính sách của họ không nhận được sự đồng thuận từ trí thức và nhân dân Việt Nam, dù tuyên truyền mạnh mẽ.",
+   "retrieved_ids_scores": [
+    0.885,
+    0.733,
+    0.719
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Vào năm 1940, giới trí thức và nhân dân ta không theo văn học Pháp-Nhật vì lòng yêu nước nồng nàn và ý thức dân tộc sâu sắc đã được hun đúc qua lịch sử hàng ngàn năm. Hơn nữa, những chính sách cai trị tàn bạo, vơ vét kinh tế và đàn áp dã man của thực dân Pháp và phát xít Nhật đã làm họ hoàn toàn mất niềm tin. Thay vì hưởng ứng văn hóa ngoại lai, nhân dân ta hướng về dòng văn học cách mạng và yêu nước để nuôi dưỡng ý chí đấu tranh giành độc lập.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời giải thích sâu sắc và chính xác lý do nhân dân không theo văn học Pháp-Nhật, hoàn toàn phù hợp với đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Chào bạn, Nhật Bản và thực dân Pháp không thể tạo ra xu hướng văn học ủng hộ mình vì chính sách của họ không nhận được sự đồng thuận từ trí thức và nhân dân Việt Nam. Người dân ta luôn kiên quyết bác bỏ mọi lý luận liên quan đến kẻ thù dân tộc. Do đó, văn hóa thời kỳ này tập trung thể hiện tinh thần dân tộc và chống lại sự nô dịch, tuyệt đối không có tác phẩm nào ca ngợi kẻ xâm lược.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu chính xác ý chính là do thiếu sự đồng thuận từ trí thức và nhân dân đối với chính sách của Pháp - Nhật."
+   }
+  },
+  {
+   "id": 5766,
+   "category": "History",
+   "question": "Nhờ có lợi thế gì về mặt sông núi mà vùng Giao Châu thời xưa lại buôn bán phát triển mạnh thế?",
+   "gold": "Vị trí địa lý giáp biển và mạng lưới sông ngòi tự nhiên.",
+   "retrieved_ids_scores": [
+    0.847,
+    0.829,
+    0.786
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Vùng Giao Châu sở hữu hệ thống sông ngòi dày đặc như sông Hồng, sông Mã giúp việc giao thương đường thủy nội địa cực kỳ thuận lợi. Bên cạnh đó, vị trí giáp biển với nhiều vũng vịnh tự nhiên đã biến nơi đây thành cửa ngõ giao thương quốc tế quan trọng trên Biển Đông. Địa thế hiểm trở của núi non bao bọc cũng tạo ra các thương cảng an toàn, thu hút tàu buôn từ Ấn Độ, Trung Hoa và các nước Đông Nam Á đến giao dịch.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chi tiết các lợi thế về sông ngòi và vị trí giáp biển theo đúng đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Vùng Giao Châu thời xưa có vị trí địa lý giáp biển và mạng lưới sông ngòi tự nhiên rất thuận lợi. Nhờ vậy, khu vực này đã phát triển mạnh mẽ về kinh tế thương nghiệp.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác ý của đáp án chuẩn."
+   }
+  },
+  {
+   "id": 5738,
+   "category": "History",
+   "question": "Hồi đánh quân Mã Viện thì Hai Bà Trưng đã bố trí binh lực ra sao ở các vùng?",
+   "gold": "Hai Bà Trưng đã bố trí các bộ tướng chỉ huy quân đội địa phương đóng ở những vị trí chiến lược quan trọng trên khắp vùng biên giới và nội địa.",
+   "retrieved_ids_scores": [
+    0.856,
+    0.755,
+    0.754
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, khi kháng chiến chống quân Mã Viện (năm 42-43), Hai Bà Trưng đã bố trí lực lượng chủ lực tại Hát Môn để làm căn cứ xuất phát. Sau đó, nghĩa quân rút dần và thiết lập các tuyến phòng thủ kiên cố dọc theo vùng Lãng Bạc (Hà Nội ngày nay) và Cấm Khê (Phú Thọ). Đây là những địa hình hiểm trở, có sông nước và đầm lầy giúp nghĩa quân phát huy lối đánh du kích để chống lại quân địch đông đảo.",
+    "verdict": "MỘT PHẦN",
+    "reason": "Câu trả lời nêu đúng các căn cứ kháng chiến của Hai Bà Trưng nhưng chưa sát với ý bố trí các bộ tướng ở vùng biên giới và nội địa trong đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Hai Bà Trưng đã bố trí các bộ tướng chỉ huy quân đội địa phương đóng ở những vị trí chiến lược quan trọng trên khắp vùng biên giới và nội địa. Bà Man Thiện, mẹ của Hai Bà Trưng, đã lập đồn riêng tại Nam Nguyễn. Bà Thánh Thiên là người chỉ huy toán quân đầu tiên đối đầu với quân Mã Viện tại biên giới.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính của đáp án chuẩn và bổ sung thêm thông tin chính xác."
+   }
+  },
+  {
+   "id": 2725,
+   "category": "Culture",
+   "question": "Truyện dài của phương Tây khác biệt thế nào khi đặt lên bàn cân so với tiểu thuyết nước mình và bên Trung Hoa?",
+   "gold": "Tiểu thuyết Trung Hoa và Việt Nam tập trung vào nghệ thuật trình bày các sự kiện, trong khi tiểu thuyết phương Tây chú trọng đến suy tư mang tính triết học hoặc tôn giáo.",
+   "retrieved_ids_scores": [
+    0.827,
+    0.744,
+    0.726
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Khác với tiểu thuyết chương hồi Trung Hoa trọng tính ly kỳ và văn học Việt Nam đậm chất trữ tình, hiện thực, truyện dài phương Tây thường nhấn mạnh vào chiều sâu tâm lý cá nhân và xung đột nội tâm nhân vật. Cấu trúc cốt truyện của phương Tây cũng tuân theo tư duy logic, tuyến tính hoặc phá vỡ trật tự thời gian rất chặt chẽ. Ngoài ra, văn học phương Tây phản ánh đậm nét các triết lý nhân sinh, chủ nghĩa cá nhân và sự đấu tranh giữa con người với hoàn cảnh xã hội.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đúng ý chính của đáp án chuẩn về việc phương Tây chú trọng suy tư triết học, đồng thời bổ sung chi tiết hợp lý."
+   },
+   "rag": {
+    "answer": "Chào bạn, tiểu thuyết Trung Hoa và Việt Nam chủ yếu tập trung vào nghệ thuật trình bày các sự kiện lịch sử và đời thực. Ngược lại, tiểu thuyết phương Tây lại chú trọng nhiều hơn đến các suy tư mang tính triết học hoặc tôn giáo.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác ý chính của đáp án chuẩn."
+   }
+  },
+  {
+   "id": 6279,
+   "category": "Culture",
+   "question": "Mấy anh em dân tộc thuộc ngữ hệ Môn-Khmer trên Tây Nguyên gồm những ai và hay sinh sống ở những tỉnh nào?",
+   "gold": "Nhóm Môn-Khmer gồm các dân tộc như Ba Na, Xơ Đăng, Cơ Tu, Gié Triêng, Hrê, Mạ, Brâu, Rơ Măm…, phân bố chủ yếu ở Kon Tum, Gia Lai, Đắk Lắk và một phần Đắk Nông.",
+   "retrieved_ids_scores": [
+    0.836,
+    0.787,
+    0.743
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Các dân tộc nói ngôn ngữ thuộc ngữ hệ Môn-Khmer trên Tây Nguyên gồm có Bana, Xơ Đăng, Giẻ Triêng, Ba Na, Mnông, Xê Đăng và Chơ Ro. Họ chủ yếu sinh sống tại các tỉnh Kon Tum, Gia Lai, Đắk Lắk, Đắk Nông và Lâm Đồng.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đúng các dân tộc thuộc ngữ hệ Môn-Khmer và các địa bàn sinh sống chính trên Tây Nguyên."
+   },
+   "rag": {
+    "answer": "Chào bạn, nhóm ngôn ngữ Môn-Khmer ở Tây Nguyên bao gồm các dân tộc như Ba Na, Xơ Đăng, Cơ Tu, Gié Triêng, Hrê, Mạ, Brâu và Rơ Măm. Họ sinh sống chủ yếu tại các tỉnh Kon Tum, Gia Lai, Đắk Lắk và một phần Đắk Nông.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác các dân tộc và địa bàn sinh sống theo đáp án chuẩn."
+   }
+  },
+  {
+   "id": 5256,
+   "category": "History",
+   "question": "Triết gia Hegel đã tác động ra sao đến quá trình Karl Marx xây dựng nên học thuyết của mình?",
+   "gold": "Hegel ảnh hưởng đến Marx thông qua cơ chế khái niệm trong 'Đại Logic', giúp Marx nắm chắc chủ nghĩa tư bản bằng cách lật ngược hệ logic của ý niệm xuống thế giới thực tế của đấu tranh giai cấp.",
+   "retrieved_ids_scores": [
+    0.854,
+    0.76,
+    0.698
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Karl Marx đã tiếp thu phương pháp \"phép biện chứng\" của triết gia Hegel nhưng đảo ngược nó từ duy tâm sang duy vật. Từ nền tảng này, Marx kết hợp với chủ nghĩa duy vật để xây dựng nên chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử. Cuối cùng, sự kế thừa và cải tạo triết học Hegel đã giúp Marx hình thành hệ thống lý luận cách mạng giải phóng giai cấp vô sản.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu được việc Marx kế thừa và đảo ngược phép biện chứng của Hegel từ duy tâm sang duy vật để xây dựng học thuyết của mình."
+   },
+   "rag": {
+    "answer": "Hegel ảnh hưởng đến Marx thông qua cơ chế khái niệm trong 'Đại Logic', giúp Marx nắm chắc chủ nghĩa tư bản bằng cách lật ngược hệ logic của ý niệm xuống thế giới thực tế của đấu tranh giai cấp. Sự tiếp thu có chọn lọc này là nền tảng quan trọng giúp Marx hình thành học thuyết của riêng mình.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính của đáp án chuẩn và bổ sung thêm thông tin hợp lý mà không mâu thuẫn."
+   }
+  },
+  {
+   "id": 1312,
+   "category": "Law",
+   "question": "Luật pháp nước ta hiện hành không cho phép áp dụng hiệu lực hồi tố trong những tình huống nào?",
+   "gold": "Hiệu lực trở về trước không được áp dụng trong các trường hợp: quy định trách nhiệm pháp lý đối với hành vi mà tại thời điểm thực hiện hành vi đó, pháp luật không quy định trách nhiệm pháp lý; hoặc quy định trách nhiệm pháp lý nặng hơn.",
+   "retrieved_ids_scores": [
+    0.85,
+    0.827,
+    0.818
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, theo pháp luật Việt Nam hiện hành, nguyên tắc chung là không áp dụng hiệu lực hồi tố (trừ trường hợp quy định mới có lợi cho người phạm tội). Cụ thể, Bộ luật Hình sự và Luật Ban hành văn bản quy phạm pháp luật nghiêm cấm áp dụng hồi tố đối với các quy định làm tăng trách nhiệm pháp lý, phạt nặng hơn, hoặc phát sinh mới nghĩa vụ đối với hành vi đã xảy ra trước khi văn bản đó có hiệu lực.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu chính xác các trường hợp không được áp dụng hiệu lực hồi tố theo đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Theo pháp luật Việt Nam, hiệu lực hồi tố không được áp dụng khi văn bản mới quy định trách nhiệm pháp lý đối với hành vi mà tại thời điểm thực hiện, pháp luật không quy định trách nhiệm đó. Đồng thời, luật cũng nghiêm cấm việc quy định trách nhiệm pháp lý nặng hơn cho các hành vi đã xảy ra trước khi văn bản được ban hành.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác cả hai trường hợp không được áp dụng hiệu lực hồi tố theo đáp án chuẩn."
+   }
+  },
+  {
+   "id": 5950,
+   "category": "Culture",
+   "question": "Bắt đầu từ thiên niên kỷ này, nước ta đặt trọng tâm vào vấn đề gì khi phát triển đời sống văn hóa?",
+   "gold": "Việt Nam ưu tiên bảo tồn và phát huy bản sắc văn hóa dân tộc.",
+   "retrieved_ids_scores": [
+    0.805,
+    0.792,
+    0.723
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, từ thiên niên kỷ này (thời kỳ đổi mới và hội nhập), nước ta đặt trọng tâm vào việc xây dựng nền văn hóa Việt Nam tiên tiến, đậm đà bản sắc dân tộc. Trọng tâm này nhằm phát triển toàn diện con người Việt Nam, kết hợp giữa giá trị truyền thống và hiện đại để đáp ứng yêu cầu công nghiệp hóa, hiện đại hóa đất nước.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đúng trọng tâm là xây dựng nền văn hóa đậm đà bản sắc dân tộc theo đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Từ năm 2000 đến nay, Việt Nam đã ưu tiên mục tiêu bảo tồn và phát huy bản sắc văn hóa dân tộc. Bên cạnh đó, Nhà nước cũng định hướng phát triển văn hóa gắn liền với các giá trị đạo đức và bản lĩnh văn hóa.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đúng ý chính của đáp án chuẩn về việc bảo tồn và phát huy bản sắc văn hóa dân tộc."
+   }
+  },
+  {
+   "id": 4371,
+   "category": "Culture",
+   "question": "Vì sao các kỳ thi cử dưới thời phong kiến ở nước ta lại chịu sự chi phối mạnh mẽ của hệ tư tưởng Tống Nho?",
+   "gold": "Văn hóa thi cử bị ảnh hưởng sâu sắc bởi Tống Nho vì tư tưởng này nhấn mạnh vào sự khuôn mẫu, nguyên tắc và việc học thuộc lòng kinh điển để thể hiện sự hiểu biết và phục vụ chính quyền.",
+   "retrieved_ids_scores": [
+    0.862,
+    0.857,
+    0.785
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Các kỳ thi cử phong kiến Việt Nam chịu sự chi phối của Tống Nho vì hệ tư tưởng này đề cao tuyệt đối đạo đức phong kiến, lòng trung quân ái quốc và trật tự kỷ cương xã hội. Nhà nước phong kiến lựa chọn Tống Nho làm nền tảng cốt lõi để tuyển chọn những hiền tài trung thành, phục vụ tối đa cho bộ máy nhà nước quân chủ trung ương tập quyền. Thêm vào đó, việc mô phỏng theo hệ thống khoa cử Nho học của Trung Hoa đã tạo ra chuẩn mực Nho giáo xuyên suốt trong nền giáo dục thời bấy giờ.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và sâu sắc các lý do hệ tư tưởng Tống Nho chi phối thi cử phong kiến, phù hợp với ý chính của đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Các kỳ thi cử thời phong kiến chịu chi phối mạnh mẽ của Tống Nho vì hệ tư tưởng này nhấn mạnh sự khuôn mẫu, nguyên tắc và việc học thuộc lòng kinh điển. Nội dung này giúp thí sinh thể hiện sự hiểu biết nhằm phục vụ đắc lực cho bộ máy chính quyền phong kiến. Do đó, Tống Nho đã trở thành nền tảng độc tôn của hệ thống giáo dục và khoa cử nước ta cho đến tận năm 1919.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác các ý chính của đáp án chuẩn."
+   }
+  },
+  {
+   "id": 4291,
+   "category": "Culture",
+   "question": "Muốn mở lớp dạy học thì những người thầy đồ ngày xưa phải đáp ứng tiêu chuẩn gì?",
+   "gold": "Thầy đồ cần ít nhất là khóa sinh, tức là người đã học hết chương trình để đi thi và được các học quan ở phủ huyện xác nhận qua các cuộc thi thử.",
+   "retrieved_ids_scores": [
+    0.805,
+    0.739,
+    0.722
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, thời xưa để mở lớp dạy học, các thầy đồ bắt buộc phải là người có học lực uyên bác, thường phải đỗ đạt cao như tú tài, cử nhân hoặc có danh tiếng về Hán học. Bên cạnh đó, họ phải là người có đạo đức chuẩn mực, tư cách phong phú và được làng xã hoặc cộng đồng địa phương tín nhiệm. Cuối cùng, thầy đồ cần chuẩn bị cơ sở vật chất tối thiểu như không gian lớp học và xin phép các chức sắc trong làng trước khi nhận học trò.",
+    "verdict": "SAI",
+    "reason": "Câu trả lời nêu sai tiêu chuẩn tối thiểu của thầy đồ xưa so với đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Thầy đồ ngày xưa cần đạt ít nhất trình độ khóa sinh, tức là người đã học hết chương trình đi thi và được các học quan phủ huyện xác nhận qua các kỳ thi thử. Những người đạt học vị cao hơn như tú tài (ông tú) sẽ có địa vị và uy tín lớn hơn trong việc giảng dạy. Việc này nhằm đảm bảo chất lượng giáo dục truyền thống và thể hiện sự coi trọng tri thức của xã hội xưa.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính của đáp án chuẩn và bổ sung thêm thông tin chính xác."
+   }
+  },
+  {
+   "id": 4876,
+   "category": "Culture",
+   "question": "Nền kinh tế truyền thống của nước ta có những nét nổi bật gì?",
+   "gold": "Đặc điểm chính của truyền thống kinh tế Việt Nam là sự nghèo khổ, với đồng bằng nhỏ bé nuôi sống dân số đông và rừng núi, cao nguyên không phù hợp cho sản xuất lớn.",
+   "retrieved_ids_scores": [
+    0.799,
+    0.741,
+    0.734
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Nền kinh tế truyền thống của Việt Nam mang đặc trưng nổi bật là nền văn minh lúa nước với cây lúa nước là trọng tâm. Bên cạnh nông nghiệp, kinh tế truyền thống còn kết hợp chặt chẽ với chăn nuôi, đánh bắt và các làng nghề thủ công truyền thống phong phú. Cơ cấu kinh tế dựa trên đơn vị cơ sở là làng xã và gia đình, mang tính tự cung tự cấp là chính.",
+    "verdict": "SAI",
+    "reason": "Câu trả lời nêu các đặc điểm về văn hóa lúa nước và tự cung tự cấp, không phản ánh đúng ý chính của đáp án chuẩn về sự nghèo khổ và hạn chế của địa hình."
+   },
+   "rag": {
+    "answer": "Chào bạn, tôi là Cô Hương. Đặc điểm chính của truyền thống kinh tế Việt Nam là sự nghèo khổ, với đồng bằng nhỏ bé phải nuôi sống dân số đông, trong khi rừng núi và cao nguyên không phù hợp cho sản xuất lớn. Nền kinh tế này mang tính tự cung tự cấp ở hai cấp độ quốc gia và làng xã, với đặc điểm tự túc, khép kín và gắn liền với văn hóa nông nghiệp tự chủ.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính của đáp án chuẩn và có bổ sung thêm thông tin hợp lý."
+   }
+  },
+  {
+   "id": 272,
+   "category": "Law",
+   "question": "Việc thiếu các văn bản hướng dẫn thi hành luật gây ra những hệ lụy gì cho xã hội?",
+   "gold": "Hậu quả của việc thiếu văn bản hướng dẫn thực thi pháp luật là áp dụng pháp luật không thống nhất, tạo sự tùy tiện, phát sinh hành vi tiêu cực và làm giảm hiệu quả của pháp luật trong quản lý xã hội.",
+   "retrieved_ids_scores": [
+    0.877,
+    0.765,
+    0.747
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, việc thiếu văn bản hướng dẫn thi hành luật khiến các quy định pháp luật rơi vào trạng thái \"treo\", không thể đi vào cuộc sống. Điều này gây lúng túng cho cơ quan thực thi, tạo kẽ hở cho nhũng nhiễu, tham nhũng và làm suy giảm niềm tin của người dân vào hệ thống pháp luật. Đồng thời, tình trạng này cũng làm chậm trễ sự phát triển kinh tế - xã hội do doanh nghiệp và người dân không có hành lang pháp lý rõ ràng để tuân thủ.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và sâu sắc các hệ lụy chính của việc thiếu văn bản hướng dẫn thi hành luật, phù hợp với đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Hậu quả của việc thiếu văn bản hướng dẫn thực thi pháp luật là áp dụng pháp luật không thống nhất, tạo sự tùy tiện và phát sinh hành vi tiêu cực. Tình trạng này cũng làm giảm hiệu quả của pháp luật trong công tác quản lý xã hội.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác các ý chính của đáp án chuẩn."
+   }
+  },
+  {
+   "id": 1744,
+   "category": "Law",
+   "question": "Theo quy định pháp lý hiện nay, khái niệm cán bộ và công chức khác nhau ở điểm cốt lõi nào?",
+   "gold": "Cán bộ được bầu cử, phê chuẩn, bổ nhiệm theo nhiệm kỳ và giữ chức vụ trong cơ quan ở các cấp, trong khi công chức được tuyển dụng, bổ nhiệm vào ngạch, chức vụ, chức danh và làm việc trong các cơ quan, tổ chức hoặc đơn vị sự nghiệp công lập, hưởng lương từ ngân sách nhà nước hoặc quỹ lương của đơn vị sự nghiệp công lập.",
+   "retrieved_ids_scores": [
+    0.841,
+    0.771,
+    0.757
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, điểm cốt lõi khác nhau là **cán bộ** được bầu cử, phê chuẩn giữ chức vụ theo nhiệm kỳ trong cơ quan Đảng, Nhà nước và tổ chức chính trị - xã hội. Trong khi đó, **công chức** được tuyển dụng, bổ nhiệm vào ngạch, chức vụ, chức danh trong các cơ quan này nhưng không phải là người giữ chức danh do bầu cử. Tóm lại, cán bộ xuất phát từ **quy trình bầu cử**, còn công chức xuất phát từ **quy trình tuyển dụng**.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đúng điểm cốt lõi khác biệt giữa cán bộ (bầu cử, theo nhiệm kỳ) và công chức (tuyển dụng)."
+   },
+   "rag": {
+    "answer": "Điểm khác biệt cốt lõi là cán bộ được bầu cử, phê chuẩn hoặc bổ nhiệm giữ chức vụ theo nhiệm kỳ trong các cơ quan Đảng, Nhà nước và tổ chức chính trị - xã hội. Trong khi đó, công chức được tuyển dụng, bổ nhiệm vào ngạch, chức vụ hoặc chức danh để làm việc và hưởng lương theo quy định.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đúng và đầy đủ điểm khác biệt cốt lõi giữa cán bộ và công chức theo quy định pháp luật."
+   }
+  },
+  {
+   "id": 4448,
+   "category": "Culture",
+   "question": "Cha ông ta trong các thời kỳ trước thường hay làm thơ bằng những thể loại nào?",
+   "gold": "Người Việt thời xưa thường sáng tác theo các thể thơ như lục bát, song thất lục bát và thơ Đường luật.",
+   "retrieved_ids_scores": [
+    0.816,
+    0.731,
+    0.731
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, cha ông ta trong các thời kỳ trước thường sáng tác thơ bằng các thể loại như thơ Đường luật (thất ngôn bát cú, tứ tuyệt), thơ Nôm (lục bát, song thất lục bát) và thơ tự do truyền thống. Các thể loại này đã góp phần lưu giữ và phát triển tinh hoa văn hóa, văn học dân tộc qua nhiều thế kỷ.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đúng các thể thơ chính theo đáp án chuẩn dù có nói thêm một số chi tiết."
+   },
+   "rag": {
+    "answer": "Chào bạn, cha ông ta trong các thời kỳ trước thường sáng tác thơ theo các thể loại như lục bát, song thất lục bát và thơ Đường luật. Trong đó, thơ Đường luật (gồm thất ngôn và ngũ ngôn) có nguồn gốc từ Trung Quốc đã ảnh hưởng mạnh mẽ đến văn học Việt Nam. Bên cạnh đó, lục bát và song thất lục bát còn rất phổ biến trong nghệ thuật diễn Nôm của người Việt.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ các thể thơ theo đáp án chuẩn và bổ sung thêm thông tin chính xác."
+   }
+  },
+  {
+   "id": 6153,
+   "category": "Culture",
+   "question": "Bà con miền Trung đã nghĩ ra cách làm ăn gì để biến những vùng đất khô cằn trở nên màu mỡ?",
+   "gold": "Họ cải tạo đất thành ruộng và áp dụng kỹ thuật xen canh các loại cây phù hợp với từng mùa để tối ưu hóa sản xuất.",
+   "retrieved_ids_scores": [
+    0.888,
+    0.746,
+    0.704
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Bà con miền Trung đã sáng tạo áp dụng mô hình \"vườn - ao - chuồng\" kết hợp với hệ thống tưới tiết kiệm để tối ưu hóa nguồn nước ít ỏi. Họ cũng cải tạo đất cát sỏi bằng cách bồi đắp bùn non, phân hữu cơ và trồng các loại cây chịu hạn giỏi như đậu phộng, hành, tỏi. Nhờ ý chí kiên cường và tư duy đổi mới, những vùng đất khô cằn nay đã trở thành các vùng chuyên canh trù phú, mang lại hiệu quả kinh tế cao.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đúng ý chính về việc cải tạo đất và áp dụng kỹ thuật canh tác phù hợp, đồng thời mở rộng thêm chi tiết cụ thể hợp lý."
+   },
+   "rag": {
+    "answer": "Chào bạn, để cải tạo vùng đất khô cằn, người dân miền Trung đã sáng tạo ra phương pháp biến đất thành ruộng. Bên cạnh đó, họ còn áp dụng kỹ thuật xen canh các loại cây trồng phù hợp với từng mùa để tối ưu hóa sản xuất.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác các ý chính của đáp án chuẩn."
+   }
+  },
+  {
+   "id": 1324,
+   "category": "Law",
+   "question": "Nếu một hành vi xảy ra trước thời điểm luật mới ra đời, việc truy cứu trách nhiệm sẽ được tính toán ra sao?",
+   "gold": "Văn bản mới sẽ được áp dụng nếu không quy định trách nhiệm pháp lý hoặc nếu quy định trách nhiệm pháp lý nhẹ hơn đối với hành vi xảy ra trước ngày văn bản có hiệu lực.",
+   "retrieved_ids_scores": [
+    0.828,
+    0.813,
+    0.804
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Theo nguyên tắc chung của pháp luật Việt Nam, luật mới không có hiệu lực hồi tố đối với những hành vi xảy ra trước thời điểm luật đó có hiệu lực. Do đó, hành vi này sẽ bị truy cứu trách nhiệm theo các quy định của pháp luật có hiệu lực tại thời điểm hành vi đó diễn ra. Trường hợp ngoại lệ chỉ áp dụng khi luật mới có quy định riêng về hiệu lực hồi tố nhằm giảm nhẹ trách nhiệm pháp lý cho người vi phạm.",
+    "verdict": "MỘT PHẦN",
+    "reason": "Câu trả lời nêu nguyên tắc chung về không hồi tố nhưng chưa nêu rõ ngoại lệ được áp dụng khi luật mới quy định trách nhiệm nhẹ hơn theo đúng đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Chào bạn, cô Hương xin giải đáp như sau: Văn bản mới sẽ được áp dụng đối với hành vi xảy ra trước đó nếu nó không quy định trách nhiệm pháp lý hoặc quy định trách nhiệm pháp lý nhẹ hơn. Ngược lại, pháp luật tuyệt đối không cho phép áp dụng trách nhiệm pháp lý nặng hơn hoặc truy cứu trách nhiệm đối với hành vi mà tại thời điểm thực hiện chưa có quy định pháp luật.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác ý chính của đáp án chuẩn về việc áp dụng văn bản mới đối với hành vi xảy ra trong quá khứ."
+   }
+  },
+  {
+   "id": 3860,
+   "category": "Culture",
+   "question": "Người Việt Nam thường vận dụng quan niệm âm dương vào sinh hoạt thường ngày như thế nào?",
+   "gold": "Triết lý âm dương được ứng dụng trong đời sống hàng ngày qua việc cân bằng giữa làm việc và nghỉ ngơi, ăn uống và vận động, để duy trì sức khỏe và sự hài hòa.",
+   "retrieved_ids_scores": [
+    0.801,
+    0.789,
+    0.772
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Người Việt Nam vận dụng quan niệm âm dương vào việc cân bằng dinh dưỡng trong ăn uống, điển hình là phối hợp thực phẩm hàn (lạnh) và nhiệt (nóng). Trong y học cổ truyền, họ duy trì sức khỏe bằng cách điều hòa âm dương trong cơ thể và phòng bệnh theo mùa. Ngoài ra, quan niệm này còn thể hiện trong việc chọn hướng, chọn ngày tốt cho các sự kiện quan trọng như cưới hỏi, làm nhà để tìm sự hài hòa với tự nhiên.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đúng và mở rộng hợp lý cách ứng dụng quan niệm âm dương trong đời sống so với đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Triết lý âm dương được người Việt ứng dụng trong đời sống hàng ngày qua việc cân bằng giữa làm việc và nghỉ ngơi, cũng như ăn uống và vận động. Nhờ đó, con người có thể duy trì được sức khỏe tốt và sự hòa hòa trong cuộc sống.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác các ý chính của đáp án chuẩn."
+   }
+  },
+  {
+   "id": 375,
+   "category": "Law",
+   "question": "Mình có thể đòi quyền lợi gì khi bị người khác xâm phạm các quyền nhân thân của bản thân?",
+   "gold": "Khi quyền nhân thân bị xâm phạm, cá nhân có quyền: tự mình cải chính; yêu cầu người vi phạm hoặc cơ quan, tổ chức có thẩm quyền buộc người vi phạm chấm dứt hành vi vi phạm, xin lỗi, cải chính công khai; hoặc yêu cầu bồi thường thiệt hại.",
+   "retrieved_ids_scores": [
+    0.858,
+    0.747,
+    0.739
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, theo pháp luật Việt Nam, khi bị xâm phạm quyền nhân thân, bạn có quyền yêu cầu người có hành vi vi phạm hoặc cơ quan nhà nước chấm dứt hành vi, xin lỗi, công khai cải chính. Bạn cũng có quyền yêu cầu bồi thường thiệt hại vật chất và tổn thất tinh thần do hành vi đó gây ra. Trong trường hợp nghiêm trọng, bạn có quyền khởi kiện ra tòa án để bảo vệ quyền và lợi ích hợp pháp của mình.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác các quyền lợi khi bị xâm phạm quyền nhân thân theo đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Khi quyền nhân thân bị xâm phạm, bạn có quyền tự mình cải chính hoặc yêu cầu người vi phạm chấm dứt hành vi, xin lỗi và cải chính công khai. Bạn cũng có quyền yêu cầu cơ quan có thẩm quyền can thiệp hoặc yêu cầu bồi thường thiệt hại thực tế.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đầy đủ các quyền lợi cơ bản giống với đáp án chuẩn."
+   }
+  },
+  {
+   "id": 4768,
+   "category": "Culture",
+   "question": "Vì sao các lễ hội truyền thống vẫn cứ tiếp tục duy trì và tồn tại qua năm tháng?",
+   "gold": "Những nhu cầu đó là nhu cầu về sự bình đẳng và các nhu cầu tâm linh sâu sắc của con người.",
+   "retrieved_ids_scores": [
+    0.821,
+    0.789,
+    0.781
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Các lễ hội truyền thống được duy trì qua năm tháng nhờ nhu cầu tâm linh, tín ngưỡng và việc lưu giữ bản sắc văn hóa của cộng đồng. Đây cũng là dịp để người dân tri ân các bậc tiền nhân, gắn kết tình làng nghĩa xóm và giáo dục truyền thống yêu nước cho thế hệ trẻ.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đúng ý chính về nhu cầu tâm linh theo đáp án chuẩn và bổ sung thêm các ý hợp lý khác."
+   },
+   "rag": {
+    "answer": "Các lễ hội truyền thống được duy trì qua năm tháng nhờ nhu cầu về sự bình đẳng và các nhu cầu tâm linh sâu sắc của con người. Ngoài ra, lễ hội còn mang lại cảm giác vượt thoát khỏi đời sống thường nhật, tạo ra không gian ấm no, hạnh phúc và niềm tin yêu. Chúng cũng là dịp để tôn vinh tổ tiên, thể hiện lòng biết ơn và cầu mong sự bình an, may mắn cho cộng đồng.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính của đáp án chuẩn và có bổ sung thêm các ý phụ hợp lý."
+   }
+  },
+  {
+   "id": 5002,
+   "category": "Culture",
+   "question": "Bà con nông dân nước ta từ xưa có những phẩm chất gì nổi trội khi làm ăn lẫn lúc đánh giặc?",
+   "gold": "Nông dân Việt Nam nổi bật với tính cần cù, chịu khó trong lao động, khả năng thích nghi với thiên nhiên khắc nghiệt, và sự kiên cường trong chiến đấu. Tuy nhiên, họ cũng có nhược điểm như tư tưởng cục bộ, bảo thủ và lối sống phân tán.",
+   "retrieved_ids_scores": [
+    0.811,
+    0.732,
+    0.725
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, từ xưa bà con nông dân ta đã nổi bật với tinh thần cần cù, sáng tạo trong lao động và lòng yêu nước nồng nàn khi chống giặc ngoại xâm. Khi làm ăn, họ luôn gắn kết chặt chẽ với làng xã, chịu thương chịu khó để khai hoang, đắp đê lập ấp. Đến lúc chiến trận, họ sẵn sàng gác cuốc cày cầm vũ khí, biến thành những người lính kiên cường, dũng cảm bảo vệ từng tấc đất quê hương.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đúng các phẩm chất nổi trội chính của nông dân Việt Nam trong lao động và chiến đấu theo đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Chào bạn, nông dân Việt Nam từ xưa nổi bật với tính cần cù, chịu khó trong lao động và khả năng thích nghi cao với thiên nhiên. Bên cạnh đó, họ còn vô cùng kiên cường, dũng cảm trong chiến đấu để bảo vệ quê hương. Tuy nhiên, họ cũng có một số hạn chế như tư tưởng bảo thủ, cục bộ và lối sống phân tán.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác các phẩm chất nổi trội và nhược điểm của nông dân Việt Nam theo đáp án chuẩn."
+   }
+  },
+  {
+   "id": 4979,
+   "category": "History",
+   "question": "Nhân dân ta tiến hành chiến tranh nhằm mục tiêu cao nhất là gì?",
+   "gold": "Mục đích chính của chiến tranh nhân dân Việt Nam là giải phóng dân tộc và thống nhất Tổ quốc.",
+   "retrieved_ids_scores": [
+    0.827,
+    0.805,
+    0.793
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, mục tiêu cao nhất trong các cuộc chiến tranh giữ nước của nhân dân ta chính là bảo vệ vững chắc độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Tổ quốc. Đồng thời, cha ông ta luôn hướng tới việc giữ gìn nền hòa bình để xây dựng và phát triển đất nước. Đó là khát vọng ngàn đời của dân tộc Việt Nam.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đúng ý chính về mục tiêu bảo vệ độc lập, chủ quyền và thống nhất Tổ quốc."
+   },
+   "rag": {
+    "answer": "Mục tiêu cao nhất của chiến tranh nhân dân Việt Nam là giải phóng dân tộc và thống nhất Tổ quốc. Cuộc chiến tranh này do toàn dân tiến hành nhằm giành lại độc lập, tự do và nhân cách làm người. Đó là biểu hiện của tinh thần đoàn kết, nhất trí vì sự sống còn và phát triển của đất nước.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính của đáp án chuẩn là giải phóng dân tộc và thống nhất Tổ quốc."
+   }
+  },
+  {
+   "id": 6242,
+   "category": "Culture",
+   "question": "Thời tiết và địa hình miền núi đã tác động thế nào đến kiểu nhà trình tường của đồng bào Mông với Dao?",
+   "gold": "Khi chịu ảnh hưởng của gió mạnh và khí hậu lạnh, nhà trình tường giúp giữ nhiệt tốt vào mùa đông và chống chịu thời tiết khắc nghiệt.",
+   "retrieved_ids_scores": [
+    0.874,
+    0.817,
+    0.777
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Kiểu nhà trình tường của đồng bào Mông và Dao có tường dày từ 40-50cm giúp giữ nhiệt cực tốt, chống lại cái lạnh khắc nghiệt và sương muối vùng cao. Địa hình miền núi dốc và nhiều đá cũng được tận dụng triệt để để san nền làm móng vững chắc, đồng thời chống sạt lở. Hơn nữa, mái nhà lợp ngói âm dương với độ dốc vừa phải giúp thoát nước mưa nhanh chóng trong mùa mưa bão.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chi tiết tác động của thời tiết, địa hình đến nhà trình tường, hoàn toàn phù hợp với đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Chào bạn, nhà trình tường của đồng bào Mông và Dao được thiết kế dày dặn bằng đất để giữ nhiệt rất tốt vào mùa đông lạnh giá. Kiểu kiến trúc này còn giúp ngôi nhà vững chắc, chống chịu hiệu quả trước gió mạnh và thời tiết khắc nghiệt trên vùng cao.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính về việc giữ nhiệt vào mùa đông và chống chịu gió mạnh, thời tiết khắc nghiệt theo đáp án chuẩn."
+   }
+  },
+  {
+   "id": 6399,
+   "category": "Culture",
+   "question": "Cấu trúc quản lý của một ngôi làng thời phong kiến gồm có những bộ phận nào nắm quyền?",
+   "gold": "Bộ máy tổ chức của làng phong kiến Việt Nam gồm hội đồng kỳ mục, hội đồng chức dịch và toàn thể dân làng.",
+   "retrieved_ids_scores": [
+    0.807,
+    0.791,
+    0.765
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, trong làng xã phong kiến Việt Nam, cấu trúc quản lý gồm hai bộ phận chính nắm quyền. Đó là **Hội đồng kỳ mục** (gồm những người có chức sắc, học vị hoặc cao tuổi, giàu có) nắm quyền quyết định việc làng. Bộ phận thứ hai là **Lý trưởng** và các chân dịch (phó lý, trương tuần) chịu trách nhiệm thực thi các mệnh lệnh hành chính, thu thuế và trị an.",
+    "verdict": "MỘT PHẦN",
+    "reason": "Câu trả lời nêu được hội đồng kỳ mục và chức dịch nhưng bỏ sót thành phần toàn thể dân làng theo đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Chào bạn, cơ cấu quản lý của làng phong kiến Việt Nam kết hợp chặt chẽ giữa quyền lực hành chính và quyền lực cộng đồng. Bộ máy tổ chức của làng bao gồm hội đồng kỳ mục, hội đồng chức dịch và toàn thể dân làng. Trong đó, bộ máy trung gian thực thi nhiệm vụ trực tiếp gồm lý trưởng và bộ máy hào dịch.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ các bộ phận chính theo đáp án chuẩn là hội đồng kỳ mục, hội đồng chức dịch và toàn thể dân làng."
+   }
+  },
+  {
+   "id": 981,
+   "category": "Law",
+   "question": "Người ta chia các hoạt động chức năng của bộ máy nhà nước thành những mảng nào?",
+   "gold": "Chức năng của nhà nước được phân loại thành các chức năng đối nội và các chức năng đối ngoại.",
+   "retrieved_ids_scores": [
+    0.779,
+    0.77,
+    0.744
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, các hoạt động chức năng của bộ máy nhà nước Việt Nam được chia thành hai mảng chính là lập pháp, hành pháp và tư pháp. Trong đó, Quốc hội thực hiện chức năng lập pháp, Chính phủ thực hiện chức năng hành pháp, còn Tòa án nhân dân và Viện kiểm sát nhân dân đảm nhận chức năng tư pháp. Các cơ quan này phối hợp chặt chẽ để đảm bảo quyền lực nhà nước được thống nhất nhưng có sự phân công rõ ràng.",
+    "verdict": "SAI",
+    "reason": "Câu trả lời nhầm lẫn giữa các chức năng đối nội/đối ngoại của nhà nước với các quyền lập pháp, hành pháp và tư pháp."
+   },
+   "rag": {
+    "answer": "Chào bạn, chức năng của nhà nước được phân loại thành các chức năng đối nội và các chức năng đối ngoại. Các hoạt động này nhằm quản lý và phát triển đất nước cũng như duy trì quan hệ quốc tế.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính của đáp án chuẩn là chức năng đối nội và đối ngoại."
+   }
+  },
+  {
+   "id": 4775,
+   "category": "Culture",
+   "question": "Phần phần lễ với phần hội trong các ngày hội quê mình khác nhau ở điểm cốt lõi nào?",
+   "gold": "Lễ là hoạt động mang tính cá nhân hoặc gia đình nhằm cầu phúc hoặc tạ ơn, trong khi hội là hoạt động cộng đồng nhằm vui chơi và gắn kết.",
+   "retrieved_ids_scores": [
+    0.787,
+    0.738,
+    0.737
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, điểm cốt lõi khác nhau là phần lễ mang tính trang nghiêm, hướng về tâm linh để tri ân thần linh, tổ tiên. Ngược lại, phần hội lại mang tính cộng đồng sôi nổi, dùng các trò chơi dân gian và văn nghệ để cầu mong quốc thái dân an, mùa màng bội thu. Tóm lại, phần lễ là để \"kính cẩn\" tạ ơn, còn phần hội là để \"vui vẻ\" gắn kết tình làng nghĩa xóm.",
+    "verdict": "MỘT PHẦN",
+    "reason": "Câu trả lời đúng về phần hội nhưng nhầm lẫn phần lễ là hoạt động cộng đồng/tâm linh thay vì cá nhân/gia đình như đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Sự khác biệt cốt lõi là phần lễ mang tính nghi thức, hướng về tâm linh để cầu phúc hoặc tạ ơn. Trong khi đó, phần hội là hoạt động cộng đồng nhằm vui chơi, gắn kết và mang lại sự bình đẳng cho mọi người.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu chính xác điểm cốt lõi khác biệt giữa phần lễ (tâm linh, cầu phúc, tạ ơn) và phần hội (cộng đồng, vui chơi, gắn kết) theo đúng đáp án chuẩn."
+   }
+  },
+  {
+   "id": 5904,
+   "category": "Culture",
+   "question": "Vì sao văn hóa nước mình lại giữ được sức sống dai dẳng và kiên cường qua bao thăng trầm lịch sử vậy bạn?",
+   "gold": "Sự kết hợp cân bằng giữa các phương diện trong văn hóa tạo nên sức sống bền bỉ và bản lĩnh của dân tộc.",
+   "retrieved_ids_scores": [
+    0.787,
+    0.775,
+    0.765
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, văn hóa Việt Nam giữ được sức sống kiên cường nhờ tinh thần yêu nước nồng nàn và ý thức tự tôn dân tộc sâu sắc. Thêm vào đó, khả năng dung hợp linh hoạt các giá trị ngoại lai mà không đánh mất bản sắc gốc đã giúp văn hóa ta trường tồn. Cuối cùng, sự gắn kết chặt chẽ trong gia đình, làng xã chính là cội rễ vững chắc nuôi dưỡng sức sống bền bỉ ấy qua ngàn năm lịch sử.",
+    "verdict": "MỘT PHẦN",
+    "reason": "Câu trả lời nêu ra các nguyên nhân cụ thể nhưng chưa phản ánh đúng ý chính của đáp án chuẩn về sự kết hợp cân bằng giữa các phương diện văn hóa."
+   },
+   "rag": {
+    "answer": "Chào bạn, văn hóa Việt Nam giữ được sức sống bền bỉ nhờ sự kết hợp cân bằng giữa các phương diện trong văn hóa. Thêm vào đó, qua hàng ngàn năm lịch sử, những con người kiên cường đã vượt qua nhiều khó khăn để tạo ra các giá trị lớn lao. Sự đa dạng văn hóa cũng chính là yếu tố tạo nên sức sống mạnh mẽ và khả năng thích ứng cao của dân tộc ta.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đúng ý chính của đáp án chuẩn và bổ sung thêm các lý do hợp lý."
+   }
+  },
+  {
+   "id": 4254,
+   "category": "History",
+   "question": "Nhân vật lịch sử nào được tôn vinh là tổ sư học vấn của nước Nam và duyên cớ nào mà ông lại có danh hiệu ấy?",
+   "gold": "Sĩ Nhiếp được gọi là 'Nam bang học tổ' vì ông được coi là người đầu tiên tổ chức việc học ở Việt Nam khi cai trị Giao Chỉ vào khoảng năm 187-226.",
+   "retrieved_ids_scores": [
+    0.77,
+    0.718,
+    0.698
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Nhân vật lịch sử được tôn vinh là tổ sư học vấn của nước Nam chính là Danh sư Chu Văn An. Ông được suy tôn danh hiệu này vì có công lớn trong việc truyền bá, mở mang nền nho học nước nhà và đạo đức làm thầy mẫu mực suốt đời. Duyên cớ sâu xa nhất là vì ông dám dâng sớ chém sáu tên nịnh thần, thể hiện khí phách của bậc hiền triết làm chốn biểu chuẩn cho đạo học muôn đời.",
+    "verdict": "SAI",
+    "reason": "Nhân vật trong đáp án chuẩn là Sĩ Nhiếp, trong khi câu trả lời lại nhầm sang Chu Văn An."
+   },
+   "rag": {
+    "answer": "Sĩ Nhiếp được tôn vinh là 'Nam bang học tổ' vì ông là người đầu tiên tổ chức việc học ở Việt Nam khi cai trị Giao Chỉ (khoảng năm 187-226).",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác nhân vật lịch sử cũng như duyên cớ được tôn vinh theo đáp án chuẩn."
+   }
+  },
+  {
+   "id": 6429,
+   "category": "Culture",
+   "question": "Điều gì đã khiến cho không gian văn hóa làng xã truyền thống ngày nay bị xáo trộn hoặc phai nhạt dần?",
+   "gold": "Sự phát triển kinh tế thị trường và nhu cầu mưu sinh đã tạo ra làn sóng di cư lao động, dẫn đến sự phân tán hoặc pha trộn cộng đồng.",
+   "retrieved_ids_scores": [
+    0.81,
+    0.79,
+    0.763
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Sự xáo trộn không gian văn hóa làng xã truyền thống chủ yếu do quá trình công nghiệp hóa, đô thị hóa và sự bùng nổ của công nghệ thông tin. Các giá trị kinh tế thị trường đã làm thay đổi lối sống tự cấp tự túc và tinh thần cộng đồng gắn kết vốn có. Bên cạnh đó, sự giao lưu văn hóa toàn cầu cũng khiến thế hệ trẻ dần xa rời các phong tục, tập quán truyền thống.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đúng ý chính về tác động của kinh tế thị trường và bổ sung thêm các yếu tố hợp lý khác."
+   },
+   "rag": {
+    "answer": "Không gian văn hóa làng xã truyền thống ngày nay bị xáo trộn và phai nhạt chủ yếu do quá trình đô thị hóa làm biến đổi cảnh quan và không gian cư trú. Bên cạnh đó, sự phát triển của kinh tế thị trường cùng làn sóng di cư lao động đã khiến cộng đồng làng xã trở nên phân tán, pha trộn. Ngoài ra, các tập tục, lễ hội và nghi thức truyền thống cũng chịu áp lực thay đổi hoặc bị mai một để thích ứng với đời sống hiện đại.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý của đáp án chuẩn và bổ sung thêm các yếu tố hợp lý khác."
+   }
+  },
+  {
+   "id": 3577,
+   "category": "Culture",
+   "question": "Người ta thường ví tiến trình đổi mới đất nước giống với cái gì và ngụ ý của hình ảnh so sánh đó là gì thế?",
+   "gold": "Con đường đổi mới đất nước được so sánh với con đường ngàn dặm, hàm ý rằng đổi mới đất nước là một hành trình dài và cần sự kiên trì, quyết tâm từ mỗi cá nhân.",
+   "retrieved_ids_scores": [
+    0.849,
+    0.758,
+    0.712
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Tiến trình Đổi mới của đất nước thường được ví von như cuộc \"vượt cạn\" hoặc \"lột xác\" lịch sử của dân tộc. Hình ảnh so sánh này ngụ ý sự chuyển mình đau đớn, đầy cam go và thử thách nhưng là tất yếu để tái sinh, đưa đất nước thoát khỏi khủng hoảng và bước vào kỷ nguyên phát triển rực rỡ.",
+    "verdict": "SAI",
+    "reason": "Câu trả lời nêu sai hình ảnh so sánh so với đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Chào bạn, con đường đổi mới đất nước được so sánh với con đường ngàn dặm. Hình ảnh này hàm ý rằng đổi mới là một hành trình dài, đòi hỏi sự kiên trì và quyết tâm từ mỗi cá nhân.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính giống với đáp án chuẩn cả về hình ảnh so sánh và ngụ ý."
+   }
+  },
+  {
+   "id": 585,
+   "category": "Law",
+   "question": "Bản chất thực sự của bộ máy nhà nước thời kỳ chủ nô là gì?",
+   "gold": "Nhà nước chủ nô là công cụ bạo lực thực hiện nền chuyên chính của giai cấp chủ nô, duy trì sự thống trị, bảo vệ lợi ích của chủ nô, đàn áp nô lệ và những người lao động khác.",
+   "retrieved_ids_scores": [
+    0.816,
+    0.778,
+    0.764
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, bản chất thực sự của bộ máy nhà nước thời kỳ chủ nô là công cụ bạo lực chuyên chính của giai cấp chủ nô. Bộ máy này được thiết lập nhằm bảo vệ quyền sở hữu tư liệu sản xuất và nô lệ của giai cấp cầm quyền. Đồng thời, nó dùng để trấn áp sự phản kháng của lực lượng nô lệ và các tầng lớp lao động bị trị trong xã hội.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác bản chất của nhà nước chủ nô theo đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Nhà nước chủ nô là công cụ bạo lực thực hiện nền chuyên chính của giai cấp chủ nô. Nó tồn tại nhằm duy trì sự thống trị, bảo vệ lợi ích của chủ nô và đàn áp nô lệ cùng những người lao động khác. Bản chất kinh tế của nhà nước này dựa trên nền tảng chế độ người bóc lột người.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác bản chất của nhà nước chủ nô theo đáp án chuẩn."
+   }
+  },
+  {
+   "id": 982,
+   "category": "Law",
+   "question": "Công ty TNHH một thành viên phải làm gì ngay khi đem một phần vốn điều lệ đi nhượng lại cho người khác?",
+   "gold": "Khi chuyển nhượng một phần vốn điều lệ cho tổ chức hoặc cá nhân khác, công ty phải đăng ký chuyển đổi thành công ty trách nhiệm hữu hạn hai thành viên trở lên trong thời hạn mười lăm ngày, kể từ ngày chuyển nhượng.",
+   "retrieved_ids_scores": [
+    0.835,
+    0.707,
+    0.704
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, khi chuyển nhượng một phần vốn điều lệ cho người khác, Công ty TNHH một thành viên phải chuyển đổi hình thức tổ chức thành công ty TNHH từ hai thành viên trở lên hoặc công ty cổ phần. Doanh nghiệp cần lập hồ sơ thay đổi nội dung đăng ký doanh nghiệp theo quy định pháp luật. Cuối cùng, công ty phải nộp hồ sơ này đến Phòng Đăng ký kinh doanh nơi đặt trụ sở chính trong thời hạn 10 ngày kể từ ngày hoàn thành việc chuyển nhượng.",
+    "verdict": "SAI",
+    "reason": "Câu trả lời nêu sai thời hạn và hình thức chuyển đổi so với đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Khi chuyển nhượng một phần vốn điều lệ cho tổ chức hoặc cá nhân khác, công ty phải đăng ký chuyển đổi thành công ty trách nhiệm hữu hạn hai thành viên trở lên. Thời hạn thực hiện thủ tục này là trong vòng mười lăm ngày, kể từ ngày hoàn thành việc chuyển nhượng.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính và thời hạn theo đúng đáp án chuẩn."
+   }
+  },
+  {
+   "id": 3863,
+   "category": "Culture",
+   "question": "Nho giáo khi dung hòa với tư tưởng của phái Pháp gia thì có điểm gì đặc sắc nổi trội?",
+   "gold": "Điểm nổi bật là Nho giáo khi kết hợp với Pháp gia không chỉ dựa trên bạo lực mà còn dựa vào các lý luận về mối quan hệ giữa trời đất và con người, từ đó tăng sức hấp dẫn và hiệu quả cai trị.",
+   "retrieved_ids_scores": [
+    0.864,
+    0.759,
+    0.743
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Khi Nho giáo dung hòa với Pháp gia, điểm đặc sắc nổi trội là sự kết hợp giữa \"Đức trị\" và \"Hình trị\" trong quản lý nhà nước. Trong đó, Nho giáo cung cấp nền tảng đạo đức, nhân nghĩa để thu phục lòng dân, còn Pháp gia cung cấp hệ thống luật pháp nghiêm minh để duy trì kỷ cương. Sự kết hợp này tạo nên một bộ máy cai trị vừa có tính nhân văn, vừa có sức mạnh cưỡng chế cao độ trong lịch sử phong kiến Việt Nam.",
+    "verdict": "MỘT PHẦN",
+    "reason": "Câu trả lời đúng về mặt bản chất lịch sử nhưng chưa chạm đến ý chính trọng tâm của đáp án chuẩn về lý luận trời đất và con người."
+   },
+   "rag": {
+    "answer": "Điểm nổi bật là Nho giáo khi kết hợp với Pháp gia không chỉ dựa trên bạo lực mà còn dựa vào các lý luận về mối quan hệ giữa trời đất và con người. Sự kết hợp này giúp tăng sức hấp dẫn và nâng cao hiệu quả cai trị của nhà nước phong kiến.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác các ý chính so với đáp án chuẩn."
+   }
+  },
+  {
+   "id": 3485,
+   "category": "Culture",
+   "question": "Đặc điểm nào làm nên nét vương giả, quý phái trong phong cách ẩm thực cung đình Huế?",
+   "gold": "Cái 'sang' trong ẩm thực Huế được thể hiện qua việc biến chất liệu dân dã thành món ăn tinh tế nhờ sự lao động tỉ mỉ, thay vì sử dụng nguyên liệu quý hiếm.",
+   "retrieved_ids_scores": [
+    0.782,
+    0.78,
+    0.753
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Ẩm thực cung đình Huế đạt đến đỉnh cao nhờ sự kết hợp tinh tế giữa nghệ thuật chế biến công phu, nguyên liệu sơn hào hải vị tuyển chọn khắt khe và cách trình bày cầu kỳ như tác phẩm nghệ thuật. Sự vương giả còn thể hiện qua tính cân bằng âm dương, hài hòa ngũ hành, vừa đáp ứng tiêu chuẩn dưỡng sinh khắt khe vừa thỏa mãn thị giác của vua chúa.",
+    "verdict": "SAI",
+    "reason": "Câu trả lời nhấn mạnh vào nguyên liệu sơn hào hải vị, trái ngược với đáp án chuẩn là dùng nguyên liệu dân dã."
+   },
+   "rag": {
+    "answer": "Nét vương giả, quý phái trong ẩm thực cung đình Huế được thể hiện qua sự trau chuốt tỉ mỉ trong cách chế biến và nghệ thuật trình bày. Sự tinh tế ấy giúp nâng tầm những nguyên liệu bình dị trở thành món ăn sang trọng, hài hòa nhưng vẫn giữ được hương vị tự nhiên. Đó chính là biểu hiện của cái \"sang\" độc đáo, kết tinh từ sự lao động nghệ thuật nghiêm túc thay vì chỉ dựa vào nguyên liệu quý hiếm.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác ý chính của đáp án chuẩn về sự tinh tế trong việc biến chất liệu dân dã thành món ăn sang trọng nhờ sự tỉ mỉ."
+   }
+  },
+  {
+   "id": 1262,
+   "category": "Law",
+   "question": "Những dấu hiệu đặc trưng nào dùng để nhận biết một quy phạm pháp luật chuẩn chỉnh?",
+   "gold": "Quy phạm pháp luật mang tính bắt buộc chung, thể hiện ý chí của nhà nước, và được nhà nước bảo đảm thực hiện.",
+   "retrieved_ids_scores": [
+    0.792,
+    0.77,
+    0.769
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Một quy phạm pháp luật chuẩn chỉnh thường có ba dấu hiệu đặc trưng là tính quy phạm phổ biến, tính bắt buộc chung và tính được bảo đảm thực hiện bởi nhà nước. Cấu trúc bên trong của nó hoàn chỉnh với ba phần rõ ràng gồm giả định, quy định và chế tài. Nhờ các dấu hiệu này, quy phạm pháp luật trở thành khuôn mẫu ứng xử chung, có hiệu lực bắt buộc đối với mọi chủ thể trong xã hội.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ các dấu hiệu đặc trưng của quy phạm pháp luật theo đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Chào bạn, theo quy định, quy phạm pháp luật mang tính bắt buộc chung và thể hiện ý chí của Nhà nước. Bên cạnh đó, các quy phạm này luôn được Nhà nước đảm bảo thực hiện trên thực tế.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đầy đủ các dấu hiệu đặc trưng của quy phạm pháp luật theo đáp án chuẩn."
+   }
+  },
+  {
+   "id": 5673,
+   "category": "History",
+   "question": "Nhờ đâu mà sản lượng lương thực ở thời Âu Lạc lại có bước nhảy vọt lớn đến vậy?",
+   "gold": "Sản lượng tăng nhờ mở rộng địa vực canh tác, sử dụng công cụ kim loại, và giống lúa năng suất cao.",
+   "retrieved_ids_scores": [
+    0.847,
+    0.763,
+    0.725
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Sản lượng lương thực thời Âu Lạc tăng vọt nhờ bước tiến lớn trong kỹ thuật luyện kim, giúp chế tạo ra các công cụ bằng đồng và bắt đầu dùng sắt như rìu, cuốc, cày. Đồng thời, việc cư dân Lạc Việt biết khai thác triệt để vùng đồng bằng ven các con sông lớn kết hợp với việc phát triển kỹ thuật nông nghiệp lúa nước đã tạo nên bước đột phá này.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ các ý chính của đáp án chuẩn gồm công cụ kim loại, mở rộng địa bàn canh tác và kỹ thuật lúa nước."
+   },
+   "rag": {
+    "answer": "Sản lượng lương thực nước Âu Lạc tăng nhanh nhờ việc mở rộng địa vực canh tác và sử dụng các công cụ bằng kim loại. Bên cạnh đó, việc áp dụng các giống lúa có năng suất cao cũng đóng vai trò quyết định. Những yếu tố này đã giúp nền nông nghiệp lúa nước đạt bước phát triển vượt bậc.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác các ý trong đáp án chuẩn."
+   }
+  },
+  {
+   "id": 174,
+   "category": "Law",
+   "question": "Trong văn bản của Liên hợp quốc về phòng chống tham nhũng, họ có định nghĩa rõ ràng về từ này không bạn nhỉ?",
+   "gold": "Không, Công ước của Liên hiệp quốc về chống tham nhũng không đưa ra định nghĩa cụ thể về tham nhũng mà chỉ mô tả các loại hành vi tham nhũng.",
+   "retrieved_ids_scores": [
+    0.84,
+    0.76,
+    0.759
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, Công ước Liên hợp quốc về Chống tham nhũng (UNCAC) không đưa ra một định nghĩa duy nhất và rập khuôn về tham nhũng. Thay vào đó, văn bản này liệt kê cụ thể các hành vi tham nhũng bắt buộc và tùy nghi, bao gồm hối lộ, biển thủ, lạm quyền và buôn bán ảnh hưởng. Cách tiếp cận này giúp các quốc gia thành viên dễ dàng nội luật hóa phù hợp với hệ thống pháp luật riêng.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu chính xác rằng Công ước không đưa ra định nghĩa cụ thể mà liệt kê các hành vi tham nhũng."
+   },
+   "rag": {
+    "answer": "Chào bạn, Công ước của Liên hiệp quốc về chống tham nhũng không đưa ra định nghĩa cụ thể về tham nhũng. Văn bản này chỉ mô tả các loại hành vi tham nhũng cụ thể để các quốc gia thành viên dựa vào đó triển khai thực hiện.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu chính xác rằng Công ước không đưa ra định nghĩa mà chỉ mô tả các hành vi tham nhũng."
+   }
+  },
+  {
+   "id": 5735,
+   "category": "History",
+   "question": "Hồi xưa lúc thua trận trước hai vị nữ tướng, tên quan cai trị Tô Định đã xử trí thế nào để trốn thoát vậy?",
+   "gold": "Thái thú Tô Định đã cải trang cắt tóc, cạo râu rồi bỏ chạy một mạch về Nam Hải.",
+   "retrieved_ids_scores": [
+    0.803,
+    0.698,
+    0.694
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Khi thua trận trước Hai Bà Trưng, Tô Định quá hoảng sợ đã phải cắt tóc, cạo râu. Hắn còn giả dạng thường dân, lẫn vào đám tàn quân để trốn thoát về Nam Hải.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính của đáp án chuẩn về việc Tô Định cải trang, cắt tóc cạo râu để trốn về Nam Hải."
+   },
+   "rag": {
+    "answer": "Thái thú Tô Định đã cải trang bằng cách cắt tóc, cạo râu để qua mắt nghĩa quân. Sau đó, hắn ta đã bỏ chạy một mạch về Nam Hải để bảo toàn tính mạng.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ các ý chính của đáp án chuẩn về cách Tô Định trốn thoát."
+   }
+  },
+  {
+   "id": 3638,
+   "category": "Culture",
+   "question": "Bà con kiều bào ở nước ngoài giúp ích gì cho nước mình trong việc mở rộng quan hệ quốc tế?",
+   "gold": "Cộng đồng Việt kiều mang lại lợi thế nhờ sự am hiểu về nước ngoài, khoa học kỹ thuật và cách kinh doanh quốc tế, góp phần thúc đẩy giao lưu và hợp tác quốc tế của Việt Nam.",
+   "retrieved_ids_scores": [
+    0.796,
+    0.721,
+    0.71
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Bà con kiều bào là nhịp cầu ngoại giao nhân dân quan trọng, giúp quảng bá hình ảnh đất nước và con người Việt Nam ra thế giới. Họ tích cực vận động chính giới và nhân dân nước sở tại ủng hộ lập trường, chính sách của Việt Nam. Ngoài ra, cộng đồng kiều bào còn là sứ giả kết nối hợp tác kinh tế, khoa học và ngoại giao chính thức giữa Việt Nam với bạn bè quốc tế.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và sâu sắc các ý chính về vai trò của kiều bào trong việc mở rộng quan hệ quốc tế."
+   },
+   "rag": {
+    "answer": "Cộng đồng Việt kiều mang lại lợi thế nhờ sự am hiểu về nước ngoài, khoa học kỹ thuật và cách kinh doanh quốc tế. Nhờ vậy, họ góp phần quan trọng trong việc thúc đẩy giao lưu và hợp tác quốc tế của Việt Nam.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác các ý chính giống hệt đáp án chuẩn."
+   }
+  },
+  {
+   "id": 2838,
+   "category": "Culture",
+   "question": "Cái thuyết đề cao sức mạnh cá nhân ấy đã để lại hệ lụy gì cho đời sống xã hội hả bạn?",
+   "gold": "Lý thuyết 'ý chí quyền lực' dẫn đến sự xuất hiện của những cá nhân hung hăng, vô trách nhiệm, làm con người mất khả năng tự kiềm chế và gia tăng các tham vọng ích kỷ gây tổn hại cho xã hội.",
+   "retrieved_ids_scores": [
+    0.815,
+    0.783,
+    0.743
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, việc đề cao quá mức sức mạnh cá nhân (chủ nghĩa cá nhân cực đoan) thường dẫn đến lối sống ích kỷ, thờ ơ với cộng đồng và làm suy yếu các giá trị truyền thống tốt đẹp của gia đình, làng xã. Hệ lụy là sự gắn kết xã hội lỏng lẻo, tình làng nghĩa xóm mai mọt và sự gia tăng các vụ vi phạm đạo đức do coi trọng lợi ích cá nhân hơn lợi ích chung. Do đó, pháp luật Việt Nam luôn đề cao tinh thần thượng tôn pháp luật kết hợp hài hòa giữa quyền lợi cá nhân và trách nhiệm với cộng đồng, xã hội.",
+    "verdict": "MỘT PHẦN",
+    "reason": "Câu trả lời đề cập đến lối sống ích kỷ nhưng chưa nêu bật được hệ lụy cốt lõi theo đáp án là sự xuất hiện của những cá nhân hung hăng, mất khả năng tự kiềm chế và gia tăng tham vọng gây tổn hại xã hội."
+   },
+   "rag": {
+    "answer": "Lý thuyết đề cao sức mạnh cá nhân (ý chí quyền lực) dẫn đến sự xuất hiện của những cá nhân hung hăng, vô trách nhiệm và gia tăng tham vọng ích kỷ. Điều này làm con người mất khả năng tự kiềm chế, gây tổn hại lớn cho đời sống xã hội. Khi cá nhân được đề cao quá mức, họ dễ lạm dụng quyền lực và tài sản để gây tội ác, dẫn đến nguy cơ bất ổn xã hội.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác các hệ lụy theo đáp án chuẩn, đồng thời bổ sung thêm ý hợp lý về việc gây bất ổn xã hội."
+   }
+  },
+  {
+   "id": 6112,
+   "category": "Culture",
+   "question": "Vì sao mình phải hiểu và tự điều chỉnh cách cư xử theo văn hóa bản địa khi đến một nơi mới?",
+   "gold": "Việc nhận diện và điều chỉnh hành vi theo giá trị văn hóa cộng đồng giúp giảm thiểu xung đột văn hóa, tạo điều kiện thuận lợi cho sự hòa nhập, đặc biệt trong bối cảnh giao lưu văn hóa.",
+   "retrieved_ids_scores": [
+    0.799,
+    0.729,
+    0.721
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, việc hiểu và điều chỉnh cách cư xử theo văn hóa bản địa giúp bạn thể hiện sự tôn trọng với người dân nơi đó. Điều này cũng giúp bạn tránh được những hiểu lầm không đáng có và dễ dàng hòa nhập hơn với cộng đồng. Nhờ vậy, chuyến đi hoặc trải nghiệm sống mới của bạn sẽ trở nên suôn sẻ và ý nghĩa hơn rất nhiều.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đầy đủ ý chính về việc hòa nhập và tránh xung đột, hiểu lầm khi đến văn hóa mới."
+   },
+   "rag": {
+    "answer": "Chào bạn, việc nhận diện và điều chỉnh hành vi theo giá trị văn hóa cộng đồng giúp bạn giảm thiểu tối đa các xung đột văn hóa khi đến nơi mới. Đồng thời, văn hóa hoạt động như một \"kim chỉ nam\" cung cấp cơ sở để bạn điều chỉnh hành vi sao cho phù hợp và thích nghi tốt nhất. Nhờ đó, quá trình hòa nhập của bạn vào môi trường mới sẽ diễn ra thuận lợi và suôn sẻ hơn rất nhiều.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác các ý chính của đáp án chuẩn về việc giảm thiểu xung đột và hòa nhập văn hóa."
+   }
+  },
+  {
+   "id": 4034,
+   "category": "Culture",
+   "question": "Những người làm công tác tư tưởng đóng vai trò ra sao trong việc tạo dựng nên các hệ thống tư tưởng?",
+   "gold": "Nhà tư tưởng nhận thức sâu sắc về thời đại của mình, nhận thấy xu hướng nào trong xã hội có triển vọng nhất, sau đó lý giải và nâng tầm nó để trở thành một hệ tư tưởng có vẻ vĩnh viễn và cao quý.",
+   "retrieved_ids_scores": [
+    0.825,
+    0.79,
+    0.775
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Những người làm công tác tư tưởng đóng vai trò là \"kiến trúc sư\" trực tiếp nghiên cứu, tổng kết thực tiễn để hình thành nên các hệ thống lý luận và học thuyết. Họ còn là lực lượng tiên phong trong việc truyền bá, định hướng dư luận xã hội và bảo vệ sự trong sáng của nền tảng tư tưởng. Qua đó, họ giúp biến hệ thống tư tưởng thành niềm tin, ý chí hành động và sức mạnh vật chất của đông đảo quần chúng nhân dân.",
+    "verdict": "MỘT PHẦN",
+    "reason": "Câu trả lời bổ sung nhiều vai trò mở rộng nhưng chưa làm nổi bật được ý chính cốt lõi của đáp án chuẩn về việc nắm bắt xu hướng thời đại để nâng tầm thành hệ tư tưởng."
+   },
+   "rag": {
+    "answer": "Chào bạn, nhà tư tưởng đóng vai trò nhận thức sâu sắc thời đại để lý giải và nâng tầm các xu hướng xã hội triển vọng thành hệ tư tưởng. Họ không sáng lập ra hệ tư tưởng mới hoàn toàn mà chỉ phát triển những xu hướng tiềm năng đã có sẵn. Ngoài ra, họ còn tạo ra hệ tư tưởng mới bằng cách kết hợp và chuyển hóa các yếu tố cũ từ văn hóa sẵn có với những đóng góp mới của mình.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đúng và đầy đủ vai trò của nhà tư tưởng theo đáp án chuẩn, đồng thời diễn đạt lại rõ ràng."
+   }
+  },
+  {
+   "id": 1771,
+   "category": "Law",
+   "question": "Nhà nước nghiêm cấm cán bộ công chức làm những việc gì liên quan đến đạo đức khi thi hành công vụ?",
+   "gold": "Cán bộ, công chức không được trốn tránh trách nhiệm, thoái thác nhiệm vụ được giao; gây bè phái, mất đoàn kết; tự ý bỏ việc hoặc tham gia đình công; sử dụng tài sản của Nhà nước và của nhân dân trái pháp luật; lợi dụng, lạm dụng nhiệm vụ, quyền hạn; sử dụng thông tin liên quan đến công vụ để vụ lợi; phân biệt đối xử dân tộc, nam nữ, thành phần xã hội, tín ngưỡng, tôn giáo dưới mọi hình thức.",
+   "retrieved_ids_scores": [
+    0.839,
+    0.79,
+    0.777
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, theo Luật Cán bộ, công chức, Nhà nước nghiêm cấm cán bộ, công chức lợi dụng, lạm dụng nhiệm vụ, quyền hạn để nhũng nhiễu, gây khó khăn, phiền hà hoặc vụ lợi. Họ cũng bị cấm trốn tránh trách nhiệm, thoái thác công việc, hoặc phân biệt đối xử, nam nữ, dân tộc, tín ngưỡng, tôn giáo khi thi hành công vụ.",
+    "verdict": "MỘT PHẦN",
+    "reason": "Câu trả lời nêu đúng một số hành vi bị cấm nhưng còn thiếu nhiều ý quan trọng khác trong đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Chào bạn, tôi là Cô Hương đây. Liên quan đến đạo đức công vụ, cán bộ, công chức không được trốn tránh trách nhiệm, gây mất đoàn kết, tự ý bỏ việc hoặc sử dụng trái phép tài sản công. Họ cũng nghiêm cấm lợi dụng chức quyền để vụ lợi, sử dụng thông tin công vụ sai mục đích và phân biệt đối xử dưới mọi hình thức.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ các ý chính của đáp án chuẩn về những việc cán bộ, công chức không được làm liên quan đến đạo đức công vụ."
+   }
+  },
+  {
+   "id": 2638,
+   "category": "Culture",
+   "question": "Cớ sao chúng ta lại phải tính toán trước nhu cầu về mặt văn hóa thay vì để nước đến chân mới nhảy?",
+   "gold": "Cần phải dự đoán trước nhu cầu văn hóa để tránh bị động và có thể xây dựng một chiến lược phát triển văn hóa bền vững, đáp ứng kịp thời những thay đổi trong xã hội.",
+   "retrieved_ids_scores": [
+    0.849,
+    0.729,
+    0.719
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, việc tính toán trước nhu cầu văn hóa giúp chúng ta chủ động bảo tồn di sản và định hướng thẩm mỹ cho cộng đồng thay vì bị động ứng phó. Hơn nữa, chuẩn bị trước nguồn lực và chiến lược sẽ giúp phát triển công nghiệp văn hóa bền vững, tránh tình trạng mai một bản sắc trong thời kỳ hội nhập. Chủ động đi trước một bước cũng là cách để văn hóa thực sự trở thành sức mạnh nội sinh phát triển đất nước.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đúng và đầy đủ ý chính của đáp án chuẩn là tránh bị động và xây dựng chiến lược phát triển bền vững, còn mở rộng thêm các ý hợp lý."
+   },
+   "rag": {
+    "answer": "Chào bạn, chúng ta cần dự đoán trước nhu cầu văn hóa để tránh rơi vào thế bị động trong xã hội. Việc này giúp chúng ta xây dựng được một chiến lược phát triển văn hóa bền vững. Nhờ đó, chúng ta có thể đáp ứng kịp thời những thay đổi không ngừng của xã hội.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác các ý chính của đáp án chuẩn."
+   }
+  },
+  {
+   "id": 1400,
+   "category": "Law",
+   "question": "Mình phải tìm hiểu nguồn gốc với bản chất của mấy vụ làm trái quy định làm gì để rồi áp dụng ra sao?",
+   "gold": "Nghiên cứu nguyên nhân và bản chất của vi phạm pháp luật giúp đề ra các biện pháp đấu tranh hiệu quả, góp phần lập lại trật tự và ổn định xã hội.",
+   "retrieved_ids_scores": [
+    0.711,
+    0.697,
+    0.696
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, việc tìm hiểu nguồn gốc và bản chất các vụ vi phạm quy định giúp chúng ta nhận diện rõ nguyên nhân, lỗ hổng quản lý để phòng ngừa tái diễn. Trong thực tiễn, kiến thức này là cơ sở để áp dụng đúng các chế tài pháp luật, xử lý chính xác hành vi sai phạm và hoàn thiện hệ thống quy tắc ứng xử. Qua đó, chúng ta có thể nâng cao ý thức tuân thủ pháp luật và xây dựng một môi trường làm việc minh bạch, an toàn.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính về việc tìm hiểu nguyên nhân và bản chất vi phạm để phòng ngừa, áp dụng chế tài và xây dựng môi trường an toàn, phù hợp với đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Việc nghiên cứu nguyên nhân và bản chất của vi phạm pháp luật giúp chúng ta đề ra các biện pháp đấu tranh hiệu quả, góp phần lập lại trật tự và ổn định xã hội. Từ những hiểu biết này, cơ quan chức năng sẽ xây dựng các quy định chặt chẽ hơn để bịt kín kẽ hở pháp luật, đồng thời ngăn ngừa và xử lý kịp thời các hành vi tiêu cực.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính của đáp án chuẩn và bổ sung thêm các ý hợp lý."
+   }
+  },
+  {
+   "id": 5359,
+   "category": "Culture",
+   "question": "Nhờ đâu mà khoa học kỹ thuật ở thế kỷ này lại bùng nổ và phát triển nhanh đến thế?",
+   "gold": "Những yếu tố bao gồm tiến bộ trong nghiên cứu khoa học, đầu tư lớn vào công nghệ và nhu cầu ngày càng tăng của xã hội hiện đại.",
+   "retrieved_ids_scores": [
+    0.772,
+    0.734,
+    0.719
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Khoa học kỹ thuật bùng nổ mạnh mẽ trong thế kỷ này là nhờ sự kết hợp đột phá của công nghệ số, trí tuệ nhân tạo (AI) và dữ liệu lớn. Bên cạnh đó, xu thế toàn cầu hóa và sự đầu tư mạnh mẽ từ cả nhà nước lẫn tư nhân đã tạo động lực tài chính vững chắc cho nghiên cứu. Cuối cùng, văn hóa chia sẻ tri thức mở và nguồn nhân lực chất lượng cao toàn cầu chính là chìa khóa thúc đẩy tốc độ phát triển thần tốc ấy.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chi tiết các ý chính của đáp án chuẩn như đầu tư và nhu cầu xã hội, đồng thời bổ sung thêm các yếu tố chuyên sâu phù hợp."
+   },
+   "rag": {
+    "answer": "Chào bạn, sự phát triển nhanh chóng của công nghệ và khoa học kỹ thuật trong thế kỷ này được thúc đẩy bởi tiến bộ trong nghiên cứu khoa học và những khoản đầu tư lớn. Bên cạnh đó, nhu cầu ngày càng tăng của xã hội hiện đại cùng với sự đổi mới trong tư tưởng và kinh doanh cũng đóng vai trò cốt lõi. Ngoài ra, lịch sử khoa học còn tiến bộ nhờ vào các công cụ tư duy sắc bén.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ các ý chính của đáp án chuẩn và có bổ sung thêm các lập luận hợp lý."
+   }
+  },
+  {
+   "id": 5804,
+   "category": "History",
+   "question": "Trong bản cương lĩnh đầu tiên, lực lượng nòng cốt của cách mạng nước ta gồm những tầng lớp nào vậy bạn?",
+   "gold": "Lực lượng cách mạng chủ yếu là giai cấp công nhân và nông dân, trong đó giai cấp công nhân giữ vai trò lãnh đạo.",
+   "retrieved_ids_scores": [
+    0.844,
+    0.761,
+    0.752
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, trong Cương lĩnh chính trị đầu tiên (2/1930), lực lượng nòng cốt của cách mạng Việt Nam là công nhân và nông dân. Đảng ta xác định đây là hai giai cấp đông đảo và bị áp bức nặng nề nhất, giữ vai trò gốc rễ của phong trào giải phóng dân tộc.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu chính xác lực lượng nòng cốt là công nhân và nông dân theo đúng đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Theo Cương lĩnh đầu tiên, lực lượng cách mạng chủ yếu là giai cấp công nhân và nông dân, trong đó giai cấp công nhân giữ vai trò lãnh đạo. Họ là những tầng lớp đông đảo nhất và chịu nhiều áp bức nhất trong xã hội. Vì vậy, lực lượng công nông được xem là nòng cốt trong các cuộc đấu tranh giải phóng dân tộc.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác lực lượng nòng cốt của cách mạng theo cương lĩnh đầu tiên."
+   }
+  },
+  {
+   "id": 5106,
+   "category": "Culture",
+   "question": "Bác Hồ từng đánh giá thế nào về tầm quan trọng của những giá trị văn hóa truyền thống dân tộc?",
+   "gold": "Nguyễn Ái Quốc nhấn mạnh giá trị to lớn của văn hóa truyền thống và xem đây là một yếu tố quan trọng trong đời sống dân tộc.",
+   "retrieved_ids_scores": [
+    0.836,
+    0.806,
+    0.793
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chủ tịch Hồ Chí Minh khẳng định văn hóa truyền thống là cội nguồn sức mạnh, là nền tảng tinh thần vững chắc của dân tộc Việt Nam. Người coi văn hóa là một mặt trận quan trọng và yêu cầu phải \"soi đường cho quốc dân đi\", biết kế thừa tinh hoa truyền thống để phát triển văn hóa mới. Đồng thời, Bác luôn nhắc nhở phải biết gạn đục khơi trong, giữ gìn bản sắc dân tộc nhưng cũng tiếp thu có chọn lọc tinh hoa văn hóa nhân loại.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đúng và mở rộng sâu sắc tầm quan trọng của văn hóa truyền thống theo đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Chủ tịch Hồ Chí Minh nhấn mạnh giá trị to lớn của văn hóa truyền thống và xem đây là một yếu tố quan trọng trong đời sống dân tộc. Người đánh giá cao những giá trị bất biến của truyền thống, đặc biệt là lối sống có tình có nghĩa của nhân dân ta. Do đó, Người không đồng tình với quan điểm chỉ trích văn hóa truyền thống là hoàn toàn phản động.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đúng ý chính của đáp án chuẩn và bổ sung thêm các thông tin phù hợp."
+   }
+  },
+  {
+   "id": 5845,
+   "category": "History",
+   "question": "Vào những năm cuối của thập niên 40, phía Mỹ đã nhúng tay vào cuộc chiến ở Đông Dương ra sao?",
+   "gold": "Mỹ ngày càng can thiệp sâu để tìm kiếm cơ hội thay thế Pháp tại Đông Dương.",
+   "retrieved_ids_scores": [
+    0.843
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Từ năm 1950, Mỹ bắt đầu can thiệp sâu vào Đông Dương bằng việc viện trợ tài chính và quân sự cho thực dân Pháp. Cụ thể, Mỹ ký hiệp định phòng thủ chung với Pháp, cung cấp vũ khí và phương tiện chiến tranh nhằm giúp Pháp duy trì ách đô hộ. Sự can thiệp này đánh dấu bước đầu Mỹ từng bước hất cẳng Pháp để độc chiếm Đông Dương sau này.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đúng ý chính rằng Mỹ can thiệp sâu vào Đông Dương nhằm thay thế Pháp."
+   },
+   "rag": {
+    "answer": "Vào cuối thập niên 1940, Mỹ ngày càng can thiệp sâu vào chiến tranh Đông Dương nhằm tìm kiếm cơ hội thay thế Pháp. Sự nhúng tay này đánh dấu bước khởi đầu cho chiến lược lâu dài của Mỹ tại khu vực này.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính của đáp án chuẩn và có bổ sung thêm chi tiết hợp lý."
+   }
+  },
+  {
+   "id": 4176,
+   "category": "Culture",
+   "question": "Theo quan niệm của người Việt mình, thế nào thì được coi là một người có nhân?",
+   "gold": "Người Việt Nam coi những người hi sinh cho đất nước và nhân dân là người có nhân.",
+   "retrieved_ids_scores": [
+    0.85,
+    0.797,
+    0.78
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Theo quan niệm của người Việt, \"người có nhân\" là người có lòng nhân ái, biết yêu thương, trắc ẩn và sẵn sàng giúp đỡ đồng bào theo truyền thống \"thương người như thể thương thân\". Bên cạnh đó, họ còn là người sống trọng tình nghĩa, biết ơn nguồn cội và luôn cư xử đúng mực, đạo đức với mọi người xung quanh.",
+    "verdict": "SAI",
+    "reason": "Câu trả lời nêu khái niệm lòng nhân ái chung chung, không khớp với đáp án chuẩn là hy sinh cho đất nước và nhân dân."
+   },
+   "rag": {
+    "answer": "Theo quan niệm của người Việt Nam, người có nhân là những người biết hy sinh cho đất nước và nhân dân. Đức tính này cũng thể hiện qua lòng thương người, sự nhân ái và tinh thần cứu giúp cộng đồng trong hoàn cảnh khó khăn.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đúng ý chính của đáp án chuẩn về sự hy sinh cho đất nước và nhân dân, đồng thời bổ sung thêm các ý nghĩa phù hợp."
+   }
+  },
+  {
+   "id": 6149,
+   "category": "Culture",
+   "question": "Các hệ giá trị có tầm quan trọng thế nào trong việc tạo nên lối sống và cách nghĩ của một nền văn hóa?",
+   "gold": "Hệ giá trị giữ vai trò trung tâm, giúp định hình cách nghĩ, cách sống và các quan hệ xã hội trong một nền văn hóa.",
+   "retrieved_ids_scores": [
+    0.877,
+    0.764,
+    0.756
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, Cô Hương xin trả lời như sau. Các hệ giá trị đóng vai trò là \"la bàn\" định hướng, quyết định chuẩn mực đạo đức, hành vi ứng xử và tư duy của con người trong một nền văn hóa. Chúng tạo nên bản sắc riêng, giúp cộng đồng gắn kết và duy trì sự ổn định qua các thế hệ. Nhờ có hệ giá trị, mỗi dân tộc giữ được hồn cốt truyền thống dù trong bất kỳ hoàn cảnh nào.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và sâu sắc vai trò trung tâm của hệ giá trị trong việc định hình tư duy và lối sống."
+   },
+   "rag": {
+    "answer": "Hệ giá trị giữ vai trò trung tâm, giúp định hình cách nghĩ, cách sống và các quan hệ xã hội trong một nền văn hóa. Chúng được hình thành thông qua quá trình lao động, tư duy sáng tạo và giao tiếp xã hội của con người. Bên cạnh đó, hệ giá trị còn giúp định hướng hành vi, thúc đẩy sự hòa hợp và gắn kết cộng đồng.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính của đáp án chuẩn và bổ sung thêm các thông tin hợp lý."
+   }
+  },
+  {
+   "id": 1328,
+   "category": "Law",
+   "question": "Muốn phát sinh một quan hệ pháp luật thì cần phải có những điều kiện cốt lõi nào hả bạn?",
+   "gold": "Để xuất hiện quan hệ pháp luật, cần có sự kiện pháp lý và chủ thể có năng lực hành vi.",
+   "retrieved_ids_scores": [
+    0.85,
+    0.8,
+    0.796
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, để phát sinh một quan hệ pháp luật, bạn cần hội tụ đủ ba điều kiện cốt lõi: quy phạm pháp luật điều chỉnh, các chủ thể có năng lực pháp luật và năng lực hành vi, và cuối cùng là sự kiện pháp lý. Sự kiện pháp lý chính là ngòi nổ quan trọng nhất làm xuất hiện, thay đổi hoặc chấm dứt các quan hệ đó theo ý chí của nhà nước.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đầy đủ các điều kiện cốt lõi theo đáp án chuẩn và bổ sung thêm các yếu tố chính xác."
+   },
+   "rag": {
+    "answer": "Chào bạn, để xuất hiện một quan hệ pháp luật, điều kiện cần thiết là phải có sự kiện pháp lý và chủ thể có năng lực hành vi. Quy phạm pháp luật chỉ đóng vai trò đặt cơ sở chứ không thể tự động làm phát sinh quan hệ này.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ các điều kiện cốt lõi là sự kiện pháp lý và chủ thể có năng lực hành vi giống đáp án chuẩn."
+   }
+  },
+  {
+   "id": 344,
+   "category": "Law",
+   "question": "Bạn có thể cho biết các quan hệ nhân thân theo quy định của luật dân sự sở hữu những đặc tính gì không?",
+   "gold": "Quan hệ nhân thân trong luật dân sự là quan hệ giữa người với người không mang tính kinh tế, không thể tính thành tiền, phát sinh từ giá trị tinh thần gắn liền với một người hoặc tổ chức và không thể dịch chuyển, ví dụ như quyền đứng tên trên tác phẩm hoặc quyền bất khả xâm phạm về nhãn hiệu hàng hóa.",
+   "retrieved_ids_scores": [
+    0.85,
+    0.793,
+    0.778
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, theo Bộ luật Dân sự Việt Nam, quan hệ nhân thân gắn liền với mỗi cá nhân và không thể chuyển giao cho người khác. Bên cạnh đó, các quan hệ này không có nội dung kinh tế và mang tính xác định chủ thể rõ ràng.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đầy đủ các đặc tính cơ bản của quan hệ nhân thân theo luật dân sự giống đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Chào bạn, theo pháp luật dân sự, quan hệ nhân thân là quan hệ giữa người với người không mang tính kinh tế và không thể tính thành tiền. Các quan hệ này phát sinh từ giá trị tinh thần gắn liền với một chủ thể và hoàn toàn không thể dịch chuyển cho người khác.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác các đặc tính cơ bản của quan hệ nhân thân theo đáp án chuẩn."
+   }
+  },
+  {
+   "id": 2192,
+   "category": "Culture",
+   "question": "Cha ông ta ngày xưa đã dung nạp văn hóa Trung Hoa theo cách nào để vẫn giữ được nét riêng của dân tộc?",
+   "gold": "Việt Nam tiếp thu văn hóa Trung Quốc nhưng đã thay đổi và điều chỉnh để phù hợp với bản sắc văn hóa và tâm thức riêng của người Việt.",
+   "retrieved_ids_scores": [
+    0.829,
+    0.81,
+    0.799
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Cha ông ta đã dung nạp văn hóa Trung Hoa theo tinh thần chọn lọc, tiếp thu những yếu tố tiến bộ phù hợp và việt hóa chúng cho phù hợp với bản sắc dân tộc. Đồng thời, cha ông ta luôn kiên cường bảo vệ tiếng nói, phong tục tập quán và truyền thống lâu đời của người Việt. Nhờ vậy, văn hóa Việt Nam vừa làm giàu vốn tri thức qua giao lưu, vừa giữ vững được linh hồn và bản sắc riêng độc đáo.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đúng và đầy đủ ý chính của đáp án chuẩn về việc tiếp thu và Việt hóa văn hóa để giữ gìn bản sắc."
+   },
+   "rag": {
+    "answer": "Cha ông ta đã tiếp nhận văn hóa Trung Quốc một cách chọn lọc, chỉ học hỏi những yếu tố hữu ích để phát triển đất nước. Đồng thời, cha ông ta luôn biết cách thích nghi nhưng vẫn kiên cường giữ gìn bản sắc văn hóa riêng. Nhờ đó, dân tộc ta vừa làm giàu trí thức vừa bảo vệ vững chắc nền độc lập chủ quyền.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đúng ý chính về việc tiếp thu chọn lọc và điều chỉnh để giữ gìn bản sắc văn hóa dân tộc."
+   }
+  },
+  {
+   "id": 1848,
+   "category": "Law",
+   "question": "Nếu một tổ chức và một cá nhân cùng mắc một lỗi vi phạm thì mức phạt tiền đối với họ chênh lệch nhau ra sao?",
+   "gold": "Mức phạt tiền đối với tổ chức được quy định bằng 02 lần mức phạt tiền đối với cá nhân vi phạm cùng một hành vi.",
+   "retrieved_ids_scores": [
+    0.876,
+    0.765,
+    0.751
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Theo pháp luật xử lý vi phạm hành chính Việt Nam, mức phạt tiền đối với tổ chức bằng hai lần mức phạt tiền đối với cá nhân. Quy định này áp dụng cho cùng một hành vi vi phạm hành chính cụ thể.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu chính xác mức phạt tiền đối với tổ chức bằng hai lần cá nhân cho cùng một hành vi vi phạm."
+   },
+   "rag": {
+    "answer": "Chào bạn, theo quy định pháp luật Việt Nam, mức phạt tiền đối với tổ chức được tính bằng 02 lần mức phạt tiền đối với cá nhân vi phạm cùng một hành vi. Vì vậy, tổ chức sẽ chịu mức phạt cao gấp đôi so với cá nhân khi mắc chung một lỗi vi phạm.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu chính xác mức phạt tiền đối với tổ chức bằng 02 lần cá nhân vi phạm."
+   }
+  },
+  {
+   "id": 5034,
+   "category": "History",
+   "question": "Trong lịch sử, nước ta đã có cách ứng xử ngoại giao với Trung Quốc ra sao vậy?",
+   "gold": "Chính sách của Việt Nam là tiếp thu văn hóa Trung Hoa, không lợi dụng lúc Trung Hoa suy yếu để chiếm đất, và luôn giữ thái độ tôn kính thiên triều dù bị khinh miệt.",
+   "retrieved_ids_scores": [
+    0.83,
+    0.797,
+    0.794
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Trong lịch sử, ông cha ta luôn thực hiện chính sách ngoại giao linh hoạt, vừa mềm dẻo hòa hoãn để giữ vững hòa bình, vừa kiên quyết đánh đuổi ngoại xâm khi cần thiết. Chúng ta thường thần phục, triều cống bề ngoài nhưng luôn độc lập, tự chủ sâu sắc bên trong. Nhờ nghệ thuật ngoại giao \"vừa đánh vừa đàm\" này, nước ta đã bảo vệ vững chắc nền độc lập trước các triều đại phong kiến Trung Quốc.",
+    "verdict": "MỘT PHẦN",
+    "reason": "Câu trả lời đúng về mặt lịch sử chung nhưng thiếu các ý cụ thể trong đáp án chuẩn như việc tiếp thu văn hóa, không chiếm đất khi Trung Hoa suy yếu và giữ thái độ tôn kính."
+   },
+   "rag": {
+    "answer": "Chào bạn, trong lịch sử, Việt Nam áp dụng chiến lược \"cúi mình để giữ độc lập\" qua việc giữ thái độ tôn kính thiên triều nhưng vẫn kiên quyết bảo vệ sự tự chủ. Cha ông ta sẵn sàng tiếp thu tinh hoa văn hóa, chính trị Trung Hoa một cách có ý thức thông qua bộ máy chính quyền. Đặc biệt, chúng ta luôn ứng xử ôn hòa, không lợi dụng lúc Trung Hoa suy yếu để chiếm đất nhằm duy trì hòa bình và chủ quyền thực sự.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đầy đủ và chính xác các ý chính theo đáp án chuẩn."
+   }
+  },
+  {
+   "id": 5796,
+   "category": "History",
+   "question": "Hồi thời kỳ Pháp thuộc, giai cấp công nhân nước mình có những nét gì đặc trưng hả bạn?",
+   "gold": "Họ ra đời trong xã hội thuộc địa nửa phong kiến, chủ yếu xuất thân từ nông dân, lực lượng ít, trình độ thấp nhưng tiếp nhận tư tưởng tiên tiến của thời đại.",
+   "retrieved_ids_scores": [
+    0.82,
+    0.764,
+    0.699
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, giai cấp công nhân Việt Nam thời Pháp thuộc ra đời từ cuộc khai thác thuộc địa lần thứ nhất và chủ yếu làm việc trong các đồn điền, hầm mỏ, nhà máy. Họ chịu ba tầng áp khổ cực dưới ách áp bức của thực dân, phong kiến và tư sản bản xứ. Đặc biệt, họ sớm có tinh thần đấu tranh mạnh mẽ và trở thành lực lượng tiên phong lãnh đạo cách mạng Việt Nam nhờ sớm tiếp thu chủ nghĩa Mác - Lênin.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác các đặc trưng cơ bản của giai cấp công nhân thời Pháp thuộc theo đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Chào bạn, giai cấp công nhân Việt Nam thời kỳ thuộc địa ra đời trong xã hội thuộc địa nửa phong kiến và chủ yếu xuất thân từ nông dân. Họ có lực lượng ít, trình độ thấp nhưng lại sớm tiếp nhận những tư tưởng tiên tiến của thời đại.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác tất cả các đặc trưng của giai cấp công nhân theo đáp án chuẩn."
+   }
+  },
+  {
+   "id": 1285,
+   "category": "Law",
+   "question": "Ở nước mình thì cơ quan nào mới có quyền ra mấy cái văn bản luật vậy trợ lý?",
+   "gold": "Các văn bản luật do Quốc hội – cơ quan đại biểu cao nhất của nhân dân, cơ quan quyền lực nhà nước cao nhất nước ta ban hành.",
+   "retrieved_ids_scores": [
+    0.831,
+    0.799,
+    0.798
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, theo Hiến pháp nước ta, cơ quan duy nhất có quyền làm hiến pháp và luật là Quốc hội. Ủy ban Thường vụ Quốc hội chỉ có thẩm quyền ban hành pháp lệnh và nghị quyết để hướng dẫn luật. Bạn nhớ rõ điều này để áp dụng đúng khi cần nhé!",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu chính xác Quốc hội là cơ quan có quyền ban hành luật theo đúng đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Chào bạn, tại Việt Nam, các văn bản luật do Quốc hội – cơ quan quyền lực nhà nước cao nhất – ban hành. Quốc hội cũng là cơ quan đại biểu cao nhất của nhân dân ta.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu chính xác và đầy đủ cơ quan có quyền ban hành văn bản luật là Quốc hội."
+   }
+  },
+  {
+   "id": 5362,
+   "category": "Culture",
+   "question": "Làm thế nào để hạn chế bớt nguy cơ lây lan dịch bệnh trong cộng đồng bây giờ?",
+   "gold": "Các biện pháp bao gồm tiêm chủng, rửa tay thường xuyên, đeo khẩu trang và giữ khoảng cách xã hội.",
+   "retrieved_ids_scores": [
+    0.834
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Để hạn chế lây lan dịch bệnh, bạn cần tuân thủ nghiêm ngặt thông điệp 2K (Khẩu trang - Khử khuẩn) của Bộ Y tế. Hãy chủ động tiêm vaccine phòng bệnh đầy đủ và hạn chế đến nơi đông người khi có triệu chứng nghi ngờ. Ngoài ra, cần giữ gìn vệ sinh cá nhân sạch sẽ và khai báo y tế kịp thời nếu có tiếp xúc với nguồn bệnh.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đầy đủ các ý chính của đáp án chuẩn như tiêm chủng, đeo khẩu trang, rửa tay và giữ khoảng cách."
+   },
+   "rag": {
+    "answer": "Để hạn chế nguy cơ lây lan dịch bệnh trong cộng đồng, bạn nên thực hiện việc tiêm chủng đầy đủ theo khuyến cáo. Bên cạnh đó, hãy duy trì thói quen rửa tay thường xuyên, đeo khẩu trang nơi công cộng và giữ khoảng cách xã hội an toàn.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác tất cả các biện pháp phòng chống dịch bệnh theo đáp án chuẩn."
+   }
+  },
+  {
+   "id": 1515,
+   "category": "Law",
+   "question": "Mấy tuổi thì công dân mình được tham gia bỏ phiếu trưng cầu ý dân thế?",
+   "gold": "Công dân đủ mười tám tuổi trở lên có quyền biểu quyết khi Nhà nước tổ chức trưng cầu ý dân.",
+   "retrieved_ids_scores": [
+    0.84,
+    0.739,
+    0.685
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, theo Luật Trưng cầu ý dân, công dân Việt Nam đủ 18 tuổi trở lên tính đến ngày bỏ phiếu đều có quyền tham gia bỏ phiếu. Trừ trường hợp người mất năng lực hành vi dân sự hoặc đang chấp hành hình phạt tù theo quy định pháp luật.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu chính xác độ tuổi đủ điều kiện tham gia bỏ phiếu trưng cầu ý dân là từ 18 tuổi trở lên."
+   },
+   "rag": {
+    "answer": "Chào bạn, theo quy định của pháp luật Việt Nam, công dân đủ mười tám tuổi trở lên có quyền biểu quyết khi Nhà nước tổ chức trưng cầu ý dân. Cô Hương rất vui được giải đáp thắc mắc cùng bạn!",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu chính xác độ tuổi theo đáp án chuẩn dù có thêm phần chào hỏi."
+   }
+  },
+  {
+   "id": 5084,
+   "category": "Culture",
+   "question": "Vẻ đẹp nhân cách của những con người chân chính đã mang lại giá trị gì cho văn hóa phương Tây vậy?",
+   "gold": "Nhân cách của những con người chân chính đã góp phần tạo nên sự giàu có và giá trị của văn hóa phương Tây.",
+   "retrieved_ids_scores": [
+    0.926,
+    0.741,
+    0.723
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, vẻ đẹp nhân cách của những con người chân chính đã góp phần củng cố nền tảng đạo đức, thúc đẩy sự tiến bộ xã hội và định hình các giá trị nhân văn cốt lõi của văn hóa phương Tây. Những tấm gương ấy truyền cảm hứng mạnh mẽ về lòng trắc ẩn, sự công bằng và ý thức trách nhiệm cá nhân đối với cộng đồng. Nhờ đó, di sản văn hóa phương Tây luôn giữ được chiều sâu tinh thần và hướng tới sự phát triển toàn diện của con người.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu bật được giá trị của nhân cách con người chân chính đối với văn hóa phương Tây, diễn đạt chi tiết và phong phú hơn nhưng không mâu thuẫn với đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Chào bạn, nhân cách của những con người chân chính đã góp phần quan trọng trong việc tạo nên sự giàu có và giá trị to lớn cho văn hóa phương Tây. Họ chính là những nhân tố làm nổi bật tinh thần và bản sắc nhân văn của nền văn hóa này.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đúng và đầy đủ ý chính của đáp án chuẩn, đồng thời bổ sung thêm ý phụ phù hợp."
+   }
+  },
+  {
+   "id": 6067,
+   "category": "Culture",
+   "question": "Mấy cái trống đồng Đông Sơn phản ánh những nét gì về đời sống với văn hóa của người xưa hả bạn?",
+   "gold": "Trống đồng Đông Sơn thể hiện tư duy tín ngưỡng, lối sống và nghệ thuật tạo hình của cư dân nông nghiệp.",
+   "retrieved_ids_scores": [
+    0.818,
+    0.797,
+    0.758
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, trống đồng Đông Sơn phản ánh đời sống lao động nông nghiệp lúa nước phong phú, gắn liền với các lễ hội cầu mùa qua các hình ảnh người giã gạo, múa hát và chèo thuyền trên mặt trống. Trống còn thể hiện trình độ đúc đồng tinh xảo, thể hiện quyền lực của tầng lớp thủ lĩnh và thế giới quan phong phú về vũ trụ của người Việt cổ.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và sâu sắc các nét về đời sống, tín ngưỡng và nghệ thuật của người xưa, phù hợp với đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Chào bạn, trống đồng Đông Sơn thể hiện rõ nét tư duy tín ngưỡng, lối sống và nghệ thuật tạo hình đặc sắc của cư dân nông nghiệp xưa. Thông qua các hình chạm khắc về mặt trời, chim bay, con người nhảy múa hay giã gạo, hiện vật này phản ánh thế giới quan gắn liền với tín ngưỡng sùng bái tự nhiên và đời sống cộng đồng phong phú.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính của đáp án chuẩn và bổ sung chi tiết phù hợp."
+   }
+  },
+  {
+   "id": 2752,
+   "category": "Culture",
+   "question": "Công việc biên tập một cuốn sách thì thường do ai gánh vác vậy?",
+   "gold": "Vai trò biên tập thường do biên tập viên hoặc một nhóm biên tập viên của nhà xuất bản đảm nhận.",
+   "retrieved_ids_scores": [
+    0.879,
+    0.769,
+    0.767
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Công việc biên tập một cuốn sách thường do biên tập viên của nhà xuất bản hoặc đơn vị liên kết chịu trách nhiệm chính. Họ là người rà soát, chỉnh sửa nội dung, ngôn ngữ và bố cục để hoàn thiện bản thảo trước khi ấn hành. Ngoài ra, tác giả cũng đóng vai trò phối hợp chặt chẽ trong suốt quá trình này.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu chính xác biên tập viên của nhà xuất bản là người đảm nhận công việc biên tập."
+   },
+   "rag": {
+    "answer": "Chào bạn, vai trò biên tập cho một cuốn sách thường do biên tập viên hoặc một nhóm biên tập viên của nhà xuất bản đảm nhận. Họ là những người rà soát, chỉnh sửa nội dung để cuốn sách hoàn thiện trước khi đến tay độc giả.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính của đáp án chuẩn và có bổ sung thêm thông tin hợp lý."
+   }
+  },
+  {
+   "id": 4127,
+   "category": "History",
+   "question": "Hồi vua Tự Đức cắt ba tỉnh miền Nam cho Pháp thì các sĩ phu nước mình phản ứng thế nào?",
+   "gold": "Họ lập tức chống lại, tiêu biểu như Phan Văn Trị đã quát mắng, và toàn thể trí thức Nho giáo nổi dậy phản đối hành động này.",
+   "retrieved_ids_scores": [
+    0.854,
+    0.805,
+    0.718
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào cháu, khi vua Tự Đức kí hiệp ước cắt ba tỉnh miền Nam cho Pháp, giới sĩ phu nước ta đã vô cùng phẫn nộ và kịch liệt phản đối triều đình Huế. Nhiều sĩ phu văn thân đã từ bỏ quan lại, đứng lên khởi nghĩa vũ trang như phong trào của Trương Định, Nguyễn Trung Trực. Họ kiên quyết đi đầu trong phong trào Cần Vương và Đông Kinh Nghĩa Thục sau này để cứu nước.",
+    "verdict": "MỘT PHẦN",
+    "reason": "Câu trả lời nhầm lẫn về phong trào kháng chiến thời kỳ đầu với các phong trào Cần Vương và Đông Kinh Nghĩa Thục sau này."
+   },
+   "rag": {
+    "answer": "Chào bạn, khi vua Tự Đức cắt ba tỉnh miền Nam cho Pháp, giới Nho sĩ đã phản đối mạnh mẽ và toàn thể trí thức nổi dậy chống lại hành động này. Tiêu biểu như nhà Nho Phan Văn Trị đã thẳng thắn quát mắng trước sự kiện này. Hành động cắt đất bị họ xem là phản bội lòng yêu nước và đi ngược lại tinh thần bảo vệ lãnh thổ của dân tộc.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính của đáp án chuẩn và có trích dẫn đúng ví dụ tiêu biểu."
+   }
+  },
+  {
+   "id": 3284,
+   "category": "Law",
+   "question": "Vì sao trong giai đoạn đổi mới, dân luật lại đóng vai trò quan trọng đối với mỗi người đến thế?",
+   "gold": "Dân luật được coi là yếu tố quan trọng nhất vì nó mang lại nền tảng pháp lý cần thiết cho người dân trong bối cảnh họ mất đi các chỗ dựa tinh thần và tình cảm truyền thống.",
+   "retrieved_ids_scores": [
+    0.854,
+    0.802,
+    0.792
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, tôi là Cô Hương. Trong giai đoạn Đổi mới, pháp luật dân sự đóng vai trò cốt lõi vì chuyển từ nền kinh tế kế hoạch tập trung sang kinh tế thị trường, bảo vệ quyền tự do kinh doanh và sở hữu tài sản hợp pháp của người dân. Bộ luật Dân sự chính là \"hiến pháp kinh tế\" tạo hành lang pháp lý an toàn, công bằng cho mọi giao dịch dân sự và thương mại đời thường. Nhờ đó, mỗi người có quyền tự chủ cao hơn trong đời sống kinh tế và được nhà nước bảo vệ quyền, lợi ích hợp pháp của mình.",
+    "verdict": "SAI",
+    "reason": "Câu trả lời lệch hướng sang kinh tế thị trường và hiến pháp kinh tế thay vì đề cập đến nền tảng pháp lý thay thế cho các chỗ dựa tinh thần, tình cảm truyền thống như đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Trong giai đoạn đổi mới, dân luật đóng vai trò quan trọng vì nó mang lại nền tảng pháp lý cần thiết khi người dân mất đi các chỗ dựa tinh thần và tình cảm truyền thống. Nó cũng giúp xác định thân phận, quyền lợi và nghĩa vụ của người dân khi di chuyển từ nông thôn đến thành thị. Đồng thời, dân luật bảo vệ quyền lợi và đảm bảo một cuộc sống xứng đáng cho mỗi con người độc lập và tự do.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ ý chính của đáp án chuẩn và bổ sung thêm các ý phụ hợp lý."
+   }
+  },
+  {
+   "id": 1044,
+   "category": "Law",
+   "question": "Sau khi trả hết nợ nần thì phần tài sản còn lại của công ty sẽ thuộc về tay ai?",
+   "gold": "Tài sản còn lại thuộc về xã viên hợp tác xã, chủ doanh nghiệp tư nhân, các thành viên công ty, các cổ đông công ty cổ phần hoặc chủ sở hữu doanh nghiệp nhà nước.",
+   "retrieved_ids_scores": [
+    0.845,
+    0.778,
+    0.768
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, tôi là Cô Hương đây. Sau khi công ty đã thanh toán hết các khoản nợ và nghĩa vụ tài sản, phần tài sản còn lại sẽ thuộc về các chủ sở hữu của công ty. Cụ thể, tài sản này sẽ được chia cho các cổ đông (đối với công ty cổ phần), thành viên góp vốn (đối với công ty trách nhiệm hữu hạn), hoặc chủ doanh nghiệp tư nhân theo tỷ lệ sở hữu vốn.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác phần tài sản còn lại thuộc về các chủ sở hữu theo từng loại hình doanh nghiệp."
+   },
+   "rag": {
+    "answer": "Chào bạn, tài sản còn lại của doanh nghiệp sau khi thanh toán đủ các khoản nợ sẽ thuộc về các thành viên công ty, cổ đông công ty cổ phần, chủ doanh nghiệp tư nhân hoặc chủ sở hữu doanh nghiệp nhà nước.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đầy đủ các đối tượng sở hữu tài sản còn lại của doanh nghiệp sau khi trả hết nợ."
+   }
+  },
+  {
+   "id": 1029,
+   "category": "Law",
+   "question": "Những thành phần nào sẽ phải chịu sự điều chỉnh của quy định phá sản thế bạn?",
+   "gold": "Thủ tục phá sản áp dụng cho doanh nghiệp và hợp tác xã lâm vào tình trạng phá sản.",
+   "retrieved_ids_scores": [
+    0.781,
+    0.764,
+    0.746
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Theo Luật Phá sản Việt Nam, đối tượng chịu sự điều chỉnh là các doanh nghiệp và hợp tác xã, liên hiệp hợp tác xã khi lâm vào tình trạng mất khả năng thanh toán. Quy định này áp dụng cho mọi loại hình doanh nghiệp được thành lập hợp pháp theo pháp luật Việt Nam. Tuy nhiên, các tổ chức tín dụng như ngân hàng sẽ có thêm quy trình và sự giám sát đặc thù riêng từ Ngân hàng Nhà nước.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đúng đối tượng chịu sự điều chỉnh là doanh nghiệp và hợp tác xã lâm vào tình trạng phá sản theo đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Thủ tục phá sản áp dụng cho các doanh nghiệp và hợp tác xã lâm vào tình trạng phá sản theo quy định của pháp luật. Những đối tượng này khi không còn khả năng thanh toán các khoản nợ đến hạn sẽ phải chịu sự điều chỉnh của Luật Phá sản.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác đối tượng chịu sự điều chỉnh của quy định phá sản theo đáp án chuẩn."
+   }
+  },
+  {
+   "id": 1214,
+   "category": "Law",
+   "question": "Hệ thống pháp luật nước ta thể hiện bản chất xã hội chủ nghĩa ra sao vậy trợ lý?",
+   "gold": "Pháp luật Việt Nam mang bản chất xã hội chủ nghĩa, thể hiện ý chí của giai cấp công nhân, đồng thời phản ánh lợi ích của các tầng lớp nhân dân lao động khác và của cả dân tộc.",
+   "retrieved_ids_scores": [
+    0.803,
+    0.796,
+    0.757
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Hệ thống pháp luật Việt Nam mang bản chất xã hội chủ nghĩa vì thể hiện ý chí và quyền lực của nhân dân lao động, do Đảng Cộng sản lãnh đạo. Pháp luật đặt lợi ích của nhân dân lên trên hết, bảo vệ quyền con người và các quyền tự do dân chủ cơ bản. Đồng thời, pháp luật hướng tới xây dựng một xã hội công bằng, dân chủ, văn minh, phục vụ mục tiêu \"dân giàu, nước mạnh\".",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đúng bản chất xã hội chủ nghĩa của pháp luật Việt Nam, phản ánh ý chí của nhân dân và phục vụ lợi ích chung."
+   },
+   "rag": {
+    "answer": "Pháp luật Việt Nam mang bản chất xã hội chủ nghĩa khi thể hiện ý chí của giai cấp công nhân và phản ánh lợi ích của nhân dân lao động cùng toàn dân tộc. Pháp luật đóng vai trò là công cụ phục vụ lợi ích của toàn dân, đồng thời mang tính nhân văn, tiến bộ và phù hợp với thực tiễn xã hội. Bên cạnh đó, hệ thống pháp luật còn hướng tới mục tiêu xóa bỏ bóc lột, xác lập quan hệ bình đẳng, tự do và dân chủ thực sự trong xã hội.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đúng ý chính của đáp án chuẩn và giải thích đầy đủ các khía cạnh liên quan."
+   }
+  },
+  {
+   "id": 1240,
+   "category": "Law",
+   "question": "Bằng cách nào mà pháp luật có thể thực hiện được vai trò định hướng sự phát triển của xã hội?",
+   "gold": "Pháp luật hướng dẫn, khuyến khích, thúc đẩy sự phát triển xã hội, tạo đường hướng cho các quan hệ xã hội mới và nền kinh tế thị trường định hướng xã hội chủ nghĩa.",
+   "retrieved_ids_scores": [
+    0.865,
+    0.8,
+    0.797
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Pháp luật định hướng sự phát triển xã hội bằng cách ghi nhận các giá trị đạo đức, tiến bộ và mô hình ứng xử chuẩn mực trong các quy phạm pháp luật. Nhà nước sử dụng pháp luật để xác định mục tiêu phát triển kinh tế - xã hội, định định hình các quan hệ xã hội mới phù hợp với lợi ích chung. Đồng thời, các quy định pháp luật tạo hành lang pháp lý ổn định, khuyến khích các hoạt động tích cực và ngăn ngừa hành vi tiêu cực.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đầy đủ và sâu sắc các ý chính của đáp án chuẩn về việc pháp luật định hướng sự phát triển xã hội."
+   },
+   "rag": {
+    "answer": "Pháp luật thực hiện chức năng định hướng xã hội bằng cách hướng dẫn, khuyến khích và thúc đẩy sự phát triển xã hội. Đồng thời, pháp luật tạo đường hướng cho các quan hệ xã hội mới và nền kinh tế thị trường định hướng xã hội chủ nghĩa.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác các ý chính giống hệt với đáp án chuẩn."
+   }
+  },
+  {
+   "id": 4290,
+   "category": "History",
+   "question": "Thời phong kiến ở nước ta, những sĩ tử thi trượt thì thường chọn làm nghề gì để sinh sống?",
+   "gold": "Nếu không đỗ đạt trong các kỳ thi, người học ở Việt Nam xưa có thể làm thầy cúng, thầy thuốc, thầy địa lý hoặc thầy học.",
+   "retrieved_ids_scores": [
+    0.809,
+    0.747,
+    0.743
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, trong thời phong kiến, những sĩ tử thi trượt thường chọn nghề dạy học tư (thầy đồ) tại các làng xã để truyền chữ và kiếm sống. Bên cạnh đó, nhiều người làm nghề bốc thuốc cứu người, làm gia sư, hoặc tham gia soạn thảo văn bản, làm thư lại cho các cửa quan. Một số ít chọn cách về quê làm ruộng hoặc buôn bán nhỏ để mưu sinh qua ngày.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đúng các nghề phổ biến của sĩ tử thi trượt như dạy học, làm thầy thuốc và làm việc liên quan đến chữ nghĩa đúng với tinh thần đáp án chuẩn."
+   },
+   "rag": {
+    "answer": "Chào bạn, thời phong kiến ở nước ta, những sĩ tử thi trượt thường chọn làm thầy học, thầy thuốc, thầy cúng hoặc thầy địa lý để sinh sống. Ngoài ra, những người đỗ tú tài thường trở về tham gia vào các sinh hoạt ở thôn xã.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ các ý của đáp án chuẩn và có bổ sung thêm thông tin phụ hợp lý."
+   }
+  },
+  {
+   "id": 5599,
+   "category": "History",
+   "question": "Những pho tượng tròn thời kỳ văn hóa Đông Sơn đóng góp gì vào nét đặc sắc của nghệ thuật đúc đồng lúc bấy giờ?",
+   "gold": "Các tượng tròn Đông Sơn, dù chưa đạt tới đỉnh cao như các kỹ thuật khác, đã góp phần định hình phong cách nghệ thuật đúc đồng Đông Sơn độc đáo và khó nhầm lẫn.",
+   "retrieved_ids_scores": [
+    0.868,
+    0.737,
+    0.714
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Những pho tượng tròn thời Đông Sơn phản ánh sinh động đời sống vật chất và tinh thần của người Việt cổ thông qua hình ảnh con người, loài vật. Kỹ thuật đúc đồng đạt đến trình độ tinh xảo với các chi tiết tỉ mỉ, cân đối. Qua đó, chúng khẳng định đỉnh cao của nghệ thuật luyện kim và tư duy thẩm mỹ độc đáo trong văn hóa Đông Sơn.",
+    "verdict": "MỘT PHẦN",
+    "reason": "Câu trả lời đánh giá quá cao kỹ thuật tượng tròn (cho là đỉnh cao, tinh xảo) trong khi đáp án chuẩn nhận định tượng tròn chưa đạt tới đỉnh cao như các kỹ thuật khác."
+   },
+   "rag": {
+    "answer": "Các tượng tròn Đông Sơn tuy chưa đạt tới đỉnh cao như các kỹ thuật khác nhưng đã góp phần quan trọng vào việc định hình phong cách nghệ thuật đúc đồng độc đáo. Nhờ đó, nghệ thuật đúc đồng thời kỳ này có thêm nét riêng biệt, mang dấu ấn đặc trưng và khó nhầm lẫn.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác ý chính của đáp án chuẩn."
+   }
+  },
+  {
+   "id": 2604,
+   "category": "Culture",
+   "question": "Đời sống và vị thế của một người sẽ biến động ra sao khi họ rời bỏ lũy tre làng để ra thành phố sống?",
+   "gold": "Người dân mất đi sự che chở của công xã, không còn ai quan tâm tới gia thế, họ hàng hoặc bà con của họ, dẫn đến việc mất đi vị thế xã hội cũ.",
+   "retrieved_ids_scores": [
+    0.815,
+    0.758,
+    0.702
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, khi rời lũy tre làng ra thành phố, người lao động thường có cơ hội cải thiện thu nhập và tiếp cận dịch vụ hiện đại nhưng cũng đối mặt với áp lực mưu sinh lớn. Vị thế xã hội của họ có thể thay đổi theo hướng tích cực nếu thành công, hoặc gặp tình trạng bấp bênh, mất kết nối cộng đồng truyền thống. Tuy nhiên, họ thường phải chịu nhiều thiệt thòi hơn về an sinh xã hội và nhà ở so với cư dân đô thị lâu năm.",
+    "verdict": "MỘT PHẦN",
+    "reason": "Câu trả lời có nhắc đến việc mất kết nối cộng đồng nhưng lại tập trung chủ yếu vào cơ hội thu nhập và áp lực mưu sinh, chưa bám sát ý chính về việc mất đi vị thế xã hội cũ và sự che chở của công xã."
+   },
+   "rag": {
+    "answer": "Khi rời bỏ làng xã lên thành thị, người dân sẽ mất đi sự che chở của công xã cùng các mối quan hệ họ hàng quen thuộc. Điều này khiến họ đánh mất vị thế xã hội cũ và không còn ai quan tâm tới gia thế của mình. Do thiếu hụt chỗ dựa tinh thần và tình cảm truyền thống, họ buộc phải dựa vào các quy định pháp luật làm nền tảng mới cho cuộc sống.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác các ý chính của đáp án chuẩn về việc mất đi sự che chở của công xã và vị thế xã hội."
+   }
+  },
+  {
+   "id": 3999,
+   "category": "Culture",
+   "question": "Vì sao chúng ta lại cần phải dung hòa giữa việc rèn giũa bản thân và đề cao cái tôi cá nhân?",
+   "gold": "Việc kết hợp văn hóa tu thân và văn hóa phát huy cá nhân là quan trọng vì nó giúp cân bằng giữa trách nhiệm đối với cộng đồng và sự phát triển cá nhân, từ đó tạo ra hạnh phúc chung cho toàn nhân loại.",
+   "retrieved_ids_scores": [
+    0.758,
+    0.719,
+    0.717
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Dung hòa giữa rèn giũa bản thân và đề cao cái tôi giúp chúng ta phát triển năng lực cá nhân mà không trở nên kiêu ngạo, vị kỷ. Sự cân bằng này vừa giữ gìn được bản sắc riêng, vừa giúp chúng ta hòa nhập tốt hơn với cộng đồng và xã hội. Đây là chìa khóa để hoàn thiện nhân cách theo truyền thống văn hóa Việt Nam về sự hài hòa giữa \"tài\" và \"đức\".",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu bật được việc cân bằng giữa phát triển cá nhân và hòa nhập cộng đồng để hoàn thiện nhân cách."
+   },
+   "rag": {
+    "answer": "Chào bạn, việc kết hợp giữa văn hóa tu thân và phát huy cá nhân rất quan trọng vì nó giúp cân bằng giữa trách nhiệm cộng đồng và sự phát triển của bản thân. Sự dung hòa này tạo nên nền tảng vững chắc để mỗi cá nhân vừa khẳng định được giá trị riêng, vừa góp phần mang lại hạnh phúc chung cho toàn nhân loại.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đầy đủ và chính xác ý chính của đáp án chuẩn về việc cân bằng trách nhiệm cộng đồng và sự phát triển cá nhân để mang lại hạnh phúc chung."
+   }
+  },
+  {
+   "id": 4329,
+   "category": "Culture",
+   "question": "Việc biến tấu một vài từ trong các câu nói quen thuộc sẽ đem lại điều gì thuận lợi cho người học?",
+   "gold": "Việc này giúp người học dễ dàng áp dụng kiến thức đã ghi nhớ để diễn đạt ý tưởng của mình một cách linh hoạt.",
+   "retrieved_ids_scores": [
+    0.824,
+    0.688,
+    0.685
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Việc biến tấu câu nói giúp người học kích thích tư duy sáng tạo và ghi nhớ kiến thức lâu hơn. Cách này cũng tạo không khí học tập vui vẻ, giảm bớt áp lực và sự nhàm chán. Ngoài ra, nó còn giúp rèn luyện sự linh hoạt trong tư duy ngôn ngữ và phản xạ giao tiếp.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đúng ý chính về sự linh hoạt trong diễn đạt và bổ sung thêm các ý hợp lý khác."
+   },
+   "rag": {
+    "answer": "Việc thay đổi một hoặc hai chữ trong các câu có sẵn giúp người học dễ dàng áp dụng kiến thức đã ghi nhớ. Nhờ đó, họ có thể diễn đạt ý tưởng của mình một cách linh hoạt hơn.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời diễn đạt lại đầy đủ và chính xác ý chính của đáp án chuẩn."
+   }
+  },
+  {
+   "id": 658,
+   "category": "Law",
+   "question": "Bạn có thể giải thích giúp mình khái niệm thi hành án dân sự nghĩa là gì không?",
+   "gold": "Thi hành án dân sự là giai đoạn kết thúc của quá trình tố tụng, trong đó các bản án, quyết định dân sự của tòa án được thi hành.",
+   "retrieved_ids_scores": [
+    0.822,
+    0.788,
+    0.76
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, thi hành án dân sự là quá trình cơ quan nhà nước có thẩm quyền áp dụng các biện pháp pháp lý để buộc người phải thi hành án thực hiện các nghĩa vụ theo bản án, quyết định của Tòa án. Việc này nhằm bảo vệ quyền và lợi ích hợp pháp của cá nhân, tổ chức cũng như đảm bảo tính tôn nghiêm của pháp luật. Nếu bạn cần tìm hiểu thêm về thủ tục cụ thể, cứ hỏi cô nhé!",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời đã nêu đúng bản chất của thi hành án dân sự theo đáp án chuẩn và bổ sung thêm các thông tin chính xác."
+   },
+   "rag": {
+    "answer": "Chào bạn, cô Hương xin giải thích: Thi hành án dân sự là giai đoạn kết thúc của quá trình tố tụng, trong đó các bản án, quyết định dân sự của tòa án được thực thi trên thực tế. Hoạt động này nhằm đảm bảo hiệu lực pháp luật của bản án, đồng thời bảo vệ lợi ích của Nhà nước, quyền và lợi ích hợp pháp của các tổ chức, cá nhân.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đầy đủ và chính xác khái niệm thi hành án dân sự theo đáp án chuẩn, đồng thời bổ sung thêm ý nghĩa một cách chính xác."
+   }
+  },
+  {
+   "id": 1300,
+   "category": "Law",
+   "question": "Cấp chính quyền ở những khu vực hành chính kinh tế đặc thù được phép ra những loại văn bản nào?",
+   "gold": "Chính quyền địa phương ở đơn vị hành chính – kinh tế đặc biệt có thẩm quyền ban hành các văn bản quy phạm pháp luật phù hợp với đặc thù của đơn vị hành chính – kinh tế đặc biệt.",
+   "retrieved_ids_scores": [
+    0.854,
+    0.719,
+    0.706
+   ],
+   "had_context": true,
+   "no_rag": {
+    "answer": "Chào bạn, theo Luật Tổ chức chính quyền địa phương, cấp chính quyền ở đơn vị hành chính - kinh tế đặc biệt (đặc khu) được ban hành văn bản quy phạm pháp luật gồm quyết định của Hội đồng nhân dân và quyết định, chỉ thị của Ủy ban nhân dân. Các văn bản này phải phù hợp với Hiến pháp, luật và các văn bản của cơ quan nhà nước cấp trên. Ngoài ra, chúng còn phải đảm bảo đáp ứng yêu cầu phát triển kinh tế - xã hội đặc thù của khu vực đó.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đúng ý chính là được ban hành văn bản quy phạm pháp luật phù hợp với đặc thù của đơn vị hành chính - kinh tế đặc biệt."
+   },
+   "rag": {
+    "answer": "Chào bạn, tôi là Cô Hương. Chính quyền địa phương ở đơn vị hành chính – kinh tế đặc biệt có thẩm quyền ban hành các văn bản quy phạm pháp luật phù hợp với đặc thù của đơn vị đó. Các văn bản này được xây dựng nhằm đáp ứng yêu cầu quản lý và phát triển riêng của từng khu vực.",
+    "verdict": "ĐÚNG",
+    "reason": "Câu trả lời nêu đúng ý chính của đáp án chuẩn về thẩm quyền ban hành văn bản quy phạm pháp luật."
+   }
+  }
+ ]
+}
