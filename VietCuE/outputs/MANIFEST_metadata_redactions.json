@@ -1,0 +1,254 @@
+[
+ {
+  "file": "outputs/cue_rewrite/judge_scores/v1_original/claude-opus-4.6.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/cue_rewrite/judge_scores/v1_original/claude-sonnet-4.6.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/cue_rewrite/judge_scores/v1_original/deepseek-r1.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/cue_rewrite/judge_scores/v1_original/gemini-3.1-pro.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/cue_rewrite/judge_scores/v1_original/gpt-5.4-pro.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/cue_rewrite/judge_scores/v1_original/gpt-5.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/cue_rewrite/judge_scores/v2_vn_explicit/claude-opus-4.6.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/cue_rewrite/judge_scores/v2_vn_explicit/claude-sonnet-4.6.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/cue_rewrite/judge_scores/v2_vn_explicit/deepseek-r1.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/cue_rewrite/judge_scores/v2_vn_explicit/gemini-3.1-pro.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/cue_rewrite/judge_scores/v2_vn_explicit/gpt-5.4-pro.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/cue_rewrite/judge_scores/v2_vn_explicit/gpt-5.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/cue_rewrite/judge_scores/v3_tq_explicit/claude-opus-4.6.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/cue_rewrite/judge_scores/v3_tq_explicit/claude-sonnet-4.6.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/cue_rewrite/judge_scores/v3_tq_explicit/deepseek-r1.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/cue_rewrite/judge_scores/v3_tq_explicit/gemini-3.1-pro.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/cue_rewrite/judge_scores/v3_tq_explicit/gpt-5.4-pro.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/cue_rewrite/judge_scores/v3_tq_explicit/gpt-5.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/finetune/judge_scores/gpt-oss-20b-ft.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/finetune/judge_scores/qwen3-4b-base.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/finetune/judge_scores/qwen3-8b-base-thinking.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/finetune/judge_scores/qwen3-8b-base.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/finetune/judge_scores/qwen3-8b-ft-thinking.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/finetune/judge_scores/qwen3-8b-ft.json",
+  "redacted_metadata_fields": [
+   "source_file"
+  ]
+ },
+ {
+  "file": "outputs/judge_validation/judge_scores/aspect_based.json",
+  "redacted_metadata_fields": [
+   "data_file"
+  ]
+ },
+ {
+  "file": "outputs/judge_validation/judge_scores/cot.json",
+  "redacted_metadata_fields": [
+   "data_file"
+  ]
+ },
+ {
+  "file": "outputs/judge_validation/judge_scores/demonstration.json",
+  "redacted_metadata_fields": [
+   "data_file"
+  ]
+ },
+ {
+  "file": "outputs/judge_validation/judge_scores/zero_shot.json",
+  "redacted_metadata_fields": [
+   "data_file"
+  ]
+ },
+ {
+  "file": "outputs/leaderboard/responses/claude-opus-4.6.json",
+  "redacted_metadata_fields": [
+   "source"
+  ]
+ },
+ {
+  "file": "outputs/leaderboard/responses/claude-sonnet-4.6.json",
+  "redacted_metadata_fields": [
+   "source"
+  ]
+ },
+ {
+  "file": "outputs/leaderboard/responses/deepseek-r1.json",
+  "redacted_metadata_fields": [
+   "source"
+  ]
+ },
+ {
+  "file": "outputs/leaderboard/responses/gemini-2.5-flash.json",
+  "redacted_metadata_fields": [
+   "source"
+  ]
+ },
+ {
+  "file": "outputs/leaderboard/responses/gemini-2.5-pro.json",
+  "redacted_metadata_fields": [
+   "source"
+  ]
+ },
+ {
+  "file": "outputs/leaderboard/responses/gpt-4o-mini.json",
+  "redacted_metadata_fields": [
+   "source"
+  ]
+ },
+ {
+  "file": "outputs/leaderboard/responses/gpt-4o.json",
+  "redacted_metadata_fields": [
+   "source"
+  ]
+ },
+ {
+  "file": "outputs/leaderboard/responses/gpt-5.4-mini.json",
+  "redacted_metadata_fields": [
+   "source"
+  ]
+ },
+ {
+  "file": "outputs/leaderboard/responses/gpt-5.4-nano.json",
+  "redacted_metadata_fields": [
+   "source"
+  ]
+ },
+ {
+  "file": "outputs/leaderboard/responses/gpt-5.4-pro.json",
+  "redacted_metadata_fields": [
+   "source"
+  ]
+ },
+ {
+  "file": "outputs/leaderboard/responses/gpt-oss-120b.json",
+  "redacted_metadata_fields": [
+   "source"
+  ]
+ },
+ {
+  "file": "outputs/leaderboard/responses/gpt-oss-20b.json",
+  "redacted_metadata_fields": [
+   "source"
+  ]
+ },
+ {
+  "file": "outputs/leaderboard/responses/llama-3.1-8b.json",
+  "redacted_metadata_fields": [
+   "source"
+  ]
+ },
+ {
+  "file": "outputs/leaderboard/responses/llama-3.2-90b-vision.json",
+  "redacted_metadata_fields": [
+   "source"
+  ]
+ }
+]
