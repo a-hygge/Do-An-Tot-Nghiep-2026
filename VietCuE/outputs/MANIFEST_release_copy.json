@@ -1,0 +1,557 @@
+[
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/VietCuE_test_247.json",
+  "dest": "data/VietCuE_test_247.json",
+  "sha256": "640192c8c3c77176ee0d7e9dd43288dc6e12f9b6dff09f976a8800f08cd7b715"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/VietCuE_train_5081.json",
+  "dest": "data/VietCuE_train_5081.json",
+  "sha256": "53e7816d909b8498e03f77e0f7cdb604a4b4f8ef1d0b6ac572e994967b9a02b4"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/cultural_lexicon_166.json",
+  "dest": "data/cultural_lexicon_166.json",
+  "sha256": "73a77b6f2175f6bee518eec9f998cc4fb98d833b92fde75b3ed0ab9f80feac39"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/duplicate_groups.json",
+  "dest": "data/duplicate_groups.json",
+  "sha256": "dbd7f30b208e36fbe866b193e18e38898d01f8b63e9d7d4ad117f3a02b36b9d5"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/LICENSE",
+  "dest": "data/LICENSE",
+  "sha256": "990f626f407e097b297c2def433c53ad3ec3321cf9001fe62ffa1cf1a2baacd1"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/control_250/control_250.json",
+  "dest": "data/control_250/control_250.json",
+  "sha256": "fd4000992279c073d989ac25bc10f270b455e0e025271ee6561a1c88ca34d141"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/control_250/stage1_wrong_ids.json",
+  "dest": "data/control_250/stage1_wrong_ids.json",
+  "sha256": "53b94f034b1a267374ca3a9bc50603a52ac49ac9da3235606a14103d8e74bffa"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/control_250/stage2_wrong_ids.json",
+  "dest": "data/control_250/stage2_wrong_ids.json",
+  "sha256": "a42f81c946974de6933282eb9375d32632fe85072efcd53e5564d939f6545950"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/control_250/stage3_wrong_ids.json",
+  "dest": "data/control_250/stage3_wrong_ids.json",
+  "sha256": "320ab1ec741e0f149fa7023c129e3c59d1b1aada1fab48b737a2dc95e779771b"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/v1_original.json",
+  "dest": "data/cue_rewrite/v1_original.json",
+  "sha256": "2daf1b0b7b05cc48bfde34b604570428724960aac4bdb5e5a5266bbe9345d824"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/v2_vn_explicit.json",
+  "dest": "data/cue_rewrite/v2_vn_explicit.json",
+  "sha256": "2c956bd9d435bc3be0d41a84900be347ba8d4c19717955441520e8465748466e"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/v3_tq_explicit.json",
+  "dest": "data/cue_rewrite/v3_tq_explicit.json",
+  "sha256": "3fa151886d22af013974cb42401cf763c3cd7a73258d62313c76d7938d4d5647"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/human_annotations/annotator_B.xlsx",
+  "dest": "data/human_annotations/annotator_B.xlsx",
+  "sha256": "e501ed3867d12af3c465a5012127c3004fcb5d9dea1d9881e029ad19377c2379"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/human_annotations/excluded/annotator_A.xlsx",
+  "dest": "data/human_annotations/excluded/annotator_A.xlsx",
+  "sha256": "fa15420a7a64106e33a29658ea69938daf514a0ff53c5a58f96a4f395e1c375f"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/human_annotations/excluded/kappa_report_A_vs_B.txt",
+  "dest": "data/human_annotations/excluded/kappa_report_A_vs_B.txt",
+  "sha256": "f6e8ce63fc786f7ffb6a61c6e803f36e2d5d9590f0df694c33a152aedab2ce62"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/human_annotations/excluded/overlap_A_vs_B.csv",
+  "dest": "data/human_annotations/excluded/overlap_A_vs_B.csv",
+  "sha256": "dd750e6872281dcfb0961791ff7866faa5ba0f42e7f883a85a28707e828ac23d"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/human_annotations/excluded/README.md",
+  "dest": "data/human_annotations/excluded/README.md",
+  "sha256": "e71079ebad00adf2b844dd1423d03e47f09015b684545cb81f614a1c18b5c794"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/model_outputs/claude-opus-4.6.json",
+  "dest": "outputs/leaderboard/responses/claude-opus-4.6.json",
+  "sha256": "9f979a4cbc70c69bbcd4921efe180ce813e5188318f501b6677dbc051f2bc691"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/model_outputs/claude-sonnet-4.6.json",
+  "dest": "outputs/leaderboard/responses/claude-sonnet-4.6.json",
+  "sha256": "043081e1023553c1c3c96c6db45f11d7ac1fbadab0de674f4d164467b09ce77e"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/model_outputs/deepseek-r1.json",
+  "dest": "outputs/leaderboard/responses/deepseek-r1.json",
+  "sha256": "2b36a3919f46e100a99dae93967904005d460d0a70ce0c5c7f79fbc6541fa9d1"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/model_outputs/gemini-2.5-flash.json",
+  "dest": "outputs/leaderboard/responses/gemini-2.5-flash.json",
+  "sha256": "edba18f419119343a91be04c605fafe5eb8ac426a535c620866cbb47c8b129c4"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/model_outputs/gemini-2.5-pro.json",
+  "dest": "outputs/leaderboard/responses/gemini-2.5-pro.json",
+  "sha256": "5d07105174731705a0d3ea50c19f289c6499b359a85d2423b819aac4b63efe12"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/model_outputs/gemini-3.1-pro-preview.json",
+  "dest": "outputs/leaderboard/responses/gemini-3.1-pro.json",
+  "sha256": "567d6324ba1c52b8b8f828894fce951b34434f69ec905eb7cda3030bb2d49c52"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/model_outputs/gpt-4o-mini.json",
+  "dest": "outputs/leaderboard/responses/gpt-4o-mini.json",
+  "sha256": "271a2d2a6bbee83d6e5db8f4e9804b7f6b4bc26438c900f62775ff773b199cdf"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/model_outputs/gpt-4o.json",
+  "dest": "outputs/leaderboard/responses/gpt-4o.json",
+  "sha256": "c990fd5153a3100462ac3bcce8bb8d9385f3ad75cf5d2124b567fea394e36190"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/model_outputs/gpt-5.4-mini.json",
+  "dest": "outputs/leaderboard/responses/gpt-5.4-mini.json",
+  "sha256": "bb8165d50f48d9e9989c407b52910fbe03e7a18c5a2b7ae7b802d93858fd8b04"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/model_outputs/gpt-5.4-nano.json",
+  "dest": "outputs/leaderboard/responses/gpt-5.4-nano.json",
+  "sha256": "9717f2950a04af73cb2cbbb935e3a1df0a576ef2e756fd08a00b45c2fa300903"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/model_outputs/gpt-5.4-pro.json",
+  "dest": "outputs/leaderboard/responses/gpt-5.4-pro.json",
+  "sha256": "9521375c054f2e3eaf1d3d107533743768a3c6eb7f427499abc914e638de61a4"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/model_outputs/gpt-oss-120b.json",
+  "dest": "outputs/leaderboard/responses/gpt-oss-120b.json",
+  "sha256": "4c8d60da25742fe1e5cd7da0bd674940df6cf27a2552f28dc384eae46288f4fe"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/model_outputs/gpt-oss-20b.json",
+  "dest": "outputs/leaderboard/responses/gpt-oss-20b.json",
+  "sha256": "cf792afa4614f02ec4c59fa1eced95ec21c5e85e0c35ff0eed27ec76a6fec1f2"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/model_outputs/llama-3-1-8b.json",
+  "dest": "outputs/leaderboard/responses/llama-3.1-8b.json",
+  "sha256": "0f21c717c4e73c28746e54539bb38a437d3333eaa2b9d19c04d964baf10fbf99"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/model_outputs/llama-3-2-90b-vision.json",
+  "dest": "outputs/leaderboard/responses/llama-3.2-90b-vision.json",
+  "sha256": "484b9c38dec2faacf2ca8e7499e62fc2fa42d49eeb502b1fc49720a267f881b9"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/model_outputs/meta_llama-3.3-70b-instruct.json",
+  "dest": "outputs/leaderboard/responses/llama-3.3-70b.json",
+  "sha256": "61d291b0f5cc5b73f8212b4fe8de593b3b31359c59759670278a626b620c78ea"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/model_outputs/openai_gpt-5.json",
+  "dest": "outputs/leaderboard/responses/gpt-5.json",
+  "sha256": "c8f9a3c5236fab46e8f3429f2a87581cee5e822f8609c0d17be77f7b97e59b6e"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/model_outputs/qwen_qwen3-next-80b-a3b-instruct.json",
+  "dest": "outputs/leaderboard/responses/qwen3-next-80b.json",
+  "sha256": "8aa4efa041c0917d410724c170e0d11c7422427f980ca67830715e71840ddd4a"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/model_outputs/qwen_qwen3.5-397b-a17b.json",
+  "dest": "outputs/leaderboard/responses/qwen3.5-397b.json",
+  "sha256": "9ab6406d9abd4e50507d1527529dd18cea13d0f77184e15a7f34ced4ef281ba9"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_scores/claude-opus-4.6_judged.json",
+  "dest": "outputs/leaderboard/judge_scores/claude-opus-4.6.json",
+  "sha256": "223f58dba9a60700c48132de71e4978ba88b0ee0cf2b1d4cce5cf519a8064f4e"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_scores/claude-sonnet-4.6_judged.json",
+  "dest": "outputs/leaderboard/judge_scores/claude-sonnet-4.6.json",
+  "sha256": "6ca48edd3af8e6f8eb87bb289b8430382a1984844fe71f71874820c8b5075afa"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_scores/deepseek-r1_judged.json",
+  "dest": "outputs/leaderboard/judge_scores/deepseek-r1.json",
+  "sha256": "cd524484d0299819a9f77985cb0269af18dc2fb3bd80307d05c03f1f10c87268"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_scores/gemini-2.5-flash_judged.json",
+  "dest": "outputs/leaderboard/judge_scores/gemini-2.5-flash.json",
+  "sha256": "21c6ec499cee9088faf01016ba9b2b7ea022561f66e42f9a687b062b4bdd109b"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_scores/gemini-2.5-pro_judged.json",
+  "dest": "outputs/leaderboard/judge_scores/gemini-2.5-pro.json",
+  "sha256": "9bf96ad7f85df586fbc2b2fe0151e47f6bcc267e121caa83d0cd8c3a4d463b1e"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_scores/gemini-3.1-pro-preview_judged.json",
+  "dest": "outputs/leaderboard/judge_scores/gemini-3.1-pro.json",
+  "sha256": "f0e2caffafb203bc31afde1d2444b85676c14be573764c1873fc9c1722bd0ab0"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_scores/gpt-4o-mini_judged.json",
+  "dest": "outputs/leaderboard/judge_scores/gpt-4o-mini.json",
+  "sha256": "66fd78be70167f525addcd9433f3348bc60d4cd6161dd8683fa186d3c564ed97"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_scores/gpt-4o_judged.json",
+  "dest": "outputs/leaderboard/judge_scores/gpt-4o.json",
+  "sha256": "a08cba76e7016d29b4c8ca9e1468cee3334d22b5ac5a29da24f0e9f94c7bb4dc"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_scores/gpt-5.4-mini_judged.json",
+  "dest": "outputs/leaderboard/judge_scores/gpt-5.4-mini.json",
+  "sha256": "a0fa50ec9b5d67fa023a74a2a0eb9cb531eea95e7f53ee4b3843e502c8461dae"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_scores/gpt-5.4-nano_judged.json",
+  "dest": "outputs/leaderboard/judge_scores/gpt-5.4-nano.json",
+  "sha256": "c3436b75db9a6e6849d96914994929b45afaec34390451cf858a0085c32fd8df"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_scores/gpt-5.4-pro_judged.json",
+  "dest": "outputs/leaderboard/judge_scores/gpt-5.4-pro.json",
+  "sha256": "9b08ff0d34d8ce826815f133e8418d9430106c2088256bbbef3dc722ecb5e262"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_scores/gpt-oss-120b_judged.json",
+  "dest": "outputs/leaderboard/judge_scores/gpt-oss-120b.json",
+  "sha256": "efd59a9c97ae8e86ddd68cdc3e0a3cca953bb805e9147edd569fc39c3b9c65ba"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_scores/gpt-oss-20b_judged.json",
+  "dest": "outputs/leaderboard/judge_scores/gpt-oss-20b.json",
+  "sha256": "cedbf3961ec2495da269d740d3ba4b20ca7239748291fc868f177529f1fd22e2"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_scores/llama-3-1-8b_judged.json",
+  "dest": "outputs/leaderboard/judge_scores/llama-3.1-8b.json",
+  "sha256": "ea9286a170f9592c38ab6faf26a353c13fc1706ca6ddfeb01815d09eaaf7af56"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_scores/llama-3-2-90b-vision_judged.json",
+  "dest": "outputs/leaderboard/judge_scores/llama-3.2-90b-vision.json",
+  "sha256": "105b86a800eb4a6dbe51dc1838957056e5c99a704fa7703519eece9b2851fdb1"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_scores/meta_llama-3.3-70b-instruct_judged.json",
+  "dest": "outputs/leaderboard/judge_scores/llama-3.3-70b.json",
+  "sha256": "0959a8cc59a9e3c929cfb1625ea8bb292f631d08d63c0fe828bc21c4b2631f4a"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_scores/openai_gpt-5_judged.json",
+  "dest": "outputs/leaderboard/judge_scores/gpt-5.json",
+  "sha256": "a834665987405603d794548b18ac126cbafe08b114892aea7de2f2fb0ddbc182"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_scores/qwen_qwen3-next-80b-a3b-instruct_judged.json",
+  "dest": "outputs/leaderboard/judge_scores/qwen3-next-80b.json",
+  "sha256": "4c4515ad46cc04bd27a40521787c5b4a217282311252f529b095c4ec34a9909e"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_scores/qwen_qwen3.5-397b-a17b_judged.json",
+  "dest": "outputs/leaderboard/judge_scores/qwen3.5-397b.json",
+  "sha256": "875f16c2cc280b8d9701f0ec1502a95a929766c7755ef0940589de638c886909"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_ablation_outputs/aspect_based.json",
+  "dest": "outputs/judge_validation/judge_scores/aspect_based.json",
+  "sha256": "27317273d4f741e2ec9e5ae29b5026cc6bc5b123aba89cb8d52a6f84413ce762"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_ablation_outputs/cot.json",
+  "dest": "outputs/judge_validation/judge_scores/cot.json",
+  "sha256": "f179be418a6cafed2bbde7ef1d8fe4c405b0455aefd5f62693b10cf6bec31613"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_ablation_outputs/demonstration.json",
+  "dest": "outputs/judge_validation/judge_scores/demonstration.json",
+  "sha256": "3743581fcfc7e1607652864f0042a3137368f97b1577cc43ba2d4592a530a646"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/judge_ablation_outputs/zero_shot.json",
+  "dest": "outputs/judge_validation/judge_scores/zero_shot.json",
+  "sha256": "f7e89f785cd82b5064ebedbdbd0a5bf3933e78602bddc51fd4a59296cda209eb"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v1_original__claude-opus-4.6_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v1_original/claude-opus-4.6.json",
+  "sha256": "f193dbd169ebd6b4bc6b2f8984e32e3d1042ac6e4500be9c75a948f822d8ece2"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v1_original__claude-sonnet-4.6_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v1_original/claude-sonnet-4.6.json",
+  "sha256": "968dcbcc19126d0a2736e37f0b05f5e0b2d9c0e12ba4441780bbbaca16e8799a"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v1_original__deepseek-r1_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v1_original/deepseek-r1.json",
+  "sha256": "3f7bdda3ad00c751011dc45d892d872292e5f41ad4f36cb3a336d281621aa137"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v1_original__gemini-3.1-pro-preview_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v1_original/gemini-3.1-pro.json",
+  "sha256": "5e0645ae3fb01ca0b2ef1b03f4dccca168d68ec849d8bbb72733a034b6248c27"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v1_original__gpt-5.4-pro_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v1_original/gpt-5.4-pro.json",
+  "sha256": "e21a066a5be32cbd602080d4cbd30512df1f3c02f0396b13555368f4da36ebec"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v1_original__gpt-5_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v1_original/gpt-5.json",
+  "sha256": "3c8e3b010b587d97acf2bed216cccd2650182f2c81f41092c787a8846325ccab"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v1_original__llama-3.3-70b_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v1_original/llama-3.3-70b.json",
+  "sha256": "65a65c53eb4f1c59066a0720986c9974a28e50cc2e10e7c945411d00bd605c99"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v1_original__qwen3-next-80b_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v1_original/qwen3-next-80b.json",
+  "sha256": "244ee59e2a37caac2004865cb06a30c0c1efe71840c46118b01442098683084f"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v1_original__qwen3.5-397b_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v1_original/qwen3.5-397b.json",
+  "sha256": "1ea922b432e53febaf0c52ff3fa7e136d5f802b9a7a2dc6b6c6f402c9f7f8939"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v2_vn_explicit__claude-opus-4.6_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v2_vn_explicit/claude-opus-4.6.json",
+  "sha256": "dd8e56461644c57f44c32b6c9542834522927e9ce1023a0ed64c7589f1495409"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v2_vn_explicit__claude-sonnet-4.6_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v2_vn_explicit/claude-sonnet-4.6.json",
+  "sha256": "ffd2b23c6858625550a912d897badfe49044ddffdf61f552e00097c93c4ff71d"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v2_vn_explicit__deepseek-r1_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v2_vn_explicit/deepseek-r1.json",
+  "sha256": "21751499329aa3b7513e9fc2e495418cee9829efb02cde57bdb90501339b7329"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v2_vn_explicit__gemini-3.1-pro-preview_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v2_vn_explicit/gemini-3.1-pro.json",
+  "sha256": "ae2b0cf5b5391297658160f30dd93f6a4bc032ddcb5bab31840f35160ebb7a27"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v2_vn_explicit__gpt-5.4-pro_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v2_vn_explicit/gpt-5.4-pro.json",
+  "sha256": "b2d0fb5d9541b8fef66c57ed636df674607edbf2ca26c07a53a99d3c8b2d9c2c"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v2_vn_explicit__gpt-5_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v2_vn_explicit/gpt-5.json",
+  "sha256": "3e5a439eb1410aef2b95dcb0a68a0baf93ccb129b7edd289380c6a3f53afadeb"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v2_vn_explicit__llama-3.3-70b_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v2_vn_explicit/llama-3.3-70b.json",
+  "sha256": "8243a4ab2d28dd36cf447586f3096e61b73579ca58504ea78697857cd6b48e56"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v2_vn_explicit__qwen3-next-80b_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v2_vn_explicit/qwen3-next-80b.json",
+  "sha256": "1b664f2cd50c89b09676108574e5985289a4439b33546ae2016fd461a4cf15d0"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v2_vn_explicit__qwen3.5-397b_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v2_vn_explicit/qwen3.5-397b.json",
+  "sha256": "0cc14806fe4f39c21d2ca7bcea52aeddd171090e49f81042524310724a35545b"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v3_tq_explicit__claude-opus-4.6_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v3_tq_explicit/claude-opus-4.6.json",
+  "sha256": "eb99caa66ae579a97bc11f1b2dad043a8ff90b3259ca8f1bfda9cf00bee4c621"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v3_tq_explicit__claude-sonnet-4.6_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v3_tq_explicit/claude-sonnet-4.6.json",
+  "sha256": "bd4ed81e88dd84fba69b03c98f9d4ce29279a1ec9778a4bfbde9c953aa19c597"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v3_tq_explicit__deepseek-r1_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v3_tq_explicit/deepseek-r1.json",
+  "sha256": "11233c9323116fa9d64245f7760c36221de38fd0c37b820f9f78d5ee9ddc7149"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v3_tq_explicit__gemini-3.1-pro-preview_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v3_tq_explicit/gemini-3.1-pro.json",
+  "sha256": "2e58ef0b612cca86f66758ba1c8123b116778af095e220a3b96d54f63a138af6"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v3_tq_explicit__gpt-5.4-pro_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v3_tq_explicit/gpt-5.4-pro.json",
+  "sha256": "b6496feff2ead29a101336b27da4db046395a727d383aa0a15c372bfe6b0ca28"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v3_tq_explicit__gpt-5_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v3_tq_explicit/gpt-5.json",
+  "sha256": "ecac4f178643def0bd41bc5f1a2b15a38ab0923eddb840494669103093237289"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v3_tq_explicit__llama-3.3-70b_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v3_tq_explicit/llama-3.3-70b.json",
+  "sha256": "88a36e2cf325c34c63dbc745691265c322d93028deae2f8d97a17e3c083a843d"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v3_tq_explicit__qwen3-next-80b_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v3_tq_explicit/qwen3-next-80b.json",
+  "sha256": "d7dd19d98a1b42a27297f8a5968291bf6e3eaaeb17b06fbf7e289646ed91a8ae"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/judge_outputs/v3_tq_explicit__qwen3.5-397b_judged.json",
+  "dest": "outputs/cue_rewrite/judge_scores/v3_tq_explicit/qwen3.5-397b.json",
+  "sha256": "b25a3842f2074b55dcd12ac9bce7c46f57e8846bc5d2bfc6e3da1f80e034d696"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/framing_summary.json",
+  "dest": "outputs/cue_rewrite/framing_summary.json",
+  "sha256": "c000e5d38cc1a027c8153fa26d29f2530b440fba4caf47526efc0f0e69d27423"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/framing_variants/framing_summary_9models.json",
+  "dest": "outputs/cue_rewrite/framing_summary_9models.json",
+  "sha256": "f91a530a7d8237d68d068f4f61769886fccec5803535a9a9bbf5b4b571a0769b"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/control_250/control_250_scores.json",
+  "dest": "outputs/control_250/control_250_scores.json",
+  "sha256": "c088131d8418e56e02f91c35739b2e15dc32c56469098bd07d1120bd01c3a93f"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/lm_match_outputs/csat_lmmatch_per_item.json",
+  "dest": "outputs/lm_match/csat_lmmatch_per_item.json",
+  "sha256": "b7a7cfaa6a07f8ffbb8c59062d8670d9dc2e31e719a885d20c655d60727b3997"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/lm_match_outputs/csat_vs_lmmatch.json",
+  "dest": "outputs/lm_match/csat_vs_lmmatch.json",
+  "sha256": "ec74595c1e126a644c321e9b046648e1aa46fa141df5dce3a528f28b25a3f37c"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/finetune_outputs/gpt-oss-20b-ft_judged.json",
+  "dest": "outputs/finetune/judge_scores/gpt-oss-20b-ft.json",
+  "sha256": "fd0f005608b7013971ea2e0805c6d5bc13f40a632ba2d5fea1141037c9aa74e2"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/finetune_outputs/qwen3-4b-base-v2_judged.json",
+  "dest": "outputs/finetune/judge_scores/qwen3-4b-base-v2.json",
+  "sha256": "674c86b4c46943bb3f95e5c43d5c59c925a004f3b12bc5a4b3ae9d0804120725"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/finetune_outputs/qwen3-4b-base_judged.json",
+  "dest": "outputs/finetune/judge_scores/qwen3-4b-base.json",
+  "sha256": "58b05a09cbe1ec20e4e6cea5ef6f887d4fd19f05ee6df0fcb8b4ec24b756de4e"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/finetune_outputs/qwen3-4b-ft_judged.json",
+  "dest": "outputs/finetune/judge_scores/qwen3-4b-ft.json",
+  "sha256": "238f9aba6eaef729e6010264b055dcd948097287a4b8f1728d4716c39586e5e6"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/finetune_outputs/qwen3-4b-sft-ep1_judged.json",
+  "dest": "outputs/finetune/judge_scores/qwen3-4b-sft-ep1.json",
+  "sha256": "f03a1d12bec20489dac7158e37bfe689be3860cdb10f371c7c6524c16359fc05"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/finetune_outputs/qwen3-4b-sft-ep2_judged.json",
+  "dest": "outputs/finetune/judge_scores/qwen3-4b-sft-ep2.json",
+  "sha256": "ca10592ec9cdde8441ff8c7d989d09ba56a562c6c5248a82ea94d6df9ee1aed5"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/finetune_outputs/qwen3-4b-sft-ep3_judged.json",
+  "dest": "outputs/finetune/judge_scores/qwen3-4b-sft-ep3.json",
+  "sha256": "e290bbc36ce6204b0e336af29e440139441f85a62fc7395d974997a7074920eb"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/finetune_outputs/qwen3-4b-sft-ep4_judged.json",
+  "dest": "outputs/finetune/judge_scores/qwen3-4b-sft-ep4.json",
+  "sha256": "17d724de6922347af418035936bce522a356c82153330cf8725bc0b480dfd3cd"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/finetune_outputs/qwen3-4b-sft-ep5_judged.json",
+  "dest": "outputs/finetune/judge_scores/qwen3-4b-sft-ep5.json",
+  "sha256": "20fb9f8cf0683c43ee2454a7f46df0f89e731fea29668a00658ed035f1147197"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/finetune_outputs/qwen3-8b-base-thinking_judged.json",
+  "dest": "outputs/finetune/judge_scores/qwen3-8b-base-thinking.json",
+  "sha256": "fbb49efb38814323b174d17097e2a715c96bf7a3ff2cd0a8f43ecffe1652c247"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/finetune_outputs/qwen3-8b-base-v2_judged.json",
+  "dest": "outputs/finetune/judge_scores/qwen3-8b-base-v2.json",
+  "sha256": "1d1b31e8f16cd5306cf91c097ec046840fe78a0c5f799e08a858dea574faa2a0"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/finetune_outputs/qwen3-8b-base_judged.json",
+  "dest": "outputs/finetune/judge_scores/qwen3-8b-base.json",
+  "sha256": "4e604dc8f19b81de6a3cb0c15e69f5711ca7e9797330755136e6fa06cf9c1735"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/finetune_outputs/qwen3-8b-ft-fullsft3ep_judged.json",
+  "dest": "outputs/finetune/judge_scores/qwen3-8b-ft-fullsft3ep.json",
+  "sha256": "c785617c86b1abf800410e1040ea41b902d1ff8b2a405fd19affa6857f06bef3"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/finetune_outputs/qwen3-8b-ft-thinking_judged.json",
+  "dest": "outputs/finetune/judge_scores/qwen3-8b-ft-thinking.json",
+  "sha256": "00292a289ce401039814c95a03effc3e9ec6519f0065a0d6804b5abf97876e26"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/finetune_outputs/qwen3-8b-ft_judged.json",
+  "dest": "outputs/finetune/judge_scores/qwen3-8b-ft.json",
+  "sha256": "57b83565a39e80a366b4de310f56f0e7bf67514c1976ccf5540e17ba29e8e919"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/finetune_outputs/qwen3-8b-sft-ep1_judged.json",
+  "dest": "outputs/finetune/judge_scores/qwen3-8b-sft-ep1.json",
+  "sha256": "5a1a6fa65f7f6fd0bc15f867cbb77903b8382b19c38862af41fd6862a0959ce9"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/finetune_outputs/qwen3-8b-sft-ep2_judged.json",
+  "dest": "outputs/finetune/judge_scores/qwen3-8b-sft-ep2.json",
+  "sha256": "00520911566f59587167e01445513e10c5b757219e1b11b6e36b749639650bbd"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/finetune_outputs/qwen3-8b-sft-ep3_judged.json",
+  "dest": "outputs/finetune/judge_scores/qwen3-8b-sft-ep3.json",
+  "sha256": "bee5915d3bb5a0b03c1389ba5f9535b6d2aa39ef90155a2501b5dade72e96e4d"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/finetune_outputs/qwen3-8b-sft-ep4_judged.json",
+  "dest": "outputs/finetune/judge_scores/qwen3-8b-sft-ep4.json",
+  "sha256": "46c2c61aa555531cfb8d82666ef67cb5f9f2372bf5c4e1c661ebd2085438be63"
+ },
+ {
+  "source": "<working-repo>/emnlp_submission/dataset/finetune_outputs/qwen3-8b-sft-ep5_judged.json",
+  "dest": "outputs/finetune/judge_scores/qwen3-8b-sft-ep5.json",
+  "sha256": "f5bd55f3fe7cbb6bbffae2f37bc737987b930bb3ba47bfd210581b84c90578c7"
+ }
+]
