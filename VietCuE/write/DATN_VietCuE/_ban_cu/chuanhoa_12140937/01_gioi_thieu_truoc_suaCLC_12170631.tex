@@ -1,0 +1,130 @@
+%% ===========================================================================
+%% CHƯƠNG 1. TỔNG QUAN VỀ BÀI TOÁN
+%% ===========================================================================
+\chapter{TỔNG QUAN VỀ BÀI TOÁN ĐÁNH GIÁ NĂNG LỰC HIỂU BIẾT VĂN HÓA CỦA MÔ HÌNH NGÔN NGỮ LỚN}
+\label{chap:intro}
+%% Header rút gọn cho vừa một dòng
+\markboth{CHƯƠNG 1. TỔNG QUAN VỀ BÀI TOÁN ĐÁNH GIÁ NĂNG LỰC VĂN HÓA CỦA LLM}{}
+
+Chương này giới thiệu bài toán đánh giá năng lực hiểu biết văn hóa Việt Nam của các mô hình ngôn ngữ lớn và những thách thức đặt ra khi xây dựng một bộ dữ liệu đánh giá cho mảng tri thức này. Trên cơ sở điểm lại các nghiên cứu liên quan và những hạn chế còn tồn tại, chương nêu động lực và các đóng góp chính của nghiên cứu.
+
+\section[Tổng quan về bài toán đánh giá tri thức văn hóa của mô hình ngôn ngữ lớn]{\sit{Tổng quan về bài toán đánh giá tri thức văn hóa của mô hình ngôn ngữ lớn}}
+\label{sec:intro-overview}
+
+Mô hình ngôn ngữ lớn (Large Language Model -- LLM) là các mạng nơ-ron dựa trên kiến trúc Transformer \parencite{vaswani2017attention}, được huấn luyện trên lượng văn bản rất lớn để dự đoán từ tiếp theo. Từ GPT-3 \parencite{brown2020language} đến các mô hình được tinh chỉnh theo chỉ dẫn \parencite{ouyang2022training} và các thế hệ mô hình hiện nay như GPT-4 \parencite{openai2023gpt4} hay Qwen3 \parencite{yang2025qwen3}, LLM đã trở thành công cụ phổ biến để trả lời câu hỏi bằng ngôn ngữ tự nhiên. Người dùng ngày càng hỏi LLM về lịch sử, pháp luật, phong tục hay tín ngưỡng của chính đất nước mình. Vì vậy, câu hỏi ``mô hình có thực sự hiểu văn hóa của một quốc gia hay không'' không chỉ là câu hỏi học thuật mà còn liên quan trực tiếp tới chất lượng thông tin mà người dùng nhận được.
+
+Đánh giá năng lực của LLM thường dựa trên các bộ dữ liệu chuẩn, hay còn gọi là benchmark. Một benchmark gồm một tập câu hỏi có đáp án chuẩn và một quy trình chấm điểm. Kết quả chấm được tổng hợp thành một con số, thường là độ chính xác, rồi xếp hạng các mô hình theo con số này. Với kiến thức tổng quát bằng tiếng Anh, MMLU \parencite{hendrycks2021measuring} đã trở thành benchmark tiêu chuẩn. Với tiếng Việt, cộng đồng nghiên cứu đã xây dựng một số benchmark như VMLU \parencite{bui2025vmlu}, ViLLM-Eval \parencite{nguyen2024villmeval} và phần tiếng Việt của SEA-HELM \parencite{susanto2025seahelm}, được tổng quan ở Mục~\ref{sec:intro-related}.
+
+Tri thức văn hóa có một số đặc điểm khiến việc đánh giá trở nên khó hơn so với kiến thức tổng quát. Thứ nhất, câu trả lời đúng thường gắn với những tên gọi chuẩn: tên triều đại, tên lễ hội, tên bộ luật, thuật ngữ tôn giáo. Một mô hình có thể diễn đạt đúng ý khái quát nhưng không sử dụng chính xác tên gọi đó.
+
+Thứ hai, nhiều câu hỏi văn hóa có thể bị hiểu theo bối cảnh của một nền văn hóa khác. Việt Nam và Trung Quốc có lịch sử giao thoa lâu dài, nên một câu hỏi về phong tục có thể được trả lời theo phong tục Trung Hoa nếu mô hình không nhận ra bối cảnh Việt Nam. Thứ ba, dữ liệu văn hóa Việt Nam chiếm tỉ lệ rất nhỏ trong dữ liệu huấn luyện của các mô hình lớn, nên năng lực của mô hình ở mảng này khó suy ra từ kết quả trên tiếng Anh.
+
+Nghiên cứu này tập trung vào bài toán xây dựng bộ dữ liệu và đánh giá tri thức văn hóa Việt Nam của LLM trong định dạng hỏi đáp mở. Ở định dạng này, mô hình nhận một câu hỏi bằng tiếng Việt và phải tự viết câu trả lời, thay vì chọn một phương án có sẵn. Câu trả lời sau đó được so với đáp án chuẩn. Trọng tâm của nghiên cứu gồm hai phần: (i) xây dựng một bộ dữ liệu đủ khó để phân biệt các mô hình tiên tiến, và (ii) xây dựng một giao thức đánh giá tách con số độ chính xác thành nhiều trục đo riêng, để biết mô hình đúng hay sai \emph{theo cách nào}.
+
+\section{Những thách thức của bài toán}
+\label{sec:intro-challenges}
+
+Đánh giá tri thức văn hóa của LLM không chỉ đơn thuần là đo tỉ lệ câu trả lời đúng. Bài toán đặt ra nhiều thách thức, từ việc lựa chọn định dạng câu hỏi và cách báo cáo kết quả, đến cách chấm câu trả lời mở và xây dựng một tập kiểm thử đủ khó.
+
+\subsection{Benchmark trắc nghiệm đang tiến gần mức trần}
+
+Trong những năm qua, cộng đồng nghiên cứu đã xây dựng nhiều benchmark để đánh giá năng lực của LLM trên tiếng Việt, tiêu biểu như VMLU \parencite{bui2025vmlu}, ViLLM-Eval \parencite{nguyen2024villmeval} hay phần tiếng Việt của SEA-HELM \parencite{susanto2025seahelm}. Phần lớn các benchmark này sử dụng định dạng trắc nghiệm hoặc điền từ vào chỗ trống, còn gọi là cloze. Ưu điểm của các định dạng này là có thể chấm tự động một cách nhanh chóng và khách quan, do mỗi câu hỏi chỉ có một đáp án đúng xác định. Tuy nhiên, khi năng lực của các mô hình ngày càng được cải thiện, định dạng này bộc lộ hai hạn chế đáng kể.
+
+Hạn chế thứ nhất là hiện tượng bão hòa điểm số. Trên một số phần của các benchmark hiện có, chẳng hạn một số môn trong VMLU, các mô hình tiên tiến đã đạt mức điểm gần tối đa. Khi điểm của hầu hết mô hình đều tiệm cận mức trần, khoảng cách giữa chúng trở nên nhỏ hơn cả sai số đo, và benchmark mất dần khả năng phân biệt các mô hình mạnh với nhau. Hiện tượng này cũng đã được ghi nhận ở nhiều benchmark tiếng Anh, dẫn đến nhu cầu liên tục xây dựng những tập kiểm thử khó hơn \parencite{kiela2021dynabench}.
+
+Hạn chế thứ hai liên quan đến bản chất của định dạng trắc nghiệm. Khi các phương án đã được cho sẵn, mô hình có thể đi đến đáp án đúng bằng cách loại trừ các phương án sai hoặc dựa vào dấu hiệu bề mặt trong cách diễn đạt phương án, mà không cần thực sự nắm được kiến thức được hỏi. Do đó, điểm cao trên benchmark trắc nghiệm chưa chắc phản ánh đúng tri thức của mô hình. Đối với tri thức văn hóa, nơi câu trả lời thường đòi hỏi nêu đúng tên gọi, sự kiện hay quy định cụ thể, định dạng hỏi đáp mở, trong đó mô hình phải tự viết ra câu trả lời, phản ánh năng lực của mô hình một cách trực tiếp hơn.
+
+\subsection{Một con số độ chính xác che khuất cách mô hình trả lời}
+
+Một hạn chế khác của các benchmark hiện nay nằm ở cách tổng hợp và báo cáo kết quả đánh giá. Ngay cả khi sử dụng định dạng hỏi đáp mở, kết quả đánh giá thường vẫn được quy về một chỉ số độ chính xác duy nhất. Chỉ số này phản ánh tỉ lệ câu trả lời được chấm là đúng, nhưng không cho biết câu trả lời đúng ở mức độ nào và vì sao mô hình trả lời đúng. Cụ thể, hai mô hình có cùng độ chính xác vẫn có thể khác biệt rõ rệt về mức độ sử dụng thuật ngữ văn hóa: một mô hình nêu chính xác các danh xưng chuẩn như ``nhà Lý'', ``Bộ luật Lao động'' hay ``lễ Vu Lan'', trong khi mô hình còn lại chỉ diễn đạt khái quát nội dung mà không gọi đúng tên.
+
+Ngoài ra, chỉ số độ chính xác không phân biệt được câu trả lời dựa trên tri thức văn hóa thực sự với câu trả lời được hỗ trợ bởi các dấu hiệu ngữ cảnh trong câu hỏi, chẳng hạn cụm từ ``ở Việt Nam''. Với một câu hỏi về phong tục, cụm từ này có thể giúp mô hình định hướng sang bối cảnh Việt Nam, trong khi với cùng nội dung nhưng không có dấu hiệu, mô hình có thể trả lời theo phong tục của một nền văn hóa khác. Hai trường hợp này phản ánh hai mức độ hiểu biết khác nhau, nhưng đều được tính như nhau trong chỉ số độ chính xác.
+
+Do đó, để đánh giá đầy đủ năng lực văn hóa của LLM, cần phân tách độ chính xác thành nhiều khía cạnh có thể đo lường riêng biệt. Đây là cơ sở để nhóm đề xuất giao thức đánh giá đa trục, được trình bày chi tiết ở Chương~\ref{chap:method}.
+
+\subsection{Chấm câu trả lời mở cần judge đáng tin cậy}
+
+Với câu hỏi mở, việc chấm điểm tự động khó hơn nhiều so với câu hỏi trắc nghiệm, do một câu trả lời đúng có thể được diễn đạt theo nhiều cách khác nhau. Các độ đo so khớp bề mặt như BLEU \parencite{papineni2002bleu} và ROUGE \parencite{lin2004rouge} chỉ đếm số cụm từ trùng với đáp án chuẩn, nên thường đánh giá thấp những câu trả lời đúng nhưng dùng cách diễn đạt khác; vì lý do này, nghiên cứu không sử dụng các độ đo trên. Chấm điểm thủ công cho kết quả tin cậy hơn nhưng tốn nhiều công sức, nhất là khi phải chấm câu trả lời của nhiều mô hình trên hàng trăm câu hỏi. Hướng tiếp cận phổ biến hiện nay là sử dụng một LLM để chấm điểm, thường được gọi là phương pháp LLM-as-a-judge; mô hình đảm nhiệm vai trò này được gọi là LLM judge \parencite{zheng2023judging,liu2023geval}.
+
+Tuy nhiên, các nghiên cứu trước đã chỉ ra rằng LLM judge tồn tại một số thiên lệch, như ưu tiên câu trả lời do chính mô hình đó sinh ra \parencite{panickssery2024llm}, ưu tiên câu trả lời dài hơn hoặc nằm ở một vị trí nhất định \parencite{wang2024large}, và kém tin cậy hơn đối với các ngôn ngữ ít tài nguyên \parencite{fu-liu-2025-reliable}. Do đó, trước khi sử dụng, LLM judge cần được kiểm định bằng cách so sánh với điểm chấm của con người. Cụ thể, cần đo mức đồng thuận giữa điểm của judge và điểm do con người chấm trên cùng một tập câu trả lời, đồng thời kiểm tra độ ổn định của judge khi chấm lặp lại nhiều lần. Chỉ khi judge đạt mức đồng thuận đủ cao, điểm số do judge đưa ra mới có thể được dùng làm cơ sở để so sánh các mô hình.
+
+\subsection{Phân biệt ảnh hưởng của dấu hiệu ngữ cảnh với khác biệt giữa câu hỏi}
+
+Các nghiên cứu về thiên lệch văn hóa, chẳng hạn bộ dữ liệu CAMeL đo thiên lệch văn hóa trong tiếng Ả Rập \parencite{naous2024camel}, thường chia câu hỏi thành hai nhóm: nhóm có dấu hiệu ngữ cảnh rõ ràng và nhóm không có, rồi so sánh điểm giữa hai nhóm. Nếu nhóm có dấu hiệu đạt điểm cao hơn, kết quả thường được diễn giải là dấu hiệu ngữ cảnh giúp mô hình trả lời tốt hơn. Tuy nhiên, về bản chất, đây là một phép so sánh quan sát, và cách diễn giải trên chỉ đúng khi hai nhóm câu hỏi tương đương nhau về mọi mặt khác.
+
+Trên thực tế, hai nhóm gồm những câu hỏi khác nhau, nên khoảng cách điểm có thể đến từ chính dấu hiệu ngữ cảnh, nhưng cũng có thể đến từ việc câu hỏi trong một nhóm dễ hơn, ngắn hơn hoặc chứa nhiều tên riêng hơn. Chẳng hạn, nếu các câu hỏi có cụm ``ở Việt Nam'' tập trung vào những chủ đề vốn dễ với mô hình, còn các câu không có dấu hiệu tập trung vào những chủ đề khó hơn, thì khoảng cách điểm giữa hai nhóm phản ánh khác biệt về chủ đề nhiều hơn là tác động của dấu hiệu.
+
+Để tách bạch hai nguồn ảnh hưởng này, cần một phép can thiệp: giữ nguyên nội dung câu hỏi và chỉ thay đổi dấu hiệu ngữ cảnh, chẳng hạn thêm dấu hiệu đúng ``ở Việt Nam'' hoặc dấu hiệu sai ``ở Trung Quốc'', rồi so sánh điểm của cùng một mô hình trên các phiên bản theo cặp. Khi đó, khác biệt về điểm số có thể được quy cho sự thay đổi của dấu hiệu. Cách tiếp cận này đòi hỏi chi phí xây dựng dữ liệu lớn hơn, nhưng cho phép rút ra kết luận đáng tin cậy hơn về vai trò của dấu hiệu ngữ cảnh.
+
+\subsection{Xây dựng tập kiểm thử đủ khó mà vẫn đáng tin}
+
+Muốn đo được những khác biệt kể trên, tập kiểm thử phải đủ khó để điểm của các mô hình mạnh còn cách xa mức tối đa. Một cách đã được dùng rộng rãi là lọc đối kháng, tức chỉ giữ lại những câu mà mô hình trả lời sai. Nhờ đó, tập kiểm thử tập trung vào những câu hỏi thực sự thách thức đối với các mô hình hiện tại.
+
+Tuy nhiên, lọc bằng mô hình cũng mang theo những rủi ro nhất định. Bộ lọc có thể giữ lại những câu sai đề, mơ hồ hoặc có đáp án chuẩn sai, vì những câu này cũng khiến câu trả lời của mô hình bị chấm là sai. Bên cạnh đó, tập dữ liệu sau lọc có thể mang theo đặc điểm riêng của chính các mô hình được dùng để lọc \parencite{bowman2021fix}, khiến kết quả bất lợi cho chính các mô hình này.
+
+Do đó, quy trình lọc cần đi kèm kiểm duyệt của con người và các phép kiểm tra cho thấy độ khó thực sự đến từ nội dung câu hỏi, chứ không chỉ từ judge hay định dạng chấm. Trong nghiên cứu này, yêu cầu trên được giải quyết bằng cách kết hợp bộ lọc gồm ba mô hình tiên tiến của ba nhà phát triển khác nhau với quá trình kiểm duyệt thủ công, đồng thời xây dựng thêm một tập đối chứng để kiểm tra nguồn gốc độ khó của tập kiểm thử. Chi tiết của quy trình này được trình bày ở Chương~\ref{chap:method}.
+
+\section{Các nghiên cứu liên quan}
+\label{sec:intro-related}
+
+Nhiều nghiên cứu đã chỉ ra rằng LLM có thiên lệch về phía văn hóa phương Tây khi trả lời các câu hỏi mang tính địa phương \parencite{cao2023assessing,tao2024cultural,durmus2024towards}. Gần với nghiên cứu này nhất là CAMeL \parencite{naous2024camel}, bộ dữ liệu đo thiên lệch văn hóa trong tiếng Ả Rập, và Camellia \parencite{naous2025camellia}, mở rộng hướng nghiên cứu này sang chín ngôn ngữ châu Á, trong đó có tiếng Việt. Hai nghiên cứu này đánh giá ảnh hưởng của dấu hiệu ngữ cảnh bằng cách chia câu hỏi thành nhóm có và không có dấu hiệu, và đây chính là cách đo mà trục thứ ba của \vietcue{} kiểm tra lại. Để làm việc đó, \vietcue{} viết lại cùng một câu hỏi với các dấu hiệu khác nhau, theo ý tưởng kiểm thử mô hình bằng các biến đổi có kiểm soát trên đầu vào của CheckList \parencite{ribeiro2020beyond}. Về thiết kế đánh giá, CulturalBench \parencite{chiu2025culturalbench} và NORMAD \parencite{rao2025normad} cũng gần với nghiên cứu này, còn BLEnD \parencite{myung2024blend} và Global MMLU \parencite{singh2025globalmmlu} cung cấp dữ liệu văn hóa đa ngôn ngữ. Trục độ phủ từ vựng của \vietcue{} dựa trên đề xuất đánh giá năng lực văn hóa qua mức độ sử dụng thuật ngữ đặc trưng \parencite{bhatt2024extrinsic}.
+
+Đối với tiếng Việt, các benchmark hiện có gồm bộ trắc nghiệm VMLU \parencite{bui2025vmlu} với 10.880 câu thuộc 58 môn học, trong đó có Lịch sử, Pháp luật và Văn hóa; ViLLM-Eval \parencite{nguyen2024villmeval} với các câu trắc nghiệm và tác vụ dự đoán từ tiếp theo; phần tiếng Việt của các bộ đánh giá ngôn ngữ Đông Nam Á SEA-HELM \parencite{susanto2025seahelm} và SeaEval \parencite{wang2024seaeval}; phần tiếng Việt của Camellia; và bộ hỏi đáp pháp luật VLQA \parencite{nguyen2025vlqa}. Tiếng Việt cũng có mặt trong các bộ đánh giá đa ngôn ngữ dựa trên đề thi và đọc hiểu \parencite{ahuja2023mega,bandarkar2024belebele,romanou2025include}, cũng như trong các khung đánh giá lấy tiếng Anh làm gốc \parencite{liang2023holistic,srivastava2023beyond}. Bảng~\ref{tab:positioning} so sánh các bộ này theo năm tiêu chí được quan tâm trong nghiên cứu này. Chưa có bộ nào đồng thời ở dạng câu hỏi mở, giàu thuật ngữ văn hóa và đủ khó với các mô hình tiên tiến.
+
+\begin{table}[!htbp]
+\centering
+\caption{So sánh VietCuE với các benchmark tiếng Việt và Đông Nam Á hiện có}
+\label{tab:positioning}
+\renewcommand{\theadfont}{\bfseries}
+\small
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\multicolumn{1}{|c|}{\thead{Benchmark}} & \multicolumn{1}{c|}{\thead{Câu hỏi\\mở}} & \multicolumn{1}{c|}{\thead{Từ vựng\\văn hóa}} & \multicolumn{1}{c|}{\thead{Lọc bằng mô\\hình tiên tiến}} & \multicolumn{1}{c|}{\thead{Viết lại\\nhân quả}} & \multicolumn{1}{c|}{\thead{Đa\\trục}} \\ \hline
+VMLU & -- & \ccheck & -- & -- & -- \\ \hline
+ViLLM-Eval & -- & \ccheck & -- & -- & -- \\ \hline
+SEA-HELM (vi) & một phần & một phần & -- & -- & -- \\ \hline
+Camellia (vi) & -- & \ccheck & -- & -- & -- \\ \hline
+VLQA & \ccheck & -- & -- & -- & -- \\ \hline
+\vietcue{} & \ccheck & \ccheck & \ccheck & \ccheck & \ccheck \\ \hline
+\end{tabular}
+\ghichu{``Lọc bằng mô hình tiên tiến'': câu hỏi được chọn bằng cách lọc với mô hình tiên tiến. ``Viết lại nhân quả'': có các phiên bản của cùng một câu hỏi có và không có dấu hiệu ngữ cảnh. ``Đa trục'': độ chính xác được tách thành các phần đo riêng.}
+\end{table}
+
+Về cách xây dựng tập kiểm thử khó, kỹ thuật lọc đối kháng đã được sử dụng từ lâu, tiêu biểu là bộ dữ liệu HellaSwag \parencite{zellers2019hellaswag} và thuật toán AFLite \parencite{lebras2020adversarial}. Các bộ Adversarial NLI \parencite{nie2020adversarial} và Dynabench \parencite{kiela2021dynabench} thu thập dữ liệu với cả người và mô hình trong vòng lặp, còn GPQA \parencite{rein2024gpqa} dùng câu hỏi do chuyên gia viết và được lọc qua người kiểm định. Tuy nhiên, nghiên cứu về những vấn đề trong cách xây dựng benchmark hiện nay \parencite{bowman2021fix} đã cảnh báo rằng lọc đối kháng mang theo đặc điểm riêng của mô hình lọc vào tập dữ liệu: tập thu được khó với mô hình lọc nhưng chưa chắc khó với mô hình khác, và có thể chứa nhiều câu sai đề hơn. Điều này dẫn đến hai hệ quả đối với nghiên cứu. Thứ nhất, nếu chính các mô hình lọc cũng được đánh giá trên tập kiểm thử, điểm của chúng bị kéo thấp bởi chính quy trình chọn câu. Thứ hai, một câu được giữ lại vì một lần trả lời sai thì ở lần trả lời sau, mô hình đó thường làm tốt hơn, hiện tượng được gọi là hồi quy về trung bình. Điểm mới của \vietcue{} nằm ở việc áp dụng kỹ thuật lọc cho tri thức văn hóa với nhiều mô hình tiên tiến làm bộ lọc, đồng thời kiểm tra độ khó có còn giữ được với các mô hình ngoài bộ lọc hay không.
+
+\section{Phân tích hạn chế của các nghiên cứu hiện tại}
+\label{sec:th-gap}
+
+Từ tổng quan trên, có thể thấy các nghiên cứu hiện tại còn bốn hạn chế chính. Hạn chế thứ nhất là thiếu một bộ câu hỏi mở về văn hóa Việt Nam đủ khó. Các benchmark tiếng Việt hiện có chủ yếu ở dạng trắc nghiệm hoặc cloze, và một phần đã gần mức trần với các mô hình tiên tiến; VLQA tuy sử dụng câu hỏi mở nhưng chỉ giới hạn trong lĩnh vực pháp luật.
+
+Hạn chế thứ hai nằm ở cách báo cáo kết quả. Các benchmark hiện có thường chỉ đưa ra một con số độ chính xác, nên không phân biệt được mô hình trả lời đúng nhờ dùng đúng thuật ngữ hay chỉ nhờ diễn đạt lại, cũng không tách được ảnh hưởng của dấu hiệu ngữ cảnh trong câu hỏi. Gắn liền với điểm này, hạn chế thứ ba là cách đo thiên lệch văn hóa hiện nay mang tính quan sát: cách chia nhóm câu hỏi kiểu CAMeL trộn lẫn ảnh hưởng của dấu hiệu với khác biệt giữa các câu hỏi, trong khi phép viết lại có kiểm soát chưa được áp dụng cho tiếng Việt.
+
+Cuối cùng, LLM judge ít được kiểm định trên tiếng Việt. Các nghiên cứu sử dụng LLM judge thường chỉ kiểm định trên tiếng Anh, trong khi độ tin cậy của judge đã được ghi nhận là giảm ở các ngôn ngữ ít tài nguyên. Bốn hạn chế này là cơ sở cho các động lực nghiên cứu được trình bày ở mục tiếp theo.
+
+\section{Động lực nghiên cứu}
+\label{sec:intro-motivation}
+
+Từ những hạn chế đã phân tích, nghiên cứu hướng tới việc xây dựng một bộ dữ liệu và một giao thức đánh giá cho phép đo năng lực hiểu biết văn hóa Việt Nam của LLM một cách đầy đủ và đáng tin cậy hơn. Động lực đầu tiên xuất phát từ yêu cầu về độ khó của tập kiểm thử. Một tập kiểm thử chỉ có giá trị phân biệt khi điểm của các mô hình mạnh còn cách xa mức tối đa; nếu phần lớn câu hỏi đã được trả lời đúng, những khác biệt tinh tế như cách dùng thuật ngữ hay ảnh hưởng của dấu hiệu ngữ cảnh cũng không thể hiện ra. Vì vậy, nhóm dùng chính các mô hình tiên tiến làm bộ lọc: một câu hỏi chỉ được giữ lại khi ba mô hình mạnh của ba nhà phát triển khác nhau đều trả lời chưa đạt, sau đó được con người kiểm duyệt để loại bỏ các câu sai đề hoặc mơ hồ. Do điểm thấp trên tập đã lọc có thể không hoàn toàn đến từ nội dung câu hỏi, nhóm xây dựng thêm một tập đối chứng cùng định dạng nhưng được lọc bằng các mô hình open-source cỡ nhỏ, nhằm kiểm tra rằng độ khó không chỉ do judge hay định dạng chấm.
+
+Động lực thứ hai là tách độ chính xác thành nhiều trục đo, vì như đã phân tích, một con số độ chính xác duy nhất không cho biết mô hình trả lời đúng theo cách nào. Từ đó, nhóm đề xuất một giao thức đánh giá đo riêng ba trục: điểm theo rubric do một LLM judge đã được kiểm định với người chấm đưa ra, độ phủ từ vựng văn hóa được tính trực tiếp từ câu trả lời mà không cần judge, và mức độ phụ thuộc của câu trả lời vào dấu hiệu ngữ cảnh. Cách tiếp cận này cho phép biết không chỉ mô hình nào đúng nhiều hơn, mà còn mô hình đúng nhờ điều gì.
+
+Động lực thứ ba liên quan đến trục đo cuối cùng. Cách chia nhóm câu hỏi của CAMeL và Camellia không tách được ảnh hưởng của dấu hiệu ngữ cảnh khỏi khác biệt giữa các câu hỏi. Vì vậy, nhóm áp dụng cả hai cách đo trên cùng một tập câu hỏi: cách chia nhóm quan sát và phép viết lại giữ nguyên nội dung, chỉ thay đổi dấu hiệu ``ở Việt Nam'' hoặc ``ở Trung Quốc''. Nếu hai cách đo cho kết quả khác nhau, kết luận rút ra từ cách chia nhóm không nên được diễn giải như một quan hệ nhân quả.
+
+Cuối cùng, nhóm hướng tới việc đưa bộ dữ liệu vào ứng dụng thực tế. Bên cạnh vai trò là công cụ đánh giá, một bộ câu hỏi đáp văn hóa đã được kiểm duyệt còn có thể trở thành nguồn tri thức đáng tin cậy, nhất là khi các LLM trả lời tự do dễ đưa ra chi tiết sai về tri thức đặc thù của Việt Nam. Vì vậy, nhóm xây dựng Sen Việt, một trợ lý giọng nói hỏi đáp về văn hóa, lịch sử và pháp luật Việt Nam, sử dụng \vietcue{} làm cơ sở tri thức thông qua kỹ thuật sinh văn bản tăng cường truy xuất (Retrieval-Augmented Generation -- RAG).
+
+\section{Các đóng góp chính}
+\label{sec:intro-goals}
+
+Nghiên cứu có bốn nhóm đóng góp chính. Thứ nhất, nhóm xây dựng \vietcue{}, tập kiểm thử gồm 247 câu hỏi mở về văn hóa Việt Nam, được chọn từ 6.126 câu ứng viên lấy từ đề thi và sinh từ giáo trình. Mỗi câu ứng viên được ba mô hình tiên tiến của ba nhà phát triển khác nhau trả lời và GPT-5 chấm điểm; chỉ những câu mà cả ba câu trả lời đều dưới 3 điểm mới được giữ lại, sau đó được bốn người kiểm duyệt đọc lại. Trên tập kiểm thử thu được, mô hình tốt nhất chỉ đạt \csat{} trung bình 2,58/5 và độ chính xác 54,3\%. Đi kèm tập kiểm thử là một tập huấn luyện 5.081 câu và một tập đối chứng 250 câu; kết quả tinh chỉnh thử hai mô hình Qwen3 cỡ nhỏ cho thấy điểm trên tập kiểm thử có cải thiện, dù mức tăng chưa lớn.
+
+Thứ hai, nghiên cứu đề xuất giao thức đánh giá đa trục. Giao thức tách một con số trên bảng xếp hạng thành ba phần: (a) độ chính xác theo rubric do judge GPT-5 chấm, đã được kiểm định so với điểm của hai người chấm ($\kappa_q = 0{,}742$); (b) độ phủ từ vựng văn hóa \clc{} so với một bộ từ vựng gồm 166 thuật ngữ văn hóa Việt Nam, được tính mà không cần judge; (c) mức độ phụ thuộc dấu hiệu ngữ cảnh, đo bằng cả cách chia nhóm quan sát và cách viết lại cùng câu hỏi.
+
+Thứ ba, nghiên cứu đưa ra một số phát hiện thực nghiệm đáng chú ý. Về độ phủ từ vựng văn hóa, GPT-5, mô hình có độ chính xác cao nhất, lại có độ phủ thấp nhất với khoảng cách lớn: 44,7\%, trong khi mọi mô hình khác đạt ít nhất 64,7\%. Như vậy các mô hình có độ chính xác tương đương có thể dùng từ rất khác nhau, điều mà một con số độ chính xác duy nhất không cho thấy.
+
+Về dấu hiệu ngữ cảnh, khi so sánh hai nhóm câu hỏi khác nhau, các câu có nhắc đến Việt Nam được chấm điểm cao hơn, gợi ý rằng dấu hiệu này giúp mô hình trả lời tốt hơn. Tuy nhiên, khi giữ nguyên từng câu hỏi và chỉ thêm dấu hiệu Việt Nam vào, sau hiệu chỉnh cho nhiều phép kiểm định, điểm chỉ thay đổi có ý nghĩa ở một trong chín mô hình. Như vậy phép viết lại có kiểm soát không tái hiện được khoảng cách quan sát, và khoảng cách đó không nên được đọc như một tác động nhân quả của dấu hiệu ngữ cảnh.
+
+Thứ tư, về tài nguyên và ứng dụng, nhóm công bố công khai bộ dữ liệu, tập đối chứng, bộ từ vựng, toàn bộ câu trả lời và điểm của các mô hình, các phiên bản viết lại, prompt của judge và mã nguồn phân tích\footnote{\RepoURL}. Mã nguồn được tổ chức lại để mọi bảng, hình trong báo cáo đều có thể tái lập từ dữ liệu đã phát hành mà không cần khóa API hay GPU. Ngoài ra, nhóm xây dựng trợ lý giọng nói Sen Việt sử dụng \vietcue{} làm cơ sở tri thức, cho thấy bộ dữ liệu có thể được dùng trực tiếp trong một ứng dụng hỏi đáp (Chương~\ref{chap:system}).
+
+\section{Kết luận chương}
+
+Chương này đã trình bày bài toán đánh giá năng lực hiểu biết văn hóa Việt Nam của các LLM và năm thách thức chính: benchmark trắc nghiệm gần mức trần, một con số độ chính xác che khuất cách mô hình trả lời, nhu cầu về judge đáng tin cậy, việc tách ảnh hưởng của dấu hiệu ngữ cảnh khỏi khác biệt giữa câu hỏi, và yêu cầu một tập kiểm thử đủ khó mà vẫn đáng tin. Tổng quan các nghiên cứu liên quan cho thấy chưa có bộ dữ liệu tiếng Việt nào đồng thời ở dạng câu hỏi mở, giàu thuật ngữ văn hóa và đủ khó với mô hình tiên tiến. Từ đó, nhóm xác định các động lực nghiên cứu và bốn nhóm đóng góp chính. Chương~\ref{chap:theory} trình bày cơ sở lý thuyết cần thiết cho các chương sau.

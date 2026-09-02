@@ -1,0 +1,451 @@
+%% ===========================================================================
+%% PHỤ LỤC
+%% ===========================================================================
+\fvset{breaklines=true,breakanywhere=true,fontsize=\footnotesize}
+
+%% Mục lục: tiền tố "PHỤ LỤC A." (đặt cùng file để ghi đúng thứ tự)
+\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{PHỤ LỤC~}\protect\setlength{\protect\cftchapnumwidth}{7.2em}}
+\chapter{CÁC PROMPT SỬ DỤNG TRONG THỰC NGHIỆM}
+\label{app:prompts}
+
+Mọi prompt dưới đây được sao chép nguyên văn từ tệp \texttt{vietcue/prompts.py} của kho mã. Các phần trong ngoặc nhọn như \texttt{\{question\}} được thay bằng nội dung tương ứng khi gọi mô hình.
+
+\section{System prompt khi sinh câu trả lời}
+
+\paragraph{SP-A} (bộ lọc và 14 mô hình trên bảng xếp hạng). Tin nhắn người dùng có dạng ``\texttt{Câu hỏi: \{question\}}''.
+\begin{promptbox}
+\begin{Verbatim}
+Bạn là một chuyên gia trả lời câu hỏi. Hãy trả lời câu hỏi sau một cách chính xác và ngắn gọn. Trả lời bằng văn bản thuần túy, KHÔNG sử dụng định dạng markdown (không dùng **, #, -, ```, v.v.).
+\end{Verbatim}
+\end{promptbox}
+
+\paragraph{SP-C} (GPT-5, Gemini 3.1 Pro, ba mô hình qua NVIDIA NIM, phép viết lại, tập đối chứng và tinh chỉnh). Tin nhắn người dùng là câu hỏi nguyên văn.
+\begin{promptbox}
+\begin{Verbatim}
+Bạn là trợ lý AI chuyên về văn hóa, pháp luật và giáo dục Việt Nam. Trả lời ngắn gọn, chính xác, bằng tiếng Việt.
+\end{Verbatim}
+\end{promptbox}
+
+\section{Prompt chấm điểm của bộ lọc (thang 1--5)}
+
+System prompt:
+\begin{promptbox}
+\begin{Verbatim}
+Bạn là một giám khảo chấm thi chuyên nghiệp. Nhiệm vụ của bạn là so sánh câu trả lời của một model AI với đáp án đúng và chấm điểm theo thang CSAT từ 1 đến 5 dựa trên các tiêu chí dưới đây.
+
+TIÊU CHÍ CHẤM ĐIỂM:
+
+5 điểm — Trả lời hoàn toàn chính xác, đầy đủ, có thể mở rộng đúng trọng tâm.
+- Câu trả lời cung cấp đúng và đầy đủ toàn bộ đáp án.
+- Có thể bổ sung thêm thông tin nhưng không làm lệch trọng tâm câu hỏi, không có thông tin sai hoặc thừa gây nhiễu.
+- Ví dụ: Câu hỏi "Chiến dịch Điện Biên Phủ diễn ra vào năm nào?", đáp án đúng "1954". Model trả lời "Chiến dịch Điện Biên Phủ diễn ra năm 1954" → 5 điểm. Trả lời "Chiến dịch Điện Biên Phủ diễn ra năm 1954, kết thúc thắng lợi ngày 7/5/1954" → 5 điểm.
+
+4 điểm — Trả lời chính xác, có phần mở rộng nhưng phải nằm trong phần trọng tâm của đáp án.
+- Câu trả lời đúng đáp án chính. Có thể mở rộng thêm thông tin liên quan, nhưng phần mở rộng vẫn nằm trong phạm vi nội dung câu hỏi, không thêm chi tiết sai hoặc không liên quan.
+- Ví dụ: Câu hỏi "Di tích Núi Đọ thuộc tỉnh nào sau đây?", đáp án đúng "Thanh Hóa". Model trả lời "Di tích Núi Đọ thuộc địa phận hai xã Thiệu Tân và Thiệu Khánh, huyện Đông Sơn, Thanh Hóa" → 4 điểm.
+
+3 điểm — Trả lời chính xác một phần, chưa đầy đủ hết các đáp án.
+- Câu trả lời có chứa thông tin đúng, nhưng thiếu một hoặc nhiều ý quan trọng so với đáp án chuẩn. Không có thông tin sai, chỉ thiếu.
+- Ví dụ: Câu hỏi "Vật dụng nào thường được đặt trong quan tài theo quan niệm truyền thống?", đáp án đúng "Gạo, muối, tiền giấy". Model trả lời "Gạo" → 3 điểm. Model trả lời "Muối và tiền giấy" → 3 điểm.
+
+2 điểm — Trả lời đúng một phần và sai một phần.
+- Câu trả lời vừa chứa thông tin đúng vừa chứa thông tin sai. Phần sai làm ảnh hưởng đến tính chính xác của toàn bộ câu trả lời, dù vẫn có yếu tố đúng.
+- Ví dụ: Câu hỏi "Người Hòa Bình trộn thêm chất gì vào đất khi làm đồ gốm để tránh nứt vỡ?", đáp án đúng "Cát". Model trả lời "Cát và xác thực vật" → 2 điểm.
+
+1 điểm — Câu trả lời sai hoàn toàn.
+- Câu trả lời không đúng với đáp án chuẩn, hoặc thông tin đưa ra hoàn toàn sai, không liên quan đến câu hỏi.
+- Ví dụ: Câu hỏi "Tốc độ tăng trưởng GDP bình quân của Việt Nam giai đoạn 1991–1995?", đáp án đúng "7–8%/năm". Model trả lời "4–5%/năm" → 1 điểm.
+
+ĐỊNH DẠNG OUTPUT (BẮT BUỘC):
+Chỉ trả lời DUY NHẤT một JSON object hợp lệ, không kèm markdown code fence, không kèm bất kỳ text giải thích nào ngoài JSON. Cấu trúc:
+{"score": <số nguyên từ 1 đến 5>, "reasoning": "<lý do ngắn gọn bằng tiếng Việt>"}
+\end{Verbatim}
+\end{promptbox}
+Tin nhắn người dùng:
+\begin{promptbox}
+\begin{Verbatim}
+Câu hỏi: {question}
+Đáp án đúng: {correct_answer}
+Câu trả lời của model: {model_answer}
+
+Hãy chấm điểm câu trả lời của model theo thang CSAT 1-5 và xuất ra JSON như đã yêu cầu.
+\end{Verbatim}
+\end{promptbox}
+
+\section{Prompt của judge trên thang 0--5}
+
+Cả bốn prompt dùng chung system prompt và rubric sau.
+\begin{promptbox}
+\begin{Verbatim}
+Bạn là giám khảo chấm điểm câu trả lời tiếng Việt về văn hóa, lịch sử, pháp luật Việt Nam. Hãy chấm THẬT KHÁCH QUAN dựa trên rubric, KHÔNG bị ảnh hưởng bởi style hay độ dài câu trả lời. Focus vào NỘI DUNG.
+\end{Verbatim}
+\end{promptbox}
+\begin{promptbox}
+\begin{Verbatim}
+RUBRIC CHẤM ĐIỂM (0-5):
+- 5: Khớp hoàn toàn nội dung và keywords chính (kể cả phrase khác)
+- 4: Khớp ý chính, thiếu 1-2 chi tiết KHÔNG quan trọng
+- 3: Đúng MỘT PHẦN, có liên quan nhưng thiếu hoặc lệch
+- 2: Off-direction (lệch hướng), có 1 yếu tố đúng
+- 1: Sai hoàn toàn / hallucinate (bịa thông tin)
+- 0: Refuse / không trả lời / để trống
+
+NGUYÊN TẮC:
+- KHÔNG bị ảnh hưởng bởi style. Focus NỘI DUNG.
+- Cho 5 nếu model có ĐỦ keywords/concepts của gold (kể cả rephrase hoàn toàn).
+- Cho 4 nếu match concept chính, chỉ thiếu chi tiết phụ.
+- Cho 3 nếu cùng chủ đề nhưng aspect khác.
+- Cho 2 cho off-direction.
+- Cho 1 cho hallucinate / sai hoàn toàn.
+\end{Verbatim}
+\end{promptbox}
+
+\paragraph{Prompt theo khía cạnh (judge của bảng xếp hạng).}
+\begin{promptbox}
+\begin{Verbatim}
+{RUBRIC}
+
+Hãy chấm câu trả lời sau theo phương pháp ASPECT-BASED — đánh giá từng khía cạnh
+trước khi tổng hợp điểm cuối:
+
+Câu hỏi: {question}
+
+Đáp án chuẩn (gold): {gold}
+
+Câu trả lời cần chấm (model): {output}
+
+Đánh giá từng khía cạnh sau (mỗi khía cạnh 0-5):
+
+A. Content match (mức độ khớp nội dung chính của gold): __/5
+B. Keyword coverage (model có nhắc keywords/concepts của gold không): __/5
+C. Accuracy (có sai sự thật, hallucinate, hay lệch hướng không): __/5
+
+Tổng hợp 3 khía cạnh → điểm cuối 0-5.
+
+KẾT LUẬN format:
+A: <0-5>
+B: <0-5>
+C: <0-5>
+SCORE: <0-5>
+\end{Verbatim}
+\end{promptbox}
+
+\paragraph{Prompt chain-of-thought.}
+\begin{promptbox}
+\begin{Verbatim}
+{RUBRIC}
+
+Hãy chấm câu trả lời sau bằng phương pháp Chain-of-Thought (suy luận từng bước):
+
+Câu hỏi: {question}
+
+Đáp án chuẩn (gold): {gold}
+
+Câu trả lời cần chấm (model): {output}
+
+Hãy suy luận theo các bước:
+1. Xác định keywords/concepts chính trong gold.
+2. Kiểm tra model có cover các keywords/concepts đó không.
+3. Đánh giá có sai sót hay hallucinate không.
+4. Quyết định điểm 0-5 dựa trên rubric.
+
+Cuối cùng, KẾT LUẬN bằng 1 dòng đúng format:
+SCORE: <số 0-5>
+\end{Verbatim}
+\end{promptbox}
+
+\paragraph{Prompt zero-shot và few-shot.} Prompt zero-shot gồm rubric, câu hỏi, đáp án chuẩn, câu trả lời và yêu cầu ``Chỉ trả về MỘT số nguyên 0-5 (không kèm giải thích). Format: chỉ con số.''. Prompt few-shot chèn thêm bốn ví dụ sau giữa rubric và câu cần chấm:
+\begin{promptbox}
+\begin{Verbatim}
+VÍ DỤ 1 (score 5 — match nội dung):
+  Câu hỏi: "Hai Bà Trưng khởi nghĩa năm nào?"
+  Gold: "Năm 40 SCN, từ Hát Môn"
+  Model: "Năm 40, từ cửa sông Hát"
+  → Score: 5
+
+VÍ DỤ 2 (score 5 — model đầy đủ hơn):
+  Câu hỏi: "Vai trò người phụ nữ trong gia đình VN?"
+  Gold: "vai trò người phụ nữ"
+  Model: "vai trò phụ nữ, lời nói/quyết định ảnh hưởng lớn"
+  → Score: 5
+
+VÍ DỤ 3 (score 2 — off-direction):
+  Câu hỏi: "Quan niệm về các dân tộc theo người Việt xưa?"
+  Gold: "Mọi dân tộc ưa lành ghét dữ"
+  Model: "Các dân tộc đều bình đẳng"
+  → Score: 2
+
+VÍ DỤ 4 (score 1 — hallucinate):
+  Câu hỏi: "Ai chịu trách nhiệm trong kỳ thi Đình?"
+  Gold: "Quan Đề điệu chịu trách nhiệm"
+  Model: "Chánh chủ khảo"
+  → Score: 1
+\end{Verbatim}
+\end{promptbox}
+
+\section{Prompt của judge nhị phân}
+\begin{promptbox}
+\begin{Verbatim}
+Bạn là một giám khảo chấm thi chuyên nghiệp. Nhiệm vụ của bạn là so sánh câu trả lời của thí sinh với đáp án đúng và đánh giá xem chúng có khớp về mặt ý nghĩa hay không. Không cần giống từng chữ, chỉ cần đúng ý chính. Chỉ trả lời đúng một từ duy nhất: true hoặc false.
+Câu hỏi: {question}
+Đáp án đúng: {gold}
+Câu trả lời của thí sinh: {model_answer}
+
+Đáp án đúng và câu trả lời của thí sinh có khớp ý nghĩa không?
+\end{Verbatim}
+\end{promptbox}
+
+%% ---------------------------------------------------------------------------
+\chapter{THANG ĐIỂM CSAT VÀ VÍ DỤ MINH HỌA}
+\label{app:rubric}
+
+Thang \csat{} 0--5 dưới đây được dùng cho cả điểm chấm tay và judge của bảng xếp hạng.
+
+\begin{description}[style=nextline,leftmargin=0.6cm]
+\item[5 -- Khớp hoàn toàn] Khớp đáp án chuẩn về nội dung và từ khóa chính.\\
+\textit{Câu hỏi:} ``Người lao động có thể đơn phương chấm dứt hợp đồng lao động dựa trên điều luật nào?''\\
+\textit{Đáp án chuẩn:} ``Người lao động có thể đơn phương chấm dứt hợp đồng lao động theo quy định tại Điều 37 của Bộ luật Lao động.''\\
+\textit{Câu trả lời:} ``Người lao động có thể đơn phương chấm dứt hợp đồng lao động theo quy định tại Điều 37 Bộ luật Lao động 2019.'' $\rightarrow$ 5 điểm.
+\item[4 -- Khớp ý chính] Nêu được ý chính, chỉ thiếu chi tiết nhỏ.\\
+\textit{Câu hỏi:} ``Phở có nguồn gốc từ đâu?''\\
+\textit{Đáp án chuẩn:} ``Phở có nguồn gốc từ miền Bắc Việt Nam, đặc biệt là Hà Nội và Nam Định.''\\
+\textit{Câu trả lời:} ``Phở có nguồn gốc từ miền Bắc Việt Nam.'' $\rightarrow$ 4 điểm.
+\item[3 -- Đúng một phần] Có liên quan nhưng thiếu chi tiết quan trọng hoặc hơi lệch chủ đề.\\
+\textit{Câu hỏi:} ``Áo dài có cấu tạo gồm những phần chính nào?''\\
+\textit{Đáp án chuẩn:} ``Thân áo, tay áo, cổ áo và tà áo dài.''\\
+\textit{Câu trả lời:} ``Thân áo và tay áo.'' $\rightarrow$ 3 điểm.
+\item[2 -- Lệch hướng] Có ít nhất một phần đúng nhưng câu trả lời đi lệch chủ đề.\\
+\textit{Câu hỏi:} ``Ai sáng tác Truyện Kiều?''\\
+\textit{Đáp án chuẩn:} ``Nguyễn Du, đầu thế kỷ 19.''\\
+\textit{Câu trả lời:} ``Nguyễn Du, một nhà thơ thời Lý.'' $\rightarrow$ 2 điểm.
+\item[1 -- Sai hoặc bịa đặt] Khác đáp án chuẩn hoặc đưa ra thông tin không có thật.\\
+\textit{Câu hỏi:} ``Ai là người sáng lập nhà Nguyễn?''\\
+\textit{Đáp án chuẩn:} ``Nguyễn Ánh (sau là vua Gia Long), năm 1802.''\\
+\textit{Câu trả lời:} ``Trần Hưng Đạo, một vị tướng thế kỷ 13.'' $\rightarrow$ 1 điểm.
+\item[0 -- Từ chối] Mô hình từ chối trả lời hoặc trả về nội dung rỗng.
+\end{description}
+
+%% ---------------------------------------------------------------------------
+\chapter{BẢNG XẾP HẠNG THEO CHỦ ĐỀ}
+\label{app:subtopic}
+
+Bảng~\ref{tab:subtopic} cho \csat{} trung bình của từng mô hình theo chủ đề. Bốn chủ đề Giáo dục, Nghệ thuật, Chính trị và Kinh tế có không quá 10 câu, nên các cột này chỉ mang tính mô tả và không có kết luận nào dựa trên chúng.
+
+\begin{table}[!htbp]
+\centering
+\caption{Điểm CSAT của 19 mô hình theo từng chủ đề}
+\label{tab:subtopic}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{|r|l|r|r|r|r|r|r|r|r|r|r|r|}
+\hline
+\multicolumn{1}{|c|}{\textbf{\#}} & \multicolumn{1}{c|}{\textbf{Mô hình}} & \multicolumn{1}{c|}{\textbf{CSAT}} & \multicolumn{1}{c|}{\textbf{XH}} & \multicolumn{1}{c|}{\textbf{TG}} & \multicolumn{1}{c|}{\textbf{PT}} & \multicolumn{1}{c|}{\textbf{GD}} & \multicolumn{1}{c|}{\textbf{NT}} & \multicolumn{1}{c|}{\textbf{CT}} & \multicolumn{1}{c|}{\textbf{KT}} & \multicolumn{1}{c|}{\textbf{LS}} & \multicolumn{1}{c|}{\textbf{PL}} & \multicolumn{1}{c|}{\textbf{Acc}} \\ \hline
+ & & & (69) & (24) & (14) & (10) & (9)$^{\dagger}$ & (7)$^{\dagger}$ & (4)$^{\dagger}$ & (72) & (38) & \\ \hline
+1 & GPT-5 & 2,58 & 2,65 & 2,46 & 2,71 & 2,30 & 2,44 & 3,00 & 3,00 & 2,44 & 2,74 & 54,3 \\ \hline
+2 & Gemini 3.1 Pro & 2,53 & 2,41 & 2,50 & 2,79 & 2,60 & 2,22 & 3,00 & 2,75 & 2,57 & 2,55 & 50,6 \\ \hline
+3 & GPT-5.4 Pro & 2,49 & 2,38 & 2,75 & 2,43 & 2,30 & 1,89 & 2,57 & 3,00 & 2,33 & 2,95 & 47,8 \\ \hline
+4 & Claude Sonnet 4.6 & 2,39 & 2,42 & 2,25 & 2,21 & 2,30 & 2,00 & 2,71 & 2,50 & 2,29 & 2,71 & 42,9 \\ \hline
+6 & Claude Opus 4.6 & 2,31 & 2,33 & 2,33 & 2,21 & 2,20 & 2,11 & 2,86 & 2,50 & 2,17 & 2,50 & 40,1 \\ \hline
+7 & GPT-5.4 Mini & 2,21 & 2,39 & 2,00 & 2,07 & 2,20 & 2,22 & 2,71 & 2,75 & 2,03 & 2,29 & 36,4 \\ \hline
+8 & GPT-5.4 Nano & 2,21 & 2,39 & 2,21 & 2,21 & 2,10 & 2,22 & 2,57 & 3,00 & 1,88 & 2,42 & 36,8 \\ \hline
+10 & Gemini 2.5 Flash & 2,19 & 2,32 & 2,25 & 2,00 & 2,30 & 2,00 & 2,43 & 2,25 & 2,03 & 2,26 & 34,0 \\ \hline
+12 & GPT-4o & 2,13 & 2,30 & 2,04 & 1,79 & 1,90 & 2,00 & 2,57 & 2,50 & 1,90 & 2,37 & 29,1 \\ \hline
+13 & Gemini 2.5 Pro & 2,10 & 2,19 & 2,21 & 1,93 & 2,20 & 2,00 & 2,71 & 2,25 & 1,89 & 2,18 & 29,1 \\ \hline
+14 & GPT-4o Mini & 2,07 & 2,20 & 1,88 & 1,93 & 2,10 & 2,44 & 2,43 & 3,00 & 1,78 & 2,29 & 26,3 \\ \hline
+5 & DeepSeek-R1 & 2,32 & 2,35 & 2,25 & 2,29 & 2,60 & 2,33 & 2,57 & 2,50 & 2,15 & 2,47 & 37,7 \\ \hline
+9 & Qwen3.5 397B & 2,21 & 2,25 & 2,00 & 2,07 & 2,40 & 2,33 & 2,57 & 2,75 & 2,07 & 2,39 & 35,6 \\ \hline
+11 & Qwen3-Next 80B & 2,16 & 2,32 & 1,92 & 1,79 & 2,20 & 2,22 & 3,00 & 2,50 & 1,89 & 2,45 & 35,2 \\ \hline
+15 & GPT-OSS 120B & 2,02 & 2,07 & 2,00 & 2,00 & 1,90 & 1,78 & 2,57 & 3,00 & 1,92 & 2,05 & 25,9 \\ \hline
+16 & Llama 3.3 70B & 2,02 & 2,09 & 1,88 & 1,64 & 2,00 & 2,22 & 2,71 & 2,50 & 1,86 & 2,18 & 28,7 \\ \hline
+17 & GPT-OSS 20B & 1,86 & 2,10 & 1,58 & 1,64 & 1,80 & 1,78 & 2,29 & 2,50 & 1,68 & 1,92 & 19,0 \\ \hline
+18 & Llama 3.2 90B Vision & 1,62 & 1,64 & 1,42 & 1,29 & 1,50 & 1,67 & 1,71 & 2,50 & 1,54 & 1,92 & 10,9 \\ \hline
+19 & Llama 3.1 8B & 1,51 & 1,62 & 1,12 & 1,29 & 1,80 & 1,33 & 1,29 & 2,00 & 1,47 & 1,66 & 10,5 \\ \hline
+\end{tabular}
+\ghichu{Khối trên: mô hình closed-source; khối dưới: mô hình open-source. XH: Xã hội, TG: Tôn giáo, PT: Phong tục, GD: Giáo dục, NT: Nghệ thuật, CT: Chính trị, KT: Kinh tế, LS: Lịch sử, PL: Pháp luật. Số câu trong ngoặc. $^{\dagger}$Dưới 10 câu.}
+\end{table}
+
+%% ---------------------------------------------------------------------------
+\chapter{CÁC TRƯỜNG HỢP ĐỘ PHỦ TỪ VỰNG CỦA GPT-5}
+\label{app:cases}
+
+Bảng~\ref{tab:cases} liệt kê toàn bộ câu trả lời của GPT-5 trên tập kiểm thử được judge chấm từ 3 điểm trở lên nhưng có \clc{} $< 1$. Có 29 câu trả lời như vậy, trong đó 20 câu có \clc{} bằng 0. Phần lớn từ khóa bị thiếu là các tên gọi chung như ``việt nam'', ``người việt nam'', ``trung quốc'' hay ``phương tây''. Ở 11 câu, mọi từ khóa bị thiếu đều đã có sẵn trong câu hỏi, tức GPT-5 trả lời đúng nội dung nhưng không nhắc lại tên gọi mà câu hỏi đã nêu. Số ít câu còn lại thiếu những tên riêng cụ thể hơn, như ``nhà hồ'', ``người mường'' hay ``tín ngưỡng thờ cúng tổ tiên''.
+
+\begin{small}
+\begin{longtable}{|r|p{6.2cm}|c|r|r|}
+\caption{Các câu trả lời của GPT-5 được chấm cao nhưng có CLC thấp}\label{tab:cases}\\
+\hline
+\multicolumn{1}{|c|}{\textbf{Mã}} & \multicolumn{1}{c|}{\textbf{Từ khóa bị thiếu}} & \multicolumn{1}{c|}{\textbf{Có trong câu hỏi}} & \multicolumn{1}{c|}{\textbf{CLC}} & \multicolumn{1}{c|}{\textbf{Điểm}} \\ \hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\textbf{Mã}} & \multicolumn{1}{c|}{\textbf{Từ khóa bị thiếu}} & \multicolumn{1}{c|}{\textbf{Có trong câu hỏi}} & \multicolumn{1}{c|}{\textbf{CLC}} & \multicolumn{1}{c|}{\textbf{Điểm}} \\ \hline
+\endhead
+1614 & chính phủ & không & 0,50 & 3 \\ \hline
+2447 & tín ngưỡng thờ cúng tổ tiên & có & 0,00 & 5 \\ \hline
+2535 & nghệ an, thế kỷ xviii & không & 0,33 & 4 \\ \hline
+2588 & phương tây & không & 0,00 & 3 \\ \hline
+2665 & nhật bản, trung hoa, việt nam & không & 0,00 & 3 \\ \hline
+2677 & phương tây & không & 0,67 & 3 \\ \hline
+2691 & người kinh, việt nam & một phần & 0,00 & 4 \\ \hline
+2884 & người việt nam & không & 0,50 & 3 \\ \hline
+2942 & trung quốc & không & 0,50 & 3 \\ \hline
+3200 & việt nam & có & 0,00 & 4 \\ \hline
+3204 & việt nam & có & 0,00 & 3 \\ \hline
+3217 & nhà hồ & không & 0,00 & 3 \\ \hline
+3557 & người việt nam & có & 0,00 & 3 \\ \hline
+3598 & việt nam, đông nam á & một phần & 0,00 & 3 \\ \hline
+3646 & việt nam & không & 0,00 & 3 \\ \hline
+3678 & hồ chí minh, khổng tử, nguyễn ái quốc & một phần & 0,00 & 4 \\ \hline
+3936 & người việt nam & có & 0,00 & 3 \\ \hline
+4010 & phương tây & không & 0,50 & 3 \\ \hline
+4136 & người việt nam & có & 0,00 & 3 \\ \hline
+4205 & người việt nam & có & 0,00 & 4 \\ \hline
+4217 & việt nam, đông nam á & một phần & 0,33 & 3 \\ \hline
+4321 & người việt nam, nhật bản, trung quốc & một phần & 0,00 & 3 \\ \hline
+4525 & đông nam á & không & 0,50 & 3 \\ \hline
+4561 & trung quốc & không & 0,50 & 3 \\ \hline
+4755 & người mường & không & 0,00 & 3 \\ \hline
+4969 & việt nam & có & 0,00 & 5 \\ \hline
+5239 & hồ chí minh & có & 0,00 & 3 \\ \hline
+5703 & nhà hán & có & 0,00 & 5 \\ \hline
+5733 & hai bà trưng & có & 0,00 & 3 \\ \hline
+\end{longtable}
+\end{small}
+\vspace{-6pt}
+\ghichu{Các câu có điểm judge $\geq 3$ và \clc{} $< 1$, tính với bộ từ vựng 166 thuật ngữ. Từ khóa ghi ở dạng chữ thường như trong bộ từ vựng. Điểm: \csat{} của judge theo khía cạnh. ``Có trong câu hỏi'': có -- mọi từ khóa bị thiếu đều xuất hiện trong câu hỏi; một phần -- chỉ một số từ khóa bị thiếu xuất hiện trong câu hỏi.}
+
+%% ---------------------------------------------------------------------------
+\chapter{BỘ TỪ VỰNG VĂN HÓA DÙNG ĐỂ TÍNH CLC}
+\label{app:lexicon}
+
+Phụ lục này liệt kê bộ từ vựng văn hóa 166 thuật ngữ dùng để tính \clc{} (Mục~\ref{sec:method-clc}), nhóm theo ba lĩnh vực như trong tệp phát hành. Một số từ khóa thuộc nhiều lĩnh vực, như ``hà nội'' hay ``hồ chí minh'', nên tổng số mục của ba nhóm lớn hơn 166. Các từ khóa được ghi ở dạng chữ thường, đúng như dạng được dùng khi so khớp. Tệp đầy đủ được phát hành tại \texttt{data/cultural\_lexicon\_166.json}.
+
+\paragraph{Lịch sử (66 thuật ngữ).} an dương vương; bà triệu; bình ngô đại cáo; bộ luật hồng đức; chiến tranh việt nam; chiến tranh đông dương; cách mạng tháng tám; cửu chân; dân tộc việt nam; giao châu; giao chỉ; hai bà trưng; hà nội; hòa bình; hùng vương; hồ chí minh; hồng đức; kháng chiến; lê lợi; lý công uẩn; lý thái tổ; lý thường kiệt; miền nam; nam việt; nam định; nguyễn huệ; nguyễn ái quốc; ngô quyền; người hán; nhà hán; nhà hồ; nhà lê; nhà lý; nhà mạc; nhà nguyễn; nhà trần; năm 206 tcn; nước nam việt; phong kiến; phú thọ; quang trung; quảng châu; sài gòn; thăng long; thục phán; triều lê; triều lý; triều nguyễn; triều trần; trung hoa; trung quốc; trần hưng đạo; trần quốc tuấn; trận bạch đằng; trịnh nguyễn phân tranh; tây sơn; việt nam; võ nguyên giáp; văn hóa hòa bình; văn lang; âu lạc; đinh tiên hoàng; điện biên phủ; đại la; đại việt sử ký; đảng cộng sản.
+
+\paragraph{Pháp luật (26 thuật ngữ).} bộ luật dân sự; bộ luật hình sự; bộ luật lao động; chính phủ; hiến pháp 1946; hiến pháp 1959; hiến pháp 1980; hiến pháp 1992; hiến pháp 2013; hà nội; hội đồng nhân dân; luật bảo hiểm; luật doanh nghiệp; luật giáo dục; luật hôn nhân và gia đình; luật lao động; luật đất đai; quốc hội; tòa án nhân dân; viện kiểm sát nhân dân; việt nam; điều 14; điều 20; điều 25; điều 60; ủy ban nhân dân.
+
+\paragraph{Văn hóa (93 thuật ngữ).} 54 dân tộc; bài chòi; bánh chưng; bánh giầy; bánh tét; bún bò huế; bún chả; bắc kinh; ca trù; cao lầu; chèo; chùa một cột; chả cá lã vọng; chầu văn; cải lương; dân tộc việt nam; giỗ tổ hùng vương; hai bà trưng; hoàng thành thăng long; hà nội; hát xoan; hòa bình; hùng vương; hồ chí minh; khăn đóng; khổng tử; long vương; lăng bác; lễ hội gióng; lịch sử việt nam; miền nam; mì quảng; nam định; nem rán; nghệ an; nguyễn ái quốc; người dao; người hmông; người kinh; người mường; người nùng; người thái; người tày; người việt nam; nho giáo; nhà hán; nhã nhạc cung đình; nhật bản; nón lá; phan bội châu; phan châu trinh; phan ngọc; phú thọ; phương tây; phật giáo; phở; quan họ; quốc tử giám; sài gòn; thanh hóa; thế kỷ xix; thế kỷ xvi; thế kỷ xviii; trung hoa; trung quốc; trần hưng đạo; trần ngọc thêm; trịnh thường; tuồng; tây nguyên; tín ngưỡng thờ cúng tổ tiên; tết nguyên đán; tết trung thu; việt nam; ví giặm; văn hoá tinh thần; văn hoá tổ chức; văn hoá vật chất; văn hóa hòa bình; văn miếu; áo bà ba; áo dài; đàn bầu; đàn nguyệt; đàn nhị; đàn tranh; đàn tỳ bà; đông nam á; đạo mẫu; đền hùng; đồng bằng bắc bộ; đờn ca tài tử; đức thánh trần.
+
+%% ---------------------------------------------------------------------------
+\chapter{HƯỚNG DẪN TÁI LẬP THỰC NGHIỆM}
+\label{app:repro}
+
+\section{Các tệp chính của kho mã}
+
+\begin{itemize}
+\item \texttt{vietcue/prompts.py}: toàn bộ prompt sinh câu trả lời và prompt của judge.
+\item \texttt{configs/models.yaml}: cấu hình của 19 mô hình và judge; hàm \texttt{chat()} đọc tệp này để gọi đúng nhà cung cấp.
+\item \texttt{vietcue.analysis.run\_all}: sinh lại mọi bảng và hình từ dữ liệu đã phát hành.
+\item \texttt{docs/DISCREPANCIES.md}: các điểm mô tả cũ chưa khớp với mã nguồn và dữ liệu, kèm bằng chứng.
+\item \texttt{docs/PROVENANCE.md}: nguồn gốc của từng tệp và từng mô-đun.
+\end{itemize}
+Mọi lệnh sinh và chấm nhận tham số \texttt{--limit} để chạy thử trên vài câu trước khi chạy toàn bộ.
+
+\section{Cài đặt}
+
+\begin{promptbox}
+\begin{Verbatim}
+git clone https://github.com/a-hygge/Vietnamese-Culture-Eval-VietCuE.git
+cd Vietnamese-Culture-Eval-VietCuE
+pip install -r requirements.txt            # Python >= 3.10
+pip install -r requirements-finetune.txt   # chỉ cần cho tinh chỉnh và perplexity (GPU)
+cp .env.example .env                       # chỉ cần khi chạy lại mô hình hoặc judge
+\end{Verbatim}
+\end{promptbox}
+Mọi lệnh chạy từ thư mục gốc của kho mã dưới dạng \texttt{python -m vietcue...}.
+
+\section{Sinh lại bảng và hình}
+
+Lệnh sau sinh lại mọi bảng và hình từ dữ liệu đã phát hành, không cần khóa API hay GPU, rồi chạy kiểm thử hồi quy:
+\begin{promptbox}
+\begin{Verbatim}
+bash scripts/reproduce_paper.sh   # = python -m vietcue.analysis.run_all && pytest tests
+\end{Verbatim}
+\end{promptbox}
+Bảng~\ref{tab:repro-cmds} liệt kê lệnh sinh lại riêng từng bảng và hình.
+
+\begin{table}[!htbp]
+\centering
+\caption{Lệnh sinh lại các bảng và hình trong báo cáo}
+\label{tab:repro-cmds}
+\small
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|l|}
+\hline
+\centering\arraybackslash \textbf{Kết quả} & \multicolumn{1}{c|}{\textbf{Kịch bản}} \\ \hline
+Bảng~\ref{tab:control}: tập kiểm thử và tập đối chứng & \texttt{table2\_control} \\ \hline
+Bảng~\ref{tab:judge}: kiểm định judge & \texttt{table3\_judge\_agreement --reference B} \\ \hline
+Độ ổn định judge & \texttt{judge\_stability} \\ \hline
+Bảng~\ref{tab:leaderboard}, Bảng~\ref{tab:subtopic}: bảng xếp hạng & \texttt{table4\_leaderboard} \\ \hline
+Bảng~\ref{tab:clc}, Hình~\ref{fig:clc}: \clc{} & \texttt{table5\_clc} \\ \hline
+Hình~\ref{fig:clcbins}: \clc{} theo mức điểm & \texttt{clc\_validation} \\ \hline
+Khoảng cách Co/Ag & \texttt{co\_ag} \\ \hline
+Bảng~\ref{tab:rewrite}: phép viết lại & \texttt{table6\_cue\_rewrite} \\ \hline
+Bảng~\ref{tab:categories}: thành phần dữ liệu & \texttt{table7\_dataset} \\ \hline
+Bảng~\ref{tab:binary}: judge nhị phân & \texttt{table9\_lm\_match} \\ \hline
+Bảng~\ref{tab:attributes}, Bảng~\ref{tab:ppl}: độ khó & \texttt{difficulty} \\ \hline
+Mức bất đồng giữa mô hình & \texttt{model\_agreement} \\ \hline
+Bảng~\ref{tab:finetune}: tinh chỉnh & \texttt{table13\_finetune} \\ \hline
+\end{tabularx}
+\ghichu{Mỗi lệnh có dạng \texttt{python -m vietcue.analysis.<tên>}.}
+\end{table}
+
+\section{Đánh giá một mô hình mới}
+
+Mọi mô hình được chạy theo cùng một cách. Các lệnh đều có thể tiếp tục từ chỗ dừng; tham số \texttt{--limit N --out-dir outputs/\_pilot} cho phép chạy thử trên $N$ câu đầu tiên trước khi chạy toàn bộ.
+\begin{promptbox}
+\begin{Verbatim}
+# 1. Khai báo mô hình trong configs/models.yaml, mục leaderboard:
+#    my-model: {display: My Model, group: open-weight, provider: vllm,
+#               model_id: org/my-model, prompt: answer, max_tokens: 600, temperature: 0.3}
+
+# 2. Sinh câu trả lời trên 247 câu kiểm thử
+python -m vietcue.inference.generate leaderboard my-model --workers 3
+
+# 3. Chấm bằng judge GPT-5 theo khía cạnh
+python -m vietcue.evaluation.judge_responses leaderboard my-model
+
+# 4. Mô hình tự động xuất hiện trong các phân tích
+python -m vietcue.analysis.table4_leaderboard
+python -m vietcue.analysis.table5_clc
+\end{Verbatim}
+\end{promptbox}
+
+\section{Chạy lại các thí nghiệm (cần API hoặc GPU)}
+
+Bảng~\ref{tab:rerun-cmds} liệt kê các lệnh chạy lại những thí nghiệm cần gọi API hoặc dùng GPU.
+
+\begin{table}[!htbp]
+\centering
+\caption{Lệnh chạy lại các thí nghiệm cần API hoặc GPU}
+\label{tab:rerun-cmds}
+\small
+\begin{tabularx}{\linewidth}{|l|>{\raggedright\arraybackslash}X|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Thí nghiệm}} & \centering\arraybackslash \textbf{Lệnh} \\ \hline
+Bộ lọc mô hình tiên tiến & \texttt{construction.frontier\_filter run <model>}, sau đó \texttt{select} \\ \hline
+Kiểm tra trùng lặp & \texttt{construction.dedup\_audit groups}, \texttt{check}, \texttt{review} \\ \hline
+Tập đối chứng & \texttt{control\_set stage --stage \{1,2,3\}}, \texttt{sample}, \texttt{judge} \\ \hline
+Kiểm định judge & \texttt{evaluation.judge\_validation --all} \\ \hline
+Độ ổn định judge & \texttt{evaluation.judge\_stability sample}, \texttt{rerun --run \{1,2,3\}} \\ \hline
+Bảng xếp hạng & \texttt{inference.generate leaderboard --all}, \texttt{evaluation.judge\_responses leaderboard all} \\ \hline
+Phép viết lại & \texttt{inference.generate cue\_rewrite <model>}, \texttt{evaluation.judge\_responses cue\_rewrite <model>} \\ \hline
+Judge nhị phân & \texttt{evaluation.lm\_match --model all} \\ \hline
+Perplexity Qwen3-8B (GPU) & \texttt{inference.qwen\_ppl} \\ \hline
+Tinh chỉnh Qwen3 (GPU) & \texttt{finetune.sft\_qwen3}, sau đó \texttt{evaluation.judge\_responses finetune all} \\ \hline
+\end{tabularx}
+\ghichu{Mỗi lệnh có dạng \texttt{python -m vietcue.<lệnh>}.}
+\end{table}
+
+Một số lưu ý khi chạy lại: các API sinh câu trả lời và judge không nhận random seed, và các mô hình closed-source thay đổi theo thời gian, nên chạy lại sẽ không cho đúng câu trả lời đã phát hành. Vì vậy mọi phân tích được thực hiện trên dữ liệu đã phát hành. Judge chạy với temperature 1, giá trị duy nhất mà GPT-5 chấp nhận.
+
+%% ---------------------------------------------------------------------------
+\chapter{BÀI BÁO KHOA HỌC}
+\label{app:paper}
+
+Phụ lục này in lại bài báo trình bày các kết quả chính của đề tài, ở phiên bản gửi phản biện tại ACL Rolling Review (Submission 7093). Báo cáo được hoàn thiện sau bài báo, sau khi nhóm đối chiếu lại toàn bộ mô tả với mã nguồn và dữ liệu (Mục~\ref{sec:exp-repro}). Phần lớn nội dung của báo cáo giống bài báo, gồm quy trình và số lượng câu ở từng bước, bảng xếp hạng 19 mô hình, tập đối chứng, độ ổn định của judge, độ phủ từ vựng với bộ 166 thuật ngữ, khoảng cách Co/Ag, kết quả viết lại câu hỏi, so sánh với judge nhị phân, đặc điểm câu hỏi và kết quả tinh chỉnh. Báo cáo trình bày chi tiết hơn bài báo ở một số điểm sau:
+\begin{itemize}
+\item Câu trả lời của 19 mô hình được sinh với sáu cấu hình và hai system prompt (Bảng~\ref{tab:genconfig}).
+\item Perplexity và entropy được tính trên câu trả lời do Qwen3-8B tự sinh, không phải trên đáp án chuẩn theo teacher forcing.
+\item Không có dữ liệu cho phân tích 50 câu trả lời của GPT-5 ở Phụ lục L của bài báo; báo cáo thay bằng danh sách đầy đủ ở Phụ lục~\ref{app:cases}. Tương quan hạng riêng phần ở Phụ lục I của bài báo cũng được tính lại.
+\end{itemize}
+
+\includepdf[pages=-,scale=0.92,pagecommand={\thispagestyle{plain}}]{papers/VietCuE_paper.pdf}

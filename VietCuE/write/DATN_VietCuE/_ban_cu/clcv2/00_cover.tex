@@ -1,0 +1,40 @@
+%% Trang bìa: khung viền xanh kép, logo PTIT, thông tin đề tài.
+\begin{titlepage}
+\AddToShipoutPictureBG*{%
+  \color{blue!55!black}%
+  \setlength{\unitlength}{1cm}%
+  \linethickness{3pt}\put(2.2,1.6){\framebox(17.4,26.5){}}%
+  \linethickness{0.8pt}\put(2.4,1.8){\framebox(17.0,26.1){}}%
+}
+\begin{center}
+\setstretch{1.4}
+{\bfseries\fontsize{15}{20}\selectfont HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG\\[4pt]
+KHOA CÔNG NGHỆ THÔNG TIN 1\par}
+\vspace{2pt}
+{\bfseries ----- \(\diamond\) -----\par}
+\vspace{0.9cm}
+\includegraphics[width=4.4cm]{figures/logo_ptit.png}\par
+\vspace{1.1cm}
+{\bfseries\fontsize{20}{24}\selectfont ĐỒ ÁN TỐT NGHIỆP\par}
+\vspace{0.5cm}
+{\bfseries\itshape\fontsize{16}{20}\selectfont \underline{Đề tài:}\par}
+\vspace{0.25cm}
+\begin{minipage}{0.86\linewidth}
+\centering\bfseries\fontsize{16}{22}\selectfont \TenDeTai
+\end{minipage}\par
+\vspace{1.5cm}
+\begin{minipage}{0.84\linewidth}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{5.0cm}p{4.4cm}l@{}}
+Giảng viên hướng dẫn: & \multicolumn{2}{l}{\GVHD} \\
+Nhóm sinh viên thực hiện: & Họ và tên & Mã sinh viên \\
+ & \SVa & \MSSVa \\
+ & \SVb & \MSSVb \\
+ & \SVc & \MSSVc \\
+\end{tabular}
+\end{minipage}
+\vfill
+{\bfseries \NoiNam\par}
+\vspace{0.6cm}
+\end{center}
+\end{titlepage}

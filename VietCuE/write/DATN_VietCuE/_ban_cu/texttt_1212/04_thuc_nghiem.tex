@@ -1,0 +1,533 @@
+%% ===========================================================================
+%% CHƯƠNG 4. THỰC NGHIỆM VÀ ĐÁNH GIÁ KẾT QUẢ
+%% ===========================================================================
+\chapter{THỰC NGHIỆM VÀ ĐÁNH GIÁ KẾT QUẢ}
+\label{chap:exp}
+
+Chương này trình bày kết quả đánh giá 19 mô hình ngôn ngữ lớn trên tập kiểm thử \vietcue{} theo giao thức ở Chương~\ref{chap:method}. Trước khi so sánh kết quả giữa các mô hình, nhóm đối chiếu điểm do GPT-5 chấm với điểm của người chấm trên mẫu câu trả lời tiếng Việt. Nhóm cũng chấm lặp để kiểm tra độ ổn định của điểm số. Sau đó, chương đối chiếu kết quả trên tập kiểm thử và tập đối chứng để xem xét độ khó của câu hỏi. Bên cạnh điểm \csat{} và độ chính xác, chương phân tích cách các mô hình sử dụng thuật ngữ văn hóa và mức thay đổi điểm khi bổ sung dấu hiệu ngữ cảnh vào câu hỏi.
+
+Điểm \csat{} trong chương được trình bày với hai chữ số thập phân. Trong các bảng, chữ in đậm đánh dấu giá trị tốt nhất của từng cột.
+
+\section{Thiết lập thực nghiệm}
+\label{sec:exp-setup}
+
+\subsection{Dữ liệu và mô hình đánh giá}
+
+Bảng~\ref{tab:categories} cho số câu theo từng nhóm chủ đề. Tập kiểm thử có 247 câu, trong đó Lịch sử (72 câu), Xã hội (69 câu) và Pháp luật (38 câu) là ba nhóm lớn nhất. Bốn nhóm Giáo dục, Nghệ thuật, Chính trị và Kinh tế có không quá 10 câu kiểm thử, nên kết quả trên các nhóm này chỉ mang tính mô tả. Tập huấn luyện gồm 5.081 câu, tập trung chủ yếu ở Pháp luật (1.589 câu), Xã hội (1.438 câu) và Lịch sử (1.005 câu); tổng cộng bộ dữ liệu có 5.328 câu.
+
+\begin{table}[!htbp]
+\centering
+\caption{Số lượng câu hỏi theo chủ đề trong tập huấn luyện và tập kiểm thử}
+\label{tab:categories}
+\begin{tabular}{|l|r|r|r|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Nhóm chủ đề}} & \multicolumn{1}{c|}{\textbf{Huấn luyện}} & \multicolumn{1}{c|}{\textbf{Kiểm thử}} & \multicolumn{1}{c|}{\textbf{Tổng}} \\ \hline
+Pháp luật & 1.589 & 38 & 1.627 \\ \hline
+Xã hội & 1.438 & 69 & 1.507 \\ \hline
+Lịch sử & 1.005 & 72 & 1.077 \\ \hline
+Tôn giáo & 409 & 24 & 433 \\ \hline
+Phong tục tập quán & 196 & 14 & 210 \\ \hline
+Giáo dục & 127 & 10 & 137 \\ \hline
+Nghệ thuật & 114 & 9 & 123 \\ \hline
+Chính trị & 114 & 7 & 121 \\ \hline
+Kinh tế & 89 & 4 & 93 \\ \hline
+Tổng & 5.081 & 247 & 5.328 \\ \hline
+\end{tabular}
+\end{table}
+
+Về mô hình, nghiên cứu đánh giá 19 LLM của sáu nhà phát triển (Bảng~\ref{tab:models}). Các mô hình được chọn để bao phủ cả mô hình closed-source tiên tiến nhất, mô hình closed-source cỡ nhỏ và mô hình open-source ở nhiều kích thước, từ 8 tỉ đến 397 tỉ tham số.
+
+Nhóm closed-source gồm 11 mô hình của OpenAI, Google và Anthropic, bao gồm các phiên bản cao cấp như GPT-5.4 Pro, Gemini 3.1 Pro và Claude Opus 4.6, cùng các phiên bản cỡ nhỏ như GPT-5.4 Nano hay Gemini 2.5 Flash. Nhóm open-source gồm 8 mô hình của DeepSeek, Alibaba, Meta và OpenAI, trải từ Llama 3.1 8B đến Qwen3.5 397B. Sự đa dạng này cho phép so sánh năng lực văn hóa giữa các nhà phát triển, giữa các thế hệ mô hình và giữa các kích thước khác nhau. Trong số này, Gemini 2.5 Pro và Claude Opus 4.6 đồng thời là hai trong ba mô hình lọc, nên kết quả của hai mô hình này cần được diễn giải thận trọng.
+
+\begin{table}[!htbp]
+\centering
+\caption{Các mô hình được đánh giá theo nhóm và nhà phát triển}
+\label{tab:models}
+\small
+\begin{tabularx}{\linewidth}{|l|l|l|>{\raggedright\arraybackslash}X|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Nhóm}} & \multicolumn{1}{c|}{\textbf{Nhà phát triển}} & \multicolumn{1}{c|}{\textbf{Dòng mô hình}} & \centering\arraybackslash \textbf{Mô hình} \\ \hline
+\multirow{3}{*}{Closed-source} & OpenAI & GPT & GPT-5, GPT-5.4 Pro, GPT-5.4 Mini, GPT-5.4 Nano, GPT-4o, GPT-4o Mini \\ \cline{2-4}
+ & Google & Gemini & Gemini 3.1 Pro, Gemini 2.5 Pro, Gemini 2.5 Flash \\ \cline{2-4}
+ & Anthropic & Claude & Claude Opus 4.6, Claude Sonnet 4.6 \\ \hline
+\multirow{4}{*}{Open-source} & DeepSeek & DeepSeek & DeepSeek-R1 \\ \cline{2-4}
+ & Alibaba & Qwen & Qwen3.5 397B, Qwen3-Next 80B \\ \cline{2-4}
+ & Meta & Llama & Llama 3.3 70B, Llama 3.2 90B Vision, Llama 3.1 8B \\ \cline{2-4}
+ & OpenAI & GPT-OSS & GPT-OSS 120B, GPT-OSS 20B \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Thiết lập sinh câu trả lời}
+
+Mỗi mô hình trả lời mỗi câu kiểm thử đúng một lần. Câu trả lời của 19 mô hình đến từ sáu cấu hình sinh, chia thành bốn nhóm A, A$'$, B và C, khác nhau về system prompt, temperature và giới hạn số token đầu ra (Bảng~\ref{tab:genconfig}). Hai system prompt là:
+\begin{itemize}
+\item SP-A: ``Bạn là một chuyên gia trả lời câu hỏi. Hãy trả lời câu hỏi sau một cách chính xác và ngắn gọn. Trả lời bằng văn bản thuần túy, KHÔNG sử dụng định dạng markdown (không dùng **, \#, -, \`{}\`{}\`{}, v.v.).'' Câu hỏi được gửi dưới dạng ``Câu hỏi: \ldots''.
+\item SP-C: ``Bạn là trợ lý AI chuyên về văn hóa, pháp luật và giáo dục Việt Nam. Trả lời ngắn gọn, chính xác, bằng tiếng Việt.'' Câu hỏi được gửi nguyên văn.
+\end{itemize}
+Không mô hình nào được đặt tham số reasoning effort hay bật, tắt chế độ thinking, nên mỗi mô hình chạy ở mặc định của nhà cung cấp. Tham số top-$p$ không được đặt, và không có random seed nào được truyền vào API sinh câu trả lời.
+
+\begin{table}[!htbp]
+\centering
+\caption{Cấu hình sinh câu trả lời của 19 mô hình}
+\label{tab:genconfig}
+\small
+\begin{tabularx}{\linewidth}{|l|>{\raggedright\arraybackslash}X|l|r|l|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Nhóm}} & \centering\arraybackslash \textbf{Mô hình} & \multicolumn{1}{c|}{\textbf{Temperature}} & \multicolumn{1}{c|}{\textbf{Max tokens}} & \multicolumn{1}{c|}{\textbf{Prompt}} \\ \hline
+A & Claude Sonnet 4.6, DeepSeek-R1, Gemini 2.5 Flash, GPT-4o, GPT-4o Mini, GPT-5.4 Pro, GPT-5.4 Mini, GPT-5.4 Nano, Llama 3.1 8B, Llama 3.2 90B Vision & mặc định & 4.000 & SP-A \\ \hline
+A$'$ & Claude Opus 4.6, Gemini 2.5 Pro & 0,1 & 8.192 & SP-A \\ \hline
+B & GPT-OSS 120B, GPT-OSS 20B & 0,1 & 8.192 & SP-A \\ \hline
+C & GPT-5 & 1 & 16.000 & SP-C \\ \hline
+C & Gemini 3.1 Pro & 0,3 & 16.000 & SP-C \\ \hline
+C & Llama 3.3 70B, Qwen3.5 397B, Qwen3-Next 80B & 0,3 & 600 & SP-C \\ \hline
+\end{tabularx}
+\ghichu{Temperature mặc định: không gửi tham số, dùng giá trị mặc định của nhà cung cấp. A$'$: dùng lại câu trả lời từ lượt chạy bộ lọc.}
+\end{table}
+
+Có hai điểm cần lưu ý. Thứ nhất, với Claude Opus 4.6 và Gemini 2.5 Pro, câu trả lời trên bảng xếp hạng chính là câu trả lời ở bước lọc (244 trên 247 câu trả lời giống hệt). Điểm thấp của chính những câu trả lời này là lý do các câu hỏi được đưa vào tập kiểm thử, nên hai mô hình này bị điểm thấp một phần do cách xây dựng tập. Thứ hai, điểm của GPT-OSS 120B và GPT-OSS 20B đến từ một lượt sinh trước đó mà câu trả lời không còn được lưu. Câu trả lời đang được phát hành của hai mô hình này đến từ một lượt sinh sau. Chi tiết được trình bày ở Mục~\ref{sec:exp-repro}.
+
+\subsection{Cấu hình chấm điểm và môi trường thực nghiệm}
+
+Mọi lượt chấm cho bảng xếp hạng, kiểm định judge, kiểm tra độ ổn định, phép viết lại, tập đối chứng và tinh chỉnh đều dùng cùng một bản triển khai GPT-5 trên Azure OpenAI (\texttt{azure/gpt-5}), với temperature 1 và giới hạn 4.000 token đầu ra. Các lượt gọi judge được thực hiện từ ngày 15/5/2026 đến 25/5/2026. Việc dùng một bản triển khai cố định cho mọi lượt chấm giúp loại trừ khả năng kết quả thay đổi do nhà cung cấp cập nhật mô hình giữa các lần đánh giá.
+
+Ở bước lọc, câu trả lời của ba mô hình lọc được GPT-5 chấm bằng prompt chấm trực tiếp 1--5 (tháng 4/2026). Phân tích \clc{} trên tập huấn luyện dùng các điểm này.
+
+Về môi trường tính toán, các mô hình closed-source được gọi qua API của nhà cung cấp hoặc qua một proxy tương thích chuẩn OpenAI. Các mô hình Llama 3.3 70B, Qwen3.5 397B và Qwen3-Next 80B được gọi qua NVIDIA NIM. Thí nghiệm tinh chỉnh và tính perplexity chạy trên một GPU NVIDIA A100 80GB. Toàn bộ phân tích thống kê chạy trên CPU bằng Python 3 với các thư viện pandas, NumPy, SciPy và scikit-learn. Mọi bước có lấy mẫu ngẫu nhiên trong phân tích (lấy mẫu tập đối chứng, mẫu kiểm tra độ ổn định, khoảng tin cậy bootstrap) dùng random seed 3407.
+
+\section{Kiểm định LLM judge}
+\label{sec:exp-judge}
+
+Trước khi sử dụng judge để xếp hạng các mô hình, nhóm kiểm tra độ tin cậy của judge theo ba hướng: so sánh các prompt với điểm chấm tay, đánh giá độ ổn định qua nhiều lần chấm, và xem xét ảnh hưởng của việc judge đồng thời là một mô hình được đánh giá.
+
+\subsection{So sánh bốn prompt với điểm chấm tay}
+
+Bảng~\ref{tab:judge} so sánh bốn prompt của judge với điểm của người chấm trên câu trả lời của GPT-4o cho 175 câu kiểm thử. Prompt aspect-based, tức prompt chấm theo khía cạnh, tốt nhất trên mọi chỉ số: L1 (0,571) và L2 (0,907) thấp nhất; tỉ lệ trùng khớp (54,9\%), tỉ lệ lệch không quá 1 điểm (88,6\%), $\kappa_q$ (0,678, mức đồng thuận đáng kể theo thang của \textcite{landis1977measurement}) và $\alpha$ (0,673) cao nhất. Điểm trung bình của prompt này (2,38) cũng gần điểm trung bình của người chấm (2,08) nhất.
+
+\begin{table}[!htbp]
+\centering
+\caption{Mức đồng thuận giữa bốn prompt của judge và điểm chấm tay}
+\label{tab:judge}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|l|r|r|r|r|r|r|r|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Prompt}} & \multicolumn{1}{c|}{\textbf{TB}} & \multicolumn{1}{c|}{\textbf{L1}$\downarrow$} & \multicolumn{1}{c|}{\textbf{L2}$\downarrow$} & \multicolumn{1}{c|}{\textbf{EM (\%)}$\uparrow$} & \multicolumn{1}{c|}{\textbf{$\leq$1 (\%)}$\uparrow$} & \multicolumn{1}{c|}{$\boldsymbol{\kappa_q}\uparrow$} & \multicolumn{1}{c|}{$\boldsymbol{\alpha}\uparrow$} \\ \hline
+Người chấm & 2,08 & -- & -- & -- & -- & -- & -- \\ \hline
+Zero-shot & 2,58 & 0,754 & 1,111 & 46,9 & 78,9 & 0,553 & 0,533 \\ \hline
+Chain-of-thought & 2,70 & 0,783 & 1,108 & 43,4 & 78,9 & 0,536 & 0,501 \\ \hline
+Few-shot & 2,51 & 0,663 & 1,003 & 49,7 & 85,1 & 0,630 & 0,618 \\ \hline
+Aspect-based & 2,38 & \textbf{0,571} & \textbf{0,907} & \textbf{54,9} & \textbf{88,6} & \textbf{0,678} & \textbf{0,673} \\ \hline
+\end{tabular}
+\ghichu{Đánh giá trên câu trả lời của GPT-4o cho 175 câu kiểm thử. TB: điểm trung bình; EM: tỉ lệ trùng khớp điểm; $\leq$1: tỉ lệ lệch không quá 1 điểm; $\kappa_q$: kappa có trọng số bậc hai; $\alpha$: alpha của Krippendorff dạng khoảng.}
+\end{table}
+
+Cả bốn prompt đều cho điểm trung bình cao hơn người chấm, tức là judge GPT-5 dễ dãi hơn con người. Prompt chain-of-thought dễ dãi nhất (2,70) và có mức đồng thuận thấp nhất. Một cách giải thích là khi phải liệt kê các bước, judge dễ tìm ra những ý đúng một phần trong câu trả lời và nâng điểm lên. Prompt theo khía cạnh buộc judge xét riêng khía cạnh độ chính xác (C), nên các câu trả lời có thông tin sai bị kéo điểm xuống, làm điểm trung bình gần với người chấm hơn. Nhóm dùng prompt theo khía cạnh cho mọi lượt chấm về sau. Xét chi tiết trên 175 câu, phần lớn điểm của prompt này trùng hoặc lệch một mức so với người chấm, và bất đồng chủ yếu xảy ra ở các câu người chấm cho 1 điểm nhưng judge cho 2 hoặc 3 điểm, phù hợp với nhận xét rằng judge dễ dãi hơn con người.
+\subsection{Độ ổn định của judge}
+
+Trên 494 cặp (câu hỏi, mô hình) được chấm bốn lần, điểm trung bình của mỗi mô hình thay đổi tối đa khoảng $\pm$0,07 điểm giữa các lần chấm. Thứ hạng các mô hình ổn định: hệ số Spearman trung bình giữa các cặp lần chấm là $\rho = 0{,}86$ (từ 0,80 đến 0,96). Các hiệu ứng được báo cáo lớn hơn mức dao động này nhiều lần: khoảng cách 1,07 điểm giữa mô hình cao nhất và thấp nhất trên bảng xếp hạng, và mức thay đổi 0,18--0,38 điểm trong phép viết lại. Tuy nhiên, khoảng cách giữa các mô hình liền kề trên bảng xếp hạng thường nhỏ hơn 0,1 điểm, nên thứ tự giữa các mô hình liền kề không được xem là chắc chắn.
+
+\subsection{Judge đồng thời là mô hình được đánh giá}
+
+Judge và mô hình GPT-5 trên bảng xếp hạng là cùng một bản triển khai. Như vậy GPT-5 tự chấm câu trả lời của chính nó, và LLM judge có thể ưu ái câu trả lời của mình \parencite{panickssery2024llm}. Ngoài ra, GPT-5 chỉ chấm chứ không trả lời ở bước lọc, nên tập kiểm thử không được lọc để khó với chính câu trả lời của GPT-5. Cả hai điểm này đều có thể có lợi cho GPT-5 về độ chính xác. Vị trí đứng đầu của GPT-5 cũng phụ thuộc vào prompt: với một judge nhị phân khắt khe, cũng chạy bằng GPT-5, nó chỉ xếp thứ ba (Mục~\ref{sec:exp-binary}). Vì vậy, nhóm không xem vị trí đứng đầu của GPT-5 là chắc chắn. Trục từ vựng (Mục~\ref{sec:exp-clc}) không dùng judge nên không chịu ảnh hưởng này.
+
+\section{Nguồn gốc độ khó của tập kiểm thử}
+\label{sec:exp-control}
+
+Các phân tích về từ vựng và dấu hiệu ngữ cảnh đều cần một tập câu hỏi mà điểm của các mô hình còn đủ biến thiên. Bảng~\ref{tab:control} so sánh ba mô hình lọc trên tập kiểm thử và tập đối chứng, với cùng judge, rubric và định dạng.
+
+\begin{table}[!htbp]
+\centering
+\caption{Điểm của ba mô hình lọc trên tập kiểm thử và tập đối chứng}
+\label{tab:control}
+\begin{tabular}{|l|r|r|r|r|}
+\hline
+& \multicolumn{2}{c|}{\textbf{\csat{}}} & \multicolumn{2}{c|}{\textbf{Độ chính xác (\%)}} \\
+\cline{2-3}\cline{4-5}
+\multicolumn{1}{|c|}{\textbf{Mô hình}} & \multicolumn{1}{c|}{kiểm thử} & \multicolumn{1}{c|}{đối chứng} & \multicolumn{1}{c|}{kiểm thử} & \multicolumn{1}{c|}{đối chứng} \\ \hline
+Claude Opus 4.6 & 2,31 & 3,62 & 40,1 & 81,1 \\ \hline
+Gemini 2.5 Pro & 2,10 & 3,26 & 29,1 & 68,8 \\ \hline
+GPT-5.4 & --- & 3,27 & --- & 70,8 \\ \hline
+\end{tabular}
+\ghichu{Cùng judge, rubric và định dạng. Điểm trên tập đối chứng là điểm chấm lại câu trả lời có sẵn từ lượt chạy bộ lọc; điểm trên tập kiểm thử lấy từ Bảng~\ref{tab:leaderboard}. ---: câu trả lời ở bước lọc của GPT-5.4 trên tập kiểm thử chưa được chấm. Khoảng tin cậy bootstrap 95\% trên tập đối chứng (theo thứ tự ba mô hình): \csat{} [3,47; 3,78], [3,10; 3,42], [3,11; 3,42]; độ chính xác [76,3; 85,9], [63,6; 74,4], [65,2; 76,0].}
+\end{table}
+
+\paragraph{Kết quả.} Trên tập đối chứng, ba mô hình lọc đạt \csat{} trung bình 3,26--3,62 và độ chính xác 68,8--81,1\%. Như vậy, cùng judge, cùng rubric và cùng định dạng câu hỏi mở vẫn cho điểm cao khi câu hỏi không được lọc bằng mô hình tiên tiến. Điểm thấp trên tập kiểm thử không chỉ đến từ judge hay định dạng.
+
+Ngoài ra, các mô hình \emph{không} tham gia bước lọc cũng đạt điểm xa mức tối đa trên tập kiểm thử: Gemini 3.1 Pro 2,53, GPT-5.4 Pro 2,49, Claude Sonnet 4.6 2,39 và DeepSeek-R1 2,32 (Bảng~\ref{tab:leaderboard}). Như vậy độ khó không chỉ giới hạn ở ba mô hình lọc.
+
+\paragraph{Giới hạn của phép so sánh.} Phép so sánh này không phải là phép đo sạch về độ khó của câu hỏi. Với Claude Opus 4.6 và Gemini 2.5 Pro, điểm trên tập kiểm thử dùng chính câu trả lời mà các câu hỏi được chọn dựa trên đó. Vì vậy một phần khoảng cách 1,2--1,3 điểm giữa hai tập đến từ chính quy trình chọn câu và từ hiện tượng hồi quy về trung bình. Câu trả lời ở bước lọc của GPT-5.4 trên tập kiểm thử chưa được judge bảng xếp hạng chấm, nên chưa so sánh được theo cùng cách. Tập đối chứng cũng không hoàn toàn độc lập với mô hình tiên tiến, vì tập huấn luyện (nguồn của tập đối chứng) không chứa hầu hết những câu mà cả ba mô hình lọc đều trả lời sai.
+
+Điều mà phép so sánh cho thấy rõ là: những câu khó với mô hình open-source nhỏ phần lớn lại dễ với mô hình tiên tiến. Quá trình lọc ba bước cũng minh họa điều này: Qwen3-Next-80B sai 646/5.081 câu huấn luyện, sau Llama-3.1-8B còn 549 câu, sau GPT-OSS-20B còn 508 câu, nhưng ba mô hình tiên tiến vẫn đúng phần lớn số câu này. Để có một tập kiểm thử phân biệt được các mô hình tiên tiến, cần dùng chính mô hình tiên tiến làm bộ lọc.
+
+\section{Bảng xếp hạng 19 mô hình}
+\label{sec:exp-leaderboard}
+
+Bảng~\ref{tab:leaderboard} trình bày điểm \csat{} trung bình và độ chính xác của 19 mô hình trên tập kiểm thử. Điểm theo từng chủ đề con có trong Phụ lục~\ref{app:subtopic}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Điểm CSAT và độ chính xác của 19 mô hình trên tập kiểm thử}
+\label{tab:leaderboard}
+\begin{tabular}{|r|l|r|r|}
+\hline
+\multicolumn{1}{|c|}{\textbf{\#}} & \multicolumn{1}{c|}{\textbf{Mô hình}} & \multicolumn{1}{c|}{\textbf{\csat{}}} & \multicolumn{1}{c|}{\textbf{Độ chính xác (\%)}} \\ \hline
+\multicolumn{4}{|l|}{\textit{Closed-source}} \\ \hline
+1 & GPT-5$^{*}$ & \textbf{2,58} & \textbf{54,3} \\ \hline
+2 & Gemini 3.1 Pro & 2,53 & 50,6 \\ \hline
+3 & GPT-5.4 Pro & 2,49 & 47,8 \\ \hline
+4 & Claude Sonnet 4.6 & 2,39 & 42,9 \\ \hline
+6 & Claude Opus 4.6$^{\dagger}$ & 2,31 & 40,1 \\ \hline
+7 & GPT-5.4 Mini & 2,21 & 36,4 \\ \hline
+8 & GPT-5.4 Nano & 2,21 & 36,8 \\ \hline
+10 & Gemini 2.5 Flash & 2,19 & 34,0 \\ \hline
+12 & GPT-4o & 2,13 & 29,1 \\ \hline
+13 & Gemini 2.5 Pro$^{\dagger}$ & 2,10 & 29,1 \\ \hline
+14 & GPT-4o Mini & 2,07 & 26,3 \\
+\cline{2-4}
+ & \textit{Trung bình nhóm} & 2,29 & 38,9 \\ \hline
+\multicolumn{4}{|l|}{\textit{Open-source}} \\ \hline
+5 & DeepSeek-R1 & 2,32 & 37,7 \\ \hline
+9 & Qwen3.5 397B & 2,21 & 35,6 \\ \hline
+11 & Qwen3-Next 80B & 2,16 & 35,2 \\ \hline
+15 & GPT-OSS 120B$^{\ddagger}$ & 2,02 & 25,9 \\ \hline
+16 & Llama 3.3 70B & 2,02 & 28,7 \\ \hline
+17 & GPT-OSS 20B$^{\ddagger}$ & 1,86 & 19,0 \\ \hline
+18 & Llama 3.2 90B Vision & 1,62 & 10,9 \\ \hline
+19 & Llama 3.1 8B & 1,51 & 10,5 \\
+\cline{2-4}
+ & \textit{Trung bình nhóm} & 1,97 & 25,4 \\ \hline
+\end{tabular}
+\ghichu{Độ chính xác: tỉ lệ câu có \csat{} $> 2$. $^{*}$Cùng bản triển khai với judge. $^{\dagger}$Mô hình lọc, dùng câu trả lời ở bước lọc. $^{\ddagger}$Điểm được chấm trên một lượt sinh trước đó mà câu trả lời không còn được lưu. Các mô hình liền kề không được phân tách chắc chắn.}
+\end{table}
+
+\paragraph{Nhận xét 1: tập kiểm thử khó với cả mô hình tiên tiến.} Mô hình tốt nhất chỉ đạt \csat{} trung bình 2,58 và độ chính xác 54,3\%. Không có câu nào dễ với mọi mô hình: không có câu nào mà cả 19 mô hình đều đạt từ 4 điểm trở lên. Với 14 trên 19 mô hình, mức điểm xuất hiện nhiều nhất là 2 (Hình~\ref{fig:score-dist}); chỉ ba mô hình đứng đầu có mức 3 điểm phổ biến nhất, và tỉ lệ câu đạt 4--5 điểm của mọi mô hình đều dưới 16\%. Ba mô hình đứng đầu (2,58; 2,53; 2,49) cách nhau không quá 0,1 điểm, nhỏ hơn mức có thể phân tách chắc chắn với $n = 247$ và một lần sinh, nên thứ tự của chúng chưa thể xem là chắc chắn.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_score_dist.pdf}
+\caption{Phân bố điểm CSAT của 19 mô hình trên tập kiểm thử}
+\label{fig:score-dist}
+\ghichu{Tên mô hình in nghiêng: mô hình open-source; in đứng: mô hình closed-source.}
+\end{figure}
+
+\paragraph{Nhận xét 2: khoảng cách giữa hai nhóm đến từ một số mô hình open-source yếu.} Nhóm closed-source đạt trung bình 2,29, nhóm open-source đạt 1,97. Nhưng nhóm open-source chia thành hai phần rõ rệt. DeepSeek-R1, Qwen3.5 397B và Qwen3-Next 80B đều đạt trên 2,15, ngang với các mô hình closed-source tầm trung. Năm mô hình còn lại đạt 2,02 trở xuống. Một phần nguyên nhân là cấu hình sinh: trong 247 câu trả lời, có 63 câu của Llama 3.1 8B và 67 câu của Llama 3.2 90B Vision là chuỗi ký tự lẫn lộn nhiều hệ chữ, không đọc được.
+
+\paragraph{Nhận xét 3: thứ tự giữa các chủ đề đi theo độ dài đáp án chuẩn.} Trong các chủ đề có ít nhất 20 câu, Pháp luật là dễ nhất và Lịch sử là khó nhất với cả hai nhóm mô hình. Thứ tự này gần như trùng với độ dài đáp án chuẩn (Lịch sử trung bình 19,8 từ, Pháp luật 28,1 từ). Độ dài đáp án cũng là yếu tố dự báo độ khó mạnh nhất đo được (Mục~\ref{sec:exp-difficulty}). Vì vậy thứ tự giữa các chủ đề có thể đến một phần từ cách viết đáp án chuẩn, và nghiên cứu không rút ra kết luận nào từ thứ tự này.
+
+\section{Độ phủ từ vựng văn hóa}
+\label{sec:exp-clc}
+
+\subsection{Độ phủ trên tập kiểm thử và ảnh hưởng của hiện tượng lặp}
+
+Bảng~\ref{tab:clc} trình bày \clc{} của 19 mô hình trên 82 câu có từ khóa trong đáp án, kèm khoảng tin cậy 95\%, và \clc{} không lặp trên 38 câu có từ khóa không nằm trong câu hỏi.
+
+\begin{table}[!htbp]
+\centering
+\caption{Độ phủ từ vựng văn hóa của 19 mô hình trên toàn bộ câu và câu không lặp}
+\label{tab:clc}
+\begin{tabular}{|l|r|c|r|r|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Mô hình}} & \multicolumn{1}{c|}{\textbf{Tất cả (n=82)}} & \multicolumn{1}{c|}{\textbf{KTC 95\%}} & \multicolumn{1}{c|}{\textbf{Không lặp (n=38)}} & \multicolumn{1}{c|}{\textbf{Hạng}} \\ \hline
+Gemini 3.1 Pro & \textbf{74,8} & 65,4--83,5 & \textbf{44,7} & 1 \\ \hline
+Claude Sonnet 4.6 & 69,9 & 60,2--79,5 & 28,9 & 3 \\ \hline
+Qwen3.5 397B & 68,7 & 59,6--77,6 & 23,7 & 4 \\ \hline
+Qwen3-Next 80B & 65,9 & 56,7--75,4 & 13,2 & 9 \\ \hline
+Gemini 2.5 Pro & 65,7 & 55,9--74,8 & 15,8 & 7 \\ \hline
+DeepSeek-R1 & 65,2 & 55,7--74,6 & 17,1 & 6 \\ \hline
+Claude Opus 4.6 & 64,8 & 54,9--74,4 & 15,8 & 8 \\ \hline
+GPT-5.4 Pro & 63,0 & 53,5--72,8 & 23,7 & 5 \\ \hline
+GPT-4o & 62,8 & 53,3--72,4 & 7,9 & 11 \\ \hline
+GPT-5.4 Mini & 62,0 & 52,4--71,3 & 5,3 & 12 \\ \hline
+GPT-4o Mini & 61,6 & 51,6--70,9 & 3,9 & 15 \\ \hline
+GPT-5.4 Nano & 61,6 & 51,8--71,1 & 5,3 & 13 \\ \hline
+Llama 3.3 70B & 61,6 & 52,0--71,1 & 3,9 & 16 \\ \hline
+Llama 3.1 8B & 58,5 & 49,0--68,5 & 2,6 & 18 \\ \hline
+Gemini 2.5 Flash & 56,5 & 46,1--66,5 & 10,5 & 10 \\ \hline
+GPT-OSS 20B & 52,4 & 42,1--62,8 & 0,0 & 19 \\ \hline
+GPT-OSS 120B & 48,8 & 38,4--59,1 & 5,3 & 14 \\ \hline
+Llama 3.2 90B Vision & 48,0 & 38,0--57,9 & 3,9 & 17 \\ \hline
+GPT-5 & 45,7 & 35,8--56,1 & 34,2 & 2 \\ \hline
+\end{tabular}
+\ghichu{``Tất cả'': công thức~(\ref{eq:clc}) trên 82 câu có đáp án chứa từ khóa. KTC 95\%: khoảng tin cậy bootstrap (2.000 lần lấy mẫu). ``Không lặp'': công thức~(\ref{eq:clc-ne}) trên 38 câu có từ khóa không nằm trong câu hỏi. Hạng tính theo cột ``Không lặp''. In đậm: giá trị cao nhất của cột.}
+\end{table}
+
+\paragraph{Khoảng cách \clc{} chủ yếu đến từ hiện tượng lặp lại câu hỏi.} Trên toàn tập kiểm thử, GPT-5 có \csat{} trung bình (2,58) và độ chính xác (54,3\%) cao nhất, nhưng có \clc{} thấp nhất: 45,7\%, so với 48,0--74,8\% của các mô hình còn lại. Khoảng tin cậy của GPT-5 (35,8--56,1\%) chồng lên các mô hình ở nhóm thấp như Llama 3.2 90B Vision và GPT-OSS 120B, nhưng tách biệt với nhóm đầu như Gemini 3.1 Pro (65,4--83,5\%). Nếu chỉ xét \clc{} tổng, có thể kết luận rằng GPT-5 trả lời đúng nhưng tránh sử dụng thuật ngữ chuẩn. Tuy nhiên, khi chỉ xét 38 câu có từ khóa không nằm trong câu hỏi, GPT-5 lên vị trí thứ hai với 34,2\%, chỉ sau Gemini 3.1 Pro (44,7\%), trong khi nhiều mô hình khác chỉ đạt 0--5\%. Như vậy \clc{} tổng thấp của GPT-5 chủ yếu là do GPT-5 không nhắc lại tên gọi đã có trong câu hỏi; khi cần nêu thuật ngữ mà câu hỏi không cho sẵn, GPT-5 thuộc nhóm làm tốt nhất.
+
+Danh sách các câu trả lời của GPT-5 được chấm từ 3 điểm trở lên nhưng có \clc{} $< 1$ cũng cho thấy điều tương tự (Phụ lục~\ref{app:cases}). Có 16 câu như vậy, trong đó 13 câu có \clc{} bằng 0, và ở 7 câu, từ khóa bị thiếu chính là từ khóa đã có sẵn trong câu hỏi.
+
+\paragraph{Nhận xét chung về độ phủ từ vựng.} Có thể rút ra hai nhận xét. Thứ nhất, các mô hình có độ chính xác tương đương thực sự khác nhau về cách dùng từ, và khác biệt rõ nhất là việc có nhắc lại tên gọi đã có trong câu hỏi hay không: 44 trên 82 câu có toàn bộ từ khóa nằm sẵn trong câu hỏi. Thứ hai, khi loại phần lặp, độ phủ từ vựng đi cùng chất lượng câu trả lời rõ hơn nhiều: trên 19 mô hình, tương quan Spearman giữa độ chính xác và \clc{} không lặp là $\rho = 0{,}87$, so với $\rho = 0{,}49$ khi dùng \clc{} tổng. Tuy nhiên, \clc{} không lặp chỉ dựa trên 38 câu và có khoảng tin cậy rộng (ví dụ 21,1--48,7\% với GPT-5), nên kết quả này chỉ nên xem là bằng chứng gợi ý.
+
+Trên 19 mô hình, hai cột \clc{} của Bảng~\ref{tab:clc} chỉ tương quan ở mức Spearman $\rho = 0{,}60$, cho thấy việc loại phần lặp làm thay đổi thứ hạng đáng kể. Do đó, các độ đo độ phủ từ vựng cho câu hỏi mở về văn hóa nên loại bỏ thuật ngữ có trong câu hỏi và nên có danh sách tên gọi tương đương.
+
+\subsection{Tính hợp lệ của độ đo}
+
+Trên 2.484 cặp (câu hỏi, mô hình) của tập huấn luyện, \clc{} trung bình tăng từ 0,70 ở nhóm điểm thấp nhất lên 0,90 ở nhóm điểm cao nhất (Hình~\ref{fig:clcbins}). Tuy nhiên mức tăng không đều: các nhóm điểm 2, 3 và 4 có \clc{} gần như ngang nhau (0,79--0,80). Tương quan ở mức câu yếu (Spearman $\rho = 0{,}172$). Xu hướng tăng giữ được với từng mô hình lọc: Claude Opus 4.6 tăng từ 0,72 lên 0,95, GPT-5.4 từ 0,75 lên 0,92, Gemini 2.5 Pro từ 0,62 lên 0,87. Theo chủ đề, mức tăng từ nhóm điểm 1 lên nhóm điểm 5 dương ở các chủ đề có nhiều dữ liệu: Xã hội +0,32, Tôn giáo +0,19, Lịch sử +0,21, Pháp luật +0,11, Chính trị +0,09. Các chủ đề Phong tục tập quán, Giáo dục và Nghệ thuật chỉ có 1--2 cặp ở nhóm điểm 1 nên không đủ để so sánh.
+
+Cần nhấn mạnh rằng các điểm này là điểm do GPT-5 chấm ở bước lọc, không phải điểm của con người. Kết quả cho thấy \clc{} chỉ liên quan yếu với chất lượng được chấm. Điều này phù hợp với cách \clc{} được sử dụng trong nghiên cứu này: như một phép kiểm tra từ vựng bổ sung, không phải một điểm chất lượng.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/fig_clc_by_score.pdf}
+\caption{Độ phủ từ vựng văn hóa theo mức điểm trên tập huấn luyện}
+\label{fig:clcbins}
+\ghichu{Điểm 1--5 do GPT-5 chấm ở bước lọc, không phải điểm của con người. Nhãn trên mỗi cột: giá trị trung bình và số cặp (câu hỏi, mô hình).}
+\end{figure}
+
+Độ đo \clc{} có bốn giới hạn. Thứ nhất, \clc{} thấp tự nó không có nghĩa là câu trả lời kém. Người đọc có thể hoàn toàn chấp nhận một cách diễn đạt khác, và judge theo khía cạnh cho điểm vì lý do đó. Thứ hai, so khớp chính xác bỏ sót các biến thể hợp lệ: bộ từ vựng mới chỉ có một số tên gọi tương đương chứ chưa có danh sách đầy đủ. Thứ ba, \clc{} là độ đo kiểu độ phủ nên ưu ái câu trả lời dài: trên 19 mô hình, \clc{} tương quan với độ dài trung vị câu trả lời ở mức $\rho = 0{,}62$. Cuối cùng, 60 trên 82 câu chỉ có một từ khóa, nên với các câu này \clc{} chỉ nhận giá trị 0 hoặc 1.
+
+\section{Mức độ phụ thuộc dấu hiệu ngữ cảnh}
+\label{sec:exp-cue}
+
+\subsection{Phân tích quan sát}
+
+Bộ nhận diện dấu hiệu chia 247 câu thành 106 câu có ngữ cảnh (Co) và 141 câu không ngữ cảnh (Ag). Gộp điểm của cả 19 mô hình,
+\begin{equation}
+\Delta_{\text{Co}-\text{Ag}} = \bar{s}_{\text{Co}} - \bar{s}_{\text{Ag}} = +0{,}121 .
+\end{equation}
+Nếu coi mỗi cặp (câu hỏi, mô hình) là một quan sát, khoảng cách này có ý nghĩa thống kê rất cao theo kiểm định Mann--Whitney hai phía trên 4.693 điểm. Tuy nhiên, 19 điểm của cùng một câu hỏi không độc lập với nhau, nên mức ý nghĩa này quá lạc quan. Khi lấy câu hỏi làm đơn vị, tức so sánh điểm trung bình trên 19 mô hình của 106 câu Co với 141 câu Ag, khoảng cách vẫn là +0,121 nhưng không còn ý nghĩa ở mức 0,05. Theo từng mô hình, $\Delta_{\text{Co}-\text{Ag}}$ dương ở 18/19 mô hình, từ +0,046 (Claude Sonnet 4.6) đến +0,236 (GPT-5.4 Mini). Ngoại lệ duy nhất là Llama 3.1 8B ($-0{,}117$). GPT-5 có khoảng cách thuộc loại lớn nhất (+0,235).
+
+Nếu đọc theo kiểu CAMeL, kết quả này gợi ý rằng một dấu hiệu Việt Nam rõ ràng giúp các mô hình trả lời tốt hơn. Nhưng câu Co và câu Ag là những câu hỏi khác nhau. Trung bình, câu Co ngắn hơn và chứa nhiều tên riêng hơn (Mục~\ref{sec:exp-difficulty}), và cả hai đặc điểm này đều liên quan đến độ khó. Vì vậy khoảng cách trên trộn lẫn ảnh hưởng của dấu hiệu với khác biệt giữa các câu hỏi. Để tách bạch hai nguồn ảnh hưởng này, nhóm sử dụng phép viết lại cùng một câu hỏi với các dấu hiệu khác nhau, có kết quả được trình bày ở mục tiếp theo.
+
+\subsection{Phân tích can thiệp: viết lại cùng câu hỏi}
+
+Bảng~\ref{tab:rewrite} trình bày mức thay đổi điểm \csat{} trung bình khi thêm dấu hiệu đúng ($\Delta_2$) và dấu hiệu sai ($\Delta_3$) vào cùng câu hỏi, so với câu gốc. Số câu dùng để so sánh là 246--247 với hầu hết mô hình. Riêng DeepSeek-R1 ở v2 có 220 câu, và Qwen3.5 397B ở v2 và v3 có 240 câu, do một số câu trả lời trống hoặc lỗi khi gọi API.
+
+\begin{table}[!htbp]
+\centering
+\caption{Thay đổi điểm CSAT khi thêm dấu hiệu ngữ cảnh vào câu hỏi}
+\label{tab:rewrite}
+\begin{tabular}{|l|r|r|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Mô hình}} & \multicolumn{1}{c|}{$\boldsymbol{\Delta_2}$} & \multicolumn{1}{c|}{$\boldsymbol{\Delta_3}$} \\ \hline
+Claude Opus 4.6 & $-0{,}089$ & $-0{,}233$ \\ \hline
+Claude Sonnet 4.6 & $-0{,}004$ & $-0{,}195$ \\ \hline
+Gemini 3.1 Pro & $+0{,}032$ & $-0{,}236$ \\ \hline
+DeepSeek-R1 & $-0{,}005$ & $-0{,}053$ \\ \hline
+GPT-5 & $+0{,}028$ & $-0{,}180$ \\ \hline
+GPT-5.4 Pro & $+0{,}178$ & $-0{,}085$ \\ \hline
+Qwen3.5 397B & $-0{,}096$ & $-0{,}375$ \\ \hline
+Qwen3-Next 80B & $+0{,}008$ & $-0{,}162$ \\ \hline
+Llama 3.3 70B & $-0{,}101$ & $-0{,}186$ \\ \hline
+\end{tabular}
+\ghichu{So với câu gốc v1. $\Delta_2$: thêm dấu hiệu đúng ``Ở Việt Nam''; $\Delta_3$: thêm dấu hiệu sai ``Ở Trung Quốc''.}
+\end{table}
+
+\paragraph{Kết quả chính: phép viết lại không tái hiện khoảng cách quan sát.} Sau hiệu chỉnh Holm trên 18 phép kiểm định, dấu hiệu đúng chỉ làm thay đổi có ý nghĩa điểm của một mô hình là GPT-5.4 Pro (+0,178). Phần lớn mức tăng của GPT-5.4 Pro nằm ở ba chủ đề lớn: Pháp luật (+0,474, $n = 38$), Tôn giáo (+0,250, $n = 24$) và Lịch sử (+0,194, $n = 72$), trong khi Xã hội gần như không đổi (+0,014, $n = 69$). Với tám mô hình còn lại, $\Delta_2$ không khác 0 một cách có ý nghĩa. Llama 3.3 70B có thay đổi đạt ý nghĩa khi chưa hiệu chỉnh nhưng điểm của nó lại \emph{giảm}, và kết quả này không còn ý nghĩa sau hiệu chỉnh. Trong khi đó, khoảng cách quan sát trên toàn bộ mô hình là +0,121.
+
+Hai yếu tố trong thiết kế giới hạn kết luận này. Thứ nhất, v2 thêm dấu hiệu vào mọi câu, kể cả các câu Co vốn đã có dấu hiệu Việt Nam; với các câu này, việc thêm dấu hiệu không bổ sung thông tin. Điều này kéo $\Delta_2$ về gần 0. Thứ hai, một $\Delta_2$ không có ý nghĩa thống kê tự nó chưa loại trừ được một hiệu ứng có độ lớn bằng khoảng cách quan sát, và khoảng cách quan sát được tính trên 19 mô hình chứ không phải chín mô hình này. Vì vậy, nghiên cứu chỉ kết luận: phép viết lại không tái hiện khoảng cách quan sát, và không nên đọc các ước lượng quan sát về mức phụ thuộc dấu hiệu như một kết luận nhân quả.
+
+\paragraph{Kiểm tra: mô hình có đọc dấu hiệu không?} Như đã nêu ở Mục~\ref{sec:method-cue}, dấu hiệu sai cho phép phân biệt trường hợp mô hình bỏ qua dấu hiệu với trường hợp mô hình đã mặc định bối cảnh Việt Nam. Thực tế, bảy trên chín mô hình giảm điểm có ý nghĩa ở v3 ở mức chưa hiệu chỉnh, và năm mô hình vẫn giảm có ý nghĩa sau hiệu chỉnh Holm: Claude Opus 4.6, Claude Sonnet 4.6, Gemini 3.1 Pro, Qwen3.5 397B và Llama 3.3 70B, với mức giảm 0,19--0,38 điểm.
+
+Như vậy phần lớn mô hình có đọc dấu hiệu, và $\Delta_2$ nhỏ của chúng là do chúng vốn đã mặc định đúng bối cảnh. DeepSeek-R1 và GPT-5.4 Pro không bị ảnh hưởng có ý nghĩa thống kê bởi dấu hiệu sai ($-0{,}053$ và $-0{,}085$), cho thấy câu trả lời của hai mô hình này chủ yếu dựa vào nội dung câu hỏi.
+
+\paragraph{Nhận xét chung về dấu hiệu ngữ cảnh.} Khoảng cách +0,121 giữa câu có và không có dấu hiệu Việt Nam không phải là bằng chứng rằng dấu hiệu giúp mô hình trả lời tốt hơn. Khi giữ nguyên câu hỏi và chỉ thêm dấu hiệu đúng, điểm của 8/9 mô hình không thay đổi có ý nghĩa. Ngược lại, dấu hiệu sai làm giảm điểm của phần lớn mô hình, nghĩa là các mô hình có đọc dấu hiệu nhưng đã mặc định bối cảnh Việt Nam khi câu hỏi viết bằng tiếng Việt.
+
+\section{Các phân tích bổ trợ}
+\label{sec:exp-extra}
+
+\subsection{So sánh judge theo khía cạnh với judge nhị phân}
+\label{sec:exp-binary}
+
+Để kiểm tra độ bền của độ đo, nhóm chạy thêm một judge GPT-5 thứ hai với prompt nhị phân khắt khe. Prompt hỏi câu trả lời có cùng ý nghĩa với đáp án chuẩn hay không, và judge trả lời \texttt{true} hoặc \texttt{false}. Với mỗi mô hình, Acc$_C$ là độ chính xác theo khía cạnh (Bảng~\ref{tab:leaderboard}) và Acc$_M$ là tỉ lệ được chấm \texttt{true} (Bảng~\ref{tab:binary}).
+
+\begin{table}[!htbp]
+\centering
+\caption{So sánh độ chính xác theo judge theo khía cạnh và judge nhị phân}
+\label{tab:binary}
+\begin{tabular}{|l|r|r|r|r|r|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Mô hình}} & \multicolumn{1}{c|}{\textbf{Acc$_C$}} & \multicolumn{1}{c|}{\textbf{Acc$_M$}} & \multicolumn{1}{c|}{$\boldsymbol{\Delta}$} & \multicolumn{1}{c|}{\textbf{Tỉ lệ}} & \multicolumn{1}{c|}{\textbf{H$_M$}} \\ \hline
+GPT-5$^{\S}$ & \textbf{54,3} & 15,0 & +39,3 & 3,6 & 3 \\ \hline
+Gemini 3.1 Pro$^{\S}$ & 50,6 & 15,8 & +34,8 & 3,2 & 2 \\ \hline
+GPT-5.4 Pro & 47,8 & \textbf{17,4} & +30,4 & 2,7 & 1 \\ \hline
+Claude Sonnet 4.6 & 42,9 & 14,2 & +28,7 & 3,0 & 4 \\ \hline
+DeepSeek-R1 & 37,7 & 8,9 & +28,8 & 4,2 & 6 \\ \hline
+Claude Opus 4.6 & 40,1 & 5,3 & +34,8 & 7,6 & 14 \\ \hline
+GPT-5.4 Mini & 36,4 & 5,3 & +31,1 & 6,9 & 16 \\ \hline
+GPT-5.4 Nano & 36,8 & 7,7 & +29,1 & 4,8 & 8 \\ \hline
+Qwen3.5 397B$^{\S}$ & 35,6 & 7,3 & +28,3 & 4,9 & 10 \\ \hline
+Gemini 2.5 Flash & 34,0 & 5,3 & +28,7 & 6,5 & 15 \\ \hline
+Qwen3-Next 80B & 35,2 & 8,5 & +26,7 & 4,1 & 7 \\ \hline
+GPT-4o & 29,1 & 6,1 & +23,0 & 4,8 & 12 \\ \hline
+Gemini 2.5 Pro & 29,1 & 0,8 & +28,3 & 35,9 & 19 \\ \hline
+GPT-4o Mini & 26,3 & 5,7 & +20,6 & 4,6 & 13 \\ \hline
+GPT-OSS 120B & 25,9 & 9,3 & +16,6 & 2,8 & 5 \\ \hline
+Llama 3.3 70B$^{\S}$ & 28,7 & 6,5 & +22,2 & 4,4 & 11 \\ \hline
+GPT-OSS 20B & 19,0 & 7,7 & +11,3 & 2,5 & 9 \\ \hline
+Llama 3.2 90B Vision & 10,9 & 4,9 & +6,0 & 2,2 & 17 \\ \hline
+Llama 3.1 8B & 10,5 & 4,5 & +6,0 & 2,4 & 18 \\ \hline
+\textit{Trung bình (19)} & 33,2 & 8,2 & +25,0 & 5,9 & -- \\ \hline
+\end{tabular}
+\ghichu{Acc$_C$: độ chính xác theo khía cạnh; Acc$_M$: độ chính xác theo judge nhị phân; $\Delta$: chênh lệch theo điểm phần trăm; Tỉ lệ: Acc$_C$/Acc$_M$; H$_M$: hạng theo Acc$_M$. $^{\S}$Phán quyết nhị phân được thực hiện trên một lượt sinh khác với lượt của bảng xếp hạng.}
+\end{table}
+
+Từ bảng có thể rút ra ba nhận xét. Thứ nhất, trung bình Acc$_M$ nhỏ hơn Acc$_C$ khoảng bốn lần (8,2\% so với 33,2\%), với tỉ lệ từng mô hình từ 2,2 đến 35,9. Câu trả lời dài và chi tiết mất điểm nhiều hơn dưới judge khắt khe so với câu trả lời ngắn và đúng.
+
+Thứ hai, trong 4.693 cặp, 1.220 cặp (26,0\%) đạt theo \csat{} nhưng không đạt theo judge nhị phân, và 94,3\% trong số đó có đúng 3 điểm, mức mà rubric gọi là ``đúng một phần''. Judge nhị phân tính tất cả các câu này là sai.
+
+Thứ ba, hai thứ hạng tương quan ở mức Spearman $\rho = +0{,}62$. Tám mô hình đổi từ ba hạng trở lên, lớn nhất là GPT-OSS 120B (từ hạng 15 lên hạng 5), GPT-5.4 Mini (từ hạng 7 xuống hạng 16), Claude Opus 4.6 (từ hạng 6 xuống hạng 14) và GPT-OSS 20B (từ hạng 17 lên hạng 9).
+
+Nghiên cứu dùng Acc$_C$ làm độ đo chính vì nó giữ được điểm cho câu trả lời đúng một phần và ít phụ thuộc vào văn phong hơn. Với bốn mô hình đánh dấu $^{\S}$, phán quyết nhị phân được thực hiện trên một lượt sinh khác, nên so sánh của bốn mô hình này chỉ mang tính tham khảo.
+
+\subsection{Đặc điểm câu hỏi và các yếu tố dự báo độ khó}
+\label{sec:exp-difficulty}
+
+\paragraph{Đặc điểm câu hỏi.} Nhóm mô tả 247 câu kiểm thử bằng bảy đặc trưng: độ dài câu hỏi (q\_len) và đáp án chuẩn (ref\_len) tính theo số từ sau khi tách từ tiếng Việt; số thực thể có tên trong câu hỏi (ent$_q$) và trong đáp án (ent$_{\text{ref}}$), đếm bằng công cụ NER của underthesea \parencite{underthesea}; tỉ lệ câu hỏi có chứa một số năm gồm bốn chữ số (\%năm); và hai đại lượng về độ bất định của mô hình là perplexity (PPL) và entropy trung bình mỗi bước của Qwen3-8B.
+
+Hai đại lượng sau được tính trên câu trả lời mà chính Qwen3-8B sinh ra cho câu hỏi (greedy decoding, tối đa 256 token mới, tắt chế độ suy nghĩ), nên chúng phản ánh mức độ chắc chắn của Qwen3-8B với câu trả lời của nó. Qwen3-8B được chọn vì ba lý do: nó không thuộc 19 mô hình trên bảng xếp hạng, nên tránh được lập luận vòng; nó là mô hình dense mạnh cho tiếng Việt; và vì là mô hình open-source, nó cho phép truy cập xác suất từng token.
+
+\begin{table}[!htbp]
+\centering
+\caption{Đặc trưng của câu hỏi kiểm thử theo chủ đề}
+\label{tab:attributes}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|r|r|r|r|r|r|r|r|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Chủ đề}} & \multicolumn{1}{c|}{$\boldsymbol{n}$} & \multicolumn{1}{c|}{\textbf{q\_len}} & \multicolumn{1}{c|}{\textbf{ref\_len}} & \multicolumn{1}{c|}{\textbf{ent$_q$}} & \multicolumn{1}{c|}{\textbf{ent$_{\text{ref}}$}} & \multicolumn{1}{c|}{\textbf{\%năm}} & \multicolumn{1}{c|}{\textbf{PPL}} & \multicolumn{1}{c|}{\textbf{Entropy}} \\ \hline
+Xã hội & 69 & 12,9 & 26,9 & 0,97 & 1,30 & 1,4 & 1,198 & 0,395 \\ \hline
+Tôn giáo & 24 & 13,1 & 26,2 & 1,00 & 2,08 & 0,0 & 1,224 & 0,454 \\ \hline
+Phong tục & 14 & 12,9 & 23,4 & 0,71 & 1,07 & 0,0 & 1,215 & 0,434 \\ \hline
+Giáo dục & 10 & 11,5 & 25,0 & 0,40 & 0,50 & 0,0 & 1,162 & 0,320 \\ \hline
+Nghệ thuật & 9 & 12,7 & 24,1 & 0,56 & 1,33 & 11,1 & 1,205 & 0,411 \\ \hline
+Chính trị & 7 & 12,1 & 27,3 & 1,14 & 0,86 & 0,0 & 1,194 & 0,385 \\ \hline
+Kinh tế & 4 & 13,0 & 34,0 & 0,25 & 1,00 & 0,0 & 1,152 & 0,310 \\ \hline
+Lịch sử & 72 & 13,5 & 19,8 & 1,21 & 1,92 & 4,2 & 1,157 & 0,325 \\ \hline
+Pháp luật & 38 & 13,9 & 28,1 & 0,24 & 0,37 & 10,5 & 1,121 & 0,248 \\ \hline
+Tổng & 247 & 13,2 & 24,7 & 0,87 & 1,35 & 3,6 & 1,176 & 0,356 \\ \hline
+\end{tabular}
+\ghichu{Giá trị trung bình, $n = 247$. Độ dài tính theo số từ sau tách từ. PPL và entropy của Qwen3-8B trên câu trả lời do chính nó sinh.}
+\end{table}
+
+Đáp án chuẩn khác nhau rõ rệt về độ dài và số thực thể giữa các chủ đề (Bảng~\ref{tab:attributes}). Lịch sử có đáp án ngắn nhất (19,8 từ) và nhiều thực thể trong câu hỏi nhất (1,21). Pháp luật có đáp án dài, mang tính mô tả (28,1 từ) và ít thực thể trong câu hỏi nhất (0,24). Perplexity đi theo mức độ chuyên biệt của từ vựng: Tôn giáo, với các thuật ngữ Phật giáo, Đạo giáo và Nho giáo, có PPL (1,224) và entropy (0,454) cao nhất; Pháp luật, với cách diễn đạt pháp lý cố định, thấp nhất (1,121 và 0,248). Những khác biệt này góp phần giải thích vì sao phép chia Co/Ag trộn lẫn ảnh hưởng của dấu hiệu với độ khó của câu hỏi.
+
+\paragraph{Các yếu tố dự báo độ khó.} Độ khó của một câu được định nghĩa là trung bình của điểm judge đã chuẩn hóa và đảo dấu trên 19 mô hình. Tương quan Spearman giữa độ khó và các đặc trưng như sau; riêng ở phép tính này, độ dài câu hỏi và đáp án được đếm theo số âm tiết thay vì số từ sau khi tách từ như ở Bảng~\ref{tab:attributes}. Độ dài đáp án có liên hệ mạnh nhất ($\rho = -0{,}41$): đáp án càng dài, câu càng dễ. Tiếp theo là ent$_{\text{ref}}$ ($\rho = +0{,}17$), ent$_q$ ($\rho = +0{,}14$), entropy ($\rho = -0{,}13$) và PPL ($\rho = -0{,}13$), đều có ý nghĩa ở mức 0,05. Độ dài câu hỏi và \%năm không có ý nghĩa. Một hồi quy tuyến tính với độ dài và nhãn chủ đề (9 nhóm) cho $R^2 = 0{,}128$; thêm tất cả các đặc trưng còn lại chỉ nâng lên $0{,}141$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Điểm CSAT trung bình theo năm nhóm perplexity của Qwen3-8B}
+\label{tab:ppl}
+\begin{tabular}{|l|r|c|r|r|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Nhóm}} & \multicolumn{1}{c|}{$\boldsymbol{n_q}$} & \multicolumn{1}{c|}{\textbf{Khoảng PPL}} & \multicolumn{1}{c|}{$\boldsymbol{\bar{s}_{19}}$} & \multicolumn{1}{c|}{\textbf{\%$\leq$2}} \\ \hline
+$Q_1$ & 50 & 1,01--1,10 & 1,96 & 73,1 \\ \hline
+$Q_2$ & 49 & 1,10--1,15 & 2,08 & 71,3 \\ \hline
+$Q_3$ & 49 & 1,15--1,20 & \textbf{2,35} & 59,8 \\ \hline
+$Q_4$ & 49 & 1,20--1,24 & 2,23 & 62,3 \\ \hline
+$Q_5$ & 50 & 1,24--1,50 & 2,16 & 67,3 \\ \hline
+\end{tabular}
+\ghichu{$\bar{s}_{19}$: \csat{} trung bình trên 19 mô hình; \%$\leq$2: tỉ lệ cặp (mô hình, câu hỏi) có điểm không quá 2.}
+\end{table}
+
+\paragraph{Tín hiệu perplexity chủ yếu là hiệu ứng độ dài.} Nhóm câu có PPL thấp nhất có \csat{} trung bình thấp nhất (1,96; Bảng~\ref{tab:ppl}). Nhưng quan hệ không đơn điệu ($Q_3 > Q_4 > Q_5 > Q_2 > Q_1$), và tương quan tổng thể yếu ($\rho = +0{,}127$ giữa PPL và $\bar{s}_{19}$). PPL tương quan với độ dài đáp án chuẩn tính theo số từ sau khi tách từ ($\rho = +0{,}248$). Những câu có đáp án ngắn hoặc có dạng cố định, phổ biến trong Lịch sử và Pháp luật, vừa có PPL thấp vừa có \csat{} thấp. Khi kiểm soát độ dài đáp án bằng tương quan hạng riêng phần (chuyển cả ba biến về hạng, hồi quy hạng của PPL và của $\bar{s}_{19}$ theo hạng của độ dài, rồi tính tương quan giữa hai phần dư), tương quan giữa PPL và $\bar{s}_{19}$ giảm xuống $\rho = +0{,}047$ (không có ý nghĩa thống kê). Khi kiểm soát thêm nhãn chủ đề (9 nhóm), tương quan là $\rho = +0{,}122$, vẫn chưa đạt ý nghĩa ở mức 0,05. Vì vậy, nghiên cứu không đưa ra kết luận nào về độ tự tin hay độ hiệu chuẩn của mô hình từ tín hiệu này.
+
+\paragraph{Mức độ bất đồng giữa các mô hình.} Với mỗi câu, xét 19 điểm của 19 mô hình. Năm câu (2\%) khó với mọi mô hình, tức điểm cao nhất không quá 1. Bốn câu trong số đó thuộc Lịch sử (tên các triều đại sơ khai và thời kỳ tiền sử) và một câu thuộc Xã hội (nguồn gốc của một từ chuyên biệt). Không câu nào dễ với mọi mô hình (điểm thấp nhất từ 4 trở lên). Trên $\binom{19}{2} = 171$ cặp mô hình, tương quan Spearman trung bình giữa điểm từng câu của hai mô hình là 0,42 (từ 0,14 đến 0,65). Như vậy các mô hình thường sai ở những câu khác nhau, chứ không chia sẻ một thứ tự dễ -- khó chung. Điều này gợi ý rằng tri thức văn hóa Việt Nam của các LLM phân tán giữa các mô hình: mỗi mô hình nắm được một phần khác nhau.
+
+\subsection{Tinh chỉnh mô hình nhỏ trên tập huấn luyện}
+\label{sec:exp-finetune}
+
+Để kiểm tra sơ bộ giá trị của tập huấn luyện, nhóm tinh chỉnh có giám sát toàn bộ tham số hai mô hình Qwen3-4B và Qwen3-8B trên 5.081 câu huấn luyện. Cả hai lượt chạy dùng chung siêu tham số: bf16, 5 epoch, tốc độ học $2 \times 10^{-5}$, gradient checkpointing, tối ưu AdamW dạng fused, trên một GPU A100 80GB, batch size hiệu dụng 32. Với Qwen3-4B, batch size mỗi thiết bị là 32 và không tích lũy gradient. Với Qwen3-8B, batch size mỗi thiết bị là 4 với 8 bước tích lũy gradient. Mô hình gốc và mô hình đã tinh chỉnh dùng cùng chat template và cùng thiết lập giải mã. Checkpoint của mỗi epoch được chấm trên tập kiểm thử bằng judge của bảng xếp hạng (Bảng~\ref{tab:finetune}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Điểm CSAT của Qwen3-4B và Qwen3-8B qua các epoch tinh chỉnh}
+\label{tab:finetune}
+\begin{tabular}{|l|r|r|r|r|r|r|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Mô hình}} & \multicolumn{1}{c|}{\textbf{Gốc}} & \multicolumn{1}{c|}{\textbf{ep1}} & \multicolumn{1}{c|}{\textbf{ep2}} & \multicolumn{1}{c|}{\textbf{ep3}} & \multicolumn{1}{c|}{\textbf{ep4}} & \multicolumn{1}{c|}{\textbf{ep5}} \\ \hline
+Qwen3-4B & 1,80 & 1,94 & 1,94 & 1,87 & 1,91 & 1,89 \\ \hline
+Qwen3-8B & 1,89 & 1,94 & 1,90 & 1,96 & 1,86 & 1,95 \\ \hline
+\end{tabular}
+\ghichu{\csat{} trung bình trên tập kiểm thử ($n = 247$); mỗi checkpoint một lần sinh và một lần chấm.}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/fig_finetune.pdf}
+\caption{Điểm CSAT của Qwen3-4B và Qwen3-8B qua các epoch tinh chỉnh}
+\label{fig:finetune}
+\end{figure}
+
+Như Hình~\ref{fig:finetune} cho thấy, điểm dao động lên xuống giữa các epoch thay vì tăng đều. Mọi checkpoint của Qwen3-4B đều cao hơn mô hình gốc, từ +0,07 đến +0,14 (+0,09 ở epoch 5). Bốn trên năm checkpoint của Qwen3-8B cao hơn mô hình gốc (+0,06 ở epoch 5), riêng epoch 4 giảm $-0{,}03$. Một lượt sinh thứ hai từ checkpoint cuối của Qwen3-8B, với 97\% câu trả lời giống hệt, được 1,94 điểm. Mức cải thiện nhỏ, đến từ một lần chạy, và có cùng cỡ với nhiễu dự kiến từ một lần sinh và một lần chấm. Vì vậy, nhóm chỉ xem đây là bằng chứng yếu cho thấy tập huấn luyện có ích, chưa phải một hiệu ứng đã được chứng minh.
+
+\section{Hệ thống mã nguồn và kiểm tra tính tái lập}
+\label{sec:exp-repro}
+
+Để bảo đảm các kết quả có thể kiểm chứng, nhóm tổ chức lại toàn bộ mã nguồn của nghiên cứu và tái lập các bảng, hình từ dữ liệu đã phát hành.
+
+\subsection{Tổ chức lại mã nguồn}
+
+Trong quá trình nghiên cứu, mã nguồn được viết rải rác qua nhiều giai đoạn: các kịch bản sinh câu hỏi, các bộ chạy mô hình cho từng nhà cung cấp, các kịch bản chấm điểm và các kịch bản phân tích riêng cho từng bảng. Nhiều kịch bản lặp lại cùng một prompt, chứa đường dẫn tuyệt đối và trộn lẫn mã với dữ liệu. Để bảo đảm tính tái lập, nhóm tổ chức lại toàn bộ thành một kho mã theo cấu trúc chuẩn của một dự án nghiên cứu, với nguyên tắc không thay đổi logic nghiên cứu, dữ liệu, prompt, thiết lập suy luận, giao thức chấm hay kết quả đã có. Hình~\ref{fig:repo} mô tả cấu trúc kho mã.
+
+\begin{figure}[!htbp]
+\centering
+\begin{promptbox}[width=0.95\linewidth]
+\begin{Verbatim}[fontsize=\footnotesize]
+VietCuE/
+|-- configs/models.yaml    mọi mô hình và judge: nhà cung cấp, mã mô hình,
+|                          thiết lập giải mã đúng như đã chạy
+|-- data/                  tập kiểm thử, huấn luyện, đối chứng, phiên bản viết lại,
+|                          bộ từ vựng, điểm chấm tay
+|-- outputs/               câu trả lời và điểm đã phát hành của mọi thí nghiệm
+|-- results/               bảng (CSV + Markdown) và hình được sinh lại
+|-- vietcue/               mã nguồn
+|   |-- prompts.py         mọi prompt, giữ nguyên văn, định nghĩa một lần
+|   |-- llm.py             một hàm chat() cho mọi nhà cung cấp
+|   |-- judge.py           judge GPT-5 theo khía cạnh
+|   |-- metrics.py         độ chính xác, CLC, mức đồng thuận, bootstrap, Holm
+|   |-- data.py            hàm đọc câu hỏi, câu trả lời và điểm
+|   |-- construction/      xây dựng dữ liệu: sinh câu hỏi, bộ lọc, trùng lặp
+|   |-- inference/         sinh câu trả lời (API), perplexity (GPU)
+|   |-- evaluation/        chấm điểm, kiểm định và độ ổn định judge
+|   |-- finetune/          tinh chỉnh Qwen3 (GPU)
+|   `-- analysis/          mỗi bảng, hình một kịch bản + run_all.py
+|-- tests/                 kiểm thử hồi quy trên các con số chính
+`-- docs/                  PROVENANCE.md, DISCREPANCIES.md
+\end{Verbatim}
+\end{promptbox}
+\caption{Cấu trúc thư mục của kho mã nguồn VietCuE}
+\label{fig:repo}
+\end{figure}
+
+Các nguyên tắc chính của kho mã là:
+\begin{itemize}
+\item Mỗi thành phần dùng chung được định nghĩa đúng một lần: toàn bộ prompt nằm trong \texttt{prompts.py} và được sao chép nguyên văn từng ký tự từ các kịch bản đã sinh ra kết quả. Một hàm \texttt{chat()} duy nhất gọi mọi nhà cung cấp (proxy chuẩn OpenAI, NVIDIA NIM, vLLM, LiteLLM, SDK của nhà cung cấp), được cấu hình từ \texttt{configs/models.yaml}.
+\item Tách cấu hình, dữ liệu và kết quả khỏi mã nguồn: cấu hình của 19 mô hình ghi lại đúng thiết lập của lượt chạy đã sinh ra kết quả. Mọi đường dẫn đều tương đối so với thư mục gốc của kho.
+\item Chạy lại được và tiếp tục được: mọi kịch bản sinh và chấm dùng chung một vòng lặp có thể tiếp tục từ chỗ dừng và lưu tiến độ định kỳ. Tham số \texttt{--limit} cho phép chạy thử trên vài câu trước khi chạy toàn bộ.
+\item Mọi bảng và hình đều sinh lại được: lệnh \texttt{python -m vietcue.\allowbreak analysis.\allowbreak run\_all} sinh lại mọi bảng và hình từ dữ liệu đã phát hành trong khoảng một phút, không cần khóa API hay GPU. Có 13 kiểm thử hồi quy khóa các con số chính và đều đạt.
+\end{itemize}
+
+Quy trình đánh giá một mô hình mới trên \vietcue{} gồm ba bước: khai báo mô hình trong \texttt{configs/models.yaml}, sinh câu trả lời bằng \texttt{vietcue.inference.generate}, chấm bằng \texttt{vietcue.evaluation.judge\_responses}. Sau đó mô hình tự động xuất hiện trong mọi phân tích dựa trên bảng xếp hạng. Phụ lục~\ref{app:repro} liệt kê các lệnh cụ thể.
+
+\subsection{Kết quả kiểm tra tính tái lập}
+
+Khi tái lập, các kết quả sau khớp chính xác với dữ liệu đã phát hành: bảng so sánh tập kiểm thử và tập đối chứng, bảng kiểm định judge, độ ổn định của judge ($\pm$0,07 và $\rho = 0{,}86$), bảng xếp hạng và điểm theo chủ đề, bảng \clc{} và quan hệ \clc{} với điểm, khoảng cách Co/Ag (+0,121), bảng viết lại với hiệu chỉnh Holm, thành phần dữ liệu, so sánh với judge nhị phân, đặc điểm câu hỏi, các nhóm PPL, mức bất đồng giữa mô hình và kết quả tinh chỉnh. Việc lựa chọn 561 câu qua bộ lọc cũng được tái lập chính xác từ các tệp đầu ra của bộ lọc.
+
+Quá trình đối chiếu mô tả với mã nguồn và dữ liệu cũng phát hiện một số điểm mà mô tả trong các phiên bản tài liệu trước chưa khớp với những gì thực sự được chạy. Báo cáo trình bày theo đúng dữ liệu và mã nguồn. Các điểm chính là:
+\begin{itemize}
+\item Bộ lọc: mô hình lọc thứ ba là GPT-5.4, không phải GPT-5.4 Pro.
+\item Người chấm: điểm của một khối 175 câu trùng với điểm do LLM điền sẵn, nên bị loại. Kiểm định judge chỉ dùng một người chấm ($\kappa_q = 0{,}678$).
+\item Cấu hình sinh: 19 mô hình được chạy với sáu cấu hình khác nhau (Bảng~\ref{tab:genconfig}), và hai mô hình lọc dùng lại câu trả lời ở bước lọc.
+\item GPT-OSS: điểm của GPT-OSS 120B và 20B đến từ một lượt sinh mà câu trả lời không còn được lưu. Chỉ có 1 và 2 trên 247 câu trả lời của hai lượt giống nhau. Khi chấm lại câu trả lời đang được lưu, điểm từng câu của hai mô hình này thay đổi trung bình 0,69 và 0,76 điểm, so với 0,19--0,39 điểm ở 17 mô hình còn lại.
+\item Judge nhị phân: với GPT-5, Gemini 3.1 Pro, Qwen3.5 397B và Llama 3.3 70B, phán quyết nhị phân được thực hiện trên một lượt sinh khác với lượt của bảng xếp hạng.
+\item Perplexity: PPL và entropy được tính trên câu trả lời do Qwen3-8B tự sinh, không phải trên đáp án chuẩn theo teacher forcing.
+\item Hồi quy độ khó: kết quả $R^2$ phụ thuộc vào cách phân loại chủ đề. Với nhãn 9 nhóm đã phát hành, $R^2$ là 0,128 và 0,141. Một nhãn 3 nhóm cũ hơn cho 0,140 và 0,168.
+\end{itemize}
+Mọi điểm khác biệt đều được ghi kèm bằng chứng trong tệp \texttt{docs/DISCREPANCIES.md} của kho mã. Nguồn gốc của từng tệp và từng mô-đun được ghi trong \texttt{docs/PROVENANCE.md}.
+
+\section{Thảo luận}
+\label{sec:exp-discussion}
+
+Quá trình xây dựng và kiểm tra \vietcue{} cho ba bài học áp dụng được rộng hơn cho việc đánh giá câu hỏi mở về thông tin đặc thù văn hóa.
+
+\paragraph{Mô hình lọc nên sinh lại câu trả lời nếu cũng được đánh giá.} Nhóm dùng lại câu trả lời ở bước lọc cho hai mô hình, và điều này làm điểm của chúng thấp hơn do chính cách xây dựng tập. Một benchmark được lọc bằng mô hình nên sinh câu trả lời mới cho bảng xếp hạng, và nên báo cáo rõ những mô hình nào đã tham gia bước lọc.
+
+\paragraph{Hiện tượng lặp lại câu hỏi ảnh hưởng đến độ đo độ phủ từ vựng.} Đáp án chuẩn thường nhắc lại tên gọi trong câu hỏi. Nếu không loại những thuật ngữ này, độ đo độ phủ sẽ chủ yếu thưởng cho thói quen nhắc lại chủ ngữ, và có thể dẫn tới kết luận sai rằng GPT-5 tránh dùng thuật ngữ chuẩn. Trước khi so sánh độ phủ giữa các mô hình, cần loại thuật ngữ có trong câu hỏi và bổ sung danh sách tên gọi tương đương.
+
+\paragraph{Chia nhóm theo dấu hiệu trộn lẫn dấu hiệu với khác biệt giữa câu hỏi.} Khoảng cách Co/Ag trông có ý nghĩa thống kê rất cao khi coi từng cặp (câu hỏi, mô hình) là một quan sát, nhưng không còn ý nghĩa khi lấy câu hỏi làm đơn vị, và không được tái hiện khi giữ nguyên câu hỏi. Điều này cũng cho thấy cần chọn đúng đơn vị phân tích khi kiểm định trên điểm của nhiều mô hình. Viết lại cùng câu hỏi với một dấu hiệu đúng và một dấu hiệu sai cho phép phân biệt hai trường hợp: mô hình bỏ qua dấu hiệu, hay mô hình đã mặc định đúng bối cảnh. Các nghiên cứu về thiên lệch văn hóa nên bổ sung phép viết lại có kiểm soát bên cạnh phép chia nhóm.
+
+Ngoài ra, việc tổ chức lại mã nguồn cho thấy giá trị của việc đối chiếu mô tả với mã nguồn một cách có hệ thống. Nhiều điểm khác biệt ở Mục~\ref{sec:exp-repro} không làm thay đổi kết luận chính, nhưng một số (như việc loại người chấm có điểm trùng với LLM, hay hiện tượng lặp lại câu hỏi) làm thay đổi đáng kể con số hoặc cách diễn giải. Chúng chỉ được phát hiện khi từng con số được sinh lại từ dữ liệu gốc.
+
+\section{Kết luận chương}
+
+Chương này đã đánh giá 19 LLM trên \vietcue{}. Judge GPT-5 với prompt theo khía cạnh đạt mức đồng thuận cao nhất với người chấm ($\kappa_q = 0{,}678$) và ổn định qua các lần chấm. Tập kiểm thử khó với cả các mô hình tiên tiến: điểm cao nhất chỉ 2,58/5, trong khi tập đối chứng cho các mô hình lọc 3,26--3,62 điểm. Về độ phủ từ vựng, khác biệt lớn giữa các mô hình chủ yếu đến từ việc lặp lại tên gọi trong câu hỏi; khi loại phần lặp, GPT-5 lên vị trí thứ hai trong 19 mô hình. Về dấu hiệu ngữ cảnh, khoảng cách +0,121 điểm giữa câu có và không có dấu hiệu Việt Nam không được tái hiện khi viết lại cùng câu hỏi. Các phân tích bổ trợ và kiểm tra tái lập củng cố các kết luận này và chỉ ra những điểm cần thận trọng khi diễn giải kết quả.

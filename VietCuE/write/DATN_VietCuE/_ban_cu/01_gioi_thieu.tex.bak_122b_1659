@@ -1,0 +1,150 @@
+%% ===========================================================================
+%% CHƯƠNG 1. TỔNG QUAN VỀ BÀI TOÁN
+%% ===========================================================================
+\chapter{TỔNG QUAN VỀ BÀI TOÁN ĐÁNH GIÁ NĂNG LỰC HIỂU BIẾT VĂN HÓA CỦA MÔ HÌNH NGÔN NGỮ LỚN}
+\label{chap:intro}
+%% Header rút gọn cho vừa một dòng
+\markboth{CHƯƠNG 1. TỔNG QUAN VỀ BÀI TOÁN ĐÁNH GIÁ NĂNG LỰC VĂN HÓA CỦA LLM}{}
+
+Trong chương này, đồ án trình bày cái nhìn tổng quan về bài toán đánh giá năng lực hiểu biết văn hóa Việt Nam của các mô hình ngôn ngữ lớn, bao gồm các phần:
+\begin{itemize}
+\item Tổng quan về bài toán và những thách thức chính.
+\item Các nghiên cứu liên quan và hạn chế của chúng.
+\item Động lực, câu hỏi nghiên cứu và các đóng góp chính của đồ án.
+\end{itemize}
+
+\section[Tổng quan về bài toán đánh giá tri thức văn hóa của mô hình ngôn ngữ lớn]{\sit{Tổng quan về bài toán đánh giá tri thức văn hóa của mô hình ngôn ngữ lớn}}
+\label{sec:intro-overview}
+
+Mô hình ngôn ngữ lớn (Large Language Model -- LLM) là các mạng nơ-ron dựa trên kiến trúc Transformer \parencite{vaswani2017attention}, được huấn luyện trên lượng văn bản rất lớn để dự đoán từ tiếp theo. Từ GPT-3 \parencite{brown2020language} đến các mô hình được tinh chỉnh theo chỉ dẫn \parencite{ouyang2022training} và các thế hệ mô hình hiện nay như GPT-4 \parencite{openai2023gpt4} hay Qwen3 \parencite{yang2025qwen3}, LLM đã trở thành công cụ phổ biến để trả lời câu hỏi bằng ngôn ngữ tự nhiên. Người dùng ngày càng hỏi LLM về lịch sử, pháp luật, phong tục hay tín ngưỡng của chính đất nước mình. Vì vậy, câu hỏi ``mô hình có thực sự hiểu văn hóa của một quốc gia hay không'' không chỉ là câu hỏi học thuật mà còn liên quan trực tiếp tới chất lượng thông tin mà người dùng nhận được.
+
+Đánh giá năng lực của LLM thường dựa trên các bộ dữ liệu chuẩn (benchmark). Một benchmark gồm một tập câu hỏi có đáp án chuẩn và một quy trình chấm điểm. Kết quả chấm được tổng hợp thành một con số, thường là độ chính xác (accuracy), rồi xếp hạng các mô hình theo con số này. Với kiến thức tổng quát bằng tiếng Anh, các benchmark như MMLU \parencite{hendrycks2021measuring} đã trở thành tiêu chuẩn. Với tiếng Việt, cộng đồng nghiên cứu đã xây dựng VMLU \parencite{bui2025vmlu}, ViLLM-Eval \parencite{nguyen2024villmeval}, phần tiếng Việt của SEA-HELM \parencite{susanto2025seahelm}, Camellia \parencite{naous2025camellia} và bộ hỏi đáp pháp luật VLQA \parencite{nguyen2025vlqa}.
+
+Tri thức văn hóa có một số đặc điểm khiến việc đánh giá trở nên khó hơn so với kiến thức tổng quát. Thứ nhất, câu trả lời đúng thường gắn với những tên gọi chuẩn: tên triều đại, tên lễ hội, tên bộ luật, thuật ngữ tôn giáo. Một mô hình có thể diễn đạt ``gần đúng'' nhưng không dùng đúng tên gọi đó. Thứ hai, nhiều câu hỏi văn hóa có thể bị hiểu theo bối cảnh của một nền văn hóa khác. Việt Nam và Trung Quốc có lịch sử giao thoa lâu dài, nên một câu hỏi về phong tục có thể được trả lời theo phong tục Trung Hoa nếu mô hình không nhận ra bối cảnh Việt Nam. Thứ ba, dữ liệu văn hóa Việt Nam chiếm tỉ lệ rất nhỏ trong dữ liệu huấn luyện của các mô hình lớn, nên năng lực của mô hình ở mảng này khó suy ra từ kết quả trên tiếng Anh.
+
+Đồ án này nghiên cứu bài toán \textbf{xây dựng và đánh giá} tri thức văn hóa Việt Nam của LLM trong định dạng hỏi đáp mở (open-ended question answering). Ở định dạng này, mô hình nhận một câu hỏi bằng tiếng Việt và phải tự viết câu trả lời, thay vì chọn một phương án có sẵn. Câu trả lời sau đó được so với đáp án chuẩn. Trọng tâm của đồ án gồm hai phần: (i) xây dựng một bộ dữ liệu đủ khó để phân biệt các mô hình tiên tiến, và (ii) xây dựng một giao thức đánh giá tách con số độ chính xác thành nhiều trục đo riêng, để biết mô hình đúng hay sai \emph{theo cách nào}.
+
+\section{Những thách thức của bài toán}
+\label{sec:intro-challenges}
+
+\subsection{Benchmark trắc nghiệm đang tiến gần mức trần}
+
+Phần lớn benchmark tiếng Việt hiện có dùng định dạng trắc nghiệm (multiple choice) hoặc điền từ vào chỗ trống (cloze). Định dạng này dễ chấm tự động, nhưng có hai hạn chế. Một là các mô hình tiên tiến đã đạt điểm gần tối đa trên một số phần của các benchmark này, ví dụ một số môn trong VMLU. Khi điểm của mọi mô hình đều gần mức trần, khoảng cách giữa chúng nhỏ hơn cả sai số đo, và benchmark không còn khả năng phân biệt. Hai là định dạng trắc nghiệm cho phép mô hình loại trừ phương án hoặc dựa vào các dấu hiệu bề mặt trong phương án, nên điểm cao chưa chắc phản ánh tri thức thật.
+
+\subsection{Một con số độ chính xác che khuất cách mô hình trả lời}
+
+Khi chuyển sang định dạng hỏi đáp mở, kết quả đánh giá vẫn thường được tổng hợp thành một con số độ chính xác duy nhất. Cách báo cáo này bỏ qua nhiều thông tin về chất lượng câu trả lời. Hai mô hình có cùng độ chính xác vẫn có thể khác nhau đáng kể: một mô hình sử dụng đúng các tên gọi chuẩn như ``nhà Lý'', ``Bộ luật Lao động'' hay ``lễ Vu Lan'', trong khi mô hình kia chỉ mô tả gần đúng nội dung mà không nêu được tên gọi. Bên cạnh đó, một câu trả lời đúng có thể xuất phát từ tri thức thực sự của mô hình, nhưng cũng có thể là nhờ mô hình dựa vào dấu hiệu ngữ cảnh trong câu hỏi, chẳng hạn cụm từ ``ở Việt Nam''. Một con số tổng hợp không đủ để phân biệt các trường hợp này.
+
+\subsection{Chấm câu trả lời mở cần giám khảo đáng tin cậy}
+
+Câu trả lời mở không thể chấm bằng so khớp chuỗi đơn giản. Các độ đo dựa trên n-gram như BLEU \parencite{papineni2002bleu} hay ROUGE \parencite{lin2004rouge} được thiết kế cho dịch máy và tóm tắt, và chúng phạt nặng những câu trả lời đúng nhưng diễn đạt khác. Chấm tay thì tốn kém: 19 mô hình trên 247 câu hỏi đã là 4.693 câu trả lời. Hướng phổ biến hiện nay là dùng chính một LLM làm giám khảo (LLM-as-a-judge) \parencite{zheng2023judging,liu2023geval}. Tuy nhiên giám khảo LLM có các thiên lệch đã được ghi nhận: ưu ái câu trả lời của chính nó \parencite{panickssery2024llm}, ưu ái câu trả lời dài hoặc ở vị trí nhất định \parencite{wang2024large}, và kém tin cậy hơn với các ngôn ngữ ít tài nguyên \parencite{fu-liu-2025-reliable}. Vì vậy, giám khảo phải được kiểm định với điểm chấm của con người trước khi dùng.
+
+\subsection{Phân biệt ảnh hưởng của dấu hiệu ngữ cảnh với khác biệt giữa câu hỏi}
+
+Các nghiên cứu về thiên lệch văn hóa như CAMeL \parencite{naous2024camel} thường chia câu hỏi thành hai nhóm: nhóm có dấu hiệu ngữ cảnh rõ ràng (contextualised) và nhóm không có (agnostic), rồi so sánh điểm giữa hai nhóm. Cách làm này là một phép so sánh quan sát. Hai nhóm gồm những câu hỏi khác nhau, nên khoảng cách điểm có thể đến từ chính dấu hiệu ngữ cảnh, nhưng cũng có thể đến từ việc câu hỏi trong một nhóm dễ hơn, ngắn hơn hoặc chứa nhiều tên riêng hơn. Muốn biết dấu hiệu có thực sự giúp mô hình hay không, cần thay đổi dấu hiệu trên \emph{cùng một câu hỏi} và so sánh theo cặp.
+
+\subsection{Xây dựng tập kiểm thử đủ khó mà vẫn đáng tin}
+
+Muốn đo được những khác biệt kể trên, tập kiểm thử phải đủ khó để điểm của các mô hình mạnh còn cách xa mức tối đa. Một cách đã được dùng rộng rãi là lọc đối kháng: giữ lại những câu mà mô hình trả lời sai \parencite{zellers2019hellaswag,lebras2020adversarial,nie2020adversarial}. Nhưng lọc bằng mô hình mang theo rủi ro. Bộ lọc có thể giữ lại những câu sai đề, mơ hồ hoặc có đáp án chuẩn sai, vì đó cũng là những câu mô hình ``trả lời sai''. Bộ lọc cũng mang theo đặc điểm riêng của chính các mô hình lọc \parencite{bowman2021fix}. Do đó, quy trình lọc phải đi kèm kiểm duyệt của con người và các phép kiểm tra cho thấy độ khó thực sự đến từ nội dung câu hỏi chứ không chỉ từ giám khảo hay định dạng chấm.
+
+\section{Các nghiên cứu liên quan}
+\label{sec:intro-related}
+
+Mục này tổng quan các nghiên cứu gần với đồ án nhất: các nghiên cứu về năng lực văn hóa của LLM, các benchmark cho tiếng Việt và Đông Nam Á, và kỹ thuật lọc dữ liệu có mô hình trong vòng lặp.
+
+\subsection{Benchmark văn hóa và benchmark tiếng Việt}
+\label{sec:th-culture}
+
+\subsubsection{Năng lực văn hóa của LLM}
+
+Nhiều nghiên cứu cho thấy LLM có thiên lệch về phía văn hóa phương Tây. Với CAMeL, \textcite{naous2024camel} chỉ ra thiên lệch phương Tây rõ rệt của các mô hình khi xử lý tiếng Ả Rập. Camellia \parencite{naous2025camellia} mở rộng hướng này sang chín ngôn ngữ châu Á, trong đó có tiếng Việt. \textcite{cao2023assessing}, \textcite{tao2024cultural} và \textcite{durmus2024towards} cũng ghi nhận các mô hình có xu hướng phản ánh quan điểm của các xã hội phương Tây. CulturalBench \parencite{chiu2025culturalbench} và NormAd \parencite{rao2025normad} xây dựng các bộ đánh giá về kiến thức và chuẩn mực văn hóa. BLEnD \parencite{myung2024blend} và Global MMLU \parencite{singh2025globalmmlu} cung cấp tài nguyên văn hóa đa ngôn ngữ. CheckList \parencite{ribeiro2020beyond} đề xuất kiểm thử mô hình bằng các biến đổi có kiểm soát trên đầu vào. Phép viết lại câu hỏi của đồ án theo đúng tinh thần đó.
+
+\subsubsection{Benchmark cho tiếng Việt và Đông Nam Á}
+
+Có thể chia các benchmark có tiếng Việt thành bốn nhóm.
+
+\begin{itemize}
+\item \textbf{Kiến thức tổng quát dạng trắc nghiệm.} VMLU \parencite{bui2025vmlu} gồm 10.880 câu trắc nghiệm thuộc 58 môn, trong đó có Lịch sử, Pháp luật và Văn hóa. ViLLM-Eval \parencite{nguyen2024villmeval} dùng câu trắc nghiệm và tác vụ dự đoán từ tiếp theo.
+\item \textbf{Bộ đánh giá đa ngôn ngữ Đông Nam Á.} SEA-HELM \parencite{susanto2025seahelm} và SeaEval \parencite{wang2024seaeval} đưa tiếng Việt vào các bộ đánh giá Đông Nam Á rộng hơn. Tiếng Việt cũng xuất hiện trong các bộ đề thi và đọc hiểu đa ngôn ngữ \parencite{ahuja2023mega,bandarkar2024belebele,romanou2025include} và trong các khung đánh giá lấy tiếng Anh làm trung tâm \parencite{liang2023holistic,srivastava2023beyond}.
+\item \textbf{Thiên lệch văn hóa với thực thể bị che.} Camellia \parencite{naous2025camellia} có phần tiếng Việt.
+\item \textbf{Hỏi đáp theo lĩnh vực.} VLQA \parencite{nguyen2025vlqa} là bộ hỏi đáp pháp luật tiếng Việt.
+\end{itemize}
+
+Bảng~\ref{tab:positioning} so sánh các bộ này theo năm tiêu chí mà đồ án quan tâm. Chưa có bộ nào đồng thời ở dạng câu hỏi mở, giàu thuật ngữ văn hóa và đủ khó với các mô hình tiên tiến.
+
+\begin{table}[!htbp]
+\centering
+\caption{So sánh VietCuE với các benchmark tiếng Việt và Đông Nam Á hiện có}
+\label{tab:positioning}
+\renewcommand{\theadfont}{\bfseries}
+\small
+\begin{tabular}{lccccc}
+\toprule
+\thead[l]{Benchmark} & \thead{Câu hỏi\\mở} & \thead{Từ vựng\\văn hóa} & \thead{Lọc bằng mô\\hình tiên tiến} & \thead{Viết lại\\nhân quả} & \thead{Đa\\trục} \\
+\midrule
+VMLU & -- & \ccheck & -- & -- & -- \\
+ViLLM-Eval & -- & \ccheck & -- & -- & -- \\
+SEA-HELM (vi) & một phần & một phần & -- & -- & -- \\
+Camellia (vi) & -- & \ccheck & -- & -- & -- \\
+VLQA & \ccheck & -- & -- & -- & -- \\
+\vietcue{} (đồ án) & \ccheck & \ccheck & \ccheck & \ccheck & \ccheck \\
+\bottomrule
+\end{tabular}
+\ghichu{``Lọc bằng mô hình tiên tiến'': câu hỏi được chọn bằng cách lọc với mô hình tiên tiến. ``Viết lại nhân quả'': có các phiên bản của cùng một câu hỏi với và không với dấu hiệu ngữ cảnh. ``Đa trục'': độ chính xác được tách thành các phần đo riêng.}
+\end{table}
+
+\subsection{Lọc dữ liệu có mô hình trong vòng lặp}
+\label{sec:th-filter}
+
+Loại bỏ những câu mà mô hình đã giải được là một kỹ thuật đã có từ lâu. HellaSwag \parencite{zellers2019hellaswag} dùng lọc đối kháng (adversarial filtering): sinh các phương án sai bằng mô hình và giữ lại những phương án mà bộ phân loại khó phân biệt với đáp án đúng. AFLite \parencite{lebras2020adversarial} loại bỏ các mẫu mà một bộ phân loại tuyến tính đơn giản giải được, nhằm giảm các ``lối tắt'' trong dữ liệu. Adversarial NLI \parencite{nie2020adversarial} và Dynabench \parencite{kiela2021dynabench} cho con người viết câu hỏi nhằm đánh lừa mô hình đang chạy, qua nhiều vòng. GPQA \parencite{rein2024gpqa} dùng câu hỏi do chuyên gia viết và được kiểm tra bởi người thẩm định; tập con GPQA-Diamond chỉ có 198 câu nhưng vẫn được dùng rộng rãi vì độ khó cao.
+
+\textcite{bowman2021fix} cảnh báo rằng lọc đối kháng mang theo đặc điểm riêng của mô hình lọc vào tập dữ liệu. Tập thu được khó với mô hình lọc nhưng chưa chắc khó với mô hình khác, và có thể chứa nhiều câu sai đề hơn. Có hai hệ quả quan trọng với đồ án. Thứ nhất, nếu chính các mô hình lọc cũng được đánh giá trên tập kiểm thử, điểm của chúng bị kéo thấp bởi chính quy trình chọn câu. Thứ hai, một câu được giữ lại vì một lần trả lời sai thì ở lần trả lời sau, mô hình đó thường làm tốt hơn. Hiện tượng này gọi là hồi quy về trung bình (regression to the mean). Đồ án đóng góp ở chỗ áp dụng kỹ thuật lọc cho tri thức văn hóa với nhiều mô hình tiên tiến làm bộ lọc, và kiểm tra độ khó có còn giữ được với các mô hình ngoài bộ lọc hay không.
+
+\section{Phân tích hạn chế của các nghiên cứu hiện tại}
+\label{sec:th-gap}
+
+Từ tổng quan trên, có thể rút ra bốn hạn chế mà đồ án hướng tới.
+
+\begin{enumerate}
+\item \textbf{Thiếu bộ câu hỏi mở về văn hóa Việt Nam đủ khó.} Các benchmark tiếng Việt hiện có chủ yếu ở dạng trắc nghiệm hoặc cloze, và một phần đã gần mức trần với mô hình tiên tiến. VLQA là câu hỏi mở nhưng chỉ thuộc lĩnh vực pháp luật.
+\item \textbf{Kết quả được báo cáo bằng một con số.} Các benchmark hiện có không tách được mô hình đúng nhờ dùng đúng thuật ngữ hay nhờ diễn đạt lại, cũng không tách được ảnh hưởng của dấu hiệu ngữ cảnh.
+\item \textbf{Cách đo thiên lệch văn hóa mang tính quan sát.} Cách chia nhóm kiểu CAMeL trộn lẫn ảnh hưởng của dấu hiệu với khác biệt giữa các câu hỏi. Chưa có phép viết lại có kiểm soát cho tiếng Việt.
+\item \textbf{Giám khảo LLM ít được kiểm định trên tiếng Việt.} Các nghiên cứu dùng giám khảo LLM thường kiểm định trên tiếng Anh, trong khi độ tin cậy của giám khảo giảm ở ngôn ngữ ít tài nguyên.
+\end{enumerate}
+
+Mục~\ref{sec:intro-motivation} dưới đây trình bày các câu hỏi nghiên cứu mà đồ án đặt ra để giải quyết các hạn chế này.
+\section{Động lực và câu hỏi nghiên cứu}
+\label{sec:intro-motivation}
+
+Từ các thách thức và hạn chế trên, đồ án xuất phát từ hai câu hỏi nghiên cứu mà các benchmark tiếng Việt hiện có khó trả lời, chủ yếu do định dạng câu hỏi và cách báo cáo kết quả.
+
+\paragraph{Câu hỏi Q1.} \textit{Các mô hình có độ chính xác tương đương có khác nhau về mức độ sử dụng từ vựng văn hóa chuẩn của tiếng Việt hay không, và một độ đo độ phủ từ vựng có đo được sự khác biệt đó không?} Trả lời câu hỏi này cần câu trả lời mở (định dạng trắc nghiệm và cloze không có) và cần một bộ từ vựng văn hóa để so với đáp án chuẩn.
+
+\paragraph{Câu hỏi Q2.} \textit{Một dấu hiệu ngữ cảnh Việt Nam rõ ràng trong câu hỏi có thực sự cải thiện câu trả lời không, hay khoảng cách giữa nhóm câu ``có ngữ cảnh'' và ``không ngữ cảnh'' một phần đến từ khác biệt giữa các câu hỏi?} Trả lời câu hỏi này cần viết lại từng câu hỏi với dấu hiệu đúng và dấu hiệu sai, rồi kiểm định theo cặp. Cách chia nhóm kiểu CAMeL không cung cấp điều này.
+
+Cả hai câu hỏi đều cần một tập kiểm thử mà các mô hình tiên tiến còn đạt điểm thấp. Nếu các câu hỏi đều gần mức trần thì điểm gần như không thay đổi giữa các mô hình, và không hiệu ứng nào có thể hiện ra. Vì vậy đồ án có ba động lực cụ thể:
+
+\begin{enumerate}
+\item \textbf{Dùng chính các mô hình tiên tiến làm bộ lọc.} Nếu muốn một tập kiểm thử phân biệt được các mô hình mạnh nhất, cách trực tiếp là giữ lại những câu mà chính các mô hình đó trả lời sai, sau đó để con người kiểm duyệt từng câu. Đồ án cũng xây dựng một tập đối chứng (control set) để kiểm tra rằng điểm thấp không chỉ do giám khảo hay định dạng chấm.
+\item \textbf{Tách độ chính xác thành nhiều trục đo.} Thay vì một con số, đồ án đo riêng ba trục: điểm theo rubric do giám khảo LLM đã được kiểm định chấm; độ phủ từ vựng văn hóa, không dùng giám khảo; và mức độ phụ thuộc vào dấu hiệu ngữ cảnh.
+\item \textbf{So sánh quan sát với can thiệp.} Đồ án đo mức độ phụ thuộc dấu hiệu bằng cả hai cách: chia nhóm câu hỏi theo kiểu CAMeL và viết lại cùng một câu hỏi. Nếu hai cách cho kết quả khác nhau, điều đó cho thấy cách đo quan sát không nên được đọc như một kết luận nhân quả.
+\end{enumerate}
+
+\section{Các đóng góp chính của đồ án}
+\label{sec:intro-goals}
+
+Đồ án có ba nhóm đóng góp chính.
+
+\textbf{Thứ nhất, bộ dữ liệu văn hóa Việt Nam được lọc bằng mô hình tiên tiến.} \vietcue{} gồm 247 câu hỏi mở được chọn từ 6.126 câu ứng viên. Ba mô hình tiên tiến là Gemini 2.5 Pro, Claude Opus 4.6 và GPT-5.4 trả lời từng câu ứng viên và tự chấm câu trả lời của mình so với đáp án chuẩn trên thang 1--5. Một câu chỉ được giữ lại nếu cả ba điểm đều dưới 3, sau đó bốn người kiểm duyệt rà soát từng câu. Trên tập này, điểm của các mô hình còn rất xa mức tối đa: điểm \csat{} trung bình cao nhất là 2,58/5 và độ chính xác cao nhất là 54,3\%. Kèm theo là một tập huấn luyện 5.081 câu và một tập đối chứng 250 câu. Nhóm đã thử tinh chỉnh hai mô hình Qwen3-4B và Qwen3-8B trên tập huấn luyện này: điểm trên tập kiểm thử có tăng nhưng không nhiều, nên mới chỉ là dấu hiệu ban đầu cho thấy tập huấn luyện có ích.
+
+\textbf{Thứ hai, giao thức đánh giá đa trục.} Giao thức tách một con số trên bảng xếp hạng thành ba phần: (a) độ chính xác theo rubric do giám khảo GPT-5 chấm, đã được kiểm định với điểm chấm tay (hệ số kappa có trọng số bậc hai $\kappa_q = 0{,}678$); (b) độ phủ từ vựng văn hóa \clc{} dựa trên bộ từ vựng 166 thuật ngữ, có tính riêng phần không lặp lại từ câu hỏi; (c) mức độ phụ thuộc dấu hiệu ngữ cảnh, đo bằng cả cách chia nhóm quan sát và cách viết lại cùng câu hỏi.
+
+\textbf{Thứ ba, các phát hiện thực nghiệm và tài nguyên.} Trên 19 LLM, \clc{} dao động từ 44,7\% đến 82,7\%. Tuy nhiên, phân tích cho thấy trong 69 trên 104 câu có tính được \clc{}, mọi thuật ngữ của đáp án đã có sẵn trong câu hỏi. Do đó \clc{} chủ yếu đo việc câu trả lời có lặp lại tên gọi trong câu hỏi hay không. Trên 35 câu còn lại, mô hình có \clc{} tổng thấp nhất (GPT-5) chỉ xếp thứ 9/19. Về dấu hiệu ngữ cảnh, phép chia nhóm quan sát cho thấy câu có dấu hiệu Việt Nam được điểm cao hơn 0,121 điểm, nhưng phép viết lại cùng câu hỏi không tái hiện khoảng cách này: sau hiệu chỉnh cho nhiều phép kiểm định, dấu hiệu đúng chỉ làm thay đổi điểm của 1 trên 9 mô hình. Đồ án phát hành bộ dữ liệu, tập đối chứng, bộ từ vựng, toàn bộ câu trả lời và điểm của các mô hình, các phiên bản viết lại, lời nhắc của giám khảo và mã nguồn phân tích. Mã nguồn được tổ chức lại để mọi bảng, hình trong đồ án đều có thể tái lập từ dữ liệu đã phát hành mà không cần khóa API hay GPU.
+
+Các số liệu trình bày trong đồ án là số liệu đã được kiểm tra lại với dữ liệu gốc và mã nguồn trong quá trình tổ chức lại kho mã (Mục~\ref{sec:exp-repro}). Ở những chỗ việc kiểm tra cho thấy mô tả cần điều chỉnh, đồ án trình bày theo đúng những gì dữ liệu và mã nguồn thể hiện. Ví dụ, các mô hình lọc tự chấm câu trả lời của chính mình, và độ đồng thuận với con người được tính với một người chấm độc lập.
+
+Toàn bộ dữ liệu, kết quả và mã nguồn được công bố tại \RepoURL.
+
+\section{Kết luận chương}
+
+Chương~1 đã trình bày bài toán đánh giá năng lực hiểu biết văn hóa Việt Nam của các LLM và năm thách thức chính: benchmark trắc nghiệm gần mức trần, một con số độ chính xác che khuất cách mô hình trả lời, nhu cầu về giám khảo đáng tin cậy, việc tách ảnh hưởng của dấu hiệu ngữ cảnh khỏi khác biệt giữa câu hỏi, và yêu cầu một tập kiểm thử đủ khó mà vẫn đáng tin. Tổng quan các nghiên cứu liên quan cho thấy chưa có bộ dữ liệu tiếng Việt nào đồng thời ở dạng câu hỏi mở, giàu thuật ngữ văn hóa và đủ khó với mô hình tiên tiến. Từ đó, đồ án đặt ra hai câu hỏi nghiên cứu Q1 và Q2 và ba nhóm đóng góp. Chương~\ref{chap:theory} trình bày cơ sở lý thuyết cần thiết cho các chương sau.

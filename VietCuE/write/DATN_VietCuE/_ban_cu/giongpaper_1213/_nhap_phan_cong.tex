@@ -1,0 +1,59 @@
+%% BẢN NHÁP: bảng phân công công việc. KHÔNG được \input vào báo cáo.
+%% Muốn đưa vào thì thêm \input{chapters/_nhap_phan_cong} vào 00_front.tex, trước \tableofcontents.
+
+%% ---------------------------------------------------------------------------
+\chapter*{Bảng phân công công việc}
+\addcontentsline{toc}{chapter}{BẢNG PHÂN CÔNG CÔNG VIỆC}
+
+Đồ án được thực hiện bởi nhóm ba sinh viên dưới sự hướng dẫn của \GVHD. Bảng~\ref{tab:phancong} trình bày nhiệm vụ chính của từng thành viên. Các nhiệm vụ chung được liệt kê ở cuối bảng.
+
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.2cm}p{7.6cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\caption{Phân công công việc trong nhóm.}\label{tab:phancong}\\
+\toprule
+\textbf{Thành viên} & \textbf{Nhiệm vụ chính} & \textbf{Phần viết trong báo cáo} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Thành viên} & \textbf{Nhiệm vụ chính} & \textbf{Phần viết trong báo cáo} \\
+\midrule
+\endhead
+\textbf{\SVa}\newline \MSSVa\newline (trưởng nhóm) &
+\begin{itemize}[leftmargin=*,nosep,before=\vspace{-\baselineskip},after=\vspace{-\baselineskip}]
+\item Đề xuất hướng nghiên cứu, hai câu hỏi Q1, Q2 và giao thức đánh giá đa trục.
+\item Thiết kế và chạy bộ lọc bằng ba mô hình tiên tiến.
+\item Kiểm định giám khảo LLM: so sánh bốn lời nhắc với điểm chấm tay, đo độ ổn định của giám khảo.
+\item Phân tích độ phủ từ vựng văn hóa và hiện tượng lặp lại câu hỏi.
+\item Điều phối quá trình gán nhãn; viết bài báo khoa học.
+\end{itemize}
+& Chương~\ref{chap:intro}, Chương~\ref{chap:method}; Mục~\ref{sec:exp-judge}--\ref{sec:exp-clc} \\
+\midrule
+\textbf{\SVb}\newline \MSSVb &
+\begin{itemize}[leftmargin=*,nosep,before=\vspace{-\baselineskip},after=\vspace{-\baselineskip}]
+\item Thu thập câu hỏi từ đề thi; sinh câu hỏi từ năm giáo trình.
+\item Sàng lọc, kiểm duyệt tập kiểm thử và tập huấn luyện cùng nhóm gán nhãn.
+\item Kiểm tra trùng lặp, phân loại chủ đề và xây dựng bộ từ vựng văn hóa.
+\item Xây dựng tập đối chứng 250 câu; thực hiện phép chia nhóm Co/Ag và phép viết lại câu hỏi.
+\end{itemize}
+& Chương~\ref{chap:theory}; Mục~\ref{sec:exp-control}, \ref{sec:exp-cue}; Phụ lục~\ref{app:prompts}, \ref{app:rubric} \\
+\midrule
+\textbf{\SVc}\newline \MSSVc &
+\begin{itemize}[leftmargin=*,nosep,before=\vspace{-\baselineskip},after=\vspace{-\baselineskip}]
+\item Chạy sinh câu trả lời cho 19 mô hình qua API và NVIDIA NIM; chấm điểm bằng giám khảo.
+\item Tinh chỉnh Qwen3-4B, Qwen3-8B và tính perplexity trên GPU.
+\item Các phân tích bổ trợ: giám khảo nhị phân, yếu tố dự báo độ khó, bất đồng giữa mô hình.
+\item Tổ chức lại kho mã nguồn, kiểm tra tính tái lập và kiểm thử hồi quy.
+\end{itemize}
+& Mục~\ref{sec:exp-setup}, \ref{sec:exp-leaderboard}, \ref{sec:exp-extra}, \ref{sec:exp-repro}; Phụ lục~\ref{app:subtopic}--\ref{app:repro} \\
+\midrule
+\textbf{Cả nhóm} &
+\begin{itemize}[leftmargin=*,nosep,before=\vspace{-\baselineskip},after=\vspace{-\baselineskip}]
+\item Thảo luận kết quả, rà soát số liệu và thống nhất kết luận.
+\item Viết Chương~\ref{chap:conclusion}, Mục~\ref{sec:exp-discussion}; hoàn thiện và chỉnh sửa toàn bộ báo cáo.
+\end{itemize}
+& Chương~\ref{chap:conclusion}; Mục~\ref{sec:exp-discussion} \\
+\bottomrule
+\end{longtable}
+}
+

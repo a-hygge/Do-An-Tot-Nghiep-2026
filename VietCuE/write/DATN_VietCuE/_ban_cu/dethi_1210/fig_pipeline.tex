@@ -1,0 +1,34 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Scale=1.0833]
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\newcommand{\vietcue}{VietCuE}
+\newcommand{\clc}{CLC}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\small, text width=#1, inner sep=4pt},
+  box/.default=5.4cm,
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  node distance=5mm]
+\node[box=12.6cm] (pool) {\textbf{Tập ứng viên: 6.126 câu}\\ câu hỏi đề thi quốc gia, đề thi học kỳ + câu hỏi sinh từ 5 giáo trình};
+\node[box=12.6cm, below=of pool] (screen) {\textbf{Sàng lọc:} mỗi câu do 1 trong 4 người kiểm duyệt xem xét theo yêu cầu cơ bản\\ loại 143 câu $\rightarrow$ còn 5.983 câu};
+\node[box=12.6cm, below=of screen] (filter) {\textbf{Bộ lọc bằng các mô hình tiên tiến}\\ Gemini 2.5 Pro, Claude Opus 4.6 và GPT-5.4 trả lời; GPT-5 chấm từng câu trả lời (1--5)\\ qua nếu cả ba điểm đều dưới 3};
+\node[box, below=of filter.south west, anchor=north west] (pass) {\textbf{561 câu qua bộ lọc}};
+\node[box, below=of filter.south east, anchor=north east] (fail) {\textbf{5.422 câu không qua}};
+\node[box, below=of pass] (rev4) {4 người kiểm duyệt theo 4 tiêu chí,\\ chỉ nhận câu được cả bốn\\ đồng ý vào tập kiểm thử};
+\node[box, below=of fail] (rev2) {2 người kiểm duyệt theo 4 tiêu chí,\\ chỉ nhận câu được cả hai\\ đồng ý vào tập huấn luyện};
+\node[box, below=of rev4] (test) {\textbf{Tập kiểm thử: 247 câu}};
+\node[box, below=of rev2] (train) {\textbf{Tập huấn luyện: 5.081 câu}};
+\draw[arr] (pool) -- (screen);
+\draw[arr] (screen) -- (filter);
+\draw[arr] (filter.south -| pass.north) -- (pass);
+\draw[arr] (filter.south -| fail.north) -- (fail);
+\draw[arr] (pass) -- (rev4);
+\draw[arr] (fail) -- (rev2);
+\draw[arr] (rev4) -- (test);
+\draw[arr] (rev2) -- (train);
+\end{tikzpicture}
+\end{document}

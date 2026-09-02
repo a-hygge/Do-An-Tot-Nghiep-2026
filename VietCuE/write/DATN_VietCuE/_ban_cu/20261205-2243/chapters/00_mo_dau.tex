@@ -1,0 +1,53 @@
+%% ===========================================================================
+%% MỞ ĐẦU (không đánh số chương)
+%% ===========================================================================
+\chapter*{Mở đầu}
+\addcontentsline{toc}{chapter}{MỞ ĐẦU}
+
+\section*{1. Bối cảnh}
+
+Các mô hình ngôn ngữ lớn (LLM) như GPT, Gemini, Claude, Qwen hay Llama đang được dùng ngày càng rộng rãi để trả lời câu hỏi bằng ngôn ngữ tự nhiên. Người dùng Việt Nam không chỉ hỏi LLM về kiến thức chung mà còn hỏi về lịch sử, pháp luật, phong tục, tín ngưỡng của chính đất nước mình. Tuy nhiên, dữ liệu tiếng Việt và dữ liệu về văn hóa Việt Nam chỉ chiếm một phần rất nhỏ trong dữ liệu huấn luyện của các mô hình này. Vì vậy, một câu hỏi quan trọng được đặt ra là: các LLM hiện nay thực sự hiểu biết văn hóa Việt Nam đến đâu, và làm thế nào để đo điều đó một cách đáng tin cậy?
+
+Các bộ đánh giá tiếng Việt hiện có như VMLU, ViLLM-Eval hay phần tiếng Việt của SEA-HELM phần lớn ở dạng câu hỏi trắc nghiệm. Một số phần của các bộ này đã gần đạt mức điểm tối đa với các mô hình tiên tiến. Bên cạnh đó, kết quả thường chỉ được báo cáo bằng một con số độ chính xác, không cho biết mô hình trả lời đúng nhờ dùng đúng thuật ngữ văn hóa hay chỉ diễn đạt gần đúng, và cũng không cho biết mô hình có phụ thuộc vào các dấu hiệu bề mặt trong câu hỏi hay không.
+
+\section*{2. Lý do chọn đề tài}
+
+Từ bối cảnh trên, nhóm nhận thấy cần một bộ đánh giá văn hóa Việt Nam có ba đặc điểm: (i) câu hỏi ở dạng mở để quan sát được cách mô hình diễn đạt; (ii) đủ khó để phân biệt được các mô hình mạnh nhất hiện nay; và (iii) đi kèm một quy trình đánh giá cho biết mô hình đúng hoặc sai \emph{theo cách nào}, thay vì chỉ một con số tổng. Đây cũng là bài toán có ý nghĩa thực tiễn: kết quả đánh giá giúp người dùng và nhà phát triển biết mô hình nào đáng tin cậy hơn khi trả lời câu hỏi về văn hóa Việt Nam, và chỉ ra những điểm mà các mô hình còn yếu. Vì vậy, nhóm thực hiện đề tài \textit{``\TenDeTai''}.
+
+\section*{3. Mục tiêu nghiên cứu}
+
+\begin{itemize}
+\item Xây dựng bộ dữ liệu \vietcue{} gồm các câu hỏi mở về văn hóa, lịch sử và pháp luật Việt Nam, được lọc bằng các mô hình tiên tiến và kiểm duyệt bởi con người.
+\item Kiểm định phương pháp dùng LLM làm giám khảo chấm câu trả lời mở bằng cách so sánh với điểm chấm của con người.
+\item Đề xuất giao thức đánh giá đa trục, tách độ chính xác thành điểm theo rubric, độ phủ từ vựng văn hóa và mức độ phụ thuộc vào dấu hiệu ngữ cảnh.
+\item Đánh giá 19 LLM trên bộ dữ liệu và phân tích kết quả theo từng trục.
+\item Tổ chức mã nguồn và dữ liệu để toàn bộ kết quả có thể tái lập.
+\end{itemize}
+
+\section*{4. Đối tượng và phạm vi nghiên cứu}
+
+Đối tượng nghiên cứu là năng lực trả lời câu hỏi mở về văn hóa Việt Nam của các LLM và phương pháp đánh giá năng lực này. Phạm vi dữ liệu gồm câu hỏi từ đề thi tốt nghiệp trung học phổ thông quốc gia, đề thi học kỳ và năm giáo trình về lịch sử, văn hóa, pháp luật Việt Nam, chia thành 9 nhóm chủ đề. Phạm vi mô hình gồm 11 mô hình thương mại và 8 mô hình mã nguồn mở. Đề tài tập trung vào \emph{đánh giá}, không xây dựng một mô hình ngôn ngữ mới, và chỉ thực hiện trên tiếng Việt.
+
+\section*{5. Phương pháp nghiên cứu}
+
+\begin{itemize}
+\item \textbf{Nghiên cứu tài liệu:} tổng hợp các nghiên cứu về đánh giá LLM, LLM làm giám khảo, benchmark văn hóa và kỹ thuật lọc dữ liệu bằng mô hình.
+\item \textbf{Xây dựng dữ liệu:} thu thập, sàng lọc theo tiêu chí, lọc bằng ba mô hình tiên tiến và kiểm duyệt bởi bốn người gán nhãn.
+\item \textbf{Thực nghiệm và thống kê:} sinh câu trả lời của 19 mô hình, chấm bằng giám khảo đã kiểm định, phân tích bằng các phép kiểm định thống kê (Spearman, Mann--Whitney, Wilcoxon với hiệu chỉnh Holm, bootstrap).
+\item \textbf{Kiểm tra tái lập:} sinh lại mọi bảng, hình từ dữ liệu gốc và đối chiếu với mô tả.
+\end{itemize}
+
+\section*{6. Kết quả đạt được}
+
+Đề tài đã xây dựng bộ \vietcue{} gồm 247 câu kiểm thử, 5.081 câu huấn luyện và 250 câu đối chứng. Trên tập kiểm thử, mô hình tốt nhất chỉ đạt 2,58/5 điểm, cho thấy bộ dữ liệu đủ khó với các mô hình tiên tiến. Giám khảo GPT-5 với lời nhắc chấm theo khía cạnh đạt mức đồng thuận đáng kể với người chấm ($\kappa_q = 0{,}678$). Phân tích đa trục cho thấy khác biệt lớn về độ phủ từ vựng giữa các mô hình chủ yếu đến từ việc lặp lại tên gọi trong câu hỏi, và khoảng cách điểm giữa câu có và không có dấu hiệu Việt Nam không được tái hiện khi viết lại cùng một câu hỏi. Nội dung nghiên cứu được trình bày trong một bài báo khoa học đã gửi tạp chí quốc tế. Dữ liệu và mã nguồn được công bố công khai.
+
+\section*{7. Bố cục báo cáo}
+
+Ngoài phần mở đầu, kết luận, tài liệu tham khảo và phụ lục, báo cáo gồm năm chương:
+\begin{itemize}
+\item \textbf{Chương 1 -- Giới thiệu bài toán:} thách thức, động lực, mục tiêu và đóng góp.
+\item \textbf{Chương 2 -- Cơ sở lý thuyết và tổng quan:} LLM, đánh giá LLM, giám khảo LLM, benchmark văn hóa, phương pháp thống kê.
+\item \textbf{Chương 3 -- Phương pháp đề xuất:} quy trình xây dựng \vietcue{} và giao thức đánh giá đa trục.
+\item \textbf{Chương 4 -- Thực nghiệm và đánh giá kết quả:} kết quả trên 19 mô hình, các phân tích bổ trợ và kiểm tra tái lập.
+\item \textbf{Chương 5 -- Kết luận:} tổng kết, hạn chế và hướng phát triển.
+\end{itemize}

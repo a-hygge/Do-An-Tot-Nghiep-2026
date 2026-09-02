@@ -1,0 +1,40 @@
+%% ===========================================================================
+%% LỜI NÓI ĐẦU (không đánh số chương)
+%% Bản cũ dạng mục 1-7 được lưu ở 00_mo_dau.tex.bak
+%% ===========================================================================
+\chapter*{Lời nói đầu}
+\addcontentsline{toc}{chapter}{LỜI NÓI ĐẦU}
+\batheader\markboth{LỜI NÓI ĐẦU}{}
+
+Trong vài năm gần đây, các mô hình ngôn ngữ lớn như GPT, Gemini, Claude, Qwen hay Llama đã nhanh chóng trở thành công cụ quen thuộc với nhiều người. Chỉ cần đặt một câu hỏi bằng ngôn ngữ tự nhiên, người dùng có thể nhận được câu trả lời trôi chảy về gần như mọi chủ đề. Người dùng Việt Nam cũng không ngoại lệ: họ hỏi LLM không chỉ về kiến thức chung mà còn về lịch sử, pháp luật, phong tục và tín ngưỡng của chính đất nước mình. Tuy nhiên, dữ liệu tiếng Việt, và đặc biệt là dữ liệu về văn hóa Việt Nam, chỉ chiếm một phần rất nhỏ trong dữ liệu huấn luyện của các mô hình này. Câu hỏi đặt ra là các LLM hiện nay thực sự hiểu biết văn hóa Việt Nam đến đâu, và làm thế nào để đo điều đó một cách đáng tin cậy.
+
+Để trả lời câu hỏi này, cần có những bộ dữ liệu đánh giá phù hợp. Các bộ đánh giá tiếng Việt hiện có như VMLU \parencite{bui2025vmlu}, ViLLM-Eval \parencite{nguyen2024villmeval} hay phần tiếng Việt của bộ đánh giá Đông Nam Á SEA-HELM \parencite{susanto2025seahelm} đã đóng góp nhiều cho cộng đồng, nhưng phần lớn ở dạng câu hỏi trắc nghiệm, và một số phần đã gần đạt mức điểm tối đa với các mô hình tiên tiến. Bên cạnh đó, kết quả thường chỉ được báo cáo bằng một con số độ chính xác. Con số này không cho biết mô hình trả lời đúng nhờ dùng đúng thuật ngữ văn hóa hay chỉ diễn đạt gần đúng, cũng không cho biết mô hình có dựa vào các dấu hiệu bề mặt trong câu hỏi như cụm từ ``ở Việt Nam'' hay không. Khi các mô hình ngày càng mạnh, những hạn chế này khiến việc so sánh và hiểu năng lực văn hóa của chúng trở nên khó khăn.
+
+Xuất phát từ thực tế đó, nhóm thực hiện đề tài ``\TenDeTai'' với hai nội dung chính. Thứ nhất, nhóm xây dựng bộ dữ liệu \vietcue{} gồm các câu hỏi mở về lịch sử, pháp luật và văn hóa Việt Nam, lấy từ đề thi và các giáo trình chuyên ngành. Để tập kiểm thử đủ khó, mỗi câu hỏi được ba mô hình tiên tiến trả lời và GPT-5 chấm điểm; chỉ những câu mà cả ba mô hình đều trả lời sai mới được giữ lại, sau đó được bốn người kiểm duyệt rà soát. Kết quả là một tập kiểm thử 247 câu, một tập huấn luyện 5.081 câu và một tập đối chứng 250 câu.
+
+Thứ hai, nhóm đề xuất một giao thức đánh giá đa trục. Thay vì chỉ báo cáo một con số, giao thức đo riêng ba khía cạnh: điểm theo rubric do một LLM judge chấm, trong đó judge đã được kiểm định so với người chấm; mức độ mô hình dùng đúng các thuật ngữ văn hóa chuẩn; và mức độ mô hình phụ thuộc vào dấu hiệu ngữ cảnh trong câu hỏi. Giao thức này được áp dụng cho 19 mô hình, gồm 11 mô hình closed-source và 8 mô hình open-source. Kết quả cho thấy bộ dữ liệu thực sự khó: mô hình tốt nhất chỉ đạt 2,58 trên thang 5 điểm.
+
+Khi xem riêng từng trục, nhóm nhận thấy hai kết quả dễ bị hiểu sai. Thứ nhất, có mô hình có vẻ dùng thuật ngữ văn hóa tốt hơn hẳn các mô hình khác, nhưng phần lớn chênh lệch này chỉ do câu trả lời nhắc lại tên gọi có sẵn trong câu hỏi. Thứ hai, câu hỏi có cụm ``ở Việt Nam'' được chấm điểm cao hơn câu không có, nhưng khi giữ nguyên một câu hỏi và chỉ thêm cụm này vào, điểm của mô hình gần như không đổi. Toàn bộ dữ liệu và mã nguồn được công bố công khai, và mọi bảng, hình trong báo cáo đều có thể sinh lại từ dữ liệu đã phát hành.
+
+
+Đồ án tập trung trình bày các nội dung chính như sau:
+
+\begin{itemize}[leftmargin=1.2cm,itemsep=3pt]
+\item \textbf{Chương 1. Tổng quan về bài toán đánh giá năng lực hiểu biết văn hóa của mô hình ngôn ngữ lớn}\par
+Chương 1 trình bày bài toán, các thách thức, hạn chế của các nghiên cứu liên quan, động lực nghiên cứu và các đóng góp chính.
+
+\item \textbf{Chương 2. Cơ sở lý thuyết}\par
+Chương 2 trình bày kiến trúc và cách sinh văn bản của LLM, các phương pháp đánh giá mô hình, cách dùng LLM để chấm câu trả lời và đo mức đồng thuận với người chấm.
+
+\item \textbf{Chương 3. Xây dựng bộ dữ liệu VietCuE và giao thức đánh giá đa trục}\par
+Chương 3 mô tả quy trình xây dựng bộ dữ liệu \vietcue{} từ thu thập, sàng lọc, lọc bằng mô hình đến kiểm duyệt, cùng tập đối chứng và giao thức đánh giá ba trục.
+
+\item \textbf{Chương 4. Thực nghiệm và đánh giá kết quả}\par
+Chương 4 trình bày kết quả đánh giá 19 mô hình: kiểm định judge, bảng xếp hạng, độ phủ từ vựng, dấu hiệu ngữ cảnh, kết quả tinh chỉnh và kiểm tra tính tái lập.
+
+\item \textbf{Chương 5. Xây dựng hệ thống trợ lý giọng nói Sen Việt}\par
+Chương 5 trình bày phân tích, thiết kế, cài đặt và đánh giá Sen Việt, trợ lý giọng nói hỏi đáp về Việt Nam dùng \vietcue{} làm cơ sở tri thức.
+\end{itemize}
+
+Cuối cùng, phần \textbf{Kết luận và hướng phát triển} tổng kết kết quả, hạn chế và hướng phát triển tiếp theo.
+

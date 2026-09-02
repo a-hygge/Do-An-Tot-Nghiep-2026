@@ -1,0 +1,183 @@
+%% Phần mở đầu: lời cảm ơn, nhận xét, mục lục, danh mục.
+
+%% ---------------------------------------------------------------------------
+\chapter*{Lời cảm ơn}
+\addcontentsline{toc}{chapter}{LỜI CẢM ƠN}
+
+Lời đầu tiên, chúng em xin bày tỏ lòng biết ơn sâu sắc tới quý Thầy, Cô Khoa Công nghệ Thông tin 1, Học viện Công nghệ Bưu chính Viễn thông. Trong những năm học tập tại Học viện, chúng em đã nhận được sự giảng dạy tận tâm và những kiến thức chuyên môn quý báu. Đó là nền tảng để chúng em hoàn thành chương trình đào tạo và thực hiện đồ án này.
+
+Chúng em xin gửi lời cảm ơn chân thành nhất tới Thầy \GVHD, giảng viên Khoa Công nghệ Thông tin 1, người đã trực tiếp hướng dẫn nhóm trong suốt quá trình thực hiện đồ án. Thầy đã định hướng đề tài, góp ý về phương pháp nghiên cứu và hỗ trợ nhóm trong từng giai đoạn, từ xây dựng dữ liệu, thiết kế thực nghiệm đến hoàn thiện báo cáo.
+
+Chúng em cũng xin cảm ơn Thầy TS. Đặng Hoàng Long, Khoa Công nghệ Thông tin 1, đã đồng hành cùng nhóm trong quá trình nghiên cứu và công bố bài báo khoa học làm nền tảng cho đồ án này.
+
+Chúng em xin cảm ơn anh Lại Đắc Việt (Adobe Research) đã cùng tham gia nghiên cứu, góp ý về thiết kế thực nghiệm và hỗ trợ quyền truy cập dịch vụ Azure OpenAI cùng các tài nguyên API dùng cho các thí nghiệm. Chúng em cũng xin cảm ơn các cộng tác viên gán nhãn có chuyên môn về ngôn ngữ học tiếng Việt đã rà soát hàng nghìn câu hỏi ứng viên và chấm tay câu trả lời của mô hình.
+
+Cuối cùng, chúng em xin cảm ơn gia đình và bạn bè đã luôn động viên, ủng hộ chúng em trong suốt thời gian học tập và thực hiện đồ án.
+
+Mặc dù đã cố gắng, đồ án khó tránh khỏi thiếu sót do hạn chế về kiến thức, kinh nghiệm và thời gian. Chúng em rất mong nhận được ý kiến góp ý của quý Thầy, Cô để hoàn thiện hơn.
+
+Chúng em xin trân trọng cảm ơn!
+
+\vspace{0.6cm}
+\begin{flushright}
+\begin{minipage}{7cm}
+\centering
+\textit{Hà Nội, ngày \ldots\ tháng \ldots\ năm 2026}\\
+Đại diện nhóm sinh viên thực hiện\\[1.8cm]
+\textbf{\SVa}
+\end{minipage}
+\end{flushright}
+
+%% ---------------------------------------------------------------------------
+\chapter*{Nhận xét, đánh giá, cho điểm}
+\addcontentsline{toc}{chapter}{NHẬN XÉT, ĐÁNH GIÁ, CHO ĐIỂM}
+\begin{center}\textit{(Của giảng viên hướng dẫn)}\end{center}
+\vspace{4pt}
+\setstretch{1.9}
+\newcommand{\dongcham}{\noindent\makebox[\linewidth]{\dotfill}\\}
+\dongcham\dongcham\dongcham\dongcham\dongcham\dongcham\dongcham\dongcham\dongcham\dongcham\dongcham
+\noindent Điểm: \dotfill\ (Bằng chữ: \dotfill)\\
+\noindent Đồng ý/Không đồng ý cho sinh viên bảo vệ trước hội đồng chấm đồ án tốt nghiệp?
+\setstretch{1.3}
+
+\vspace{0.6cm}
+\begin{flushright}
+\begin{minipage}{8cm}
+\centering
+\textit{Hà Nội, ngày \ldots\ tháng \ldots\ năm 2026}\\
+\textbf{CÁN BỘ -- GIẢNG VIÊN HƯỚNG DẪN}\\
+\textit{(Ký, ghi rõ họ tên)}
+\end{minipage}
+\end{flushright}
+
+%% ---------------------------------------------------------------------------
+\chapter*{Bảng phân công công việc}
+\addcontentsline{toc}{chapter}{BẢNG PHÂN CÔNG CÔNG VIỆC}
+
+Đồ án được thực hiện bởi nhóm ba sinh viên dưới sự hướng dẫn của \GVHD. Bảng~\ref{tab:phancong} trình bày nhiệm vụ chính của từng thành viên. Các nhiệm vụ chung được liệt kê ở cuối bảng.
+
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.2cm}p{7.6cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\caption{Phân công công việc trong nhóm.}\label{tab:phancong}\\
+\toprule
+\textbf{Thành viên} & \textbf{Nhiệm vụ chính} & \textbf{Phần viết trong báo cáo} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Thành viên} & \textbf{Nhiệm vụ chính} & \textbf{Phần viết trong báo cáo} \\
+\midrule
+\endhead
+\textbf{\SVa}\newline \MSSVa\newline (trưởng nhóm) &
+\begin{itemize}[leftmargin=*,nosep,before=\vspace{-\baselineskip},after=\vspace{-\baselineskip}]
+\item Đề xuất hướng nghiên cứu, hai câu hỏi Q1, Q2 và giao thức đánh giá đa trục.
+\item Thiết kế và chạy bộ lọc bằng ba mô hình tiên tiến.
+\item Kiểm định giám khảo LLM: so sánh bốn lời nhắc với điểm chấm tay, đo độ ổn định của giám khảo.
+\item Phân tích độ phủ từ vựng văn hóa và hiện tượng lặp lại câu hỏi.
+\item Điều phối quá trình gán nhãn; viết bài báo khoa học.
+\end{itemize}
+& Chương~\ref{chap:intro}, Chương~\ref{chap:method}; Mục~\ref{sec:exp-judge}--\ref{sec:exp-clc} \\
+\midrule
+\textbf{\SVb}\newline \MSSVb &
+\begin{itemize}[leftmargin=*,nosep,before=\vspace{-\baselineskip},after=\vspace{-\baselineskip}]
+\item Thu thập câu hỏi từ đề thi; sinh câu hỏi từ năm giáo trình.
+\item Sàng lọc, kiểm duyệt tập kiểm thử và tập huấn luyện cùng nhóm gán nhãn.
+\item Kiểm tra trùng lặp, phân loại chủ đề và xây dựng bộ từ vựng văn hóa.
+\item Xây dựng tập đối chứng 250 câu; thực hiện phép chia nhóm Co/Ag và phép viết lại câu hỏi.
+\end{itemize}
+& Chương~\ref{chap:theory}; Mục~\ref{sec:exp-control}, \ref{sec:exp-cue}; Phụ lục~\ref{app:prompts}, \ref{app:rubric} \\
+\midrule
+\textbf{\SVc}\newline \MSSVc &
+\begin{itemize}[leftmargin=*,nosep,before=\vspace{-\baselineskip},after=\vspace{-\baselineskip}]
+\item Chạy sinh câu trả lời cho 19 mô hình qua API và NVIDIA NIM; chấm điểm bằng giám khảo.
+\item Tinh chỉnh Qwen3-4B, Qwen3-8B và tính perplexity trên GPU.
+\item Các phân tích bổ trợ: giám khảo nhị phân, yếu tố dự báo độ khó, bất đồng giữa mô hình.
+\item Tổ chức lại kho mã nguồn, kiểm tra tính tái lập và kiểm thử hồi quy.
+\end{itemize}
+& Mục~\ref{sec:exp-setup}, \ref{sec:exp-leaderboard}, \ref{sec:exp-extra}, \ref{sec:exp-repro}; Phụ lục~\ref{app:subtopic}--\ref{app:repro} \\
+\midrule
+\textbf{Cả nhóm} &
+\begin{itemize}[leftmargin=*,nosep,before=\vspace{-\baselineskip},after=\vspace{-\baselineskip}]
+\item Thảo luận kết quả, rà soát số liệu và thống nhất kết luận.
+\item Viết Chương~\ref{chap:conclusion}, Mục~\ref{sec:exp-discussion}; hoàn thiện và chỉnh sửa toàn bộ báo cáo.
+\end{itemize}
+& Chương~\ref{chap:conclusion}; Mục~\ref{sec:exp-discussion} \\
+\bottomrule
+\end{longtable}
+}
+
+%% ---------------------------------------------------------------------------
+\clearpage
+\tableofcontents
+
+%% ---------------------------------------------------------------------------
+\chapter*{Danh mục từ viết tắt}
+\addcontentsline{toc}{chapter}{DANH MỤC TỪ VIẾT TẮT}
+{\small
+\begin{longtable}{@{}p{2.3cm}p{5.6cm}p{6.4cm}@{}}
+\toprule
+\textbf{Viết tắt} & \textbf{Tên tiếng Anh} & \textbf{Ý nghĩa tiếng Việt} \\
+\midrule
+\endhead
+LLM & Large Language Model & Mô hình ngôn ngữ lớn \\
+NLP & Natural Language Processing & Xử lý ngôn ngữ tự nhiên \\
+QA & Question Answering & Hỏi đáp \\
+MC & Multiple Choice & Trắc nghiệm nhiều lựa chọn \\
+CSAT & Cultural Semantic Alignment & Thang đo mức khớp ngữ nghĩa văn hóa (0--5) \\
+CLC & Cultural Lexicon Coverage & Độ phủ từ vựng văn hóa \\
+Co / Ag & Contextualised / Agnostic & Câu hỏi có / không có dấu hiệu ngữ cảnh Việt Nam \\
+CoT & Chain-of-Thought & Suy luận từng bước \\
+ICL & In-Context Learning & Học trong ngữ cảnh \\
+SFT & Supervised Fine-Tuning & Tinh chỉnh có giám sát \\
+PPL & Perplexity & Độ hỗn loạn (độ khó dự đoán) của mô hình \\
+NER & Named Entity Recognition & Nhận dạng thực thể có tên \\
+EM & Exact Match & Tỉ lệ trùng khớp tuyệt đối \\
+$\kappa_q$ & Quadratic-weighted Cohen's kappa & Hệ số kappa có trọng số bậc hai \\
+$\alpha$ & Krippendorff's alpha & Hệ số alpha của Krippendorff \\
+CI & Confidence Interval & Khoảng tin cậy \\
+API & Application Programming Interface & Giao diện lập trình ứng dụng \\
+NIM & NVIDIA Inference Microservices & Dịch vụ suy luận mô hình của NVIDIA \\
+SEA & Southeast Asia & Đông Nam Á \\
+\bottomrule
+\end{longtable}
+}
+
+%% ---------------------------------------------------------------------------
+\chapter*{Danh mục thuật ngữ}
+\addcontentsline{toc}{chapter}{DANH MỤC THUẬT NGỮ}
+{\small
+\begin{longtable}{@{}p{4.4cm}p{10cm}@{}}
+\toprule
+\textbf{Thuật ngữ} & \textbf{Giải thích} \\
+\midrule
+\endhead
+Benchmark & Bộ dữ liệu chuẩn kèm quy trình chấm, dùng để so sánh năng lực các mô hình. \\
+Frontier model & Mô hình tiên tiến nhất ở thời điểm thực hiện, thường là mô hình thương mại quy mô lớn. \\
+Discriminator filter & Bộ lọc dùng mô hình để giữ lại những câu hỏi mà mô hình trả lời sai. \\
+Gold answer & Đáp án chuẩn của một câu hỏi, dùng làm tham chiếu khi chấm. \\
+LLM-as-a-judge & Dùng một LLM làm giám khảo để chấm câu trả lời mở. \\
+Rubric & Bảng tiêu chí chấm điểm mô tả ý nghĩa của từng mức điểm. \\
+Aspect-based prompt & Lời nhắc yêu cầu giám khảo chấm riêng từng khía cạnh rồi mới cho điểm tổng. \\
+Self-preference bias & Xu hướng giám khảo LLM ưu ái câu trả lời do chính nó sinh ra. \\
+Control set & Tập đối chứng, xây dựng theo quy trình khác để kiểm tra một giả thuyết. \\
+Cultural lexicon & Bộ từ vựng văn hóa chuẩn (tên triều đại, lễ hội, bộ luật, thuật ngữ tôn giáo\ldots). \\
+Question echo & Hiện tượng câu trả lời lặp lại tên riêng, thuật ngữ đã có sẵn trong câu hỏi. \\
+Cue & Dấu hiệu ngữ cảnh trong câu hỏi, ví dụ cụm ``ở Việt Nam''. \\
+Paired rewrite & Viết lại cùng một câu hỏi thành nhiều phiên bản để so sánh theo cặp. \\
+Regression to the mean & Hồi quy về giá trị trung bình: điểm được chọn vì thấp thì lần đo sau thường cao hơn. \\
+Teacher forcing & Cách tính xác suất trong đó mô hình nhận chuỗi đúng ở các bước trước làm đầu vào. \\
+Contamination & Rò rỉ dữ liệu kiểm thử vào dữ liệu huấn luyện của mô hình. \\
+\bottomrule
+\end{longtable}
+}
+
+%% ---------------------------------------------------------------------------
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DANH MỤC HÌNH ẢNH}
+\listoffigures
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DANH MỤC BẢNG BIỂU}
+\listoftables

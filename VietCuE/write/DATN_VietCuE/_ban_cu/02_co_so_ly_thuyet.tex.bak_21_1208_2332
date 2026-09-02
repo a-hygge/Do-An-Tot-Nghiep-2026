@@ -1,0 +1,147 @@
+%% ===========================================================================
+%% CHƯƠNG 2. CƠ SỞ LÝ THUYẾT
+%% ===========================================================================
+\chapter{CƠ SỞ LÝ THUYẾT}
+\label{chap:theory}
+
+Chương này trình bày các kiến thức nền mà đồ án sử dụng. Mục~\ref{sec:th-llm} giới thiệu mô hình ngôn ngữ lớn và cách chúng sinh câu trả lời. Mục~\ref{sec:th-eval} trình bày các cách đánh giá LLM. Mục~\ref{sec:th-judge} trình bày phương pháp dùng LLM làm giám khảo và các chỉ số đo mức đồng thuận. Mục~\ref{sec:th-stats} trình bày các phương pháp thống kê được sử dụng.
+
+\section{Mô hình ngôn ngữ lớn}
+\label{sec:th-llm}
+
+\subsection{Kiến trúc Transformer}
+
+Hầu hết LLM hiện nay dựa trên kiến trúc Transformer \parencite{vaswani2017attention}. Văn bản đầu vào được tách thành các đơn vị gọi là token, mỗi token được ánh xạ thành một vectơ. Các vectơ này đi qua nhiều lớp Transformer giống nhau. Mỗi lớp có hai thành phần chính.
+
+\paragraph{Cơ chế tự chú ý.} Cơ chế tự chú ý, hay self-attention, là thành phần cốt lõi của Transformer. Với chuỗi biểu diễn $X \in \mathbb{R}^{n \times d}$, mỗi token được chiếu thành ba vectơ truy vấn, khóa và giá trị:
+\begin{equation}
+Q = XW_Q,\qquad K = XW_K,\qquad V = XW_V .
+\end{equation}
+Đầu ra của một đầu chú ý là
+\begin{equation}
+\operatorname{Attention}(Q,K,V) = \operatorname{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_k}} + M\right)V ,
+\end{equation}
+trong đó $d_k$ là số chiều của vectơ khóa và $M$ là mặt nạ nhân quả. Mặt nạ này bảo đảm mỗi token chỉ nhìn được các token đứng trước nó. Việc chạy nhiều đầu chú ý song song, gọi là multi-head attention, cho phép mô hình học nhiều kiểu quan hệ giữa các vị trí trong chuỗi.
+
+\paragraph{Mạng truyền thẳng.} Sau lớp chú ý, mỗi vị trí đi qua một mạng truyền thẳng, hay feed-forward network, gồm hai lớp với hàm kích hoạt phi tuyến. Theo nhiều nghiên cứu, phần lớn tri thức sự kiện của mô hình được lưu trong trọng số của các mạng này. Mỗi lớp còn có kết nối tắt, tức residual connection, và chuẩn hóa lớp, tức layer normalization, giúp quá trình huấn luyện ổn định.
+
+\subsection{Sinh văn bản tự hồi quy}
+
+LLM được huấn luyện để dự đoán token tiếp theo. Với chuỗi $y = (y_1, \dots, y_T)$ và ngữ cảnh $x$, mô hình học phân phối
+\begin{equation}
+p_\theta(y \mid x) = \prod_{t=1}^{T} p_\theta(y_t \mid x, y_{<t}) .
+\end{equation}
+Khi sinh câu trả lời, mô hình lần lượt chọn từng token từ phân phối $p_\theta(\cdot \mid x, y_{<t})$. Tham số nhiệt độ, hay temperature, ký hiệu $\tau$, điều chỉnh độ ``nhọn'' của phân phối: logit $z$ được chia cho $\tau$ trước khi đưa qua softmax. Với $\tau$ nhỏ, mô hình gần như luôn chọn token có xác suất cao nhất. Với $\tau$ lớn, câu trả lời đa dạng hơn nhưng kém ổn định hơn. Giới hạn số token đầu ra (\texttt{max\_tokens}) quyết định độ dài tối đa của câu trả lời. Nếu giới hạn quá nhỏ, câu trả lời có thể bị cắt giữa chừng. Đây là lý do nhóm ghi lại đầy đủ nhiệt độ và giới hạn token của từng mô hình (Mục~\ref{sec:exp-setup}).
+
+Từ phân phối trên có thể tính \textit{độ hỗn loạn} (perplexity -- PPL) của mô hình trên một chuỗi:
+\begin{equation}
+\operatorname{PPL}(y \mid x) = \exp\!\left(-\frac{1}{T}\sum_{t=1}^{T}\log p_\theta(y_t \mid x, y_{<t})\right).
+\label{eq:ppl}
+\end{equation}
+PPL thấp nghĩa là mô hình ``ít bất ngờ'' với chuỗi đó. Khi chuỗi $y$ là đáp án chuẩn và mô hình nhận các token đúng ở bước trước làm đầu vào, cách tính này được gọi là \textit{teacher forcing}. Khi $y$ là câu trả lời do chính mô hình sinh ra, PPL đo mức độ chắc chắn của mô hình với câu trả lời của nó. Nghiên cứu dùng PPL trong phân tích đặc điểm câu hỏi (Mục~\ref{sec:exp-difficulty}).
+
+\subsection{Lời nhắc và tinh chỉnh có giám sát}
+
+LLM được điều khiển bằng lời nhắc, hay prompt. Một lời nhắc thường gồm lời nhắc hệ thống, hay system prompt, mô tả vai trò và yêu cầu chung, và \textit{tin nhắn người dùng} chứa câu hỏi cụ thể. Với GPT-3, \textcite{brown2020language} cho thấy mô hình có thể học một tác vụ chỉ từ vài ví dụ đặt trong lời nhắc. Hiện tượng này gọi là học trong ngữ cảnh, hay in-context learning, và kiểu lời nhắc có ví dụ gọi là few-shot. \textcite{wei2022chain} cho thấy yêu cầu mô hình viết ra các bước suy luận (chain-of-thought -- CoT) trước khi kết luận giúp cải thiện kết quả trên nhiều tác vụ suy luận. Cả hai kỹ thuật đều được dùng trong các lời nhắc giám khảo được so sánh (Mục~\ref{sec:method-judge}).
+
+Sau giai đoạn tiền huấn luyện, LLM thường được tinh chỉnh có giám sát (supervised fine-tuning -- SFT) trên các cặp chỉ dẫn -- câu trả lời, và có thể được tối ưu thêm theo phản hồi của con người \parencite{ouyang2022training}. Với SFT, mô hình được huấn luyện để tối đa hóa log-xác suất của câu trả lời mẫu $y^\star$ khi biết câu hỏi $x$:
+\begin{equation}
+\mathcal{L}_{\text{SFT}}(\theta) = -\sum_{(x,y^\star)} \sum_{t} \log p_\theta(y^\star_t \mid x, y^\star_{<t}) .
+\end{equation}
+Nhóm dùng SFT toàn bộ tham số trên hai mô hình Qwen3 \parencite{yang2025qwen3} để kiểm tra sơ bộ giá trị của tập huấn luyện \vietcue{} (Mục~\ref{sec:exp-finetune}).
+
+\section{Đánh giá mô hình ngôn ngữ lớn}
+\label{sec:th-eval}
+
+Kết quả đánh giá một LLM phụ thuộc đáng kể vào định dạng câu hỏi và độ đo được sử dụng.
+
+Có ba định dạng phổ biến khi đánh giá tri thức của LLM.
+
+\begin{itemize}
+\item Trắc nghiệm: Mô hình chọn một trong các phương án cho sẵn. Định dạng này dễ chấm và được dùng trong MMLU \parencite{hendrycks2021measuring} và VMLU \parencite{bui2025vmlu}. Nhược điểm là mô hình có thể loại trừ phương án, và điểm của mô hình mạnh nhanh chóng tiến gần mức trần.
+\item Điền từ hoặc thực thể bị che: Mô hình điền vào chỗ trống trong một câu. CAMeL \parencite{naous2024camel} và Camellia \parencite{naous2025camellia} dùng định dạng này để đo thiên lệch văn hóa. Định dạng này cũng không cho phép quan sát cách mô hình diễn đạt.
+\item Hỏi đáp mở: Mô hình tự viết câu trả lời. Định dạng này gần với cách người dùng thực sự hỏi LLM và cho phép phân tích cách diễn đạt. Đổi lại, việc chấm khó hơn nhiều.
+\end{itemize}
+
+Khi định dạng câu hỏi là hỏi đáp mở, việc chấm điểm cần đến các độ đo phù hợp. Với câu trả lời mở, có ba nhóm độ đo.
+
+Độ đo so khớp bề mặt: BLEU \parencite{papineni2002bleu} đếm n-gram trùng giữa câu sinh và câu tham chiếu, ROUGE \parencite{lin2004rouge} đo độ phủ n-gram. Các độ đo này rẻ và tất định, nhưng không nhận ra câu trả lời đúng diễn đạt khác.
+
+Độ đo dựa trên biểu diễn: BERTScore \parencite{zhang2020bertscore} so sánh vectơ ngữ cảnh của các token, nên chấp nhận từ đồng nghĩa. Tuy nhiên, với tri thức văn hóa, đôi khi chính \emph{hình thức chuẩn} của tên gọi mới là điều cần đo, ví dụ ``nhà Lý'' chứ không phải ``một triều đại phong kiến''. Một độ đo mềm sẽ che mất khác biệt này.
+
+Độ đo dựa trên từ vựng chuyên biệt: \textcite{bhatt2024extrinsic} khảo sát việc câu trả lời của LLM có chứa từ vựng đặc trưng văn hóa hay không, bằng cách dùng thống kê TF-IDF để tìm các từ xuất hiện nổi bật trong câu trả lời ứng với từng quốc gia rồi kiểm tra thủ công. Dựa trên ý tưởng này, \vietcue{} đề xuất độ đo định lượng \clc{} (Mục~\ref{sec:method-clc}) và chỉ ra một yếu tố gây nhiễu quan trọng của nó là hiện tượng lặp lại câu hỏi.
+
+Giám khảo LLM: dùng một LLM mạnh để chấm câu trả lời theo rubric. Đây là hướng được trình bày chi tiết ở mục tiếp theo.
+
+\section{LLM làm giám khảo}
+\label{sec:th-judge}
+
+Với câu trả lời mở, việc sử dụng một LLM làm giám khảo là hướng tiếp cận được áp dụng rộng rãi hiện nay.
+
+\subsection{Phương pháp}
+
+\textcite{zheng2023judging} cho thấy GPT-4 có thể chấm câu trả lời mở với mức đồng thuận cao so với con người, và phổ biến cách làm LLM-as-a-judge. G-Eval \parencite{liu2023geval} đề xuất cho giám khảo suy luận theo các bước và chấm theo tiêu chí cụ thể. So với chấm tay, cách làm này giảm đáng kể chi phí và thời gian, đồng thời vẫn đánh giá được những câu trả lời đúng nhưng có cách diễn đạt khác với đáp án chuẩn.
+
+Có hai kiểu chấm chính: chấm trực tiếp một câu trả lời theo thang điểm, gọi là direct scoring, và so sánh từng cặp câu trả lời, gọi là pairwise. Kiểu chấm trực tiếp cho một điểm tuyệt đối với từng câu trả lời nên thuận tiện để tổng hợp thành bảng xếp hạng, trong khi kiểu so sánh từng cặp chỉ cho biết câu trả lời nào tốt hơn và có số lượt chấm tăng nhanh khi số mô hình tăng. Phù hợp với mục tiêu xếp hạng nhiều mô hình, đồ án dùng kiểu chấm trực tiếp có đáp án chuẩn: giám khảo nhận câu hỏi, đáp án chuẩn và câu trả lời của mô hình, rồi cho một điểm nguyên trên thang 0--5.
+
+Thiết kế lời nhắc ảnh hưởng mạnh tới chất lượng chấm. Các biến thể thường gặp gồm: lời nhắc zero-shot chỉ đưa rubric; lời nhắc CoT yêu cầu thêm suy luận từng bước; lời nhắc few-shot bổ sung ví dụ đã chấm; và lời nhắc aspect-based yêu cầu chấm từng khía cạnh trước khi cho điểm tổng. Mỗi biến thể có ưu điểm và hạn chế riêng: bổ sung suy luận hoặc ví dụ có thể giúp giám khảo chấm nhất quán hơn, nhưng cũng làm lời nhắc dài hơn và tăng chi phí. Vì không có biến thể nào tốt nhất trong mọi trường hợp, nhóm so sánh cả bốn biến thể với điểm chấm của con người trên dữ liệu tiếng Việt để chọn lời nhắc phù hợp nhất (Chương~\ref{chap:method}).
+
+\subsection{Các thiên lệch của giám khảo LLM}
+
+Khảo sát của \textcite{gu2024survey} liệt kê nhiều thiên lệch của giám khảo LLM. Ba thiên lệch liên quan trực tiếp đến nghiên cứu này:
+
+\begin{itemize}
+\item Ưu ái bản thân: Thiên lệch này, gọi là self-preference, là việc giám khảo có xu hướng cho điểm cao hơn với câu trả lời do chính nó sinh ra \parencite{panickssery2024llm}. Trong nghiên cứu này, GPT-5 vừa là giám khảo vừa là một mô hình được đánh giá, và điểm này được phân tích như một hạn chế.
+\item Thiên lệch độ dài và vị trí: Giám khảo có thể ưu ái câu trả lời dài hoặc câu trả lời ở vị trí đầu \parencite{wang2024large}. Lời nhắc được sử dụng yêu cầu giám khảo không bị ảnh hưởng bởi văn phong hay độ dài.
+\item Độ tin cậy theo ngôn ngữ: Giám khảo LLM kém tin cậy hơn với ngôn ngữ ít tài nguyên \parencite{fu-liu-2025-reliable}. Đây là lý do giám khảo phải được kiểm định riêng trên dữ liệu tiếng Việt.
+\end{itemize}
+
+Ngoài ba thiên lệch trên, điểm của giám khảo LLM còn có thể thay đổi giữa các lần chấm do tính ngẫu nhiên khi lấy mẫu, đặc biệt khi mô hình chỉ cho phép sử dụng nhiệt độ mặc định. Do đó, bên cạnh việc kiểm định với điểm chấm của con người, nhóm còn đo độ ổn định của giám khảo qua nhiều lần chấm lặp lại trên cùng một tập câu trả lời.
+
+\subsection{Các chỉ số đo mức đồng thuận}
+\label{sec:th-agreement}
+
+Để kiểm định giám khảo, cần so sánh điểm của giám khảo $j_i$ với điểm của con người $h_i$ trên $N$ câu trả lời. Nghiên cứu sử dụng các chỉ số sau.
+
+\paragraph{Sai số tuyệt đối và sai số bình phương.}
+\begin{equation}
+\text{L1} = \frac{1}{N}\sum_{i=1}^{N}|j_i - h_i|,\qquad
+\text{L2} = \sqrt{\frac{1}{N}\sum_{i=1}^{N}(j_i - h_i)^2} .
+\end{equation}
+
+\paragraph{Tỉ lệ trùng khớp và tỉ lệ lệch không quá một điểm.} EM là tỉ lệ câu có $j_i = h_i$. Chỉ số $\leq$1pt là tỉ lệ câu có $|j_i - h_i| \leq 1$.
+
+\paragraph{Hệ số kappa có trọng số bậc hai.} Hệ số kappa của Cohen đo mức đồng thuận sau khi trừ đi phần đồng thuận do ngẫu nhiên. Với thang có thứ tự, phiên bản có trọng số \parencite{cohen1968weighted} phạt nặng hơn những bất đồng xa nhau. Với $K$ mức điểm, ma trận quan sát $O_{ab}$ (tỉ lệ câu mà giám khảo cho $a$ và con người cho $b$), ma trận kỳ vọng $E_{ab}$ (tích hai phân phối biên) và trọng số bậc hai $w_{ab} = (a-b)^2/(K-1)^2$,
+\begin{equation}
+\kappa_q = 1 - \frac{\sum_{a,b} w_{ab} O_{ab}}{\sum_{a,b} w_{ab} E_{ab}} .
+\end{equation}
+Theo thang của \textcite{landis1977measurement}, giá trị từ 0,61 đến 0,80 được xem là đồng thuận đáng kể.
+
+\paragraph{Hệ số alpha của Krippendorff.} Hệ số $\alpha$ \parencite{krippendorff2018content} đo đồng thuận giữa nhiều người chấm và cho phép dữ liệu thiếu. Với dữ liệu dạng khoảng, hay interval,
+\begin{equation}
+\alpha = 1 - \frac{D_o}{D_e},
+\end{equation}
+trong đó $D_o$ là độ bất đồng quan sát được và $D_e$ là độ bất đồng kỳ vọng khi điểm được gán ngẫu nhiên, cả hai tính bằng bình phương hiệu giữa các điểm.
+
+\section{Các phương pháp thống kê sử dụng}
+\label{sec:th-stats}
+
+\paragraph{Hệ số tương quan hạng Spearman.} Hệ số $\rho$ của \textcite{spearman1904proof} là hệ số tương quan Pearson tính trên hạng của dữ liệu. Nó đo mức độ hai đại lượng biến thiên đơn điệu cùng nhau và không yêu cầu quan hệ tuyến tính. Hệ số $\rho$ được dùng để so sánh thứ hạng mô hình giữa các lần chấm và giữa các độ đo, và để đo quan hệ giữa đặc điểm câu hỏi với độ khó.
+
+\paragraph{Tương quan riêng phần.} Để đo quan hệ giữa hai biến $X$ và $Y$ sau khi loại ảnh hưởng của biến $Z$, ta chuyển cả ba về hạng, hồi quy hạng của $X$ và của $Y$ theo hạng của $Z$, rồi tính tương quan giữa hai phần dư. Cách này được dùng để kiểm tra tín hiệu perplexity có còn liên quan đến độ khó sau khi kiểm soát độ dài đáp án hay không.
+
+\paragraph{Kiểm định Mann--Whitney.} Kiểm định $U$ của \textcite{mann1947test} so sánh hai mẫu độc lập mà không giả định phân phối chuẩn. Kiểm định này được dùng cho phép chia nhóm quan sát Co/Ag, vì hai nhóm gồm những câu hỏi khác nhau.
+
+\paragraph{Kiểm định dấu hạng Wilcoxon.} Kiểm định của \textcite{wilcoxon1945individual} so sánh hai phép đo trên cùng các đơn vị. Nó xếp hạng độ lớn của các hiệu theo cặp và so sánh tổng hạng của hiệu dương với hiệu âm. Kiểm định này được dùng cho phép viết lại câu hỏi, vì mỗi câu có điểm ở cả phiên bản gốc và phiên bản viết lại.
+
+\paragraph{Hiệu chỉnh Holm cho nhiều phép kiểm định.} Khi thực hiện $m$ phép kiểm định cùng lúc, xác suất có ít nhất một kết luận sai tăng lên. Phương pháp của \textcite{holm1979simple} sắp các giá trị $p$ tăng dần $p_{(1)} \leq \dots \leq p_{(m)}$, rồi bác bỏ lần lượt giả thuyết thứ $k$ chừng nào
+\begin{equation}
+p_{(k)} \leq \frac{\alpha}{m - k + 1}
+\end{equation}
+và dừng ở giả thuyết đầu tiên không thỏa. Phương pháp này kiểm soát tỉ lệ sai lầm theo họ, hay family-wise error rate, ở mức $\alpha$ và luôn bác bỏ ít nhất bằng hiệu chỉnh Bonferroni.
+
+\paragraph{Khoảng tin cậy bootstrap.} Phương pháp bootstrap \parencite{efron1979bootstrap} lấy mẫu có hoàn lại từ dữ liệu nhiều lần, tính lại thống kê trên mỗi mẫu, rồi lấy các phân vị 2,5\% và 97,5\% làm khoảng tin cậy 95\%. Nhóm dùng 2.000 lần lấy mẫu với hạt giống ngẫu nhiên 3407.
+
+\section{Kết luận chương}
+
+Chương~2 đã trình bày kiến trúc Transformer và cách LLM sinh câu trả lời, các định dạng và độ đo đánh giá LLM, phương pháp dùng LLM làm giám khảo cùng các thiên lệch và chỉ số đo mức đồng thuận với con người, và các phương pháp thống kê (tương quan Spearman, kiểm định Mann--Whitney, Wilcoxon, hiệu chỉnh Holm, bootstrap). Đây là nền tảng để Chương~\ref{chap:method} xây dựng bộ dữ liệu và giao thức đánh giá, và Chương~\ref{chap:exp} phân tích kết quả thực nghiệm.

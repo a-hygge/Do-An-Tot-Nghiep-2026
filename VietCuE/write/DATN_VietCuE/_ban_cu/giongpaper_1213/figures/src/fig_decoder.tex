@@ -1,0 +1,38 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Scale=1.0833]
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\begin{document}
+\begin{tikzpicture}[
+  blk/.style={draw, rounded corners=2pt, align=center, font=\small, minimum width=4.6cm, minimum height=7mm},
+  add/.style={draw, circle, inner sep=0pt, minimum size=4.5mm, font=\small},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  node distance=5mm]
+\node[font=\small] (in) {Chuỗi token đầu vào $x_1, \dots, x_n$};
+\node[blk, above=of in] (emb) {Embedding token + thông tin vị trí};
+\node[blk, above=9mm of emb] (att) {Masked Multi-Head Self-Attention};
+\node[add, above=4mm of att] (a1) {$+$};
+\node[blk, above=4mm of a1] (ln1) {Layer Normalization};
+\node[blk, above=5mm of ln1] (ffn) {Feed-Forward Network};
+\node[add, above=4mm of ffn] (a2) {$+$};
+\node[blk, above=4mm of a2] (ln2) {Layer Normalization};
+\node[blk, above=9mm of ln2] (out) {Lớp tuyến tính + softmax};
+\node[font=\small, above=of out] (p) {Phân phối xác suất của token tiếp theo $p_\theta(y_t \mid x, y_{<t})$};
+\draw[arr] (in) -- (emb);
+\draw[arr] (emb) -- (att);
+\draw[arr] (att) -- (a1); \draw[arr] (a1) -- (ln1); \draw[arr] (ln1) -- (ffn);
+\draw[arr] (ffn) -- (a2); \draw[arr] (a2) -- (ln2); \draw[arr] (ln2) -- (out); \draw[arr] (out) -- (p);
+% residual connections
+\coordinate (r1) at ($(emb.north)!0.5!(att.south)$);
+\draw[arr] (r1) -- ++(2.75,0) |- (a1.east);
+\coordinate (r2) at ($(ln1.north)!0.5!(ffn.south)$);
+\draw[arr] (r2) -- ++(2.75,0) |- (a2.east);
+\begin{scope}[on background layer]
+\node[draw, dashed, rounded corners=3pt, fit=(att)(ln2)(a1)(a2)(r1), inner xsep=10mm, inner ysep=3mm] (stack) {};
+\end{scope}
+\node[font=\small, anchor=west, align=left] at ($(stack.west)+(-2.3,0)$) {Lặp lại\\ $L$ lớp};
+\end{tikzpicture}
+\end{document}

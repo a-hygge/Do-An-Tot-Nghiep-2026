@@ -1,0 +1,68 @@
+%% ===========================================================================
+%% KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN (không đánh số chương)
+%% ===========================================================================
+\chapter*{Kết luận và hướng phát triển}
+\addcontentsline{toc}{chapter}{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+\markboth{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}{}
+\label{chap:conclusion}
+
+\section*{1. Tổng kết nội dung nghiên cứu}
+
+Đồ án đã nghiên cứu bài toán đánh giá tri thức văn hóa Việt Nam của các mô hình ngôn ngữ lớn trong định dạng hỏi đáp mở. Xuất phát điểm là nhận định rằng các benchmark tiếng Việt hiện có chủ yếu ở dạng trắc nghiệm hoặc điền từ, một phần đã gần mức trần với mô hình tiên tiến, và đều báo cáo kết quả bằng một con số độ chính xác duy nhất. Con số này không cho biết mô hình đúng nhờ dùng đúng thuật ngữ hay nhờ diễn đạt lại, cũng không cho biết dấu hiệu ngữ cảnh trong câu hỏi có thực sự giúp mô hình hay không.
+
+Để giải quyết vấn đề này, đồ án đã thực hiện hai phần việc chính. Phần thứ nhất là xây dựng bộ dữ liệu \vietcue{}. Từ 6.126 câu hỏi ứng viên lấy từ đề thi và sinh từ năm giáo trình, nhóm sàng lọc theo bốn tiêu chí, lọc bằng ba mô hình tiên tiến (Gemini 2.5 Pro, Claude Opus 4.6 và GPT-5.4), cho bốn người kiểm duyệt rà soát từng câu, kiểm tra trùng lặp theo nghĩa và phân loại theo chín chủ đề. Kết quả là một tập kiểm thử 247 câu, một tập huấn luyện 5.081 câu và một tập đối chứng 250 câu.
+
+Phần thứ hai là giao thức đánh giá đa trục. Trục thứ nhất là điểm theo rubric \csat{} 0--5 do giám khảo GPT-5 chấm. Giám khảo được chọn bằng cách so sánh bốn lời nhắc với điểm chấm tay, và độ ổn định của nó được đo qua bốn lần chấm. Trục thứ hai là độ phủ từ vựng văn hóa \clc{} dựa trên bộ từ vựng 166 thuật ngữ, có thêm phiên bản loại phần lặp lại câu hỏi. Trục thứ ba là mức độ phụ thuộc vào dấu hiệu ngữ cảnh, đo bằng cả phép chia nhóm quan sát Co/Ag và phép viết lại cùng câu hỏi với dấu hiệu đúng và dấu hiệu sai.
+
+Giao thức được áp dụng cho 19 LLM, gồm 11 mô hình closed-source và 8 mô hình open-source, với tổng cộng 4.693 câu trả lời trên tập kiểm thử. Ngoài các phân tích chính, đồ án còn so sánh với một giám khảo nhị phân, phân tích các yếu tố dự báo độ khó, đo mức bất đồng giữa các mô hình và thử tinh chỉnh hai mô hình Qwen3 nhỏ trên tập huấn luyện. Cuối cùng, toàn bộ mã nguồn được tổ chức lại để mọi bảng và hình có thể sinh lại từ dữ liệu đã phát hành, và mọi điểm khác biệt giữa mô tả và mã nguồn được ghi lại.
+
+\section*{2. Các kết quả và đóng góp đạt được}
+
+Đồ án đạt được các kết quả chính sau.
+
+\paragraph{Một tập kiểm thử đủ khó với mô hình tiên tiến.} Trên \vietcue{}, mô hình tốt nhất (GPT-5) chỉ đạt \csat{} trung bình 2,58/5 và độ chính xác 54,3\%. Không câu nào được cả 19 mô hình chấm từ 4 điểm trở lên. Các mô hình không tham gia bước lọc cũng đạt điểm thấp: Gemini 3.1 Pro 2,53, GPT-5.4 Pro 2,49, Claude Sonnet 4.6 2,39. Trên tập đối chứng được lọc bằng mô hình nhỏ, cùng giám khảo và định dạng cho ba mô hình lọc 3,26--3,62 điểm, cho thấy điểm thấp không đến chỉ từ giám khảo hay định dạng. Kết quả cũng cho thấy những câu khó với mô hình nhỏ phần lớn lại dễ với mô hình tiên tiến, nên một tập kiểm thử phân biệt được các mô hình tiên tiến cần dùng chính chúng làm bộ lọc.
+
+\paragraph{Một giám khảo LLM đã được kiểm định cho tiếng Việt.} Trong bốn lời nhắc, lời nhắc chấm theo khía cạnh đạt mức đồng thuận cao nhất với người chấm trên mọi chỉ số ($\kappa_q = 0{,}678$, $\alpha = 0{,}673$, 88,6\% câu lệch không quá 1 điểm). Điểm trung bình của mỗi mô hình chỉ dao động khoảng $\pm$0,07 giữa các lần chấm và thứ hạng ổn định ($\rho = 0{,}86$).
+
+\paragraph{Câu trả lời cho Q1: độ phủ từ vựng chủ yếu đo việc lặp lại câu hỏi.} \clc{} của 19 mô hình dao động từ 44,7\% đến 82,7\%, và GPT-5 có \clc{} thấp nhất dù có độ chính xác cao nhất. Tuy nhiên, trong 69 trên 104 câu có \clc{}, mọi thuật ngữ của đáp án đã có trong câu hỏi. Trên 35 câu còn lại, GPT-5 chỉ xếp thứ 9/19 và mọi mô hình đều có độ phủ thấp (2,9--24,8\%). Như vậy khác biệt rõ nhất giữa các mô hình là việc có nhắc lại tên gọi trong câu hỏi hay không, và các độ đo độ phủ từ vựng cần loại phần lặp lại câu hỏi.
+
+\paragraph{Câu trả lời cho Q2: khoảng cách quan sát không được tái hiện khi viết lại.} Phép chia nhóm cho khoảng cách +0,121 điểm có lợi cho câu có dấu hiệu Việt Nam. Nhưng khi giữ nguyên câu hỏi và chỉ thêm dấu hiệu đúng, sau hiệu chỉnh Holm chỉ 1/9 mô hình thay đổi điểm có ý nghĩa. Ngược lại, dấu hiệu sai ``Ở Trung Quốc'' làm giảm điểm có ý nghĩa ở 5/9 mô hình. Các mô hình có đọc dấu hiệu, nhưng đã mặc định đúng bối cảnh Việt Nam khi câu hỏi được viết bằng tiếng Việt.
+
+\paragraph{Các phát hiện bổ trợ.} Giám khảo nhị phân khắt khe cho độ chính xác thấp hơn khoảng bốn lần và thay đổi thứ hạng đáng kể ($\rho = 0{,}62$), cho thấy thứ hạng phụ thuộc vào cách chấm. Độ dài đáp án chuẩn là yếu tố dự báo độ khó mạnh nhất, và tín hiệu perplexity chủ yếu là hiệu ứng độ dài. Các mô hình thường sai ở những câu khác nhau (tương quan trung bình 0,42). Tinh chỉnh Qwen3-4B và Qwen3-8B trên tập huấn luyện cho cải thiện nhỏ (+0,06 đến +0,14), chưa vượt rõ mức nhiễu.
+
+\paragraph{Tài nguyên phát hành.} Đồ án phát hành bộ dữ liệu 5.328 câu (có đánh dấu các cụm trùng lặp), tập đối chứng cùng mã chọn mẫu, bộ từ vựng 166 thuật ngữ, ba phiên bản viết lại của tập kiểm thử, câu trả lời và điểm của mọi mô hình, lời nhắc giám khảo và toàn bộ mã nguồn phân tích. Kho mã được tổ chức lại theo cấu trúc chuẩn, mọi bảng và hình sinh lại được trong khoảng một phút, và có kiểm thử hồi quy khóa các con số chính.
+
+\section*{3. Hạn chế của nghiên cứu}
+
+\paragraph{Giám khảo.} Cùng một bản triển khai GPT-5 vừa là giám khảo vừa là một mô hình được đánh giá, và tập kiểm thử không được lọc để khó với GPT-5. Thiên lệch ưu ái bản thân và điểm này đều có thể có lợi cho GPT-5 về độ chính xác. Cách kiểm tra trực tiếp là chấm lại cả 19 mô hình bằng một giám khảo thuộc dòng mô hình khác, điều mà đồ án chưa thực hiện. Giám khảo chỉ được kiểm định với một người chấm trên 175 câu, nên chưa có số đo đồng thuận giữa hai người chấm. Mỗi ô của bảng xếp hạng là một câu trả lời, chấm ở nhiệt độ mặc định của giám khảo. Với $n = 247$, các hạng liền kề không được phân tách chắc chắn.
+
+\paragraph{Quy trình chọn câu.} Bộ lọc dùng điểm tự chấm của mỗi mô hình, nên mang theo mọi thiên lệch của việc tự chấm. Câu được giữ dựa trên một câu trả lời của mỗi mô hình lọc, chấm một lần. Do đó điểm của mô hình lọc trên tập kiểm thử, và một phần khoảng cách giữa tập kiểm thử và tập đối chứng, có thể phản ánh hiện tượng hồi quy về trung bình. 32 câu đã sửa không đi qua bộ lọc lần nữa. Đồ án chưa có điểm chấm tay của con người trên toàn bộ tập kiểm thử. Trong 561 câu qua bộ lọc, 306 câu bị cả bốn người kiểm duyệt loại; điểm cao nhất 2,58/5 phù hợp với cả hai cách giải thích: tập thực sự khó, hoặc vẫn còn một phần câu mơ hồ.
+
+\paragraph{Cấu hình sinh câu trả lời.} 19 mô hình được chạy với bốn cấu hình khác nhau về lời nhắc hệ thống, nhiệt độ và giới hạn token, và không đặt hạt giống ngẫu nhiên. Giới hạn 600 token có thể cắt ngắn một số câu trả lời. Hai mô hình Llama sinh chuỗi không đọc được ở khoảng một phần tư số câu. Điểm của GPT-OSS 120B và 20B đến từ một lượt sinh mà câu trả lời không còn được lưu.
+
+\paragraph{Độ đo.} \clc{} là một phép kiểm tra bổ sung kiểu độ phủ, phạt câu trả lời ngắn, và bị chi phối bởi hiện tượng lặp lại câu hỏi nếu không loại phần lặp. Phiên bản không lặp chỉ dựa trên 35 câu. Quan hệ yếu giữa \clc{} và chất lượng được kiểm tra với điểm tự chấm của LLM, không phải điểm của con người. Đồ án chưa kiểm soát bí danh, chuẩn hóa chuỗi hay độ dài câu trả lời. Phép viết lại chỉ phủ 9/19 mô hình, và phiên bản v2 không bổ sung gì cho các câu Co vốn đã có dấu hiệu. Đồ án không thực hiện kiểm định tương đương, hay equivalence test.
+
+\paragraph{Quy mô và rò rỉ dữ liệu.} Tập kiểm thử nhỏ theo thiết kế (so sánh: GPQA-Diamond có 198 câu). Bốn chủ đề có không quá 10 câu kiểm thử, và mọi phát hiện đến từ một ngôn ngữ. Một số câu kiểm thử lấy từ đề thi công khai. Bộ lọc tạo ra một mức bảo vệ nhất định: nếu ba mô hình lọc đã ghi nhớ đáp án, chúng nhiều khả năng đã trả lời đúng và câu đó đã bị loại. Nhưng mức bảo vệ này chỉ áp dụng cho ba mô hình lọc. Việc phát hành công khai cũng khiến các mô hình về sau có khả năng học được dữ liệu kiểm thử.
+
+\section*{4. Hướng phát triển trong tương lai}
+
+Từ các hạn chế trên, đồ án đề xuất một số hướng phát triển, sắp xếp từ những việc có chi phí thấp đến những việc cần nhiều nguồn lực hơn.
+
+\begin{itemize}
+\item Thống nhất cấu hình sinh câu trả lời: Sinh lại câu trả lời của cả 19 mô hình với cùng lời nhắc hệ thống, cùng giới hạn token, và sinh câu trả lời mới cho hai mô hình lọc thay vì dùng lại câu trả lời ở bước lọc. Chấm lại câu trả lời đang được lưu của GPT-OSS và chạy lại giám khảo nhị phân cho bốn mô hình có lượt sinh khác nhau.
+\item Bổ sung người chấm độc lập: Mời thêm một người chấm độc lập chấm ít nhất 100 câu chồng lấn với người chấm hiện có, để có số đo đồng thuận giữa hai người, và mở rộng điểm chấm tay sang toàn bộ tập kiểm thử.
+\item Kiểm tra độ bền của bộ lọc: Cho một giám khảo độc lập chấm lại câu trả lời ở bước lọc trên 561 câu đã qua và một mẫu câu không qua, để đo mức đồng thuận về quyết định qua/không qua giữa tự chấm và chấm độc lập.
+\item Dùng giám khảo từ dòng mô hình khác: Chấm lại bảng xếp hạng bằng một giám khảo không thuộc dòng GPT, để kiểm tra trực tiếp ảnh hưởng của việc GPT-5 tự chấm câu trả lời của mình.
+\item Cải thiện độ đo từ vựng: Xây dựng danh sách bí danh cho bộ từ vựng, chuẩn hóa dấu và Unicode khi so khớp, và mở rộng số câu có thuật ngữ không nằm trong câu hỏi để \clc{} không lặp có đủ độ tin cậy thống kê.
+\item Mở rộng phép viết lại: Áp dụng phép viết lại cho cả 19 mô hình, chỉ thêm dấu hiệu vào câu Ag, và bổ sung kiểm định tương đương.
+\item Mở rộng sang ngôn ngữ khác: Quy trình xây dựng và giao thức đánh giá không phụ thuộc vào tiếng Việt. Bộ lọc cần một tập câu hỏi ứng viên, các mô hình tiên tiến hoạt động tốt trên ngôn ngữ đích và người kiểm duyệt. Giao thức cần một bộ từ vựng văn hóa và một cách viết lại dấu hiệu. Bước tiếp theo là kiểm tra các phát hiện về từ vựng và dấu hiệu có lặp lại ở một ngôn ngữ thứ hai hay không.
+\item Huấn luyện: Thử tinh chỉnh trên mô hình lớn hơn, tối ưu theo ưu tiên \parencite{rafailov2023direct} hoặc học tăng cường với phần thưởng từ giám khảo \parencite{shao2024deepseekmath}, với nhiều lần chạy để tách hiệu ứng khỏi nhiễu.
+\end{itemize}
+
+\section*{5. Kết luận chung}
+
+Cách xây dựng một tập kiểm thử quan trọng không kém ngôn ngữ mà nó bao phủ. Bằng cách lọc với nhiều mô hình tiên tiến rồi cho bốn người kiểm duyệt rà soát, đồ án đã xây dựng được một tập câu hỏi văn hóa Việt Nam mà cả những mô hình ngoài bộ lọc cũng còn xa mức tối đa.
+
+Trên tập này, việc tách độ chính xác thành nhiều trục cho thấy một con số duy nhất và các phép kiểm tra đơn giản có thể gây hiểu nhầm như thế nào. Một khoảng cách lớn về độ phủ từ vựng chủ yếu phản ánh việc câu trả lời có lặp lại tên gọi trong câu hỏi hay không. Một khoảng cách rõ rệt giữa câu có và không có dấu hiệu Việt Nam không được tái hiện khi viết lại cùng câu hỏi.
+
+Đồ án xem giao thức này là phần bổ sung cho các benchmark tiếng Việt hiện có, và hy vọng bộ dữ liệu, mã nguồn và những bài học về phương pháp sẽ hữu ích cho cộng đồng nghiên cứu đánh giá mô hình ngôn ngữ cho tiếng Việt.

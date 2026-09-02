@@ -1,0 +1,245 @@
+%% ===========================================================================
+%% CHƯƠNG 3. XÂY DỰNG BỘ DỮ LIỆU VÀ GIAO THỨC ĐÁNH GIÁ
+%% ===========================================================================
+\chapter{XÂY DỰNG BỘ DỮ LIỆU VIETCUE VÀ GIAO THỨC ĐÁNH GIÁ ĐA TRỤC}
+\label{chap:method}
+
+Chương này trình bày quy trình xây dựng bộ dữ liệu \vietcue{} và giao thức đánh giá năng lực hiểu biết văn hóa Việt Nam của các mô hình ngôn ngữ lớn. Nội dung đầu tiên là quá trình thu thập, sàng lọc và kiểm duyệt câu hỏi để hình thành tập huấn luyện và tập kiểm thử. Chương cũng mô tả cách xây dựng tập đối chứng nhằm xem xét độ khó của tập kiểm thử trong cùng điều kiện chấm điểm. Trên cơ sở đó, giao thức đánh giá được trình bày theo ba khía cạnh: mức độ phù hợp của câu trả lời với đáp án chuẩn, độ phủ thuật ngữ văn hóa và ảnh hưởng của dấu hiệu ngữ cảnh trong câu hỏi.
+
+\section{Phát biểu bài toán}
+\label{sec:method-problem}
+
+Xét tập dữ liệu $\mathcal{D} = \{(q_i, y_i)\}_{i=1}^{N}$ gồm $N$ cặp hỏi đáp, trong đó $q_i$ là câu hỏi bằng tiếng Việt và $y_i$ là đáp án chuẩn tương ứng. Với mỗi câu hỏi, mô hình ngôn ngữ $f$ sinh câu trả lời $\hat{y}_i = f(q_i)$. Nghiên cứu tập trung vào hai nhiệm vụ: xây dựng dữ liệu và đánh giá câu trả lời của mô hình.
+
+Đối với nhiệm vụ xây dựng dữ liệu, từ tập câu hỏi ứng viên $\mathcal{C}$, nhóm lựa chọn tập kiểm thử $\mathcal{D}_{\text{test}} \subset \mathcal{C}$ theo ba yêu cầu. Mỗi câu hỏi cần có đáp án rõ ràng, chính xác và có thể kiểm chứng từ nguồn tài liệu; nội dung phải gắn với tri thức đặc thù của Việt Nam; đồng thời, tập kiểm thử cần có độ khó đủ để phân biệt năng lực của các mô hình tiên tiến. Các câu không được chọn vào tập kiểm thử nhưng đáp ứng yêu cầu về chất lượng được sử dụng để xây dựng tập huấn luyện $\mathcal{D}_{\text{train}}$.
+
+Đối với nhiệm vụ đánh giá, câu trả lời của mỗi mô hình được xem xét theo ba trục. Trục thứ nhất sử dụng LLM judge $J$ để chấm điểm theo bộ tiêu chí, với $s_i = J(q_i, y_i, \hat{y}_i) \in \{0,1,\dots,5\}$; độ chính xác được tính từ các điểm này theo một ngưỡng xác định. Trục thứ hai đo độ phủ từ vựng văn hóa $\operatorname{CLC}(\hat{y}_i, y_i)$ bằng cách so khớp thuật ngữ giữa câu trả lời và đáp án chuẩn. Trục thứ ba khảo sát ảnh hưởng của dấu hiệu ngữ cảnh Việt Nam thông qua so sánh hai nhóm câu hỏi và so sánh các phiên bản của cùng một câu hỏi.
+
+\section{Thu thập dữ liệu}
+\label{sec:method-collection}
+
+\subsection{Nguồn dữ liệu}
+
+Câu hỏi ứng viên được thu thập từ đề thi và giáo trình tiếng Việt. Nguồn đề thi gồm đề thi tốt nghiệp trung học phổ thông và các đề kiểm tra Ngữ văn. Các câu hỏi trắc nghiệm được chuyển sang dạng hỏi đáp mở, trong đó nội dung của phương án đúng được sử dụng làm đáp án chuẩn.
+
+Để bổ sung kiến thức ngoài chương trình phổ thông, nhóm sử dụng năm giáo trình làm nguồn sinh câu hỏi:
+\begin{itemize}
+\item \textit{Bài giảng Lịch sử Đảng Cộng sản Việt Nam}~\cite{dothidieu2021lsd}, về tiến trình cách mạng và đường lối chính trị hiện đại;
+\item \textit{Lịch sử Việt Nam, Tập 1: Từ khởi thủy đến thế kỷ X}~\cite{vuduymen2017lsvn}, từ thời tiền sử qua Văn Lang -- Âu Lạc và thời Bắc thuộc đến cuộc đấu tranh giành độc lập;
+\item \textit{Giáo trình Cơ sở văn hóa Việt Nam}~\cite{vothithuydung2025csvh}, về vùng văn hóa, hệ thống tín ngưỡng, phong tục, di sản vật thể và phi vật thể;
+\item \textit{Bản sắc văn hóa Việt Nam}~\cite{phanngoc2010bansac}, về biến đổi văn hóa qua các thời kỳ, thiết chế xã hội, tôn giáo, văn hóa kinh tế và nghệ thuật truyền thống, được dùng cho các chủ đề Xã hội, Tôn giáo, Kinh tế và Nghệ thuật;
+\item \textit{Bài giảng Pháp luật đại cương}~\cite{trandoanhanh2019pldc}, về hệ thống chính trị, Hiến pháp, các bộ luật dân sự, hình sự, hành chính và quyền công dân.
+\end{itemize}
+Nhóm đã được tác giả và nhà xuất bản của các giáo trình trên cho phép sử dụng nội dung để xây dựng bộ dữ liệu.
+
+\subsection{Tách đoạn văn bản}
+
+Nguồn tài liệu đầu vào là bản PDF của năm giáo trình nêu trên. Văn bản được trích xuất bằng các thư viện đọc PDF của Python (PyPDFLoader của LangChain và PyPDF2), sau đó các trang được nối lại thành một văn bản liền mạch. Nếu cắt theo từng trang, một ý có thể bị chia đôi ở ranh giới trang, khiến mô hình sinh câu hỏi từ một phần nội dung chưa đầy đủ. Nhóm vì vậy tách đoạn theo cấu trúc của giáo trình. Các đầu mục được nhận diện bằng biểu thức chính quy, gồm tiêu đề chương (``CHƯƠNG I'', ``CHƯƠNG 1''), mục đánh số La Mã (``I.'', ``II.''), mục đánh số thập phân (``1.1'', ``2.1.3''), mục đánh số đơn và các dòng tiêu đề viết hoa. Văn bản được cắt tại các đầu mục này, nên mỗi đoạn thường ứng với trọn vẹn một mục hoặc tiểu mục của giáo trình.
+
+Độ dài mỗi đoạn được giới hạn trong khoảng 750 đến 1.500 ký tự, tương đương khoảng 150 đến 300 từ. Khoảng này đủ dài để một đoạn chứa trọn một ý, nhưng đủ ngắn để mô hình bám sát nội dung khi sinh câu hỏi. Đoạn dài hơn 1.500 ký tự được chia tiếp theo ranh giới đoạn văn; nếu một đoạn văn vẫn quá dài thì chia theo ranh giới câu, để không có câu nào bị cắt giữa chừng. Đoạn ngắn hơn 750 ký tự được gộp vào đoạn liền trước nếu đoạn đó chưa vượt quá 70\% độ dài tối đa. Các đoạn liền kề không chồng lấn nhau: vì ranh giới đoạn đã trùng với ranh giới mục của giáo trình, mỗi đoạn tự chứa một nội dung tương đối trọn vẹn, và việc không chồng lấn giúp tránh sinh nhiều câu hỏi trùng nhau từ cùng một phần văn bản. Với hai giáo trình \textit{Bản sắc văn hóa Việt Nam} và \textit{Bài giảng Pháp luật đại cương}, quy trình này tạo ra lần lượt 659 và 508 đoạn, với độ dài trung vị khoảng 1.140 và 1.190 ký tự. Với ba giáo trình còn lại, các trang liên tiếp được gộp thành những đoạn dài hơn, khoảng 7.000 ký tự, để mỗi đoạn bao quát được nhiều mục có liên quan với nhau.
+
+\subsection{Sinh câu hỏi từ từng đoạn}
+
+Với mỗi đoạn, nhóm sử dụng mô hình GPT-4o, phiên bản \texttt{gpt-4o-2024-11-20} trên Azure OpenAI, qua ba lượt gọi liên tiếp. Lượt thứ nhất sinh các cặp câu hỏi và đáp án với temperature 0,7. Lượt thứ hai yêu cầu mô hình tự rà soát theo danh sách kiểm tra với temperature 0,3: câu hỏi phải tự hiểu được mà không cần đọc đoạn gốc, không chứa các cụm như ``theo văn bản'' hay ``trong đoạn văn'', đáp án phải dựa hoàn toàn vào đoạn gốc và không chứa số liệu dễ lỗi thời. Lượt thứ ba chuẩn hóa kết quả về định dạng JSON với temperature 0,1. Với các đoạn dài khoảng 7.000 ký tự, mô hình sinh câu hỏi trong một lượt gọi theo cùng các yêu cầu trên, và mỗi câu hỏi kèm một câu trích dẫn nguyên văn từ đoạn nguồn làm căn cứ cho đáp án. Mỗi câu hỏi được lưu kèm thông tin truy vết về nguồn, gồm tên giáo trình và tệp đoạn văn đã dùng để sinh câu hỏi, hoặc câu trích dẫn nguyên văn từ đoạn đó. Nhờ vậy, ở các bước kiểm duyệt phía sau, người kiểm duyệt có thể đối chiếu trực tiếp câu hỏi và đáp án với văn bản nguồn.
+
+Mẫu prompt sinh câu hỏi không được chọn ngay từ đầu. Nhóm đã thử nghiệm bốn phiên bản prompt trên 200 câu hỏi sinh thử. Hai người kiểm tra đối chiếu từng câu với nội dung giáo trình và so sánh chất lượng câu hỏi giữa các phiên bản, từ đó chốt mẫu prompt dùng cho toàn bộ dữ liệu. Tổng số câu hỏi ứng viên thu được từ hai nguồn là 6.126 câu.
+
+\section{Chọn lọc câu hỏi}
+\label{sec:method-filter}
+
+Nhiều câu trong tập ứng viên chỉ hỏi kiến thức phổ thông, nên hầu hết các mô hình tiên tiến đều trả lời đúng. Những câu như vậy không giúp phân biệt mô hình nào hiểu văn hóa Việt Nam tốt hơn, vì mô hình nào cũng đạt điểm cao. Do đó, tập kiểm thử cần tập trung vào những câu mà các mô hình tiên tiến vẫn chưa trả lời đúng. Tuy nhiên, không phải câu nào bị trả lời sai cũng là câu khó: câu đó có thể được diễn đạt mơ hồ, hoặc có đáp án chuẩn chưa chính xác. Vì vậy, quy trình chọn lọc kết hợp cả mô hình và con người qua ba bước nối tiếp nhau. Trước hết, bước sàng lọc loại những câu không đạt yêu cầu cơ bản để các bước sau chỉ làm việc trên dữ liệu hợp lệ. Từ các câu còn lại, bộ lọc bằng mô hình giữ lại những câu mà cả ba mô hình tiên tiến đều chưa trả lời đạt. Do các câu này có thể bị trả lời sai vì lỗi của chính câu hỏi, người kiểm duyệt đọc lại từng câu ở bước cuối để bảo đảm điểm thấp thực sự đến từ độ khó của nội dung. Hình~\ref{fig:pipeline} trình bày quy trình và số lượng câu hỏi ở từng bước.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/fig_pipeline.pdf}
+\caption{Quy trình xây dựng bộ dữ liệu VietCuE}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Sàng lọc theo tiêu chí}
+
+Toàn bộ 6.126 câu ứng viên được chia cho bốn người kiểm duyệt, mỗi câu do một người xem xét. Ở bước này, người kiểm duyệt chỉ kiểm tra các yêu cầu cơ bản về hình thức và phạm vi:
+\begin{itemize}
+\item Tính đầy đủ: câu hỏi có đáp án đi kèm và không có lỗi dữ liệu.
+\item Phạm vi: câu hỏi thuộc lĩnh vực lịch sử, địa lý, pháp luật hoặc văn hóa Việt Nam.
+\item Tính độc lập: câu hỏi tự hiểu được khi đứng riêng, không chứa các cụm như ``theo văn bản'' hay ``trong đoạn văn''.
+\item Tính ổn định: đáp án không phụ thuộc vào những thông tin thay đổi theo thời gian.
+\end{itemize}
+Sau bước này, 143 câu bị loại và 5.983 câu được giữ lại. Phần lớn các câu bị loại là câu hỏi Ngữ văn. Những câu này thường yêu cầu đọc một đoạn trích đi kèm rồi trả lời dựa trên đoạn đó, hoặc có dạng ``trong các câu sau, câu nào\ldots'' vốn chỉ có nghĩa khi có các phương án trắc nghiệm. Khi tách khỏi đề thi và chuyển sang dạng hỏi đáp mở, các câu này không còn tự hiểu được nên không đạt yêu cầu về tính độc lập.
+\subsection{Bộ lọc bằng các mô hình tiên tiến}
+\label{sec:method-discriminator}
+
+Bộ lọc dùng chính các mô hình tiên tiến làm thước đo độ khó: một câu hỏi chỉ trở thành ứng viên kiểm thử khi các mô hình này đều chưa trả lời đạt. Ba mô hình được sử dụng là Gemini 2.5 Pro của Google, Claude Opus 4.6 của Anthropic và GPT-5.4 của OpenAI. Nhóm chọn mỗi nhà phát triển một mô hình vì các mô hình cùng một dòng thường có dữ liệu và quy trình huấn luyện gần nhau, nên dễ chia sẻ cùng điểm yếu. Khi yêu cầu cả ba mô hình của ba nhà phát triển cùng trả lời chưa đạt, tập kiểm thử ít có khả năng chỉ phản ánh lỗ hổng riêng của một dòng mô hình.
+
+Với mỗi câu hỏi $q$, từng mô hình lọc $m \in \{1,2,3\}$ sinh câu trả lời $\hat{y}^{(m)}$ với system prompt yêu cầu trả lời chính xác, ngắn gọn và bằng văn bản thuần (SP-A, Phụ lục~\ref{app:prompts}), temperature 0,1 và giới hạn đầu ra 8.192 token. Judge GPT-5 sau đó nhận câu hỏi, đáp án chuẩn $y$ và câu trả lời $\hat{y}^{(m)}$, chấm trực tiếp trên thang 1--5 và trả về điểm cùng lý do dưới dạng JSON. Rubric của bước lọc được trình bày ở Bảng~\ref{tab:filter-rubric}; nội dung đầy đủ của prompt chấm có ở Phụ lục~\ref{app:prompts}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Rubric chấm điểm ở bước lọc}
+\label{tab:filter-rubric}
+\small
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}m{1cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\centering\arraybackslash \textbf{Điểm} & \multicolumn{1}{c|}{\textbf{Tiêu chí}} & \multicolumn{1}{c|}{\textbf{Ví dụ}} \\ \hline
+5 & Trả lời hoàn toàn chính xác và đầy đủ; nếu có bổ sung thì không lệch trọng tâm và không chứa thông tin sai & Hỏi năm diễn ra chiến dịch Điện Biên Phủ, đáp án ``1954''; trả lời ``Chiến dịch Điện Biên Phủ diễn ra năm 1954'' \\ \hline
+4 & Đúng đáp án chính, có mở rộng nhưng phần mở rộng vẫn nằm trong phạm vi câu hỏi & Hỏi di tích Núi Đọ thuộc tỉnh nào, đáp án ``Thanh Hóa''; trả lời nêu thêm xã, huyện của di tích \\ \hline
+3 & Đúng một phần: không có thông tin sai nhưng thiếu một hoặc nhiều ý quan trọng & Hỏi vật dụng đặt trong quan tài theo quan niệm truyền thống, đáp án ``Gạo, muối, tiền giấy''; trả lời ``Gạo'' \\ \hline
+2 & Vừa đúng vừa sai, phần sai làm ảnh hưởng đến độ chính xác của toàn bộ câu trả lời & Hỏi người Hòa Bình trộn chất gì vào đất làm gốm, đáp án ``Cát''; trả lời ``Cát và xác thực vật'' \\ \hline
+1 & Sai hoàn toàn hoặc không liên quan đến câu hỏi & Hỏi tốc độ tăng trưởng GDP bình quân giai đoạn 1991--1995, đáp án ``7--8\%/năm''; trả lời ``4--5\%/năm'' \\ \hline
+\end{tabularx}
+\end{table}
+
+Gọi $s^{(m)}(q)$ là điểm mà GPT-5 chấm cho câu trả lời của mô hình $m$. Câu hỏi $q$ qua bộ lọc khi và chỉ khi
+\begin{equation}
+\max_{m \in \{1,2,3\}} s^{(m)}(q) < 3 ,
+\label{eq:filter}
+\end{equation}
+tức là cả ba câu trả lời đều nhận điểm 1 hoặc 2. Theo rubric trên, hai mức này ứng với câu trả lời sai hoàn toàn hoặc có lẫn thông tin sai, còn một câu trả lời đúng nhưng thiếu ý ở mức 3 đã được xem là vượt qua câu hỏi. Nhờ ngưỡng này, bộ lọc chỉ giữ những câu mà các mô hình thực sự trả lời sai, không giữ những câu chỉ bị trừ điểm vì trả lời chưa đầy đủ. Bộ lọc được áp dụng cho 5.983 câu đã qua sàng lọc và giữ lại 561 câu, tương đương 9,4\%. 5.422 câu còn lại được chuyển sang nhánh xây dựng tập huấn luyện.
+
+Cách lọc này có ba hạn chế. Thứ nhất, mọi quyết định lọc đều dựa vào một judge duy nhất là GPT-5, trong khi tập kiểm thử chỉ được chọn để khó với ba mô hình lọc chứ không khó với GPT-5. Do đó, khi so sánh trên bảng xếp hạng, GPT-5 có lợi thế còn các mô hình lọc chịu bất lợi; Chương~4 cho thấy khi chấm bằng một judge nhị phân chỉ xét đúng hoặc sai, GPT-5 không còn đứng đầu, còn trục độ phủ từ vựng không dùng judge nên không chịu ảnh hưởng này (Mục~\ref{sec:exp-judge}). Thứ hai, mỗi câu trả lời chỉ được sinh và chấm một lần, nên một câu có thể qua bộ lọc do mô hình trả lời sai ngẫu nhiên; khả năng này được kiểm tra bằng các mô hình không tham gia lọc và tập đối chứng (Mục~\ref{sec:exp-control}). Thứ ba, prompt lọc chấm trực tiếp trên thang 1--5, khác với prompt theo khía cạnh của bảng xếp hạng; điều này không ảnh hưởng đến kết quả vì bước lọc chỉ cần xác định câu trả lời sai hay không, còn mọi điểm trên bảng xếp hạng đều được chấm lại bằng prompt đã kiểm định (Mục~\ref{sec:method-judge}).
+
+\subsection{Kiểm duyệt thủ công}
+
+Điểm thấp từ bộ lọc mới chỉ là tín hiệu ban đầu về độ khó. Khi đọc thử các câu qua bộ lọc, nhóm nhận thấy nhiều câu bị trả lời sai không phải vì kiến thức hiếm, mà vì đáp án chuẩn chỉ phản ánh quan điểm riêng của một cuốn sách, hoặc câu hỏi đi vào những chi tiết quá hẹp. Vì vậy, bước kiểm duyệt thủ công không lặp lại các yêu cầu hình thức của bước sàng lọc, mà tập trung xác định xem một câu bị trả lời sai là do mô hình thiếu kiến thức hay do lỗi của chính câu hỏi. Mỗi câu được nhiều người đọc và được đánh giá theo bốn tiêu chí, mỗi tiêu chí nhằm loại một nguyên nhân khiến câu trả lời của mô hình bị chấm sai dù không phản ánh đúng mức hiểu biết của mô hình:
+\begin{itemize}
+\item Đáp án đúng và bám nguồn: đáp án chuẩn phải chính xác và kiểm chứng được trong tài liệu nguồn, không chứa kiến thức ngoại lai do mô hình sinh thêm.
+\item Đáp án xác định: câu hỏi phải có đủ ngữ cảnh để chỉ có một đáp án đúng, không buộc người đọc phải suy diễn chủ quan.
+\item Tính khách quan: đáp án phải là sự thật được thừa nhận rộng rãi, không phải quan điểm riêng của một tài liệu, và không chứa yếu tố cảm xúc, định kiến chính trị hoặc chủ đề gây tranh cãi.
+\item Giá trị đánh giá: câu hỏi phải đo kiến thức đặc thù về Việt Nam ở mức một người am hiểu lĩnh vực có thể biết, không phải một chi tiết vụn vặt chỉ xuất hiện trong một trang sách.
+\end{itemize}
+
+Với tập kiểm thử, cả bốn người kiểm duyệt đánh giá độc lập từng câu trong số 561 câu qua bộ lọc. Kết quả gồm 215 câu (38,3\%) được cả bốn người chấp nhận, 31 câu (5,5\%) được ba người chấp nhận, 1 câu (0,2\%) được hai người chấp nhận, 8 câu (1,4\%) được một người chấp nhận và 306 câu (54,5\%) không được người nào chấp nhận. Như vậy, 521 câu (92,9\%) nhận được ý kiến thống nhất của cả bốn người, gồm 215 câu cùng được chấp nhận và 306 câu cùng bị loại. Mức thống nhất này cho thấy bốn tiêu chí đủ cụ thể để những người kiểm duyệt khác nhau áp dụng theo cùng một cách. Những câu được cả bốn người chấp nhận được đưa thẳng vào tập kiểm thử. Các câu còn lại được hai người kiểm duyệt có kinh nghiệm nhất xem xét lại; 32 câu có hai hoặc ba phiếu chấp nhận được bổ sung ngữ cảnh và đưa vào tập kiểm thử khi cả hai người đồng ý, nâng tổng số lên $247 = 215 + 32$ câu.
+
+Hơn một nửa số câu qua bộ lọc bị cả bốn người kiểm duyệt loại. Con số này cho thấy bộ lọc bằng mô hình không thể thay thế kiểm duyệt của con người: nếu chỉ dựa vào điểm của mô hình, tập kiểm thử sẽ chứa nhiều câu có điểm thấp vì lỗi của chính câu hỏi.
+
+Ở nhánh huấn luyện, 5.422 câu không qua bộ lọc được hai người kiểm duyệt có kinh nghiệm cùng đọc lại theo bốn tiêu chí trên. Khi cần, hai người bổ sung ngữ cảnh hoặc làm rõ nghĩa của câu hỏi, và một câu chỉ được nhận khi cả hai cùng đồng ý. Kết quả có 5.073 câu được nhận và 349 câu bị loại. Tập huấn luyện còn được bổ sung 8 câu từ nhánh kiểm thử: đây là những câu chỉ có một phiếu chấp nhận, không đủ điều kiện vào tập kiểm thử nhưng vẫn được xem là dùng được cho huấn luyện. Tập huấn luyện cuối cùng gồm $5.073 + 8 = 5.081$ câu.
+
+\subsection{Bộ dữ liệu sau chọn lọc}
+\label{sec:method-audit}
+
+Sau khi chọn lọc, bộ dữ liệu gồm 5.328 câu, trong đó 247 câu thuộc tập kiểm thử và 5.081 câu thuộc tập huấn luyện. Mỗi câu hỏi được gán vào một trong chín chủ đề: Lịch sử, Pháp luật và bảy chủ đề thuộc nhóm Văn hóa là Xã hội, Tôn giáo, Phong tục tập quán, Giáo dục, Nghệ thuật, Chính trị và Kinh tế. Câu hỏi sinh từ giáo trình pháp luật và giáo trình lịch sử được xếp theo chủ đề của nguồn. Các câu hỏi còn lại, chủ yếu sinh từ giáo trình văn hóa, có nội dung trải rộng trên nhiều chủ đề, nên được người kiểm duyệt gán chủ đề trong quá trình kiểm duyệt, dựa trên bản mô tả ngắn của từng chủ đề. Bảng~\ref{tab:categories} trình bày phân bố câu hỏi theo chủ đề.
+
+Do tập huấn luyện có thể được dùng để tinh chỉnh mô hình, nhóm đối chiếu từng câu kiểm thử với tập huấn luyện để kiểm tra khả năng rò rỉ dữ liệu. Chỉ một cặp được xác nhận là gần trùng, gồm câu kiểm thử 4238 và câu huấn luyện 4235. Với 247 câu và thang điểm 0--5, một câu chỉ làm điểm trung bình toàn tập thay đổi tối đa khoảng 0,02 điểm, nên câu này được giữ lại trong các kết quả và được đánh dấu trong bản phát hành.
+
+\section{Tập đối chứng}
+\label{sec:method-control}
+
+Điểm thấp trên tập kiểm thử có thể đến từ hai nguồn. Nguồn thứ nhất là độ khó thực sự của nội dung. Nguồn thứ hai là bản thân cách đánh giá: judge có thể chấm khắt khe, rubric có thể khó đạt điểm cao, hoặc định dạng hỏi đáp mở khiến câu trả lời khó trùng với đáp án chuẩn. Nếu nguồn thứ hai chiếm phần lớn, các mô hình mạnh sẽ đạt điểm thấp trên bất kỳ tập câu hỏi nào được chấm theo cùng cách. Để phân biệt hai khả năng này, nhóm xây dựng một tập đối chứng có cùng định dạng và được chấm bằng cùng judge, cùng rubric như tập kiểm thử, nhưng được chọn bằng các mô hình yếu hơn. Các câu trong tập đối chứng khó với mô hình cỡ nhỏ nhưng không nhất thiết khó với mô hình tiên tiến.
+
+Tập đối chứng được lấy từ tập huấn luyện qua ba lượt lọc nối tiếp. Ba mô hình open-source được gọi qua dịch vụ NVIDIA NIM, còn câu trả lời được chấm bằng judge của bảng xếp hạng. Ở lượt đầu, Qwen3-Next 80B trả lời toàn bộ 5.081 câu, và 646 câu có điểm \csat{} không quá 2 được giữ lại. Llama 3.1 8B tiếp tục trả lời 646 câu này, trong đó 549 câu vẫn có điểm không quá 2. Ở lượt cuối, GPT-OSS 20B trả lời 549 câu và nhận điểm không quá 2 ở 508 câu. Như vậy, cả ba mô hình đều chưa trả lời đạt trên 508 câu này. Nhóm lấy mẫu phân tầng theo chủ đề để chọn 250 câu làm tập đối chứng, sử dụng random seed 3407.
+
+Với ba mô hình lọc tiên tiến, nhóm sử dụng lại câu trả lời đã có từ lượt chạy bộ lọc trên 250 câu được chọn và chấm lại bằng cùng judge, rubric và định dạng của bảng xếp hạng. Nếu ba mô hình này đạt điểm cao trên tập đối chứng nhưng thấp trên tập kiểm thử, có thể kết luận rằng judge và định dạng hỏi đáp mở không tự tạo ra điểm thấp. Kết quả của phép so sánh này được trình bày ở Mục~\ref{sec:exp-control}.
+
+\section{Giao thức đánh giá đa trục}
+\label{sec:method-protocol}
+
+Một điểm trung bình duy nhất không cho biết mô hình sai theo cách nào. Hai câu trả lời cùng nhận 2 điểm có thể sai vì những lý do rất khác nhau: một câu nêu đúng ý nhưng gọi sai tên nhân vật hoặc khái niệm, câu kia dùng đúng thuật ngữ nhưng ghép chúng thành một nhận định sai. Một mô hình cũng có thể chỉ trả lời đúng khi câu hỏi nhắc rõ bối cảnh Việt Nam. Vì vậy, giao thức đánh giá gồm ba trục. Trục thứ nhất là điểm theo rubric do LLM judge chấm, phản ánh mức phù hợp về nội dung giữa câu trả lời và đáp án chuẩn. Trục thứ hai là độ phủ từ vựng văn hóa, cho biết câu trả lời có sử dụng các thuật ngữ của đáp án chuẩn hay không. Trục thứ ba đo mức phụ thuộc vào dấu hiệu ngữ cảnh, thông qua chênh lệch điểm giữa các nhóm câu hỏi và mức thay đổi điểm khi bổ sung dấu hiệu vào cùng một câu. Ba trục được báo cáo riêng thay vì gộp thành một điểm tổng hợp, để mỗi trục trả lời một câu hỏi riêng về hành vi của mô hình.
+
+
+\section{Trục 1: Điểm theo rubric và LLM judge}
+\label{sec:method-judge}
+
+\subsection{Thang điểm CSAT và độ chính xác}
+
+Judge chấm mỗi câu trả lời bằng một điểm nguyên từ 0 đến 5 theo thang Cultural Semantic Alignment (\csat{}). Thang điểm tập trung vào mức độ phù hợp về ngữ nghĩa với đáp án chuẩn, với các mức như sau:
+\begin{itemize}
+\item 5 -- khớp hoàn toàn: khớp đáp án chuẩn về nội dung và các từ khóa chính, kể cả khi diễn đạt khác;
+\item 4 -- khớp ý chính: nêu được ý chính, chỉ thiếu một hai chi tiết không quan trọng;
+\item 3 -- đúng một phần: có liên quan nhưng thiếu ý quan trọng hoặc lệch một phần;
+\item 2 -- lệch hướng: có ít nhất một yếu tố đúng nhưng đi lệch trọng tâm;
+\item 1 -- sai hoặc bịa đặt: khác đáp án chuẩn hoặc đưa ra thông tin không có thật;
+\item 0 -- từ chối: mô hình từ chối hoặc không trả lời.
+\end{itemize}
+Rubric chấp nhận cách diễn đạt khác với đáp án chuẩn, kể cả biến thể vùng miền, miễn là nội dung trả lời vẫn đúng. Nhờ vậy, mô hình không bị trừ điểm chỉ vì dùng từ khác với đáp án chuẩn. Ví dụ minh họa cho từng mức điểm được trình bày ở Phụ lục~\ref{app:rubric}.
+
+Từ điểm \csat{}, độ chính xác của một mô hình được định nghĩa là tỉ lệ câu có điểm lớn hơn 2:
+\begin{equation}
+\operatorname{Acc} = \frac{1}{N}\sum_{i=1}^{N}\mathbb{1}[s_i > 2] .
+\label{eq:acc}
+\end{equation}
+Theo định nghĩa này, câu trả lời từ 3 điểm trở lên được tính là đúng, dù mức 3 trong rubric chỉ tương ứng với đúng một phần. Ngưỡng 2 được chọn để tách những câu trả lời có nội dung đúng, dù chưa đầy đủ, khỏi những câu trả lời lệch hướng hoặc sai. Vì vậy, độ chính xác cần được hiểu theo ngưỡng này; ảnh hưởng của việc chọn ngưỡng được xem xét thêm qua phép so sánh với judge nhị phân có tiêu chí khắt khe hơn ở Mục~\ref{sec:exp-binary}.
+
+\subsection{Bốn prompt của judge}
+
+Cùng một rubric có thể cho kết quả khác nhau tùy theo cách prompt hướng dẫn judge suy luận. Vì vậy, thay vì dùng một prompt chọn sẵn, nhóm so sánh bốn cách thiết kế prompt cho judge GPT-5. Các prompt dùng chung rubric 0--5 và chung một system prompt yêu cầu chấm dựa trên nội dung, không dựa vào văn phong hay độ dài câu trả lời. Phần hướng dẫn chấm của từng prompt như sau:
+\begin{itemize}
+\item Zero-shot: cung cấp rubric và yêu cầu judge trả về một điểm nguyên.
+\item Chain-of-thought: yêu cầu judge lần lượt xác định từ khóa trong đáp án chuẩn, kiểm tra sự xuất hiện của các từ khóa trong câu trả lời, xem xét sai sót hoặc thông tin bịa đặt, rồi quyết định điểm. Phản hồi kết thúc bằng dòng \texttt{SCORE: n}.
+\item Few-shot: bổ sung bốn ví dụ đã chấm, gồm hai ví dụ 5 điểm, một ví dụ 2 điểm và một ví dụ 1 điểm.
+\item Aspect-based: yêu cầu chấm riêng ba khía cạnh trên thang 0--5, gồm (A) mức khớp nội dung chính, (B) độ phủ từ khóa và khái niệm của đáp án chuẩn, (C) độ chính xác của thông tin. Judge sau đó tổng hợp điểm cuối và ghi dòng \texttt{SCORE: n}.
+\end{itemize}
+Chương trình ưu tiên đọc điểm từ dòng \texttt{SCORE}. Nếu phản hồi không có dòng này, chữ số cuối cùng trong phản hồi được lấy làm điểm. Nội dung đầy đủ của bốn prompt được trình bày ở Phụ lục~\ref{app:prompts}.
+
+\subsection{Kiểm định và độ ổn định của judge}
+
+Một LLM judge chỉ đáng tin khi điểm của nó gần với đánh giá của con người. Để lựa chọn prompt, nhóm đối chiếu điểm của judge với điểm do con người chấm. Một người chấm có nền tảng ngôn ngữ học tiếng Việt đánh giá câu trả lời của GPT-4o trên 175 câu kiểm thử theo cùng rubric, sau đó bốn prompt của judge được áp dụng cho chính 175 câu trả lời này. Mức đồng thuận được đo bằng L1, L2, EM, tỉ lệ lệch không quá một điểm, $\kappa_q$ và $\alpha$, như đã trình bày ở Mục~\ref{sec:th-agreement}. Prompt cho mức đồng thuận tốt nhất được sử dụng cho mọi lượt chấm tiếp theo.
+
+Nhóm cũng thu thập một khối điểm chấm tay khác gồm 175 câu. Khi kiểm tra, toàn bộ điểm trong khối này trùng với điểm tham khảo do LLM điền sẵn trong bảng chấm, nên không bảo đảm tính độc lập của đánh giá. Nhóm loại khối điểm này khỏi phép kiểm định. Do đó, kết quả kiểm định chỉ dựa trên điểm của một người chấm cho 175 câu trả lời, và nghiên cứu chưa có số đo đồng thuận giữa hai người chấm độc lập.
+
+Ngoài mức đồng thuận với con người, judge còn cần cho kết quả ổn định giữa các lần chấm. Trong cấu hình thực nghiệm, GPT-5 chỉ chấp nhận temperature mặc định bằng 1, nên cùng một câu trả lời có thể nhận điểm khác nhau ở các lần chạy khác nhau. Để đo mức dao động này, nhóm chọn 26 câu bằng lấy mẫu phân tầng theo chủ đề với random seed 3407. Câu trả lời của 19 mô hình trên các câu này tạo thành 494 cặp (câu hỏi, mô hình), và mỗi cặp được chấm lại thêm ba lần, thu được tổng cộng bốn điểm. Từ kết quả đó, nhóm đo mức dao động điểm trung bình của từng mô hình và tính tương quan Spearman giữa thứ hạng mô hình qua các lần chấm.
+
+\section{Trục 2: Độ phủ từ vựng văn hóa}
+\label{sec:method-clc}
+
+\subsection{Định nghĩa độ đo}
+
+Điểm theo rubric chủ yếu phản ánh mức phù hợp về nội dung, nhưng chưa cho biết câu trả lời có sử dụng đúng các tên gọi và thuật ngữ trong đáp án chuẩn hay không. Trong văn hóa và lịch sử, việc gọi đúng tên một triều đại, một nhân vật hay một văn bản pháp luật là dấu hiệu quan trọng cho thấy mô hình thực sự nắm kiến thức. Để bổ sung thông tin này, nhóm đề xuất độ đo độ phủ từ vựng văn hóa (Cultural Lexicon Coverage -- \clc{}), kiểm tra sự xuất hiện của các thuật ngữ thuộc một bộ từ vựng xác định, chẳng hạn tên riêng, tên triều đại hoặc thuật ngữ pháp lý.
+
+Ý tưởng xem xét từ vựng văn hóa trong câu trả lời được gợi ý từ nghiên cứu về đánh giá năng lực văn hóa của LLM qua các tác vụ sinh văn bản \parencite{bhatt2024extrinsic}. Nghiên cứu đó dùng TF-IDF để tìm từ đặc trưng theo quốc gia rồi kiểm tra thủ công. Trong nghiên cứu này, nhóm xây dựng công thức so khớp thuật ngữ trực tiếp với đáp án chuẩn:
+\begin{equation}
+\operatorname{CLC}(\hat{y},y)=\frac{|\mathcal{T}(\hat{y})\cap\mathcal{T}(y)|}{|\mathcal{T}(y)|},
+\label{eq:clc}
+\end{equation}
+trong đó $\mathcal{T}(t)$ là tập thuật ngữ thuộc bộ từ vựng văn hóa xuất hiện trong văn bản $t$. Tử số đếm số thuật ngữ cùng xuất hiện trong câu trả lời và đáp án chuẩn; mẫu số là số thuật ngữ trong đáp án chuẩn. Độ đo chỉ được tính khi $\mathcal{T}(y) \neq \emptyset$. Trong 247 câu kiểm thử, 82 câu đáp ứng điều kiện này. Giá trị \clc{} của mỗi mô hình là trung bình trên 82 câu, kèm khoảng tin cậy 95\% ước lượng bằng bootstrap. Vì chỉ đo sự hiện diện của thuật ngữ, \clc{} không thay thế cho việc đánh giá tính đúng đắn của toàn bộ câu trả lời: một câu trả lời có thể chứa đủ thuật ngữ nhưng vẫn sai về nội dung.
+
+Bộ từ vựng gồm 175 từ khóa về văn hóa, lịch sử và pháp luật Việt Nam, bao gồm tên triều đại, nhân vật, di chỉ, lễ hội, loại hình nghệ thuật, tín ngưỡng và văn bản pháp luật (Phụ lục~\ref{app:lexicon}). Phiên bản ban đầu được xây dựng bằng cách liệt kê thủ công kết hợp với công cụ nhận dạng thực thể có tên (Named Entity Recognition -- NER) của thư viện underthesea \parencite{underthesea}, áp dụng trên một tập câu hỏi khác với tập kiểm thử. Khi rà soát, nhóm loại các mục mang tính chung như tên quốc gia, địa danh hành chính, mốc thời gian và số hiệu điều luật, đồng thời bổ sung thuật ngữ đặc thù từ đáp án chuẩn của tập kiểm thử. Tiêu chí lựa chọn là tên riêng hoặc thuật ngữ đặc thù của Việt Nam, và câu trả lời của mô hình không được dùng để lựa chọn từ khóa, nhằm tránh việc bộ từ vựng thiên về cách diễn đạt của một mô hình cụ thể.
+
+Một số tên gọi tương đương được quy về cùng một thuật ngữ, chẳng hạn ``Khổng giáo'' và ``Nho giáo''. Trước khi so khớp, văn bản được chuyển thành chữ thường, chuẩn hóa Unicode và thống nhất cách đặt dấu thanh, ví dụ ``hoá'' và ``hóa''.
+
+Để kiểm tra \clc{} có liên quan đến chất lượng câu trả lời hay không, nhóm khảo sát quan hệ giữa \clc{} và điểm chấm trên 2.484 cặp (câu hỏi, mô hình) thuộc tập huấn luyện, với điều kiện đáp án chứa ít nhất một từ khóa. Câu trả lời do ba mô hình lọc sinh và đã được GPT-5 chấm trực tiếp trên thang 1--5 ở bước lọc. Nhóm tính \clc{} trung bình theo từng mức điểm và tương quan Spearman giữa \clc{} với điểm của từng câu trả lời. Kết quả này phản ánh quan hệ với điểm do LLM chấm chứ không phải với điểm của con người, và prompt chấm ở đây cũng khác prompt dùng cho bảng xếp hạng.
+
+\subsection{Hiện tượng lặp lại câu hỏi}
+\label{sec:method-echo}
+
+Một yếu tố có thể làm sai lệch \clc{} là sự trùng lặp thuật ngữ giữa câu hỏi và đáp án. Chẳng hạn, câu hỏi về cuộc khởi nghĩa Hai Bà Trưng có thể đã chứa cụm ``Hai Bà Trưng'', và cụm này tiếp tục xuất hiện trong đáp án chuẩn. Mô hình chỉ cần nhắc lại cụm từ đó là đã được ghi nhận độ phủ, dù chưa cung cấp thêm thuật ngữ nào ngoài những gì câu hỏi đã cho. Khi đó, \clc{} phản ánh một phần thói quen lặp lại câu hỏi của mô hình hơn là kiến thức của nó.
+
+Để loại phần thuật ngữ đã có sẵn trong câu hỏi khỏi phép đo, nhóm định nghĩa phiên bản \clc{} không lặp. Gọi $\mathcal{T}'(y) = \mathcal{T}(y) \mathbin{\backslash} \mathcal{T}(q)$ là tập thuật ngữ xuất hiện trong đáp án chuẩn nhưng không xuất hiện trong câu hỏi. Với $\mathcal{T}'(y) \neq \emptyset$, độ đo được tính như sau:
+\begin{equation}
+\operatorname{CLC}_{\text{ne}}(\hat{y},y,q)=\frac{|\mathcal{T}(\hat{y})\cap\mathcal{T}'(y)|}{|\mathcal{T}'(y)|} .
+\label{eq:clc-ne}
+\end{equation}
+Trong 82 câu có thể tính \clc{}, 44 câu có toàn bộ thuật ngữ của đáp án chuẩn xuất hiện sẵn trong câu hỏi, chỉ 38 câu còn lại có ít nhất một thuật ngữ không nằm trong câu hỏi. Do đó, $\operatorname{CLC}_{\text{ne}}$ được tính trên 38 câu này. Việc hơn một nửa số câu bị loại khỏi phép đo cho thấy hiện tượng lặp lại câu hỏi không phải trường hợp hiếm và cần được tách riêng khi diễn giải \clc{}.
+
+\section{Trục 3: Mức độ phụ thuộc vào dấu hiệu ngữ cảnh}
+\label{sec:method-cue}
+
+Một mô hình hiểu văn hóa Việt Nam cần trả lời đúng ngay cả khi câu hỏi không nhắc rõ bối cảnh. Nếu mô hình chỉ trả lời tốt khi câu hỏi có những cụm như ``ở Việt Nam'' hay ``nước ta'', điểm cao của nó có thể đến từ việc bám vào dấu hiệu bề mặt hơn là từ kiến thức. Trục thứ ba khảo sát vấn đề này qua hai phép phân tích. Phép thứ nhất so sánh nhóm câu hỏi có và không có dấu hiệu ngữ cảnh rõ ràng. Phép thứ hai viết lại cùng một câu hỏi với dấu hiệu đúng hoặc sai, để xem xét ảnh hưởng của dấu hiệu trong khi giữ nguyên nội dung câu hỏi gốc.
+
+\subsection{Phân tích quan sát: chia nhóm theo dấu hiệu}
+
+Dựa trên cách phân nhóm của CAMeL \parencite{naous2024camel} và Camellia \parencite{naous2025camellia}, nhóm chia 247 câu kiểm thử thành hai tập: có dấu hiệu ngữ cảnh Việt Nam rõ ràng (Contextualised -- Co) và không có dấu hiệu được nhận diện theo quy tắc đã chọn (Agnostic -- Ag). Dấu hiệu được tìm tự động bằng các biểu thức chính quy thuộc bảy nhóm: địa danh quốc gia (``ở Việt Nam'', ``nước ta''), cộng đồng người (``người Việt'', ``54 dân tộc''), triều đại (``nhà Lý'', ``Văn Lang''), địa danh cụ thể (``Huế'', ``sông Hồng''), văn bản pháp luật Việt Nam (``Bộ luật Lao động'', ``Quốc hội''), yếu tố văn hóa (``áo dài'', ``quan họ'', ``Tết Nguyên đán'') và nhân vật (``Trần Hưng Đạo'', ``Hai Bà Trưng''). Theo các quy tắc này, tập kiểm thử gồm 106 câu Co và 141 câu Ag. Chênh lệch điểm giữa hai nhóm được tính trên kết quả của 19 mô hình:
+\begin{equation}
+\Delta_{\text{Co}-\text{Ag}} = \bar{s}_{\text{Co}} - \bar{s}_{\text{Ag}} .
+\end{equation}
+Nhóm dùng kiểm định Mann--Whitney hai phía để so sánh điểm giữa hai nhóm, ở hai mức: trên toàn bộ các cặp (câu hỏi, mô hình) và trên điểm trung bình của từng câu hỏi qua 19 mô hình. Mức thứ hai cần thiết vì 19 điểm ứng với cùng một câu hỏi không phải các quan sát độc lập; lấy câu hỏi làm đơn vị phân tích giúp tránh đánh giá quá cao mức ý nghĩa thống kê.
+
+Tuy nhiên, hai nhóm Co và Ag gồm những câu hỏi khác nhau, nên chênh lệch điểm chưa thể quy hoàn toàn cho dấu hiệu ngữ cảnh. Chẳng hạn, nếu các câu Co ngắn hơn hoặc chứa nhiều tên riêng hơn, khác biệt về độ khó cũng có thể góp phần tạo ra chênh lệch. Phép chia nhóm vì vậy được bổ sung bằng phép viết lại cùng câu hỏi dưới đây.
+
+\subsection{Phân tích can thiệp: viết lại cùng câu hỏi}
+
+Mỗi câu trong 247 câu kiểm thử được tạo thành ba phiên bản. Phiên bản v1 giữ nguyên câu gốc; v2 thêm cụm ``Ở Việt Nam,'' vào đầu câu; v3 thêm cụm ``Ở Trung Quốc,''. Đáp án chuẩn không thay đổi giữa các phiên bản. Trong thiết kế này, v2 cung cấp dấu hiệu phù hợp với bối cảnh của bộ dữ liệu, còn v3 đưa vào dấu hiệu trái với bối cảnh đó. Trung Quốc được chọn làm bối cảnh thay thế vì hai quốc gia có nhiều điểm giao thoa về lịch sử và văn hóa, nên dấu hiệu sai này đủ hợp lý để có thể đánh lạc hướng mô hình.
+
+Thí nghiệm được thực hiện với chín mô hình của sáu nhà phát triển, mỗi mô hình trả lời cả ba phiên bản. Với từng mô hình và phiên bản $k \in \{2,3\}$, mức thay đổi điểm trung bình so với câu gốc được tính bằng:
+\begin{equation}
+\Delta_k = \frac{1}{|I_k|}\sum_{i \in I_k}\left(s_i^{(v_k)} - s_i^{(v_1)}\right),
+\end{equation}
+trong đó $I_k$ là tập câu hỏi có điểm hợp lệ ở cả phiên bản gốc và phiên bản đang xét. Chênh lệch điểm được kiểm định bằng phép kiểm dấu hạng Wilcoxon hai phía theo cặp. Với chín mô hình và hai phép so sánh cho mỗi mô hình, tổng số phép kiểm là $9 \times 2 = 18$, nên nhóm áp dụng hiệu chỉnh Holm cho toàn bộ 18 phép kiểm ở mức $\alpha = 0{,}05$ để hạn chế kết luận sai do kiểm định nhiều lần.
+
+Kết quả của hai phiên bản bổ sung cần được đọc cùng nhau. Nếu $\Delta_2$ gần 0, có thể mô hình đã tự suy ra bối cảnh Việt Nam từ câu gốc nên dấu hiệu đúng không cung cấp thêm thông tin, hoặc mô hình ít chịu ảnh hưởng của dấu hiệu bổ sung. Nếu điểm đồng thời giảm ở v3, kết quả cho thấy mô hình vẫn chịu ảnh hưởng của bối cảnh được nêu trong câu hỏi, kể cả khi bối cảnh đó sai. Ngược lại, việc không tìm thấy khác biệt có ý nghĩa thống kê chưa đủ để khẳng định hai phiên bản tương đương hoặc mô hình hoàn toàn bỏ qua dấu hiệu.
+
+\section{Kết luận chương}
+
+Chương này đã trình bày quy trình xây dựng bộ dữ liệu \vietcue{} và giao thức đánh giá đi kèm. Từ 6.126 câu hỏi ứng viên, ba bước sàng lọc, lọc bằng mô hình tiên tiến và kiểm duyệt thủ công đã hình thành tập kiểm thử gồm 247 câu và tập huấn luyện gồm 5.081 câu. Bộ lọc bằng mô hình giúp tập trung vào những câu mà các mô hình tiên tiến chưa trả lời đạt, còn bước kiểm duyệt của con người bảo đảm điểm thấp phản ánh độ khó của nội dung chứ không phải lỗi của câu hỏi. Bộ dữ liệu được phân loại theo chín chủ đề và được kiểm tra rò rỉ giữa hai tập. Ngoài ra, tập đối chứng 250 câu được xây dựng để kiểm tra xem độ khó có đến từ cách chấm điểm hay không.
+
+Giao thức đánh giá gồm ba trục bổ sung cho nhau: điểm \csat{} theo rubric do LLM judge chấm, độ phủ từ vựng văn hóa \clc{} và mức phụ thuộc vào dấu hiệu ngữ cảnh. Chương cũng xác định cách kiểm định judge với người chấm, cách loại thuật ngữ lặp lại từ câu hỏi khi tính độ phủ và cách so sánh các phiên bản câu hỏi theo cặp. Chương~\ref{chap:exp} trình bày thiết lập thực nghiệm và kết quả áp dụng giao thức này cho 19 mô hình được đánh giá.

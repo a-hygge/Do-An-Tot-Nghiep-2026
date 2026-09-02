@@ -1,0 +1,35 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Scale=1.0833]
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\newcommand{\vietcue}{VietCuE}
+\newcommand{\clc}{CLC}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\small, text width=#1, inner sep=4pt},
+  box/.default=5.4cm,
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  node distance=5mm]
+\node[box=12.6cm, fill=gray!12] (pool) {\textbf{Tập ứng viên: 6.126 câu}\\ câu hỏi đề thi quốc gia, đề thi học kỳ + câu hỏi sinh từ 5 giáo trình};
+\node[box=12.6cm, below=of pool] (screen) {\textbf{Sàng lọc:} mỗi câu do 1 trong 4 người gán nhãn kiểm tra theo 4 tiêu chí\\ loại 143 câu $\rightarrow$ còn 5.983 câu};
+\node[box=12.6cm, fill=orange!12, below=of screen] (filter) {\textbf{Bộ lọc bằng mô hình tiên tiến}\\ Gemini 2.5 Pro, Claude Opus 4.6 và GPT-5.4 trả lời; GPT-5 chấm từng câu trả lời (1--5)\\ qua nếu cả ba điểm đều dưới 3};
+\node[box, fill=orange!12, below=of filter.south west, anchor=north west] (pass) {\textbf{561 câu qua bộ lọc}\\ 4 người gán nhãn đánh giá\\ độc lập theo 4 tiêu chí:\\ 215 câu được 4/4 chấp nhận};
+\node[box, fill=blue!8, below=of filter.south east, anchor=north east] (fail) {\textbf{5.422 câu không qua}\\ 2 người gán nhãn có kinh nghiệm\\ xem xét theo 4 tiêu chí,\\ nhận khi cả hai đồng ý};
+\node[box, fill=orange!6, below=of pass] (adj) {346 câu chưa được 4/4\\ $\rightarrow$ hai người kinh nghiệm phân xử:\\ 32 câu sửa và nhận ($\geq$ 2/4 phiếu)\\ 314 câu loại ($\leq$ 1/4 phiếu)};
+\node[box, fill=blue!8, below=of fail] (acc) {nhận 5.073 câu, loại 349 câu};
+\node[box, fill=orange!20, below=of adj] (test) {\textbf{Tập kiểm thử: 247 câu} (215 + 32)};
+\node[box, fill=blue!16, below=of acc] (train) {\textbf{Tập huấn luyện: 5.081 câu}\\ 5.073 + 8 câu ứng viên kiểm thử bị loại;\\ tập đối chứng 250 câu lấy từ đây};
+\draw[arr] (pool) -- (screen);
+\draw[arr] (screen) -- (filter);
+\draw[arr] (filter.south -| pass.north) -- (pass);
+\draw[arr] (filter.south -| fail.north) -- (fail);
+\draw[arr] (pass) -- (adj);
+\draw[arr] (fail) -- (acc);
+\draw[arr] (adj) -- (test);
+\draw[arr] (acc) -- (train);
+\draw[arr, dashed] (adj.east) -- node[above, sloped, font=\scriptsize]{8 câu} (train.west);
+\end{tikzpicture}
+\end{document}

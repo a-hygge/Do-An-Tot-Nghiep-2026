@@ -1,0 +1,202 @@
+%% ===========================================================================
+%% CHƯƠNG 2. CƠ SỞ LÝ THUYẾT VÀ TỔNG QUAN CÁC NGHIÊN CỨU LIÊN QUAN
+%% ===========================================================================
+\chapter{Cơ sở lý thuyết và tổng quan các nghiên cứu liên quan}
+\label{chap:theory}
+
+Chương này trình bày các kiến thức nền mà đồ án sử dụng. Mục~\ref{sec:th-llm} giới thiệu mô hình ngôn ngữ lớn và cách chúng sinh câu trả lời. Mục~\ref{sec:th-eval} trình bày các cách đánh giá LLM. Mục~\ref{sec:th-judge} trình bày phương pháp dùng LLM làm giám khảo và các chỉ số đo mức đồng thuận. Mục~\ref{sec:th-culture} tổng quan các benchmark văn hóa và benchmark tiếng Việt. Mục~\ref{sec:th-filter} trình bày kỹ thuật lọc dữ liệu có mô hình trong vòng lặp. Mục~\ref{sec:th-stats} trình bày các phương pháp thống kê. Mục~\ref{sec:th-gap} tổng hợp hạn chế của các nghiên cứu hiện có.
+
+\section{Mô hình ngôn ngữ lớn}
+\label{sec:th-llm}
+
+\subsection{Kiến trúc Transformer}
+
+Hầu hết LLM hiện nay dựa trên kiến trúc Transformer \parencite{vaswani2017attention}. Văn bản đầu vào được tách thành các đơn vị gọi là token, mỗi token được ánh xạ thành một vectơ. Các vectơ này đi qua nhiều lớp Transformer giống nhau. Mỗi lớp có hai thành phần chính.
+
+\paragraph{Cơ chế tự chú ý (self-attention).} Với chuỗi biểu diễn $X \in \mathbb{R}^{n \times d}$, mỗi token được chiếu thành ba vectơ truy vấn, khóa và giá trị:
+\begin{equation}
+Q = XW_Q,\qquad K = XW_K,\qquad V = XW_V .
+\end{equation}
+Đầu ra của một đầu chú ý là
+\begin{equation}
+\operatorname{Attention}(Q,K,V) = \operatorname{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_k}} + M\right)V ,
+\end{equation}
+trong đó $d_k$ là số chiều của vectơ khóa và $M$ là mặt nạ nhân quả. Mặt nạ này bảo đảm mỗi token chỉ nhìn được các token đứng trước nó. Nhiều đầu chú ý chạy song song (multi-head attention) cho phép mô hình học nhiều kiểu quan hệ giữa các vị trí trong chuỗi.
+
+\paragraph{Mạng truyền thẳng (feed-forward network).} Sau lớp chú ý, mỗi vị trí đi qua một mạng hai lớp với hàm kích hoạt phi tuyến. Theo nhiều nghiên cứu, phần lớn tri thức sự kiện của mô hình được lưu trong trọng số của các mạng này. Mỗi lớp còn có kết nối tắt (residual connection) và chuẩn hóa lớp (layer normalization) để việc huấn luyện ổn định.
+
+\subsection{Sinh văn bản tự hồi quy}
+
+LLM được huấn luyện để dự đoán token tiếp theo. Với chuỗi $y = (y_1, \dots, y_T)$ và ngữ cảnh $x$, mô hình học phân phối
+\begin{equation}
+p_\theta(y \mid x) = \prod_{t=1}^{T} p_\theta(y_t \mid x, y_{<t}) .
+\end{equation}
+Khi sinh câu trả lời, mô hình lần lượt chọn từng token từ phân phối $p_\theta(\cdot \mid x, y_{<t})$. Tham số \textit{nhiệt độ} (temperature) $\tau$ điều chỉnh độ ``nhọn'' của phân phối: logit $z$ được chia cho $\tau$ trước khi đưa qua softmax. Với $\tau$ nhỏ, mô hình gần như luôn chọn token có xác suất cao nhất. Với $\tau$ lớn, câu trả lời đa dạng hơn nhưng kém ổn định hơn. Giới hạn số token đầu ra (\texttt{max\_tokens}) quyết định độ dài tối đa của câu trả lời. Nếu giới hạn quá nhỏ, câu trả lời có thể bị cắt giữa chừng. Đây là lý do đồ án ghi lại đầy đủ nhiệt độ và giới hạn token của từng mô hình (Mục~\ref{sec:exp-setup}).
+
+Từ phân phối trên có thể tính \textit{độ hỗn loạn} (perplexity -- PPL) của mô hình trên một chuỗi:
+\begin{equation}
+\operatorname{PPL}(y \mid x) = \exp\!\left(-\frac{1}{T}\sum_{t=1}^{T}\log p_\theta(y_t \mid x, y_{<t})\right).
+\label{eq:ppl}
+\end{equation}
+PPL thấp nghĩa là mô hình ``ít bất ngờ'' với chuỗi đó. Khi chuỗi $y$ là đáp án chuẩn và mô hình nhận các token đúng ở bước trước làm đầu vào, cách tính này được gọi là \textit{teacher forcing}. Khi $y$ là câu trả lời do chính mô hình sinh ra, PPL đo mức độ chắc chắn của mô hình với câu trả lời của nó. Đồ án dùng PPL trong phân tích đặc điểm câu hỏi (Mục~\ref{sec:exp-difficulty}).
+
+\subsection{Lời nhắc, học trong ngữ cảnh và suy luận từng bước}
+
+LLM được điều khiển bằng lời nhắc (prompt). Một lời nhắc thường gồm \textit{lời nhắc hệ thống} (system prompt) mô tả vai trò và yêu cầu chung, và \textit{tin nhắn người dùng} chứa câu hỏi cụ thể. Với GPT-3, \textcite{brown2020language} cho thấy mô hình có thể học một tác vụ chỉ từ vài ví dụ đặt trong lời nhắc. Hiện tượng này gọi là học trong ngữ cảnh (in-context learning), và kiểu lời nhắc có ví dụ gọi là few-shot. \textcite{wei2022chain} cho thấy yêu cầu mô hình viết ra các bước suy luận (chain-of-thought -- CoT) trước khi kết luận giúp cải thiện kết quả trên nhiều tác vụ suy luận. Cả hai kỹ thuật đều được dùng trong các lời nhắc giám khảo mà đồ án so sánh (Mục~\ref{sec:method-judge}).
+
+\subsection{Tinh chỉnh có giám sát}
+
+Sau giai đoạn tiền huấn luyện, LLM thường được tinh chỉnh có giám sát (supervised fine-tuning -- SFT) trên các cặp chỉ dẫn -- câu trả lời, và có thể được tối ưu thêm theo phản hồi của con người \parencite{ouyang2022training}. Với SFT, mô hình được huấn luyện để tối đa hóa log-xác suất của câu trả lời mẫu $y^\star$ khi biết câu hỏi $x$:
+\begin{equation}
+\mathcal{L}_{\text{SFT}}(\theta) = -\sum_{(x,y^\star)} \sum_{t} \log p_\theta(y^\star_t \mid x, y^\star_{<t}) .
+\end{equation}
+Đồ án dùng SFT toàn bộ tham số trên hai mô hình Qwen3 \parencite{yang2025qwen3} để kiểm tra sơ bộ giá trị của tập huấn luyện \vietcue{} (Mục~\ref{sec:exp-finetune}).
+
+\section{Đánh giá mô hình ngôn ngữ lớn}
+\label{sec:th-eval}
+
+\subsection{Định dạng câu hỏi}
+
+Có ba định dạng phổ biến khi đánh giá tri thức của LLM.
+
+\begin{itemize}
+\item \textbf{Trắc nghiệm.} Mô hình chọn một trong các phương án cho sẵn. Định dạng này dễ chấm và được dùng trong MMLU \parencite{hendrycks2021measuring}, VMLU \parencite{bui2025vmlu} và nhiều bộ đánh giá đa ngôn ngữ \parencite{ahuja2023mega,romanou2025include,singh2025globalmmlu}. Nhược điểm là mô hình có thể loại trừ phương án, và điểm của mô hình mạnh nhanh chóng tiến gần mức trần.
+\item \textbf{Điền từ (cloze) hoặc thực thể bị che.} Mô hình điền vào chỗ trống trong một câu. CAMeL \parencite{naous2024camel} và Camellia \parencite{naous2025camellia} dùng định dạng này để đo thiên lệch văn hóa. Định dạng này cũng không cho phép quan sát cách mô hình diễn đạt.
+\item \textbf{Hỏi đáp mở.} Mô hình tự viết câu trả lời. Định dạng này gần với cách người dùng thực sự hỏi LLM và cho phép phân tích cách diễn đạt. Đổi lại, việc chấm khó hơn nhiều.
+\end{itemize}
+
+\subsection{Độ đo cho câu trả lời mở}
+
+Với câu trả lời mở, có ba nhóm độ đo.
+
+\textbf{Độ đo so khớp bề mặt.} BLEU \parencite{papineni2002bleu} đếm n-gram trùng giữa câu sinh và câu tham chiếu, ROUGE \parencite{lin2004rouge} đo độ phủ n-gram. Các độ đo này rẻ và tất định, nhưng không nhận ra câu trả lời đúng diễn đạt khác.
+
+\textbf{Độ đo dựa trên biểu diễn.} BERTScore \parencite{zhang2020bertscore} so sánh vectơ ngữ cảnh của các token, nên chấp nhận từ đồng nghĩa. Tuy nhiên, với tri thức văn hóa, đôi khi chính \emph{hình thức chuẩn} của tên gọi mới là điều cần đo, ví dụ ``nhà Lý'' chứ không phải ``một triều đại phong kiến''. Một độ đo mềm sẽ che mất khác biệt này.
+
+\textbf{Độ đo dựa trên từ vựng chuyên biệt.} \textcite{bhatt2024extrinsic} đề xuất đánh giá năng lực văn hóa qua độ phủ các thuật ngữ đặc thù văn hóa trong câu trả lời. Đồ án áp dụng ý tưởng này dưới dạng độ đo \clc{} (Mục~\ref{sec:method-clc}) và chỉ ra một yếu tố gây nhiễu quan trọng của nó là hiện tượng lặp lại câu hỏi.
+
+\textbf{Giám khảo LLM.} Dùng một LLM mạnh để chấm câu trả lời theo rubric. Đây là hướng được trình bày chi tiết ở mục tiếp theo.
+
+\section{LLM làm giám khảo}
+\label{sec:th-judge}
+
+\subsection{Phương pháp}
+
+\textcite{zheng2023judging} cho thấy GPT-4 có thể chấm câu trả lời mở với mức đồng thuận cao so với con người, và phổ biến cách làm LLM-as-a-judge. G-Eval \parencite{liu2023geval} đề xuất cho giám khảo suy luận theo các bước và chấm theo tiêu chí cụ thể. Có hai kiểu chấm chính: chấm trực tiếp một câu trả lời theo thang điểm (direct scoring), và so sánh hai câu trả lời (pairwise). Đồ án dùng kiểu chấm trực tiếp có đáp án chuẩn: giám khảo nhận câu hỏi, đáp án chuẩn và câu trả lời của mô hình, rồi cho một điểm nguyên trên thang 0--5.
+
+Thiết kế lời nhắc ảnh hưởng mạnh tới chất lượng chấm. Các biến thể thường gặp là: chỉ đưa rubric (zero-shot), thêm yêu cầu suy luận từng bước (CoT), thêm ví dụ đã chấm (few-shot), và yêu cầu chấm từng khía cạnh trước khi cho điểm tổng (aspect-based). Đồ án so sánh cả bốn biến thể với điểm chấm của con người.
+
+\subsection{Các thiên lệch của giám khảo LLM}
+
+Khảo sát của \textcite{gu2024survey} liệt kê nhiều thiên lệch của giám khảo LLM. Ba thiên lệch liên quan trực tiếp đến đồ án:
+
+\begin{itemize}
+\item \textbf{Ưu ái bản thân (self-preference).} Giám khảo có xu hướng cho điểm cao hơn với câu trả lời do chính nó sinh ra \parencite{panickssery2024llm}. Trong đồ án, GPT-5 vừa là giám khảo vừa là một mô hình được đánh giá, và ở bước lọc, mỗi mô hình lọc tự chấm câu trả lời của chính nó. Cả hai điểm này đều được phân tích như hạn chế.
+\item \textbf{Thiên lệch độ dài và vị trí.} Giám khảo có thể ưu ái câu trả lời dài hoặc câu trả lời ở vị trí đầu \parencite{wang2024large}. Lời nhắc của đồ án yêu cầu giám khảo không bị ảnh hưởng bởi văn phong hay độ dài.
+\item \textbf{Độ tin cậy theo ngôn ngữ.} Giám khảo LLM kém tin cậy hơn với ngôn ngữ ít tài nguyên \parencite{fu-liu-2025-reliable}. Đây là lý do giám khảo phải được kiểm định riêng trên dữ liệu tiếng Việt.
+\end{itemize}
+
+\subsection{Các chỉ số đo mức đồng thuận}
+\label{sec:th-agreement}
+
+Để kiểm định giám khảo, cần so sánh điểm của giám khảo $j_i$ với điểm của con người $h_i$ trên $N$ câu trả lời. Đồ án dùng các chỉ số sau.
+
+\paragraph{Sai số tuyệt đối và sai số bình phương.}
+\begin{equation}
+\text{L1} = \frac{1}{N}\sum_{i=1}^{N}|j_i - h_i|,\qquad
+\text{L2} = \sqrt{\frac{1}{N}\sum_{i=1}^{N}(j_i - h_i)^2} .
+\end{equation}
+
+\paragraph{Tỉ lệ trùng khớp và tỉ lệ lệch không quá một điểm.} EM là tỉ lệ câu có $j_i = h_i$. Chỉ số $\leq$1pt là tỉ lệ câu có $|j_i - h_i| \leq 1$.
+
+\paragraph{Hệ số kappa có trọng số bậc hai.} Hệ số kappa của Cohen đo mức đồng thuận sau khi trừ đi phần đồng thuận do ngẫu nhiên. Với thang có thứ tự, phiên bản có trọng số \parencite{cohen1968weighted} phạt nặng hơn những bất đồng xa nhau. Với $K$ mức điểm, ma trận quan sát $O_{ab}$ (tỉ lệ câu mà giám khảo cho $a$ và con người cho $b$), ma trận kỳ vọng $E_{ab}$ (tích hai phân phối biên) và trọng số bậc hai $w_{ab} = (a-b)^2/(K-1)^2$,
+\begin{equation}
+\kappa_q = 1 - \frac{\sum_{a,b} w_{ab} O_{ab}}{\sum_{a,b} w_{ab} E_{ab}} .
+\end{equation}
+Theo thang của \textcite{landis1977measurement}, giá trị từ 0,61 đến 0,80 được xem là đồng thuận đáng kể (substantial).
+
+\paragraph{Hệ số alpha của Krippendorff.} Hệ số $\alpha$ \parencite{krippendorff2018content} đo đồng thuận giữa nhiều người chấm và cho phép dữ liệu thiếu. Với dữ liệu dạng khoảng (interval),
+\begin{equation}
+\alpha = 1 - \frac{D_o}{D_e},
+\end{equation}
+trong đó $D_o$ là độ bất đồng quan sát được và $D_e$ là độ bất đồng kỳ vọng khi điểm được gán ngẫu nhiên, cả hai tính bằng bình phương hiệu giữa các điểm.
+
+\section{Benchmark văn hóa và benchmark tiếng Việt}
+\label{sec:th-culture}
+
+\subsection{Năng lực văn hóa của LLM}
+
+Nhiều nghiên cứu cho thấy LLM có thiên lệch về phía văn hóa phương Tây. Với CAMeL, \textcite{naous2024camel} chỉ ra thiên lệch phương Tây rõ rệt của các mô hình khi xử lý tiếng Ả Rập. Camellia \parencite{naous2025camellia} mở rộng hướng này sang chín ngôn ngữ châu Á, trong đó có tiếng Việt. \textcite{cao2023assessing}, \textcite{tao2024cultural} và \textcite{durmus2024towards} cũng ghi nhận các mô hình có xu hướng phản ánh quan điểm của các xã hội phương Tây. CulturalBench \parencite{chiu2025culturalbench} và NormAd \parencite{rao2025normad} xây dựng các bộ đánh giá về kiến thức và chuẩn mực văn hóa. BLEnD \parencite{myung2024blend} và Global MMLU \parencite{singh2025globalmmlu} cung cấp tài nguyên văn hóa đa ngôn ngữ. CheckList \parencite{ribeiro2020beyond} đề xuất kiểm thử mô hình bằng các biến đổi có kiểm soát trên đầu vào. Phép viết lại câu hỏi của đồ án theo đúng tinh thần đó.
+
+\subsection{Benchmark cho tiếng Việt và Đông Nam Á}
+
+Có thể chia các benchmark có tiếng Việt thành bốn nhóm.
+
+\begin{itemize}
+\item \textbf{Kiến thức tổng quát dạng trắc nghiệm.} VMLU \parencite{bui2025vmlu} gồm 10.880 câu trắc nghiệm thuộc 58 môn, trong đó có Lịch sử, Pháp luật và Văn hóa. ViLLM-Eval \parencite{nguyen2024villmeval} dùng câu trắc nghiệm và tác vụ dự đoán từ tiếp theo.
+\item \textbf{Bộ đánh giá đa ngôn ngữ Đông Nam Á.} SEA-HELM \parencite{susanto2025seahelm} và SeaEval \parencite{wang2024seaeval} đưa tiếng Việt vào các bộ đánh giá Đông Nam Á rộng hơn. Tiếng Việt cũng xuất hiện trong các bộ đề thi và đọc hiểu đa ngôn ngữ \parencite{ahuja2023mega,bandarkar2024belebele,romanou2025include} và trong các khung đánh giá lấy tiếng Anh làm trung tâm \parencite{liang2023holistic,srivastava2023beyond}.
+\item \textbf{Thiên lệch văn hóa với thực thể bị che.} Camellia \parencite{naous2025camellia} có phần tiếng Việt.
+\item \textbf{Hỏi đáp theo lĩnh vực.} VLQA \parencite{nguyen2025vlqa} là bộ hỏi đáp pháp luật tiếng Việt.
+\end{itemize}
+
+Bảng~\ref{tab:positioning} so sánh các bộ này theo năm tiêu chí mà đồ án quan tâm. Chưa có bộ nào đồng thời ở dạng câu hỏi mở, giàu thuật ngữ văn hóa và đủ khó với các mô hình tiên tiến.
+
+\begin{table}[!htbp]
+\centering
+\caption{So sánh \vietcue{} với các benchmark tiếng Việt và Đông Nam Á hiện có. ``Lọc bằng mô hình tiên tiến'': câu hỏi được chọn bằng cách lọc với mô hình tiên tiến. ``Viết lại nhân quả'': có các phiên bản cùng một câu hỏi với và không với dấu hiệu ngữ cảnh. ``Đa trục'': độ chính xác được tách thành các phần đo riêng.}
+\label{tab:positioning}
+\renewcommand{\theadfont}{\bfseries}
+\small
+\begin{tabular}{lccccc}
+\toprule
+\thead[l]{Benchmark} & \thead{Câu hỏi\\mở} & \thead{Từ vựng\\văn hóa} & \thead{Lọc bằng mô\\hình tiên tiến} & \thead{Viết lại\\nhân quả} & \thead{Đa\\trục} \\
+\midrule
+VMLU & -- & \ccheck & -- & -- & -- \\
+ViLLM-Eval & -- & \ccheck & -- & -- & -- \\
+SEA-HELM (vi) & một phần & một phần & -- & -- & -- \\
+Camellia (vi) & -- & \ccheck & -- & -- & -- \\
+VLQA & \ccheck & -- & -- & -- & -- \\
+\vietcue{} (đồ án) & \ccheck & \ccheck & \ccheck & \ccheck & \ccheck \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lọc dữ liệu có mô hình trong vòng lặp}
+\label{sec:th-filter}
+
+Loại bỏ những câu mà mô hình đã giải được là một kỹ thuật đã có từ lâu. HellaSwag \parencite{zellers2019hellaswag} dùng lọc đối kháng (adversarial filtering): sinh các phương án sai bằng mô hình và giữ lại những phương án mà bộ phân loại khó phân biệt với đáp án đúng. AFLite \parencite{lebras2020adversarial} loại bỏ các mẫu mà một bộ phân loại tuyến tính đơn giản giải được, nhằm giảm các ``lối tắt'' trong dữ liệu. Adversarial NLI \parencite{nie2020adversarial} và Dynabench \parencite{kiela2021dynabench} cho con người viết câu hỏi nhằm đánh lừa mô hình đang chạy, qua nhiều vòng. GPQA \parencite{rein2024gpqa} dùng câu hỏi do chuyên gia viết và được kiểm tra bởi người thẩm định; tập con GPQA-Diamond chỉ có 198 câu nhưng vẫn được dùng rộng rãi vì độ khó cao.
+
+\textcite{bowman2021fix} cảnh báo rằng lọc đối kháng mang theo đặc điểm riêng của mô hình lọc vào tập dữ liệu. Tập thu được khó với mô hình lọc nhưng chưa chắc khó với mô hình khác, và có thể chứa nhiều câu sai đề hơn. Có hai hệ quả quan trọng với đồ án. Thứ nhất, nếu chính các mô hình lọc cũng được đánh giá trên tập kiểm thử, điểm của chúng bị kéo thấp bởi chính quy trình chọn câu. Thứ hai, một câu được giữ lại vì một lần trả lời sai thì ở lần trả lời sau, mô hình đó thường làm tốt hơn. Hiện tượng này gọi là hồi quy về trung bình (regression to the mean). Đồ án đóng góp ở chỗ áp dụng kỹ thuật lọc cho tri thức văn hóa với nhiều mô hình tiên tiến làm bộ lọc, và kiểm tra độ khó có còn giữ được với các mô hình ngoài bộ lọc hay không.
+
+\section{Các phương pháp thống kê sử dụng}
+\label{sec:th-stats}
+
+\paragraph{Hệ số tương quan hạng Spearman.} Hệ số $\rho$ của \textcite{spearman1904proof} là hệ số tương quan Pearson tính trên hạng của dữ liệu. Nó đo mức độ hai đại lượng biến thiên đơn điệu cùng nhau và không yêu cầu quan hệ tuyến tính. Đồ án dùng $\rho$ để so sánh thứ hạng mô hình giữa các lần chấm và giữa các độ đo, và để đo quan hệ giữa đặc điểm câu hỏi với độ khó.
+
+\paragraph{Tương quan riêng phần.} Để đo quan hệ giữa hai biến $X$ và $Y$ sau khi loại ảnh hưởng của biến $Z$, ta chuyển cả ba về hạng, hồi quy hạng của $X$ và của $Y$ theo hạng của $Z$, rồi tính tương quan giữa hai phần dư. Đồ án dùng cách này để kiểm tra tín hiệu perplexity có còn liên quan đến độ khó sau khi kiểm soát độ dài đáp án hay không.
+
+\paragraph{Kiểm định Mann--Whitney.} Kiểm định $U$ của \textcite{mann1947test} so sánh hai mẫu độc lập mà không giả định phân phối chuẩn. Đồ án dùng kiểm định này cho phép chia nhóm quan sát Co/Ag, vì hai nhóm gồm những câu hỏi khác nhau.
+
+\paragraph{Kiểm định dấu hạng Wilcoxon.} Kiểm định của \textcite{wilcoxon1945individual} so sánh hai phép đo trên cùng các đơn vị. Nó xếp hạng độ lớn của các hiệu theo cặp và so sánh tổng hạng của hiệu dương với hiệu âm. Đồ án dùng kiểm định này cho phép viết lại câu hỏi, vì mỗi câu có điểm ở cả phiên bản gốc và phiên bản viết lại.
+
+\paragraph{Hiệu chỉnh Holm cho nhiều phép kiểm định.} Khi thực hiện $m$ phép kiểm định cùng lúc, xác suất có ít nhất một kết luận sai tăng lên. Phương pháp của \textcite{holm1979simple} sắp các giá trị $p$ tăng dần $p_{(1)} \leq \dots \leq p_{(m)}$, rồi bác bỏ lần lượt giả thuyết thứ $k$ chừng nào
+\begin{equation}
+p_{(k)} \leq \frac{\alpha}{m - k + 1}
+\end{equation}
+và dừng ở giả thuyết đầu tiên không thỏa. Phương pháp này kiểm soát tỉ lệ sai lầm theo họ (family-wise error rate) ở mức $\alpha$ và luôn bác bỏ ít nhất bằng hiệu chỉnh Bonferroni.
+
+\paragraph{Khoảng tin cậy bootstrap.} Phương pháp bootstrap \parencite{efron1979bootstrap} lấy mẫu có hoàn lại từ dữ liệu nhiều lần, tính lại thống kê trên mỗi mẫu, rồi lấy các phân vị 2,5\% và 97,5\% làm khoảng tin cậy 95\%. Đồ án dùng 2.000 lần lấy mẫu với hạt giống ngẫu nhiên 3407.
+
+\section{Phân tích hạn chế của các nghiên cứu hiện tại}
+\label{sec:th-gap}
+
+Từ tổng quan trên, có thể rút ra bốn hạn chế mà đồ án hướng tới.
+
+\begin{enumerate}
+\item \textbf{Thiếu bộ câu hỏi mở về văn hóa Việt Nam đủ khó.} Các benchmark tiếng Việt hiện có chủ yếu ở dạng trắc nghiệm hoặc cloze, và một phần đã gần mức trần với mô hình tiên tiến. VLQA là câu hỏi mở nhưng chỉ thuộc lĩnh vực pháp luật.
+\item \textbf{Kết quả được báo cáo bằng một con số.} Các benchmark hiện có không tách được mô hình đúng nhờ dùng đúng thuật ngữ hay nhờ diễn đạt lại, cũng không tách được ảnh hưởng của dấu hiệu ngữ cảnh.
+\item \textbf{Cách đo thiên lệch văn hóa mang tính quan sát.} Cách chia nhóm kiểu CAMeL trộn lẫn ảnh hưởng của dấu hiệu với khác biệt giữa các câu hỏi. Chưa có phép viết lại có kiểm soát cho tiếng Việt.
+\item \textbf{Giám khảo LLM ít được kiểm định trên tiếng Việt.} Các nghiên cứu dùng giám khảo LLM thường kiểm định trên tiếng Anh, trong khi độ tin cậy của giám khảo giảm ở ngôn ngữ ít tài nguyên.
+\end{enumerate}
+
+Chương~\ref{chap:method} trình bày phương pháp mà đồ án đề xuất để giải quyết các hạn chế này.

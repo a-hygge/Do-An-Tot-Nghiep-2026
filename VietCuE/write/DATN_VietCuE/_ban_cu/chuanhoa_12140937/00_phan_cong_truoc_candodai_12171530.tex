@@ -1,0 +1,50 @@
+%% Trang phân nhóm theo Mẫu 3, Phụ lục 1, QĐ 4228/QĐ-HV ngày 30/11/2026.
+%% Bảng chia theo từng người (giống đồ án mẫu cùng đợt); bản chi tiết 21 việc ở _ban_cu/.../00_phan_cong_ban_chitiet_21viec_*.tex
+%% Bỏ cột "Thời hạn hoàn thành" theo yêu cầu Tú Anh; bảng tự đánh giá để trống cho nhóm điền tay.
+
+\chapter*{Phân công nhiệm vụ nhóm thực hiện}
+\addcontentsline{toc}{chapter}{PHÂN CÔNG NHIỆM VỤ NHÓM THỰC HIỆN}
+
+{\small
+\renewcommand{\arraystretch}{1.3}
+\noindent\begin{tabular}{|c|>{\arraybackslash}m{10.6cm}|>{\centering\arraybackslash}m{3.4cm}|}
+\hline
+\textbf{TT} & \multicolumn{1}{c|}{\textbf{Công việc / Nhiệm vụ}} & \multicolumn{1}{c|}{\textbf{SV thực hiện}} \\ \hline
+1 & Khảo sát các nghiên cứu liên quan; đề xuất hướng nghiên cứu và giao thức đánh giá đa trục. Thiết kế và chạy bộ lọc bằng ba mô hình tiên tiến; tham gia sinh câu hỏi từ giáo trình. Sinh câu trả lời cho 19 mô hình và chấm điểm bằng judge. Thiết kế thang điểm \csat{}; kiểm định judge (so sánh bốn prompt với điểm chấm tay, đo độ ổn định) và đo thiên lệch tự chấm của judge bằng Gemini 2.5 Pro. Tinh chỉnh Qwen3-4B, Qwen3-8B và tính perplexity. & \SVa \\ \hline
+2 & Tổng hợp cơ sở lý thuyết; đề xuất hướng nghiên cứu và giao thức đánh giá đa trục. Thu thập câu hỏi từ đề thi, thử nghiệm cách tách đoạn và prompt, sinh câu hỏi từ năm giáo trình. Kiểm tra trùng lặp, phân loại chủ đề, xây dựng bộ từ vựng văn hóa và phân tích độ phủ \clc{}. Thiết kế thang điểm \csat{} và kiểm định judge. Xây dựng tập đối chứng 250 câu; phân tích bảng xếp hạng, độ khó của tập kiểm thử và mức phụ thuộc vào dấu hiệu ngữ cảnh (nhóm Co/Ag, viết lại câu hỏi). & \SVb \\ \hline
+3 & Thử nghiệm và chốt system prompt sinh câu trả lời; sinh câu trả lời cho 19 mô hình qua API của nhà cung cấp, proxy tương thích OpenAI và NVIDIA NIM; chấm điểm bằng judge GPT-5. Thực hiện các phân tích bổ trợ: so sánh judge theo khía cạnh với judge nhị phân, các yếu tố dự báo độ khó của câu hỏi và mức bất đồng giữa các mô hình. Phân tích yêu cầu và thiết kế hệ thống Sen Việt (use case, biểu đồ lớp, hoạt động, tuần tự, cơ sở dữ liệu PostgreSQL); cài đặt máy chủ FastAPI và ứng dụng Android bằng Kotlin, tích hợp Gemini Live với truy xuất cơ sở tri thức \vietcue{} trên Qdrant; viết kiểm thử tự động, đánh giá chất lượng truy xuất, độ trễ và chi phí vận hành. & \SVc \\ \hline
+4 & Sàng lọc, kiểm duyệt tập kiểm thử và tập huấn luyện cùng các người kiểm duyệt; thảo luận kết quả, rà soát số liệu và hoàn thiện báo cáo; chuẩn bị slide và bản tóm tắt phục vụ bảo vệ. & Cả nhóm \\ \hline
+\end{tabular}
+}
+
+\clearpage
+\noindent\begin{minipage}{\linewidth}
+\begin{center}
+{\bfseries\fontsize{13.85}{19}\selectfont NHÓM THỰC HIỆN TỰ ĐÁNH GIÁ\par}
+\end{center}
+\vspace{2pt}
+
+{\small
+\renewcommand{\arraystretch}{1.5}\setlength{\tabcolsep}{4pt}
+\noindent
+\begin{tabular}{|c|>{\raggedright\arraybackslash}m{3.7cm}|*{5}{>{\centering\arraybackslash}m{1.85cm}|}}
+\hline
+\textbf{TT} & \multicolumn{1}{c|}{\textbf{SV thực hiện}} & \textbf{\makecell{Thái độ\\tham gia}} & \textbf{\makecell{Mức hoàn\\thành CV}} & \textbf{\makecell{Kỹ năng\\giao tiếp}} & \textbf{\makecell{Kỹ năng\\hợp tác}} & \textbf{\makecell{Kỹ năng\\lãnh đạo}} \\ \hline
+1 & \SVa & 5 & 5 & 4 & 5 & 5 \\ \hline
+2 & \SVb & 5 & 5 & 4 & 5 & 4 \\ \hline
+3 & \SVc & 5 & 5 & 4 & 5 & 4 \\ \hline
+\end{tabular}
+}
+\end{minipage}
+
+\vspace{8pt}
+{\small\setstretch{1.15}
+\noindent\textbf{Ghi chú:} điểm chấm từ 0 đến 5.
+\begin{itemize}[leftmargin=1.2cm]
+\item Thái độ tham gia: thái độ tham gia công việc chung của nhóm (0: không tham gia; 5: chủ động, tích cực).
+\item Mức hoàn thành CV: mức độ hoàn thành công việc được giao (0: không hoàn thành; 5: hoàn thành xuất sắc).
+\item Kỹ năng giao tiếp: khả năng tương tác, giao tiếp trong nhóm (0: không hoặc giao tiếp rất yếu; 5: giao tiếp xuất sắc).
+\item Kỹ năng hợp tác: khả năng hợp tác, hỗ trợ lẫn nhau, giải quyết mâu thuẫn, xung đột.
+\item Kỹ năng lãnh đạo: khả năng lãnh đạo (0: không có khả năng lãnh đạo; 5: lãnh đạo tốt, tổ chức và điều phối công việc trong nhóm hiệu quả).
+\end{itemize}
+\par}

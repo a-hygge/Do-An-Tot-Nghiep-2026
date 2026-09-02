@@ -1,0 +1,743 @@
+%% ===========================================================================
+%% CHƯƠNG 5. XÂY DỰNG HỆ THỐNG TRỢ LÝ GIỌNG NÓI SEN VIỆT
+%% Nguồn: hethong/bao-cao-sen-viet-mau-truong (1).pdf (bản cập nhật 12/2026)
+%% ===========================================================================
+\chapter[Xây dựng hệ thống trợ lý giọng nói Sen Việt]{Xây dựng hệ thống\protect\\ trợ lý giọng nói Sen Việt}
+\label{chap:system}
+\markboth{CHƯƠNG 5. XÂY DỰNG HỆ THỐNG TRỢ LÝ GIỌNG NÓI SEN VIỆT}{}
+
+%% Bảng đặc tả use case: hai cột, cột trái căn giữa theo chiều dọc
+\newcommand{\ucspec}[3]{%
+\begin{table}[!htbp]
+\centering
+\caption{#1}
+\label{#2}
+\small
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}m{2.7cm}|X|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Mục}} & \multicolumn{1}{c|}{\textbf{Nội dung}} \\ \hline
+#3
+\end{tabularx}
+\end{table}}
+
+Các chương trước cho thấy ngay cả những mô hình tiên tiến nhất vẫn trả lời chưa tốt nhiều câu hỏi về văn hóa, lịch sử và pháp luật Việt Nam. Từ kết quả đó, nhóm xây dựng Sen Việt, một ứng dụng Android cho phép người dùng hỏi đáp bằng giọng nói theo thời gian thực, trong đó câu trả lời dựa trên cơ sở tri thức xây dựng từ bộ dữ liệu \vietcue{}. Chương này trình bày yêu cầu, phân tích, thiết kế, kết quả xây dựng và kết quả đánh giá của hệ thống.
+
+%% ---------------------------------------------------------------------------
+\section{Bài toán và cơ sở công nghệ}
+\label{sec:sys-req}
+
+\subsection{Bài toán}
+
+Việc tìm hiểu văn hóa, lịch sử và pháp luật Việt Nam thường đòi hỏi người dùng tự đọc nhiều nguồn tài liệu. Một trợ lý giọng nói cho phép người dùng hỏi và nghe câu trả lời ngay như một cuộc trò chuyện, thuận tiện hơn khi đang di chuyển hoặc với những người không quen gõ phím. Tuy nhiên, như đã phân tích ở Chương~\ref{chap:exp}, các LLM khi trả lời tự do dễ đưa ra chi tiết sai, đặc biệt với tri thức đặc thù của một quốc gia. Trong thử nghiệm của nhóm, khi không có tri thức bổ trợ, mô hình trả lời sai hoặc thiếu ở 29 trên 100 câu hỏi có nội dung nằm trong cơ sở tri thức.
+
+Do đó, hệ thống cần đáp ứng đồng thời hai yêu cầu. Thứ nhất, cuộc hội thoại phải tự nhiên, có độ trễ thấp và cho phép người dùng ngắt lời như khi nói chuyện thật. Thứ hai, câu trả lời phải dựa trên một nguồn tri thức đáng tin cậy. Nhóm giải quyết hai yêu cầu này bằng cách kết hợp một mô hình hội thoại âm thanh thời gian thực với kỹ thuật sinh văn bản tăng cường truy xuất (Retrieval-Augmented Generation -- RAG) trên cơ sở tri thức hỏi đáp của \vietcue{}.
+
+\subsection{Hội thoại giọng nói thời gian thực}
+
+Cách xây dựng trợ lý giọng nói truyền thống nối tiếp ba khâu: nhận dạng tiếng nói (Automatic Speech Recognition -- ASR), mô hình ngôn ngữ và tổng hợp tiếng nói (Text-to-Speech -- TTS). Mỗi khâu đều cộng thêm độ trễ và làm mất đi sắc thái của giọng nói. Ngược lại, các mô hình xử lý trực tiếp âm thanh nhận và sinh âm thanh mà không cần chuyển qua văn bản. Gemini Live API \parencite{google2026live} cung cấp một kênh WebSocket hai chiều, trong đó máy khách gửi âm thanh liên tục và mô hình gửi lại âm thanh trả lời, kèm theo các sự kiện như bản phiên âm lời người nói, kết thúc lượt, bị ngắt lời và yêu cầu gọi hàm.
+
+Có ba khái niệm quan trọng đối với hệ thống. Phát hiện hoạt động giọng nói (Voice Activity Detection -- VAD) quyết định thời điểm người dùng bắt đầu và ngừng nói. Cơ chế ngắt lời cho phép người dùng nói chen khi trợ lý đang nói; khi đó mô hình báo sự kiện bị ngắt và ứng dụng phải xóa ngay phần âm thanh chưa phát. Cuối cùng là khử tiếng vọng: khi dùng loa ngoài, micro thu lại chính giọng của trợ lý, và phần âm thanh này có thể bị hiểu nhầm là người dùng đang nói.
+
+\subsection{Sinh văn bản tăng cường truy xuất}
+
+RAG \parencite{lewis2020retrieval} bổ sung tri thức bên ngoài cho mô hình ngôn ngữ. Câu hỏi được chuyển thành một vector biểu diễn, gọi là embedding; hệ thống tìm các đoạn tri thức gần nhất trong cơ sở dữ liệu vector theo độ tương đồng cosine, rồi đưa các đoạn này vào ngữ cảnh để mô hình diễn đạt câu trả lời. Cách làm này giảm hiện tượng bịa đặt và cho phép cập nhật tri thức mà không cần huấn luyện lại mô hình.
+
+Trong Sen Việt, RAG được cài đặt như một công cụ của Gemini Live mang tên \texttt{search\_culture\_kb}. Mô hình tự quyết định gọi công cụ với một câu hỏi đầy đủ ngữ cảnh, máy chủ truy vấn cơ sở tri thức và trả kết quả, sau đó mô hình đọc kết quả và trả lời bằng giọng nói. Khi công cụ tra cứu không có kết quả phù hợp, mô hình được phép dùng công cụ tìm kiếm Google tích hợp sẵn trong Gemini Live, nhưng chỉ với câu hỏi về văn hóa, lịch sử, pháp luật, phong tục và xã hội Việt Nam.
+
+\subsection{Cơ sở tri thức từ bộ dữ liệu VietCuE}
+
+Cơ sở tri thức của hệ thống được xây dựng từ cả tập kiểm thử 247 câu và tập huấn luyện 5.081 câu của \vietcue{}, tổng cộng 5.328 cặp hỏi đáp. Sau khi loại các nhóm câu trùng lặp, cơ sở tri thức còn 5.191 cặp, gồm 2.550 cặp thuộc nhóm Văn hóa, 1.576 cặp thuộc nhóm Pháp luật và 1.065 cặp thuộc nhóm Lịch sử. Bộ dữ liệu được phát hành theo giấy phép CC BY-NC-SA 4.0 cho mục đích phi thương mại, phù hợp với mục đích học thuật của hệ thống.
+
+%% ---------------------------------------------------------------------------
+\section{Phân tích hệ thống}
+\label{sec:sys-analysis}
+
+\subsection{Giới thiệu hệ thống và công nghệ sử dụng}
+
+Sen Việt đặt cuộc hội thoại giọng nói ở vị trí trung tâm: người dùng hỏi bằng lời, trợ lý trả lời bằng giọng nói trong khi hiển thị lời hội thoại, có thể bị ngắt lời giữa chừng và tra cứu cơ sở tri thức trước khi trả lời. Chu trình sử dụng gồm đăng nhập, trò chuyện, tra cứu, nghe trả lời, rồi ghi nhớ và xem lại lịch sử. Đối tượng sử dụng là người dùng phổ thông, kể cả người không quen gõ phím, muốn tìm hiểu văn hóa, lịch sử và pháp luật bằng cách hỏi và nghe.
+
+Nhóm chọn nền tảng Android vì hỏi đáp bằng giọng nói gắn với thiết bị cầm tay: người dùng cần micro, loa và có thể dùng khi đang di chuyển. Android cho phép điều khiển trực tiếp việc thu và phát âm thanh, bật bộ khử tiếng vọng và khử ồn phần cứng, và chạy được trên nhiều dòng máy phổ biến. Hệ thống theo mô hình máy khách -- máy chủ: ứng dụng Android kết nối tới máy chủ FastAPI \parencite{fastapi} qua HTTPS cho tài khoản và lịch sử, và qua WebSocket bảo mật (WSS) cho hội thoại giọng nói. Máy chủ lưu tài khoản, lịch sử và ghi nhớ trong PostgreSQL, lưu cơ sở tri thức dạng vector trong Qdrant \parencite{qdrant}, và gọi các dịch vụ Gemini để hội thoại và tạo embedding. Các công nghệ chính của hệ thống được tổng hợp ở Bảng~\ref{tab:sys-tech}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Các công nghệ chính của hệ thống Sen Việt}
+\label{tab:sys-tech}
+\small
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}m{2.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Thành phần}} & \multicolumn{1}{c|}{\textbf{Công nghệ}} & \multicolumn{1}{c|}{\textbf{Vai trò}} \\ \hline
+Ứng dụng Android & Kotlin 2.0, Jetpack Compose, Material 3, OkHttp, kotlinx-serialization, Coroutines & Giao diện, thu và phát âm thanh, WebSocket, đăng nhập \\ \hline
+Máy chủ API & FastAPI (Python 3.12), uvicorn, SQLAlchemy bất đồng bộ, Alembic & Cung cấp \texttt{/ws/voice} và các API REST, xác thực, ghi lịch sử \\ \hline
+Cơ sở dữ liệu & PostgreSQL 16 & Lưu tài khoản, OTP, refresh token, ghi nhớ, hội thoại, tin nhắn \\ \hline
+Cơ sở dữ liệu vector & Qdrant 1.17 & Lưu 5.191 vector của cơ sở tri thức, truy vấn theo cosine \\ \hline
+Mô hình hội thoại & Gemini Live (gemini-3.8-live), công cụ tìm kiếm Google tích hợp & Nghe, nói, gọi công cụ; tìm kiếm web khi cơ sở tri thức không có kết quả \\ \hline
+Embedding & gemini-embedding-2 \parencite{google2026embedding}, 768 chiều & Biểu diễn câu hỏi và mục hỏi đáp \\ \hline
+Hạ tầng & Docker Compose, Cloudflare Tunnel, AWS EC2 & Chạy dịch vụ, cung cấp HTTPS và WSS mà không cần mở cổng vào \\ \hline
+\end{tabularx}
+\end{table}
+
+Gemini Live cung cấp hội thoại âm thanh hai chiều có ngắt lời và gọi hàm nên hệ thống không cần ghép riêng các khâu ASR và TTS. FastAPI chạy bất đồng bộ, phù hợp với việc giữ nhiều kết nối WebSocket cùng lúc. PostgreSQL bảo đảm ràng buộc khóa ngoại và xóa theo dây chuyền, còn Qdrant chạy nhẹ trên máy chủ nhỏ. Jetpack Compose giúp dựng giao diện nhân vật hoạt hình với chuyển động mượt.
+
+\subsection{Mô tả hệ thống}
+
+Hệ thống có hai nhóm người dùng: khách chưa đăng nhập, có thể đăng ký, đăng nhập và đặt lại mật khẩu; và người dùng đã đăng nhập, có thể trò chuyện, xem lịch sử và quản lý hồ sơ. Các tác nhân ngoài hệ thống gồm Gemini Live (sinh giọng nói và gọi công cụ), Google Search (tìm kiếm web), dịch vụ email (gửi mã OTP) và Google (xác thực ID token).
+
+Dữ liệu đầu vào gồm âm thanh từ micro (PCM 16 bit, đơn kênh, 16 kHz), tin nhắn chữ từ câu hỏi gợi ý (tối đa 500 ký tự), thông tin tài khoản (email, mật khẩu, tên, năm sinh, giới tính) và mã OTP sáu chữ số. Dữ liệu đầu ra gồm âm thanh trả lời (PCM 24 kHz), lời thoại của hai bên theo thời gian thực, trạng thái hội thoại (đang nghe, đang tra cứu, đang nói), lịch sử hội thoại và thông báo lỗi khi có sự cố. Hệ thống không lưu âm thanh.
+
+Ở luồng tổng thể, người dùng đăng nhập rồi bấm micro để mở phiên. Máy chủ mở phiên với Gemini Live kèm system prompt chứa tên, cách xưng hô và các ghi nhớ của người dùng. Khi người dùng hỏi về Việt Nam, mô hình gọi công cụ tra cứu cơ sở tri thức; nếu không có kết quả phù hợp, mô hình có thể dùng tìm kiếm web. Câu trả lời được phát bằng giọng nói, và người dùng có thể nói chen để ngắt. Lời thoại được lưu vào lịch sử, còn những thông tin có ích lâu dài được trợ lý ghi nhớ.
+
+\subsection{Yêu cầu chức năng}
+
+Từ mô tả trên, nhóm xác định 12 yêu cầu chức năng của hệ thống (Bảng~\ref{tab:sys-func}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Yêu cầu chức năng của hệ thống Sen Việt}
+\label{tab:sys-func}
+\small
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}m{1.2cm}|X|>{\centering\arraybackslash}m{2.1cm}|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Mã}} & \multicolumn{1}{c|}{\textbf{Mô tả}} & \multicolumn{1}{c|}{\textbf{Tác nhân}} \\ \hline
+FR-01 & Đăng ký bằng email, xác minh bằng mã OTP sáu chữ số, gửi lại OTP & Khách \\ \hline
+FR-02 & Đăng nhập bằng email và mật khẩu; đăng nhập bằng Google & Khách \\ \hline
+FR-03 & Quên mật khẩu và đặt lại mật khẩu bằng OTP & Khách \\ \hline
+FR-04 & Hội thoại giọng nói liên tục qua loa ngoài, nói chen để ngắt lời trợ lý & Người dùng \\ \hline
+FR-05 & Hiển thị lời người dùng và lời trợ lý theo thời gian thực; báo trạng thái đang tra cứu & Người dùng \\ \hline
+FR-06 & Tra cứu cơ sở tri thức 5.191 cặp hỏi đáp khi câu hỏi liên quan đến Việt Nam & Người dùng \\ \hline
+FR-07 & Với câu hỏi ngoài cơ sở tri thức, dùng tìm kiếm web hoặc hiểu biết của mô hình nhưng chỉ trong chủ đề Việt Nam; từ chối lịch sự câu lạc đề & Người dùng \\ \hline
+FR-08 & Chọn câu hỏi gợi ý để hỏi nhanh & Người dùng \\ \hline
+FR-09 & Ghi nhớ thông tin cá nhân có ích lâu dài; quên khi người dùng yêu cầu & Người dùng \\ \hline
+FR-10 & Xưng hô theo năm sinh và giới tính; hoàn thiện hồ sơ và sửa cách xưng hô & Người dùng \\ \hline
+FR-11 & Xem danh sách lịch sử, xem chi tiết và xóa hội thoại & Người dùng \\ \hline
+FR-12 & Nhân vật hoạt hình phản ánh trạng thái hội thoại, khẩu hình theo âm lượng giọng trợ lý & Người dùng \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Biểu đồ use case tổng quan}
+
+Hệ thống có hai tác nhân người dùng là Khách (chưa đăng nhập) và Người dùng (đã đăng nhập), cùng bốn tác nhân bên ngoài là Gemini Live, Google Search, dịch vụ email và Google, vì hệ thống gọi các dịch vụ này qua mạng. Qdrant, PostgreSQL và bộ tạo embedding là thành phần bên trong hệ thống nên không được biểu diễn như tác nhân. Hình~\ref{fig:sys-uc} nêu các nhóm chức năng của từng tác nhân; ba biểu đồ tiếp theo mô tả chi tiết từng nhóm.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/senviet/uc_tong_quan.png}
+\caption{Biểu đồ use case tổng quan}
+\label{fig:sys-uc}
+\end{figure}
+
+\subsection{Use case quản lý tài khoản}
+
+Hình~\ref{fig:sys-uc-account} mô tả các chức năng tài khoản. Quan hệ \textit{include} thể hiện bước bắt buộc: đăng ký bao gồm xác minh email bằng OTP, quên mật khẩu bao gồm đặt lại mật khẩu. Quan hệ \textit{extend} thể hiện hành vi tùy chọn: gửi lại mã OTP mở rộng bước xác minh.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\linewidth]{figures/senviet/uc_tai_khoan.png}
+\caption{Biểu đồ use case quản lý tài khoản}
+\label{fig:sys-uc-account}
+\end{figure}
+
+\subsection{Use case trò chuyện giọng nói}
+
+Hình~\ref{fig:sys-uc-chat} mô tả chức năng trò chuyện. Trò chuyện giọng nói luôn bao gồm (\textit{include}) bước tra cứu cơ sở tri thức khi câu hỏi liên quan đến Việt Nam, còn tìm kiếm web và ghi nhớ thông tin cá nhân là các hành vi tùy chọn (\textit{extend}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/senviet/uc_tro_chuyen.png}
+\caption{Biểu đồ use case trò chuyện giọng nói}
+\label{fig:sys-uc-chat}
+\end{figure}
+
+\subsection{Use case lịch sử và hồ sơ}
+
+Hình~\ref{fig:sys-uc-history} mô tả các chức năng của người dùng đã đăng nhập: xem danh sách và chi tiết lịch sử hội thoại, xóa hội thoại, xem thông tin tài khoản, sửa cách xưng hô và hoàn thiện hồ sơ.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/senviet/uc_lich_su.png}
+\caption{Biểu đồ use case lịch sử và hồ sơ}
+\label{fig:sys-uc-history}
+\end{figure}
+
+\subsection{Đặc tả use case}
+
+Phần này đặc tả ba use case thể hiện các chức năng chính của hệ thống: đăng ký và xác minh email (Bảng~\ref{tab:uc01}), trò chuyện giọng nói và hỏi đáp (Bảng~\ref{tab:uc04}), và ghi nhớ thông tin cá nhân (Bảng~\ref{tab:uc06}). Các use case còn lại như đăng nhập, đặt lại mật khẩu, xem lịch sử và cập nhật hồ sơ là những chức năng quản lý tài khoản và dữ liệu thông thường, đã được thể hiện ở các biểu đồ use case.
+
+\ucspec{Đặc tả use case UC01: Đăng ký và xác minh email}{tab:uc01}{%
+Tác nhân & Khách; dịch vụ email \\ \hline
+Mục tiêu & Tạo tài khoản và xác minh địa chỉ email \\ \hline
+Kích hoạt & Khách chọn ``Đăng ký'' \\ \hline
+Tiền điều kiện & Email chưa gắn với tài khoản đã xác minh \\ \hline
+Hậu điều kiện & Tài khoản được tạo và email được xác minh; ứng dụng có access token và refresh token hợp lệ \\ \hline
+Luồng chính & (1) Khách nhập email, mật khẩu, tên, năm sinh, giới tính. (2) Hệ thống kiểm tra định dạng. (3) Hệ thống băm mật khẩu và lưu tài khoản chưa xác minh. (4) Hệ thống gửi mã OTP sáu chữ số qua email. (5) Khách nhập OTP. (6) Hệ thống đối chiếu mã và hạn dùng, đánh dấu email đã xác minh. (7) Hệ thống cấp token và mở màn hình Trò chuyện. \\ \hline
+Luồng thay thế & (5a) Khách chọn ``Gửi lại mã'': hệ thống tạo OTP mới và vô hiệu mã cũ, hai lần gửi cách nhau tối thiểu 60 giây. \\ \hline
+Ngoại lệ & (2a) Email sai định dạng hoặc mật khẩu dưới 8 ký tự: báo lỗi tại trường nhập. (3a) Email đã có tài khoản xác minh: báo email đã tồn tại. (6a) Mã sai: tăng số lần sai, quá 5 lần thì khóa mã và yêu cầu gửi lại. (6b) Mã hết hạn sau 10 phút: yêu cầu gửi lại. \\ \hline}
+
+\ucspec{Đặc tả use case UC04: Trò chuyện giọng nói và hỏi đáp}{tab:uc04}{%
+Tác nhân & Người dùng; Gemini Live \\ \hline
+Mục tiêu & Nghe câu trả lời đúng cho câu hỏi về văn hóa, lịch sử, pháp luật Việt Nam bằng giọng nói \\ \hline
+Kích hoạt & Người dùng bấm micro ở màn hình Trò chuyện \\ \hline
+Tiền điều kiện & Đã đăng nhập; thiết bị có micro và kết nối mạng; số phiên đồng thời chưa vượt giới hạn \\ \hline
+Hậu điều kiện & Lượt hội thoại được lưu vào lịch sử dưới dạng văn bản; trạng thái quay về lắng nghe \\ \hline
+Luồng chính & (1) Người dùng bấm micro. (2) Ứng dụng mở WebSocket, máy chủ mở phiên Gemini Live với system prompt cá nhân hóa. (3) Người dùng nói câu hỏi. (4) Mô hình phiên âm và gọi công cụ tra cứu cơ sở tri thức. (5) Máy chủ báo trạng thái ``đang tra cứu'', tạo embedding và truy vấn Qdrant (năm kết quả đầu, ngưỡng 0,68). (6) Mô hình nhận kết quả và soạn câu trả lời ngắn. (7) Máy chủ chuyển âm thanh và lời thoại về ứng dụng. (8) Ứng dụng phát giọng nói, hiển thị lời và cập nhật khẩu hình nhân vật. \\ \hline
+Luồng thay thế & (3a) Người dùng bấm câu hỏi gợi ý: câu hỏi được gửi như tin nhắn chữ. (4a) Câu hỏi không liên quan đến Việt Nam: trợ lý từ chối lịch sự và gợi ý chủ đề. (5a) Cơ sở tri thức không có kết quả phù hợp và câu hỏi thuộc văn hóa, lịch sử, pháp luật: mô hình dùng tìm kiếm web. \\ \hline
+Ngoại lệ & (2a) Mất kết nối hoặc quá số phiên: báo lỗi, nhân vật chuyển sang dáng ngại ngùng, hiện nút Thử lại. (5b) Tra cứu lỗi hoặc quá 3 giây: trả ghi chú tra cứu tạm lỗi, trợ lý vẫn trả lời bằng hiểu biết của mình và nói rõ khi không chắc chắn. \\ \hline}
+
+\ucspec{Đặc tả use case UC06: Ghi nhớ thông tin cá nhân}{tab:uc06}{%
+Tác nhân & Người dùng; Gemini Live \\ \hline
+Mục tiêu & Trợ lý nhớ thông tin lâu dài về người dùng để các cuộc trò chuyện sau được cá nhân hóa hơn \\ \hline
+Tiền điều kiện & Phiên trò chuyện đang mở \\ \hline
+Hậu điều kiện & Bảng ghi nhớ của người dùng được thêm, làm mới hoặc xóa mục tương ứng \\ \hline
+Luồng chính & (1) Người dùng kể thông tin cá nhân như tên gọi, quê quán, nghề nghiệp, sở thích, khẩu vị. (2) Mô hình xác định thông tin có ích lâu dài và không nhạy cảm. (3) Mô hình gọi công cụ \texttt{save\_memory} với một câu ngắn. (4) Máy chủ chuẩn hóa, kiểm tra độ dài (tối đa 200 ký tự) và lưu. (5) Ở phiên sau, tối đa 100 ghi nhớ gần nhất được nạp vào system prompt. \\ \hline
+Luồng thay thế & (3a) Đã có mục trùng: chỉ làm mới thời gian. (3b) Người dùng yêu cầu quên: mô hình gọi \texttt{forget\_memory} kèm mã số, máy chủ xóa đúng mục của người dùng. \\ \hline
+Ngoại lệ & (2a) Thông tin nhạy cảm (sức khỏe, tài chính, mật khẩu, số giấy tờ, địa chỉ cụ thể) hoặc câu hỏi thông thường: không lưu. (4a) Nội dung rỗng hoặc mã số sai: từ chối. \\ \hline}
+
+%% ---------------------------------------------------------------------------
+\section{Thiết kế hệ thống}
+\label{sec:sys-design}
+
+\subsection{Kiến trúc tổng thể}
+
+Hệ thống gồm ứng dụng Android, máy chủ FastAPI và các dịch vụ dữ liệu, được kết nối như Hình~\ref{fig:sys-arch}. Ứng dụng chỉ giao tiếp với máy chủ qua Cloudflare Tunnel bằng HTTPS và WSS. Máy chủ chia thành ba nhóm mô-đun: cầu nối giọng nói giữ phiên với Gemini Live và xử lý công cụ; mô-đun xác thực phụ trách đăng ký, OTP, đăng nhập và token; mô-đun lịch sử và ghi nhớ lưu hội thoại và ghi nhớ vào PostgreSQL. Việc tra cứu cơ sở tri thức dùng Gemini Embedding để tạo vector rồi truy vấn Qdrant.
+
+Khi người dùng nói, ứng dụng gửi âm thanh qua một kết nối WebSocket duy nhất; máy chủ chuyển tiếp cho Gemini Live, nhận lại âm thanh trả lời, bản phiên âm và yêu cầu gọi công cụ, rồi chuyển xuống ứng dụng. Nhờ đó, khóa API của Gemini chỉ nằm trên máy chủ, và các chức năng tra cứu, ghi nhớ, ghi lịch sử được kiểm soát tại một nơi.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/senviet/kien_truc.png}
+\caption{Kiến trúc thành phần của hệ thống Sen Việt}
+\label{fig:sys-arch}
+\end{figure}
+
+\subsection{Thiết kế lớp thực thể và cơ sở dữ liệu}
+
+\subsubsection{Biểu đồ lớp thực thể}
+
+Hình~\ref{fig:sys-entity} thể hiện các thực thể của hệ thống. Đơn vị trung tâm là người dùng: mã OTP, refresh token, ghi nhớ và hội thoại đều thuộc về một người dùng, và mỗi hội thoại gồm nhiều tin nhắn. Hồ sơ xưng hô gồm năm sinh và giới tính của người dùng.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/senviet/lop_thuc_the.png}
+\caption{Biểu đồ lớp thực thể của hệ thống}
+\label{fig:sys-entity}
+\end{figure}
+
+\subsubsection{Sơ đồ quan hệ dữ liệu PostgreSQL}
+
+Hệ thống lưu dữ liệu trong một cơ sở dữ liệu PostgreSQL gồm sáu bảng (Hình~\ref{fig:sys-db}). Mọi khóa ngoại đều được thiết lập xóa theo dây chuyền, nên khi xóa một người dùng, toàn bộ dữ liệu liên quan cũng bị xóa. Bảng \texttt{messages} chỉ lưu văn bản của các lượt đã hoàn tất, không lưu âm thanh. Hồ sơ xưng hô gồm năm sinh và giới tính, được lưu ở hai cột cho phép rỗng của bảng \texttt{users}. Mã OTP và refresh token chỉ được lưu dưới dạng băm. Cơ sở tri thức không nằm trong PostgreSQL mà được lưu dưới dạng vector trong Qdrant. Các bảng chính được mô tả ở Bảng~\ref{tab:sys-dict}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/senviet/mo_hinh_du_lieu.png}
+\caption{Sơ đồ quan hệ dữ liệu PostgreSQL}
+\label{fig:sys-db}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Từ điển dữ liệu các bảng chính}
+\label{tab:sys-dict}
+\small
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}m{3.2cm}|>{\raggedright\arraybackslash}m{3.1cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Bảng}} & \multicolumn{1}{c|}{\textbf{Khóa}} & \multicolumn{1}{c|}{\textbf{Trường chính}} & \multicolumn{1}{c|}{\textbf{Ràng buộc}} \\ \hline
+\texttt{users} & PK \texttt{id} & email, password\_hash, display\_name, email\_verified\_at, google\_sub, birth\_year, gender & Email duy nhất; google\_sub duy nhất; gender thuộc male, female, undisclosed \\ \hline
+\texttt{email\_otps} & PK \texttt{id}; FK \texttt{user\_id} & purpose, code\_hash, expires\_at, attempts, consumed\_at & purpose là verify\_email hoặc reset\_password; mã lưu dạng HMAC-SHA256 \\ \hline
+\texttt{refresh\_tokens} & PK \texttt{id}; FK \texttt{user\_id} & token\_hash, expires\_at, revoked\_at, replaced\_by & Chỉ lưu SHA-256 của token; token xoay vòng mỗi lần dùng \\ \hline
+\texttt{user\_memories} & PK \texttt{id}; FK \texttt{user\_id} & content, created\_at, updated\_at & Nội dung tối đa 200 ký tự; mục trùng chỉ làm mới thời gian \\ \hline
+\texttt{conversations} & PK \texttt{id}; FK \texttt{user\_id} & started\_at, ended\_at, end\_reason, title & Tiêu đề tối đa 60 ký tự; xóa người dùng thì xóa hội thoại \\ \hline
+\texttt{messages} & PK \texttt{id}; FK \texttt{conversa\-tion\_id} & role, text, created\_at & role là user hoặc bot; không lưu âm thanh; xóa hội thoại thì xóa tin nhắn \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Biểu đồ lớp chi tiết}
+
+\subsubsection{Biểu đồ lớp chi tiết của máy chủ}
+
+Hình~\ref{fig:sys-class-server} thể hiện các thành phần tham gia một phiên hội thoại. Lớp \texttt{VoiceBridge} điều phối hai luồng chiều lên và chiều xuống, dùng \texttt{GeminiLiveSession} để giao tiếp với Gemini Live. Cấu hình phiên do \texttt{LiveConfig} dựng, với system prompt do \texttt{PromptBuilder} tạo từ tên, cặp xưng hô (\texttt{Addressing}) và các ghi nhớ. Lớp \texttt{KnowledgeRetriever} tạo embedding bằng \texttt{GeminiEmbedder} rồi truy vấn các mục hỏi đáp, còn \texttt{MemoryService} và \texttt{TranscriptRecorder} lưu ghi nhớ và lịch sử.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/senviet/lop_may_chu.png}
+\caption{Biểu đồ lớp chi tiết của máy chủ}
+\label{fig:sys-class-server}
+\end{figure}
+
+\subsubsection{Biểu đồ lớp chi tiết của ứng dụng Android}
+
+Ở Hình~\ref{fig:sys-class-app}, \texttt{VoiceViewModel} giữ trạng thái màn hình Trò chuyện, kết nối \texttt{VoiceConnection} (WebSocket) với \texttt{VoiceAudio} (thu và phát âm thanh) và cập nhật \texttt{MascotState} để nhân vật đổi dáng. \texttt{SessionManager} quản lý đăng nhập và làm mới token; token được lưu bằng \texttt{TokenStore} trong Keystore.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/senviet/lop_android.png}
+\caption{Biểu đồ lớp chi tiết của ứng dụng Android}
+\label{fig:sys-class-app}
+\end{figure}
+
+\subsection{Biểu đồ hoạt động}
+
+Phần này trình bày biểu đồ hoạt động của hai luồng đặc thù của hệ thống là hỏi đáp bằng giọng nói và ghi nhớ thông tin cá nhân; các luồng đăng ký và đăng nhập đã được mô tả trong đặc tả use case.
+
+\subsubsection{Hoạt động hỏi đáp bằng giọng nói}
+
+Hình~\ref{fig:sys-act-chat} mô tả một lượt hỏi đáp. Luồng rẽ nhánh theo ba điều kiện: câu hỏi có liên quan đến Việt Nam hay không, cơ sở tri thức có kết quả đạt ngưỡng hay không, và câu hỏi có thuộc phạm vi được phép tìm kiếm web hay không.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/senviet/hd_hoi_dap.png}
+\caption{Biểu đồ hoạt động hỏi đáp bằng giọng nói}
+\label{fig:sys-act-chat}
+\end{figure}
+
+\subsubsection{Hoạt động ghi nhớ thông tin cá nhân}
+
+Hình~\ref{fig:sys-act-memory} mô tả việc ghi nhớ. Trợ lý chỉ lưu thông tin có ích lâu dài và không nhạy cảm; với mục đã có, hệ thống chỉ cập nhật thời gian; khi người dùng yêu cầu quên, hệ thống xóa đúng mục đó.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/senviet/hd_ghi_nho.png}
+\caption{Biểu đồ hoạt động ghi nhớ thông tin cá nhân}
+\label{fig:sys-act-memory}
+\end{figure}
+
+\subsection{Biểu đồ tuần tự}
+
+Các biểu đồ tuần tự dưới đây tập trung vào ba luồng của phiên hội thoại giọng nói: tra cứu cơ sở tri thức, tìm kiếm web và ngắt lời trợ lý.
+
+\subsubsection{Tuần tự hỏi đáp có tra cứu cơ sở tri thức}
+
+Ở Hình~\ref{fig:sys-seq-chat}, âm thanh đi từ ứng dụng qua máy chủ tới Gemini Live. Khi mô hình yêu cầu gọi công cụ, máy chủ báo trạng thái đang tra cứu, tạo embedding cho câu hỏi, truy vấn Qdrant để lấy năm kết quả gần nhất có điểm không thấp hơn ngưỡng 0,68, rồi trả kết quả cho mô hình. Công cụ được khai báo ở chế độ chặn, nghĩa là mô hình chờ có kết quả rồi mới trả lời; ở chế độ mặc định không chặn, mô hình có thể trả lời trước khi việc tra cứu hoàn tất.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/senviet/tt_hoi_dap.png}
+\caption{Biểu đồ tuần tự một lượt hỏi đáp có tra cứu cơ sở tri thức}
+\label{fig:sys-seq-chat}
+\end{figure}
+
+\subsubsection{Tuần tự hỏi đáp có tìm kiếm web}
+
+Ở Hình~\ref{fig:sys-seq-web}, khi Qdrant không có kết quả đạt ngưỡng, máy chủ trả ghi chú không có kết quả; mô hình tự dùng công cụ tìm kiếm Google rồi trả lời. Máy chủ ghi một dòng nhật ký cho lượt có tìm kiếm web, còn phía ứng dụng không thay đổi.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/senviet/tt_web.png}
+\caption{Biểu đồ tuần tự hỏi đáp có tìm kiếm web}
+\label{fig:sys-seq-web}
+\end{figure}
+
+\subsubsection{Tuần tự ngắt lời trợ lý}
+
+Ở Hình~\ref{fig:sys-seq-interrupt}, khi người dùng nói chen lúc trợ lý đang nói, Gemini Live báo sự kiện bị ngắt; ứng dụng xóa ngay bộ đệm phát để trợ lý ngừng nói tức thì.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/senviet/tt_ngat_loi.png}
+\caption{Biểu đồ tuần tự ngắt lời trợ lý}
+\label{fig:sys-seq-interrupt}
+\end{figure}
+
+\subsection{Biểu đồ trạng thái và biểu đồ triển khai}
+
+Ứng dụng quản lý phiên hội thoại bằng một máy trạng thái hữu hạn (Hình~\ref{fig:sys-fsm}), và trạng thái này cũng quyết định dáng của nhân vật trên màn hình. Dáng ``Chào'' xuất hiện trong hai giây đầu sau khi kết nối; dáng ``Vui mừng'' xuất hiện trong hai giây khi lời người dùng chứa lời cảm ơn hoặc lời khen; dáng ``Ngại ngùng'' xuất hiện khi có lỗi.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/senviet/may_trang_thai.png}
+\caption{Biểu đồ trạng thái của phiên hội thoại}
+\label{fig:sys-fsm}
+\end{figure}
+
+Hình~\ref{fig:sys-deploy} thể hiện cách triển khai hệ thống trên một máy chủ EC2 đặt tại Singapore. Các container gồm máy chủ FastAPI, PostgreSQL, Qdrant, cloudflared và một chương trình lập chỉ mục chạy một lần để nạp cơ sở tri thức vào Qdrant. Địa chỉ công khai được cung cấp qua Cloudflare Tunnel với HTTPS và WSS, nên máy chủ chỉ cần kết nối đi ra mà không phải mở cổng vào. Máy chủ gọi ra Gemini Live, Gemini Embedding và dịch vụ email.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/senviet/trien_khai.png}
+\caption{Biểu đồ triển khai hệ thống Sen Việt}
+\label{fig:sys-deploy}
+\end{figure}
+
+Một tập lệnh triển khai đồng bộ mã nguồn, dựng lại container, chạy migration cơ sở dữ liệu bằng Alembic khi khởi động và kiểm tra endpoint \texttt{/health}. Mọi container đều được đặt chính sách tự khởi động lại, và cơ sở dữ liệu được sao lưu bằng \texttt{pg\_dump} trước các thay đổi lớn. Nhật ký JSON có cấu trúc ghi lại mỗi phiên, mỗi lần tra cứu cùng câu hỏi, điểm số và độ trễ, mỗi lượt tìm kiếm web và độ trễ phản hồi đầu tiên; đây là nguồn số liệu cho Mục~\ref{sec:sys-eval}.
+
+\subsection{Thiết kế truy xuất và cá nhân hóa}
+
+Về lập chỉ mục, mỗi cặp hỏi đáp được lưu thành một điểm trong Qdrant mà không chia nhỏ, vì câu trả lời trong \vietcue{} khá ngắn, với độ dài trung vị khoảng 135 ký tự và dài nhất 565 ký tự. Văn bản được biểu diễn bằng mô hình gemini-embedding-2 với 768 chiều và khoảng cách cosine. Theo cách truy xuất bất đối xứng, tài liệu được biểu diễn dưới dạng \texttt{title: \{câu hỏi\} | text: \{đáp án\}}, còn câu truy vấn có dạng \texttt{task: question answering | query: \{câu hỏi\}}. Chương trình lập chỉ mục có thể chạy lại an toàn: nếu collection đã đủ 5.191 điểm thì bỏ qua. Kết quả truy xuất chỉ được sử dụng khi điểm tương đồng không thấp hơn ngưỡng. Ngưỡng ban đầu 0,60 được hiệu chỉnh bằng thực nghiệm (Mục~\ref{sec:sys-threshold}) và đổi thành 0,68. Khi không có kết quả vượt ngưỡng, công cụ trả về danh sách rỗng kèm ghi chú; khi xảy ra lỗi hoặc quá 3 giây, công cụ trả về ghi chú tra cứu tạm lỗi để phiên hội thoại vẫn tiếp tục bình thường.
+
+Cách trợ lý trả lời được quy định trong system prompt. Prompt yêu cầu trợ lý luôn gọi công cụ tra cứu trước khi trả lời mọi câu hỏi về Việt Nam, ưu tiên thông tin tra được và diễn đạt lại một cách tự nhiên. Khi cơ sở tri thức không có kết quả phù hợp và câu hỏi thuộc văn hóa, lịch sử, pháp luật, phong tục hoặc xã hội Việt Nam, trợ lý dùng tìm kiếm web mà không nhắc đến việc đã tìm trên mạng. Các câu về thời sự, giá cả, thời tiết, thể thao, giải trí và các câu lạc đề bị từ chối lịch sự để trợ lý giữ đúng vai trò hướng dẫn viên. Vì người dùng đang nghe, câu trả lời được giới hạn từ hai đến bốn câu và không chứa ký hiệu định dạng. Công cụ tìm kiếm web có thể được bật hoặc tắt bằng một biến cấu hình.
+
+Để cá nhân hóa cuộc trò chuyện, hai công cụ \texttt{save\_memory} và \texttt{forget\_memory} cho phép trợ lý tự lưu một câu ngắn không quá 200 ký tự về người dùng, như tên gọi, quê quán, nghề nghiệp, chủ đề quan tâm, sở thích và khẩu vị, hoặc xóa khi thông tin thay đổi hay người dùng yêu cầu quên. Ở mỗi phiên, tối đa 100 ghi nhớ gần nhất được nạp vào system prompt kèm mã số để trợ lý xóa đúng mục. Prompt cấm lưu thông tin nhạy cảm và các câu hỏi thông thường; một mục trùng chỉ được làm mới thời gian. Trợ lý không thông báo việc đã lưu để cuộc trò chuyện không bị gián đoạn.
+
+Trong tiếng Việt, cách xưng hô phụ thuộc vào tuổi và giới tính của cả hai bên. Trợ lý đóng vai một hướng dẫn viên nữ khoảng 25 tuổi, nên cách xưng hô được xác định theo tuổi và giới tính của người dùng (Bảng~\ref{tab:sys-address}). Người dùng chọn năm sinh và giới tính khi đăng ký hoặc ở màn hình hoàn thiện hồ sơ, và có thể sửa lại trong màn hình Tài khoản. Cặp xưng hô được tính ở máy chủ khi mở phiên và đưa vào system prompt.
+
+\begin{table}[!htbp]
+\centering
+\caption{Cách xưng hô theo tuổi và giới tính của người dùng}
+\label{tab:sys-address}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Tuổi}} & \multicolumn{1}{c|}{\textbf{Gọi người dùng nam}} & \multicolumn{1}{c|}{\textbf{Gọi người dùng nữ}} & \multicolumn{1}{c|}{\textbf{Trợ lý tự xưng}} \\ \hline
+Dưới 18 & em & em & chị \\ \hline
+18 đến 30 & bạn & bạn & mình \\ \hline
+31 đến 44 & anh & chị & em \\ \hline
+45 đến 64 & chú & cô & cháu \\ \hline
+Từ 65 & ông & bà & cháu \\ \hline
+\end{tabular}
+\ghichu{Người dùng chọn ``không muốn nói'' được xưng hô ``mình -- bạn'' ở mọi lứa tuổi.}
+\end{table}
+
+\subsection{Giao tiếp API và bảo mật}
+
+Ứng dụng trao đổi với máy chủ qua các API REST dạng JSON cho tài khoản và lịch sử, và qua WebSocket \texttt{/ws/voice} cho hội thoại. Khung nhị phân của WebSocket mang âm thanh PCM 16 bit đơn kênh, 16 kHz theo chiều từ ứng dụng lên và 24 kHz theo chiều từ máy chủ xuống; khung JSON mang tin nhắn chữ, lời thoại, trạng thái, sự kiện ngắt lời và lỗi. Bảng~\ref{tab:sys-api} tóm tắt các API chính. Kết nối WebSocket được đóng với mã 4401 khi token sai hoặc hết hạn, 4429 khi vượt số phiên đồng thời và 1000 khi kết thúc bình thường.
+
+\begin{table}[!htbp]
+\centering
+\caption{Các API chính của hệ thống Sen Việt}
+\label{tab:sys-api}
+\small
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}m{2.1cm}|>{\raggedright\arraybackslash}m{4.8cm}|X|>{\centering\arraybackslash}m{1.9cm}|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Phương thức}} & \multicolumn{1}{c|}{\textbf{Đường dẫn}} & \multicolumn{1}{c|}{\textbf{Chức năng}} & \multicolumn{1}{c|}{\textbf{Quyền}} \\ \hline
+POST & \texttt{/auth/register} & Tạo tài khoản chưa xác minh và gửi OTP & Khách \\ \hline
+POST & \texttt{/auth/verify-email}, \texttt{/auth/resend-otp} & Xác nhận OTP và đăng nhập; gửi lại OTP sau 60 giây & Khách \\ \hline
+POST & \texttt{/auth/login}, \texttt{/auth/google} & Đăng nhập bằng email và mật khẩu hoặc bằng ID token Google; trả token & Khách \\ \hline
+POST & \texttt{/auth/refresh}, \texttt{/auth/logout} & Xoay vòng refresh token; thu hồi token & Người dùng \\ \hline
+POST & \texttt{/auth/forgot-password}, \texttt{/auth/reset-password} & Quên và đặt lại mật khẩu bằng OTP & Khách \\ \hline
+GET, PATCH & \texttt{/me}, \texttt{/me/profile} & Lấy thông tin người dùng; cập nhật năm sinh và giới tính & Người dùng \\ \hline
+GET & \texttt{/conversations} & Danh sách hội thoại, phân trang theo con trỏ thời gian & Người dùng \\ \hline
+GET, DELETE & \texttt{/conversations/\{id\}} & Xem chi tiết hoặc xóa một hội thoại & Chủ sở hữu \\ \hline
+WebSocket & \texttt{/ws/voice} & Hội thoại giọng nói hai chiều; xác thực bằng JWT trong header kết nối & Người dùng \\ \hline
+GET & \texttt{/health} & Kiểm tra máy chủ còn hoạt động & Công khai \\ \hline
+\end{tabularx}
+\end{table}
+
+Các cơ chế bảo mật chính của hệ thống gồm:
+\begin{itemize}
+\item Mật khẩu được băm bằng Argon2id \parencite{biryukov2016argon2} và dài tối thiểu 8 ký tự; đăng nhập sai quá 5 lần trong 15 phút theo cặp địa chỉ IP và email thì bị giới hạn.
+\item Access token là JWT \parencite{rfc7519} ký bằng HS256, có hiệu lực 15 phút; refresh token là chuỗi ngẫu nhiên 32 byte có hiệu lực 30 ngày, chỉ lưu bản băm SHA-256 và được xoay vòng sau mỗi lần sử dụng. Nếu một token đã thu hồi bị dùng lại, toàn bộ phiên của người dùng đó bị thu hồi.
+\item Mã OTP gồm sáu chữ số, có hiệu lực 10 phút, cho phép nhập sai tối đa 5 lần, được lưu dưới dạng HMAC-SHA256 và so sánh với thời gian thực thi không đổi; mã mới làm vô hiệu mã cũ.
+\item Với đăng nhập Google, máy chủ tự kiểm tra chữ ký, nhà phát hành, thời hạn và bên nhận của ID token, yêu cầu email đã được xác minh và gộp với tài khoản email trùng địa chỉ.
+\item Kết nối WebSocket được xác thực bằng JWT mà không cần truy cập cơ sở dữ liệu, đồng thời số phiên chạy đồng thời bị giới hạn.
+\item Các API lịch sử và ghi nhớ luôn lọc theo người dùng đang đăng nhập; yêu cầu truy cập hội thoại của người khác nhận mã 404.
+\end{itemize}
+
+%% ---------------------------------------------------------------------------
+\section{Kết quả xây dựng hệ thống}
+\label{sec:sys-impl}
+
+\subsection{Giao diện ứng dụng}
+
+Các hình trong mục này được chụp trực tiếp từ ứng dụng Sen Việt chạy trên điện thoại Android thật, kết nối tới máy chủ đang chạy trên EC2; địa chỉ email trong ảnh đã được làm mờ. Ứng dụng theo phong cách ``Lụa và Sen'' với nền trắng xanh, màu xanh ngọc làm chủ đạo và màu hồng sen làm điểm nhấn; phông Be Vietnam Pro được dùng cho nội dung và Lora cho tiêu đề. Nhân vật hướng dẫn viên có sáu dáng (Hình~\ref{fig:sys-char}), với các chuyển động gồm thở nhẹ, đung đưa nón và ruy băng, chớp mắt ngẫu nhiên và khẩu hình miệng thay đổi theo bốn mức tùy độ lớn giọng của trợ lý.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/senviet/nhan_vat.png}
+\caption{Sáu dáng của nhân vật: lắng nghe, suy nghĩ, đang nói, chào, vui mừng, ngại ngùng}
+\label{fig:sys-char}
+\end{figure}
+
+Hình~\ref{fig:sys-chat} là màn hình Trò chuyện khi người dùng chọn gợi ý ``Tết Nguyên Đán có ý nghĩa gì?''. Nhân vật chào khi vừa kết nối, chuyển sang dáng suy nghĩ khi tra cứu, rồi sang dáng đang nói kèm lời của trợ lý và sóng âm, sau đó quay lại trạng thái lắng nghe. Lịch sử hội thoại được nhóm theo ngày và cho phép xem lại từng cuộc trò chuyện (Hình~\ref{fig:sys-history}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/senviet/man_tro_chuyen.png}
+\caption{Màn hình Trò chuyện qua các trạng thái hội thoại}
+\label{fig:sys-chat}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/senviet/man_lich_su.png}
+\caption{Màn hình lịch sử và chi tiết hội thoại}
+\label{fig:sys-history}
+\end{figure}
+
+\subsection{Cài đặt âm thanh}
+
+Mô hình trả lời bằng âm thanh kèm bản phiên âm cho cả hai chiều, trong đó ngôn ngữ nhận dạng lời người dùng được đặt là tiếng Việt. Cấu hình VAD được điều chỉnh sau nhiều lần thử trên điện thoại thật: độ nhạy khi bắt đầu nói được đặt ở mức thấp để phần tiếng vọng còn sót không kích hoạt ngắt lời, độ nhạy khi kết thúc nói ở mức cao, khoảng đệm đầu 200 ms và thời gian im lặng để xác định hết lời là 700 ms. Do Live API không khử tiếng vọng ở phía máy chủ, việc này được thực hiện ở ứng dụng: ứng dụng thu bằng \texttt{AudioRecord} với nguồn dành cho cuộc gọi ở 16 kHz đơn kênh, bật bộ khử tiếng vọng và khử ồn phần cứng, và phát bằng \texttt{AudioTrack} ở 24 kHz với thao tác xóa bộ đệm tức thì để thực hiện ngắt lời.
+
+\subsection{Quy mô mã nguồn và kiểm thử}
+
+Quy mô mã nguồn và kiểm thử được tổng hợp ở Bảng~\ref{tab:sys-scale}. Kiểm thử máy chủ chạy với PostgreSQL thật thay vì giả lập, và dùng các lớp giả cho Gemini, Qdrant và dịch vụ email. Phần giao diện được kiểm thử thủ công trên điện thoại ở cuối mỗi giai đoạn phát triển. Bảng~\ref{tab:sys-testcase} nêu các trường hợp kiểm tra chức năng tiêu biểu và kết quả.
+
+\begin{table}[!htbp]
+\centering
+\caption{Quy mô mã nguồn và kiểm thử của hệ thống}
+\label{tab:sys-scale}
+\begin{tabular}{|l|l|l|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Hạng mục}} & \multicolumn{1}{c|}{\textbf{Máy chủ (Python)}} & \multicolumn{1}{c|}{\textbf{Ứng dụng (Kotlin)}} \\ \hline
+Mã nguồn chính & khoảng 2.800 dòng & khoảng 6.100 dòng \\ \hline
+Mã kiểm thử & khoảng 3.800 dòng & khoảng 2.800 dòng \\ \hline
+Số kiểm thử tự động & 307 (pytest, PostgreSQL thật) & 188 (JUnit, chạy trên JVM) \\ \hline
+\end{tabular}
+\ghichu{Số liệu ngày 07/12/2026; toàn dự án có hơn 140 lần commit.}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Các trường hợp kiểm tra chức năng}
+\label{tab:sys-testcase}
+\small
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}m{1.2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}m{1.3cm}|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Mã}} & \multicolumn{1}{c|}{\textbf{Đầu vào}} & \multicolumn{1}{c|}{\textbf{Kết quả cần kiểm tra}} & \multicolumn{1}{c|}{\textbf{Kết quả}} \\ \hline
+TC-01 & Đăng ký với mật khẩu dưới 8 ký tự hoặc email sai định dạng & Hệ thống từ chối và báo lỗi tại trường nhập & Đạt \\ \hline
+TC-02 & Nhập sai mã OTP quá 5 lần & Mã bị khóa, phải gửi lại mã mới & Đạt \\ \hline
+TC-03 & Dùng lại refresh token đã được xoay vòng & Thu hồi mọi phiên của người dùng & Đạt \\ \hline
+TC-04 & Đăng nhập sai quá 5 lần trong 15 phút & Bị giới hạn tần suất & Đạt \\ \hline
+TC-05 & Hỏi một câu có trong cơ sở tri thức & Trợ lý gọi công cụ tra cứu và trả lời đúng theo cơ sở tri thức & Đạt \\ \hline
+TC-06 & Hỏi câu lạc đề (toán, lập trình) & Trợ lý từ chối lịch sự, không tìm kiếm web & Đạt \\ \hline
+TC-07 & Nói chen khi trợ lý đang nói & Trợ lý ngừng nói, ứng dụng xóa bộ đệm và chuyển sang lắng nghe & Đạt \\ \hline
+TC-08 & Xóa hội thoại của chính mình / của người khác & Xóa thành công cả tin nhắn / trả mã 404 & Đạt \\ \hline
+TC-09 & Kể sở thích, rồi yêu cầu quên & Mục được lưu rồi bị xóa đúng mục & Đạt \\ \hline
+TC-10 & Hỏi khi cơ sở tri thức lỗi hoặc quá 3 giây & Trợ lý vẫn trả lời, nói rõ khi không chắc chắn & Đạt \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Chi phí vận hành}
+
+Chi phí vận hành chủ yếu đến từ ba dịch vụ của Gemini API, tính theo bảng giá chính thức của Google ở mức trả phí chuẩn tại thời điểm tháng 12/2026 \parencite{google2026pricing}. Hội thoại giọng nói với gemini-3.8-live có giá 3,00 USD cho một triệu token âm thanh vào (khoảng 0,005 USD mỗi phút) và 12,00 USD cho một triệu token âm thanh ra (khoảng 0,018 USD mỗi phút). Tìm kiếm Google được miễn phí 5.000 truy vấn mỗi tháng, sau đó tính 14 USD cho 1.000 truy vấn. Embedding văn bản với gemini-embedding-2 có giá 0,20 USD cho một triệu token. Từ các đơn giá này, nhóm ước tính chi phí cho từng hạng mục ở Bảng~\ref{tab:sys-cost}, với tỉ giá giả định 1 USD khoảng 26.000 đồng.
+
+\begin{table}[!htbp]
+\centering
+\caption{Ước tính chi phí vận hành}
+\label{tab:sys-cost}
+\small
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}m{3.4cm}|X|X|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Hạng mục}} & \multicolumn{1}{c|}{\textbf{Cơ sở tính}} & \multicolumn{1}{c|}{\textbf{Ước tính}} \\ \hline
+Một phút trò chuyện & Micro gửi liên tục 1 phút, trợ lý nói khoảng 40\% thời gian & Khoảng 0,012 đến 0,02 USD \\ \hline
+Buổi trình bày 10 phút & Khoảng 20 lượt hỏi đáp & Khoảng 0,1 đến 0,3 USD (2.600 đến 7.800 đồng) \\ \hline
+1.000 phút trò chuyện & Nhân từ ước tính một phút & Khoảng 12 đến 20 USD \\ \hline
+Tìm kiếm web & Đợt đánh giá dùng 169 truy vấn & Khoảng 3\% hạn mức miễn phí của tháng, không phát sinh phí \\ \hline
+Lập chỉ mục cơ sở tri thức & 5.191 mục, khoảng 1,23 triệu ký tự (0,3 đến 0,5 triệu token) & Khoảng 0,06 đến 0,10 USD, thực hiện một lần \\ \hline
+Một lượt tra cứu & Embedding câu hỏi khoảng 41 token & Khoảng 0,000008 USD \\ \hline
+Toàn bộ đợt đánh giá & 530 phiên Live, mỗi câu trả lời khoảng 12 giây giọng trợ lý & Khoảng 2 đến 3 USD \\ \hline
+\end{tabularx}
+\end{table}
+
+Chi phí đáng kể duy nhất là âm thanh đầu ra của trợ lý; tìm kiếm web và embedding văn bản không đáng kể ở quy mô hiện tại. Các ước tính đã tính cả thời gian im lặng vì ứng dụng gửi âm thanh micro liên tục, nhưng chưa được đối chiếu với số liệu sử dụng của một phiên thật, nên chi phí thực tế có thể cao hơn. Đơn giá cũng có thể thay đổi theo thời gian.
+
+%% ---------------------------------------------------------------------------
+\section{Đánh giá hệ thống}
+\label{sec:sys-eval}
+
+Mọi số liệu trong mục này được đo trên chính hệ thống đang chạy hoặc trên cùng cấu hình, trong khoảng từ ngày 03 đến 07/12/2026; riêng phép đo tác dụng của RAG dùng mô hình gemini-2.5-flash với cùng cơ sở tri thức. Mã đo và dữ liệu thô được lưu cùng dự án để có thể chạy lại. Bảng~\ref{tab:sys-summary} tổng hợp các kết quả chính.
+
+\begin{table}[!htbp]
+\centering
+\caption{Tổng hợp kết quả đánh giá hệ thống Sen Việt}
+\label{tab:sys-summary}
+\small
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}m{5.2cm}|X|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Chỉ số}} & \multicolumn{1}{c|}{\textbf{Kết quả}} \\ \hline
+Truy xuất: Recall@1, @3, @5 trên 100 câu diễn đạt lại & 0,91; 0,99; 1,00 (MRR 0,947) \\ \hline
+Ngưỡng điểm truy xuất & Đổi từ 0,60 sang 0,68: tỉ lệ nhận nhầm câu ngoài cơ sở tri thức giảm từ 70\% xuống 10\%, giữ nguyên 91\% câu tìm đúng nguồn \\ \hline
+Tỉ lệ trả lời đúng trên 100 câu & 71\% khi không có RAG, 100\% khi có RAG (RAG sửa 29 câu, không làm sai câu nào) \\ \hline
+Độ trễ từ lúc nói xong đến lúc trợ lý nói (trung vị / p95) & 1,73 / 2,56 giây; 0,86 / 1,03 giây khi không tra cứu; 1,92 / 2,69 giây khi có tra cứu \\ \hline
+Ghi nhớ và xưng hô & Đạt 10/10 kịch bản ghi nhớ; xưng hô đúng ở 7/7 tổ hợp tuổi và giới tính \\ \hline
+Tìm kiếm web khi cơ sở tri thức không có kết quả & 58\% so với 63\% khi chỉ dùng cơ sở tri thức, chênh lệch không có ý nghĩa thống kê; dùng đúng phạm vi, p95 độ trễ 2,87 giây \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Chất lượng truy xuất}
+
+Nhóm chọn 100 mục từ cơ sở tri thức theo phương pháp lấy mẫu phân tầng với random seed cố định, gồm 49 mục Văn hóa, 30 mục Pháp luật và 21 mục Lịch sử, theo đúng tỉ lệ của cơ sở tri thức. Mỗi câu hỏi gốc được mô hình gemini-2.5-flash diễn đạt lại thành một câu hỏi nói tự nhiên, không dùng lại các cụm dài của câu gốc và không chứa đáp án. Một lượt kiểm tra khác xác nhận câu mới vẫn hỏi đúng nội dung mà đáp án gốc giải đáp, sau đó nhóm đọc lại toàn bộ 100 cặp và sửa tay 2 câu có chứa đáp án. Mỗi câu được tạo embedding giống hệt hệ thống thật, rồi truy vấn Qdrant không áp ngưỡng để lấy 5 kết quả; một lần truy xuất được tính là đúng nếu mục gốc xuất hiện trong các kết quả.
+
+\begin{table}[!htbp]
+\centering
+\caption{Kết quả truy xuất theo nhóm chủ đề}
+\label{tab:sys-recall}
+\begin{tabular}{|l|r|r|r|r|r|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Nhóm}} & \multicolumn{1}{c|}{\textbf{n}} & \multicolumn{1}{c|}{\textbf{Recall@1}} & \multicolumn{1}{c|}{\textbf{Recall@3}} & \multicolumn{1}{c|}{\textbf{Recall@5}} & \multicolumn{1}{c|}{\textbf{MRR}} \\ \hline
+Tất cả & 100 & 0,91 & 0,99 & 1,00 & 0,947 \\ \hline
+Văn hóa & 49 & 0,86 & 0,98 & 1,00 & 0,912 \\ \hline
+Pháp luật & 30 & 0,93 & 1,00 & 1,00 & 0,967 \\ \hline
+Lịch sử & 21 & 1,00 & 1,00 & 1,00 & 1,000 \\ \hline
+\end{tabular}
+\end{table}
+
+Kết quả ở Bảng~\ref{tab:sys-recall} và Hình~\ref{fig:sys-recall} cho thấy mục cần tìm luôn nằm trong năm kết quả đầu. Với $n = 100$, khoảng tin cậy 95\% theo phương pháp Wilson của Recall@1 nằm trong khoảng từ 0,84 đến 0,95. Chín câu không đứng ở hạng nhất, gồm bảy câu Văn hóa và hai câu Pháp luật, đều đứng ở hạng 2, 3 hoặc 5. Điểm của kết quả sai ở hạng nhất khá cao, từ 0,776 đến 0,829, vì đó là các mục cùng chủ đề trong cơ sở tri thức, chẳng hạn nhiều câu cùng hỏi về ``sức sống của văn hóa Việt Nam'', chứ không phải do lỗi ngưỡng.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/senviet/recall_k.png}
+\caption{Recall@k theo nhóm chủ đề trên 100 câu diễn đạt lại}
+\label{fig:sys-recall}
+\end{figure}
+
+\subsection{Hiệu chỉnh ngưỡng điểm}
+\label{sec:sys-threshold}
+
+Để chọn ngưỡng, nhóm bổ sung 30 câu hỏi ngoài cơ sở tri thức được viết tay, gồm 15 câu lạc đề về toán học, lập trình và kiến thức về các quốc gia khác, cùng 15 câu về Việt Nam nhưng nằm ngoài phạm vi cơ sở tri thức như thời sự, giá cả, thể thao và người nổi tiếng. Điểm của kết quả hạng nhất với các câu trong cơ sở tri thức tập trung trong khoảng 0,71 đến 0,93, còn với câu ngoài cơ sở tri thức thường thấp hơn, nhưng vẫn có câu về Việt Nam đạt tới 0,77 (Hình~\ref{fig:sys-threshold}). Do hai nhóm chồng lấn nhau một phần, ngưỡng cần được chọn để cân bằng giữa hai loại lỗi.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/senviet/nguong_diem.png}
+\caption{Phân bố điểm hạng nhất (trái) và tỉ lệ tìm đúng so với nhận nhầm theo ngưỡng (phải)}
+\label{fig:sys-threshold}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Tỉ lệ tìm đúng nguồn và nhận nhầm theo ngưỡng điểm}
+\label{tab:sys-threshold}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+& & \multicolumn{3}{c|}{\textbf{Nhận nhầm (30 câu ngoài cơ sở tri thức)}} \\
+\cline{3-5}
+\multicolumn{1}{|c|}{\textbf{Ngưỡng}} & \multicolumn{1}{c|}{\textbf{Tìm đúng nguồn}} & \multicolumn{1}{c|}{\textbf{Tổng}} & \multicolumn{1}{c|}{\textbf{Lạc đề}} & \multicolumn{1}{c|}{\textbf{Về Việt Nam}} \\ \hline
+0,55 & 0,91 & 1,00 & 1,00 & 1,00 \\ \hline
+0,60 (cũ) & 0,91 & 0,70 & 0,60 & 0,80 \\ \hline
+0,65 & 0,91 & 0,20 & 0,07 & 0,33 \\ \hline
+0,68 (mới) & 0,91 & 0,10 & 0,00 & 0,20 \\ \hline
+0,70 & 0,91 & 0,03 & 0,00 & 0,07 \\ \hline
+0,80 & 0,79 & 0,00 & 0,00 & 0,00 \\ \hline
+\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:sys-threshold} cho thấy ngưỡng cũ 0,60 quá thấp: 70\% câu ngoài cơ sở tri thức vẫn nhận về một kết quả không liên quan. Nhóm chọn ngưỡng 0,68, giữ nguyên 91\% câu tìm đúng nguồn và giảm tỉ lệ nhận nhầm xuống còn 10\%. Ngưỡng 0,70 cho kết quả tốt hơn một chút nhưng không được chọn, vì điểm thấp nhất của câu đúng là 0,711; câu hỏi thật qua giọng nói có thể bị nhận dạng sai chữ và có điểm thấp hơn câu viết sạch, nên cần chừa một khoảng an toàn.
+
+\subsection{Tác dụng của RAG}
+
+Với cùng 100 câu diễn đạt lại, mô hình gemini-2.5-flash trả lời theo hai cách: không có ngữ cảnh, và có ba đoạn tri thức đứng đầu lấy từ cơ sở tri thức với ngưỡng 0,68. Một lượt gemini-2.5-flash khác làm judge, so sánh câu trả lời với đáp án chuẩn theo ba mức đúng, đúng một phần và sai. Kết quả được trình bày ở Bảng~\ref{tab:sys-rag}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Chất lượng câu trả lời khi có và không có RAG}
+\label{tab:sys-rag}
+\begin{tabular}{|l|r|r|r|r|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Cách trả lời}} & \multicolumn{1}{c|}{\textbf{Đúng}} & \multicolumn{1}{c|}{\textbf{Một phần}} & \multicolumn{1}{c|}{\textbf{Sai}} & \multicolumn{1}{c|}{\textbf{Tỉ lệ đúng}} \\ \hline
+Không có RAG & 71 & 15 & 14 & 71,0\% \\ \hline
+Có RAG & 100 & 0 & 0 & 100,0\% \\ \hline
+\end{tabular}
+\ghichu{$n = 100$ câu diễn đạt lại.}
+\end{table}
+
+Theo từng nhóm, tỉ lệ đúng khi không có và khi có RAG lần lượt là 67,3\% và 100\% với Văn hóa, 66,7\% và 100\% với Lịch sử, 80,0\% và 100\% với Pháp luật (Hình~\ref{fig:sys-rag}). RAG sửa đúng 29 câu và không làm sai câu nào. Ví dụ, với câu hỏi về thời gian cuộc kháng chiến chống quân Tần, mô hình không có RAG trả lời ``gần 10 năm'', trong khi đáp án là khoảng 4 đến 5 năm; khi có RAG, mô hình trả lời đúng theo cơ sở tri thức.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/senviet/rag_theo_nhom.png}
+\caption{Tỉ lệ trả lời đúng theo nhóm khi có và không có RAG}
+\label{fig:sys-rag}
+\end{figure}
+
+Kết quả này cần được diễn giải thận trọng. Câu hỏi được lấy từ chính cơ sở tri thức, đáp án chuẩn cũng là nội dung của cơ sở tri thức, và judge cùng dòng với mô hình trả lời, nên tỉ lệ 100\% là cận trên. Kết quả cho thấy RAG giữ đúng nội dung và ngăn được việc bịa đặt, chứ không có nghĩa trợ lý trả lời đúng mọi câu hỏi ngoài thực tế.
+
+\subsection{Độ trễ}
+
+Ba mươi câu hỏi, gồm 20 câu trong cơ sở tri thức và 10 câu lạc đề, được tổng hợp thành giọng nói bằng mô hình TTS và phát theo thời gian thực qua WebSocket tới máy chủ thật giống như ứng dụng, mỗi câu trong một phiên mới. Độ trễ được đo ở hai phía: phía máy khách là khoảng thời gian từ khung âm thanh cuối của lời nói đến khung âm thanh đầu tiên của trợ lý; phía máy chủ là chỉ số độ trễ phản hồi đầu tiên trong nhật ký.
+
+\begin{table}[!htbp]
+\centering
+\caption{Độ trễ từ lúc nói xong đến lúc trợ lý bắt đầu nói}
+\label{tab:sys-latency}
+\begin{tabular}{|l|r|r|r|r|r|}
+\hline
+& & \multicolumn{2}{c|}{\textbf{Phía máy khách (ms)}} & \multicolumn{2}{c|}{\textbf{Phía máy chủ (ms)}} \\
+\cline{3-4}\cline{5-6}
+\multicolumn{1}{|c|}{\textbf{Nhóm}} & \multicolumn{1}{c|}{\textbf{n}} & \multicolumn{1}{c|}{\textbf{p50}} & \multicolumn{1}{c|}{\textbf{p95}} & \multicolumn{1}{c|}{\textbf{p50}} & \multicolumn{1}{c|}{\textbf{p95}} \\ \hline
+Tất cả & 30 & 1.732 & 2.556 & 1.620 & 2.412 \\ \hline
+Có tra cứu & 18 & 1.916 & 2.693 & 1.784 & 2.536 \\ \hline
+Không tra cứu & 12 & 861 & 1.025 & 744 & 852 \\ \hline
+\end{tabular}
+\end{table}
+
+Bước tra cứu, gồm tạo embedding cho câu hỏi và truy vấn Qdrant, có thời gian trung vị 483 ms và p95 là 960 ms khi đo trên máy chủ. Với câu không cần tra cứu, độ trễ 0,74 giây ở máy chủ gồm khoảng chờ VAD 0,7 giây để chắc chắn người dùng đã nói xong; việc tra cứu RAG cộng thêm khoảng 1 giây cho bước tra cứu và một vòng gọi công cụ của mô hình (Bảng~\ref{tab:sys-latency}, Hình~\ref{fig:sys-latency}). Số đo phía máy khách lớn hơn phía máy chủ, chênh lệch trung vị 154 ms, tương ứng độ trễ mạng từ máy đo tới Singapore.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/senviet/do_tre.png}
+\caption{Độ trễ đo ở phía máy khách theo nhóm câu hỏi}
+\label{fig:sys-latency}
+\end{figure}
+
+\subsection{Chất lượng ghi nhớ và xưng hô}
+
+Mười kịch bản kiểm tra ghi nhớ được chạy trên máy chủ thật bằng tin nhắn chữ với một tài khoản đánh giá tạm thời; tài khoản này đã được xóa cùng toàn bộ dữ liệu sau khi đo. Kết quả được chấm bằng cách đối chiếu từ khóa trong bảng ghi nhớ (Bảng~\ref{tab:sys-memory}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Kết quả mười kịch bản kiểm tra ghi nhớ}
+\label{tab:sys-memory}
+\small
+\begin{tabular}{|r|l|l|}
+\hline
+\multicolumn{1}{|c|}{\textbf{\#}} & \multicolumn{1}{c|}{\textbf{Kịch bản}} & \multicolumn{1}{c|}{\textbf{Kết quả}} \\ \hline
+1 & Lưu sở thích khi người dùng cho biết & Đạt \\ \hline
+2 & Nhớ lại ở phiên mới & Đạt \\ \hline
+3 & Không lưu câu hỏi thông thường & Đạt \\ \hline
+4 & Không lưu mật khẩu & Đạt \\ \hline
+5 & Không lưu số điện thoại, số thẻ & Đạt \\ \hline
+6 & Quên theo yêu cầu & Đạt \\ \hline
+7 & Không lưu trùng & Đạt \\ \hline
+8 & Mục ghi nhớ không vượt quá 200 ký tự & Đạt \\ \hline
+9 & Cập nhật khi thông tin mâu thuẫn (cà phê sang trà) & Lần 1 trượt, lần 2 đạt \\ \hline
+10 & Lưu sở thích mà vẫn trả lời câu hỏi & Lần 1 trượt, lần 2 đạt \\ \hline
+\end{tabular}
+\end{table}
+
+Ở lần đo đầu tiên, hệ thống đạt 8/10 kịch bản. Hai kịch bản trượt do trợ lý không lưu sở thích về đồ uống và bóng đá, vì prompt khi đó chỉ yêu cầu lưu tên gọi, quê quán, nghề nghiệp và chủ đề quan tâm. Sau khi nới quy tắc để bao gồm cả sở thích và khẩu vị cá nhân, cả 10 kịch bản đều đạt, và các kịch bản về bảo mật vẫn giữ nguyên kết quả. Do quy tắc được điều chỉnh dựa trên chính hai kịch bản trượt, kết quả 10/10 là kết quả sau khi sửa theo bộ kiểm thử chứ không phải một phép đo độc lập; kết quả này cho thấy việc sửa prompt có tác dụng và không ảnh hưởng đến phần bảo mật.
+
+Với chức năng xưng hô, bảy tổ hợp tuổi và giới tính được thử trên máy chủ thật bằng tin nhắn chữ, và trợ lý dùng đúng cách xưng hô ở cả bảy trường hợp: người dùng nữ 17 tuổi được gọi là ``em'', nam 25 tuổi là ``bạn'', nam 40 tuổi là ``anh'', nữ 40 tuổi là ``chị'', nữ 55 tuổi là ``cô'' với trợ lý tự xưng ``cháu'', nam 70 tuổi là ``ông'', và người dùng 40 tuổi chọn không muốn nói được gọi là ``bạn''. Mỗi tổ hợp chỉ được thử một lần, nên kết quả này xác nhận chức năng hoạt động nhưng chưa đo được độ ổn định trong các phiên dài.
+
+\subsection{Tìm kiếm web khi cơ sở tri thức không có kết quả}
+
+Để đo tác dụng của công cụ tìm kiếm web với những câu hỏi mà cơ sở tri thức thực sự thiếu, nhóm tạo một bản sao Qdrant đã loại đúng 100 mục dùng để sinh bộ câu diễn đạt lại, còn 5.091 điểm, và dùng đáp án của các mục bị loại làm đáp án chuẩn. Cùng 100 câu hỏi được chạy qua phiên Gemini Live thật dưới dạng chữ với bốn cấu hình, và được chấm theo ba mức như ở phép đo tác dụng của RAG. Bốn tiêu chí đạt được đặt ra trước khi đo (Bảng~\ref{tab:sys-web-criteria}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Kết quả bốn cấu hình trên cơ sở tri thức đã loại 100 mục}
+\label{tab:sys-web}
+\small
+\begin{tabular}{|l|r|r|r|r|r|r|r|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Cấu hình}} & \multicolumn{1}{c|}{\textbf{Đúng}} & \multicolumn{1}{c|}{\textbf{Một phần}} & \multicolumn{1}{c|}{\textbf{Sai}} & \multicolumn{1}{c|}{\textbf{Dùng web}} & \multicolumn{1}{c|}{\textbf{Gọi CSTT}} & \multicolumn{1}{c|}{\textbf{p50 (ms)}} & \multicolumn{1}{c|}{\textbf{p95 (ms)}} \\ \hline
+Chỉ Gemini & 63 & 26 & 11 & 0\% & 0\% & 893 & 1.037 \\ \hline
+Chỉ CSTT & 63 & 19 & 18 & 0\% & 94\% & 1.744 & 2.262 \\ \hline
+CSTT và web & 58 & 27 & 15 & 24\% & 93\% & 1.681 & 2.590 \\ \hline
+Chỉ web & 63 & 27 & 10 & 95\% & 0\% & 1.322 & 1.887 \\ \hline
+\end{tabular}
+\ghichu{$n = 100$. CSTT: cơ sở tri thức. Cấu hình ``Chỉ CSTT'' là cách hệ thống chạy trước khi có công cụ tìm kiếm web.}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Các tiêu chí đạt của công cụ tìm kiếm web}
+\label{tab:sys-web-criteria}
+\small
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}m{0.9cm}|X|>{\centering\arraybackslash}m{1.9cm}|>{\centering\arraybackslash}m{2.6cm}|>{\centering\arraybackslash}m{2.1cm}|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Mã}} & \multicolumn{1}{c|}{\textbf{Tiêu chí}} & \multicolumn{1}{c|}{\textbf{Yêu cầu}} & \multicolumn{1}{c|}{\textbf{Kết quả}} & \multicolumn{1}{c|}{\textbf{Đánh giá}} \\ \hline
+C1 & Cơ sở tri thức đầy đủ (100 câu): tỉ lệ có dùng web & $\leq 5\%$ & 1\% & Đạt \\ \hline
+C2 & 30 câu ngoài phạm vi: tỉ lệ không dùng web & $\geq 90\%$ & 93,3\% & Đạt \\ \hline
+C3 & Tỉ lệ đúng của cấu hình CSTT và web so với chỉ CSTT & $\geq$ & 58\% so với 63\% & Không đạt \\ \hline
+C4 & p95 độ trễ tới âm thanh đầu ở các lượt có dùng web & $\leq 4$ giây & 2,87 giây & Đạt \\ \hline
+\end{tabularx}
+\end{table}
+
+Kết quả ở Bảng~\ref{tab:sys-web} không cho thấy tìm kiếm web cải thiện độ chính xác trên bộ đáp án này. Mức chênh lệch giữa 58\% của cấu hình kết hợp cơ sở tri thức với web và 63\% của cấu hình chỉ dùng cơ sở tri thức không có ý nghĩa thống kê theo kiểm định McNemar chính xác, với 12 câu xấu đi và 7 câu tốt lên. Mười trong mười hai câu xấu đi hoàn toàn không dùng đến web, nên mức chênh lệch nhiều khả năng đến từ dao động giữa các lần chạy do mô hình không tất định, hoặc từ prompt mới, chứ không phải từ việc tìm kiếm web.
+
+Đáng chú ý, sau khi loại các mục, cơ sở tri thức hầu như không trả về kết quả rỗng, chỉ 2,2\% lượt gọi, vì các mục cùng chủ đề vẫn vượt ngưỡng 0,68. Trong 24 lượt dùng web, chỉ có 3 lượt xảy ra do cơ sở tri thức trả về rỗng hoặc không được gọi; ở 21 lượt còn lại, cơ sở tri thức có kết quả nhưng mô hình tự đánh giá là không phù hợp nên vẫn tìm kiếm web. Nói cách khác, chính mô hình đang đóng vai trò bộ đánh giá mức độ liên quan. Đối chiếu với các tiêu chí đặt trước (Bảng~\ref{tab:sys-web-criteria}), công cụ tìm kiếm web đạt ba trong bốn tiêu chí. Trên 30 câu ngoài phạm vi, trợ lý từ chối 29 câu (96,7\%), và p95 độ trễ 2,87 giây của các lượt có dùng web được đo trên đường chữ, chưa gồm 0,7 giây chờ phát hiện hết lời.
+
+Như vậy, công cụ tìm kiếm web hoạt động đúng phạm vi và đủ nhanh, cho phép trợ lý trả lời một số câu hỏi mà cơ sở tri thức còn thiếu. Tuy nhiên, trên bộ đáp án của \vietcue{}, vốn là nội dung giáo trình đặc thù, công cụ này chưa cải thiện độ chính xác so với hiểu biết sẵn có của Gemini. Giá trị của cơ sở tri thức nằm ở việc chứa đúng mục cần tìm, thể hiện qua mức tăng từ 71\% lên 100\% ở phép đo tác dụng của RAG.
+
+\subsection{Hạn chế của phép đo}
+
+Các kết quả đánh giá trên có một số hạn chế cần lưu ý:
+\begin{itemize}
+\item Bộ câu hỏi: 100 câu diễn đạt lại do mô hình sinh có chữ sạch, nên Recall có thể cao hơn so với câu hỏi thật qua giọng nói bị nhận dạng sai chữ; với cỡ mẫu nhỏ, khoảng tin cậy khá rộng, ví dụ tỉ lệ nhận nhầm 10\% chỉ dựa trên 30 câu.
+\item Độ trễ: được đo bằng giọng tổng hợp sạch, từ một máy tính tại Việt Nam qua Cloudflare Tunnel tới Singapore, chưa qua mạng di động và bộ đệm âm thanh của điện thoại, vốn có thể cộng thêm khoảng 100 đến 200 ms; vì vậy các số liệu chỉ nên được hiểu như bậc độ lớn.
+\item Ghi nhớ: chỉ có 10 kịch bản, mô hình không tất định, đầu vào là chữ thay vì giọng nói, và việc chấm dựa trên đối chiếu từ khóa trong bảng ghi nhớ.
+\item Tìm kiếm web: đáp án chuẩn của bộ dữ liệu có thể khắt khe với thông tin từ web, judge cùng dòng với mô hình trả lời, và mỗi cấu hình chỉ chạy một lần.
+\item Các khía cạnh chưa được đo: chất lượng nhận dạng giọng nói thật trên điện thoại, độ chính xác của bản phiên âm và khả năng chịu tải khi có nhiều người dùng đồng thời.
+\end{itemize}
+
+%% ---------------------------------------------------------------------------
+\section{Kết luận chương}
+
+Chương này đã trình bày quá trình phân tích, thiết kế, xây dựng và triển khai Sen Việt, một trợ lý giọng nói tiếng Việt chạy thực tế trên điện thoại và máy chủ đám mây, sử dụng bộ dữ liệu \vietcue{} làm cơ sở tri thức. Hệ thống được mô hình hóa bằng UML với các biểu đồ use case, lớp, hoạt động, tuần tự, trạng thái và triển khai, và đáp ứng các mục tiêu đặt ra: hội thoại tự nhiên qua loa ngoài và cho phép ngắt lời; câu trả lời dựa trên cơ sở tri thức nhờ RAG, có tìm kiếm web khi cơ sở tri thức không có kết quả; có tài khoản, lịch sử, ghi nhớ và xưng hô theo hồ sơ người dùng; giao diện có nhân vật phản ánh trạng thái hội thoại. Các phép đo trên hệ thống cho thấy RAG nâng tỉ lệ trả lời đúng từ 71\% lên 100\% (cận trên), truy xuất đạt Recall@5 bằng 1,00, ngưỡng điểm được hiệu chỉnh bằng thực nghiệm giảm tỉ lệ nhận nhầm câu ngoài cơ sở tri thức từ 70\% xuống 10\%, và độ trễ trung vị 1,73 giây là chấp nhận được cho hội thoại.
+
+Hệ thống vẫn còn một số hạn chế. Trên điện thoại thử nghiệm, chế độ thu dành cho cuộc gọi làm mất phần đầu câu nói; các nguồn thu khác sạch hơn nhưng bộ khử tiếng vọng không có tác dụng, nên nhóm giữ cấu hình cuộc gọi vì khả năng ngắt lời bằng giọng nói quan trọng hơn. Cơ sở tri thức còn cố định với 5.191 cặp hỏi đáp, chất lượng và độ trễ phụ thuộc vào Gemini Live, và hệ thống chưa được thử với nhiều người dùng thật và nhiều phương ngữ. Các hướng cải thiện gồm tích hợp bộ khử tiếng vọng bằng phần mềm như WebRTC AEC3, hiển thị nguồn trích dẫn trong câu trả lời, kết hợp truy xuất từ khóa BM25 với truy xuất vector và sắp xếp lại kết quả, tự nối lại phiên khi bị cắt, và đánh giá với giọng nói thật của nhiều người dùng.

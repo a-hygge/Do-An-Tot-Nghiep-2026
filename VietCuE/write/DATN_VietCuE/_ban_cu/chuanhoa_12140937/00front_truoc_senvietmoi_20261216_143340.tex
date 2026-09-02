@@ -1,0 +1,147 @@
+%% Phần mở đầu: lời cảm ơn, nhận xét, mục lục, danh mục.
+
+%% ---------------------------------------------------------------------------
+\chapter*{Lời cảm ơn}
+\addcontentsline{toc}{chapter}{LỜI CẢM ƠN}
+
+Trước hết, chúng em xin gửi lời cảm ơn sâu sắc tới quý thầy cô trong Học viện Công nghệ Bưu chính Viễn thông nói chung và Khoa Công nghệ thông tin 1 nói riêng đã luôn tận tình trong từng bài giảng và tạo điều kiện thuận lợi nhất cho chúng em trong thời gian học tập tại Học viện.
+
+Đặc biệt, chúng em xin bày tỏ lòng biết ơn sâu sắc tới TS. Đặng Hoàng Long, người đã định hướng và đồng hành cùng nhóm ngay từ những ngày đầu của đề tài, và anh Lại Đắc Việt (Adobe Research), người đã cùng tham gia nghiên cứu, góp ý về phương pháp thực nghiệm và hỗ trợ các tài nguyên cần thiết để nhóm triển khai thực nghiệm. Chúng em cũng xin gửi lời cảm ơn chân thành tới TS. Nguyễn Duy Phương, giảng viên hướng dẫn đồ án, đã tận tình chỉ bảo, nhận xét và tạo mọi điều kiện để nhóm hoàn thiện đề tài và báo cáo này.
+
+Một phần kết quả của đồ án đã được viết thành bài báo khoa học (Phụ lục~\ref{app:paper}), hiện đang ở vòng sửa chữa lớn tại tạp chí Information Processing \& Management. Chúng em xin cảm ơn các phản biện ẩn danh của ACL Rolling Review và của tạp chí đã đưa ra những nhận xét giúp nhóm bổ sung thí nghiệm và hoàn thiện phương pháp, cùng các cộng tác viên đã giúp nhóm kiểm duyệt dữ liệu và chấm câu trả lời của các mô hình.
+
+Mặc dù đã cố gắng hoàn thành đồ án trong phạm vi và khả năng của mình, chúng em chắc chắn không tránh khỏi những thiếu sót. Chúng em rất mong nhận được sự góp ý và chỉ bảo của quý thầy cô để đề tài được hoàn thiện hơn.
+
+Cuối cùng, chúng em xin cảm ơn gia đình và bạn bè đã luôn bên cạnh, động viên chúng em, và kính chúc quý thầy cô luôn mạnh khỏe, hạnh phúc và thành công trong sự nghiệp trồng người.
+
+\textbf{Một lần nữa, chúng em xin gửi lời cảm ơn chân thành và sâu sắc nhất!}
+
+\vspace{0.3cm}
+\begin{flushright}
+\begin{minipage}{7cm}
+\centering
+\textit{Hà Nội, ngày \ldots\ tháng \ldots\ năm 2026}\\
+Đại diện nhóm sinh viên thực hiện\\[1.4cm]
+\textbf{\SVa}
+\end{minipage}
+\end{flushright}
+
+%% ---------------------------------------------------------------------------
+%% Hai phiếu nhận xét theo mẫu của khoa: giảng viên hướng dẫn và giảng viên phản biện.
+\newcommand{\dongcham}{\noindent\makebox[\linewidth]{\dotfill}\\}
+\newcommand{\phieunhanxet}[2]{%
+  \chapter*{Nhận xét của #1}
+  \vspace{4pt}
+  {\setstretch{1.6}
+  \dongcham\dongcham\dongcham\dongcham\dongcham\dongcham\dongcham\dongcham
+  \dongcham\dongcham\dongcham\dongcham\dongcham\dongcham\dongcham\dongcham
+  \par}
+  \vspace{0.5cm}
+  %% Dòng điểm dàn đủ chiều ngang, thẳng hàng với các dòng chấm
+  \noindent\makebox[\linewidth][s]{\textbf{Điểm:}\ \dotfill\quad (bằng chữ:\ \dotfill)}
+  \par\vspace{0.6cm}
+  \noindent\hfill
+  \begin{minipage}[t]{8.5cm}
+  \centering
+  \textit{Hà Nội, ngày \ldots\ldots\ tháng \ldots\ldots\ năm 2026}\\[2pt]
+  \textbf{CÁN BỘ -- #2}\\[2pt]
+  \textit{(Ký, ghi rõ họ tên)}
+  \end{minipage}
+  \clearpage
+}
+%% Mục lục chỉ có một dòng "NHẬN XÉT" trỏ tới phiếu đầu tiên
+\cleardoublepage\phantomsection
+\addcontentsline{toc}{chapter}{NHẬN XÉT}
+\phieunhanxet{giảng viên hướng dẫn}{GIẢNG VIÊN HƯỚNG DẪN}
+\phieunhanxet{giảng viên phản biện}{GIẢNG VIÊN PHẢN BIỆN}
+
+%% ---------------------------------------------------------------------------
+\clearpage
+\tableofcontents
+
+%% ---------------------------------------------------------------------------
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DANH MỤC HÌNH ẢNH}
+\listoffigures
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DANH MỤC BẢNG BIỂU}
+\listoftables
+
+%% ---------------------------------------------------------------------------
+\chapter*{Danh mục từ viết tắt}
+\addcontentsline{toc}{chapter}{DANH MỤC TỪ VIẾT TẮT}
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}m{2.0cm}|>{\raggedright\arraybackslash}m{5.6cm}|>{\raggedright\arraybackslash}m{6.2cm}|}
+\hline
+\centering\arraybackslash \textbf{Viết tắt} & \centering\arraybackslash \textbf{Tên tiếng Anh} & \centering\arraybackslash \textbf{Ý nghĩa tiếng Việt} \\
+\hline
+\endhead
+AI & Artificial Intelligence & Trí tuệ nhân tạo \\ \hline
+$\alpha$ & Krippendorff's alpha & Hệ số alpha của Krippendorff \\ \hline
+API & Application Programming Interface & Giao diện lập trình ứng dụng \\ \hline
+ASR & Automatic Speech Recognition & Nhận dạng tiếng nói \\ \hline
+CLC & Cultural Lexicon Coverage & Độ phủ từ vựng văn hóa \\ \hline
+Co / Ag & Contextualised / Agnostic & Câu hỏi có / không có dấu hiệu ngữ cảnh Việt Nam \\ \hline
+CoT & Chain-of-Thought & Suy luận từng bước \\ \hline
+CPU & Central Processing Unit & Bộ xử lý trung tâm \\ \hline
+CSAT & Cultural Semantic Alignment & Thang đo mức khớp ngữ nghĩa văn hóa (0--5) \\ \hline
+CSTT & Knowledge Base & Cơ sở tri thức \\ \hline
+EM & Exact Match & Tỉ lệ trùng khớp tuyệt đối \\ \hline
+FFN & Feed-Forward Network & Mạng truyền thẳng trong mỗi lớp Transformer \\ \hline
+FR / NFR & Functional / Non-Functional Requirement & Yêu cầu chức năng / phi chức năng \\ \hline
+GPU & Graphics Processing Unit & Bộ xử lý đồ họa \\ \hline
+HTTPS & Hypertext Transfer Protocol Secure & Giao thức truyền siêu văn bản có mã hóa \\ \hline
+JSON & JavaScript Object Notation & Định dạng dữ liệu dạng văn bản có cấu trúc \\ \hline
+JWT & JSON Web Token & Chuỗi xác thực dạng JSON có chữ ký \\ \hline
+$\kappa_q$ & Quadratic-weighted Cohen's kappa & Hệ số kappa có trọng số bậc hai \\ \hline
+KTC & Confidence Interval & Khoảng tin cậy \\ \hline
+LLM & Large Language Model & Mô hình ngôn ngữ lớn \\ \hline
+MRR & Mean Reciprocal Rank & Trung bình nghịch đảo thứ hạng của kết quả đúng \\ \hline
+NER & Named Entity Recognition & Nhận dạng thực thể có tên \\ \hline
+NIM & NVIDIA Inference Microservices & Dịch vụ suy luận mô hình của NVIDIA \\ \hline
+OTP & One-Time Password & Mã xác thực dùng một lần \\ \hline
+PCM & Pulse-Code Modulation & Điều chế xung mã (định dạng âm thanh thô) \\ \hline
+PPL & Perplexity & Độ hỗn loạn (độ khó dự đoán) của mô hình \\ \hline
+RAG & Retrieval-Augmented Generation & Sinh văn bản tăng cường truy xuất \\ \hline
+REST & Representational State Transfer & Kiểu kiến trúc API dựa trên HTTP \\ \hline
+SDK & Software Development Kit & Bộ công cụ phát triển phần mềm \\ \hline
+SFT & Supervised Fine-Tuning & Tinh chỉnh có giám sát \\ \hline
+SP-A / SP-C & System Prompt A / C & Hai system prompt dùng khi sinh câu trả lời (Phụ lục~\ref{app:prompts}) \\ \hline
+TTS & Text-to-Speech & Tổng hợp tiếng nói \\ \hline
+VAD & Voice Activity Detection & Phát hiện hoạt động giọng nói \\ \hline
+WSS & WebSocket Secure & Kết nối WebSocket có mã hóa \\ \hline
+\end{longtable}
+}
+
+%% ---------------------------------------------------------------------------
+\chapter*{Danh mục thuật ngữ}
+\addcontentsline{toc}{chapter}{DANH MỤC THUẬT NGỮ}
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}m{4.0cm}|>{\raggedright\arraybackslash}m{10.0cm}|}
+\hline
+\centering\arraybackslash \textbf{Thuật ngữ} & \centering\arraybackslash \textbf{Giải thích} \\
+\hline
+\endhead
+Benchmark & Bộ dữ liệu chuẩn kèm quy trình chấm, dùng để so sánh năng lực các mô hình. \\ \hline
+Frontier model & Mô hình tiên tiến nhất ở thời điểm thực hiện, thường là mô hình closed-source quy mô lớn. \\ \hline
+Closed-source model & Mô hình đóng, không công bố trọng số; chỉ dùng được qua API của nhà cung cấp (ví dụ GPT, Gemini, Claude). \\ \hline
+Open-source model & Mô hình mã nguồn mở, công bố trọng số để tải về, tự chạy và tinh chỉnh (ví dụ Llama, Qwen, DeepSeek). \\ \hline
+Discriminator filter & Bộ lọc dùng mô hình để giữ lại những câu hỏi mà mô hình trả lời sai. \\ \hline
+Gold answer & Đáp án chuẩn của một câu hỏi, dùng làm tham chiếu khi chấm. \\ \hline
+LLM-as-a-judge & Phương pháp đánh giá câu trả lời mở bằng mô hình ngôn ngữ lớn. \\ \hline
+LLM judge & Mô hình ngôn ngữ lớn được dùng để chấm điểm câu trả lời của các mô hình khác theo rubric; gọi ngắn là judge. \\ \hline
+Rubric & Bảng tiêu chí chấm điểm mô tả ý nghĩa của từng mức điểm. \\ \hline
+Aspect-based prompt & Prompt yêu cầu judge chấm riêng từng khía cạnh rồi mới cho điểm tổng. \\ \hline
+Self-preference bias & Xu hướng LLM judge ưu ái câu trả lời do chính nó sinh ra. \\ \hline
+Control set & Tập đối chứng, xây dựng theo quy trình khác để kiểm tra một giả thuyết. \\ \hline
+Cultural lexicon & Bộ từ vựng văn hóa chuẩn (tên triều đại, lễ hội, bộ luật, thuật ngữ tôn giáo\ldots). \\ \hline
+Cue & Dấu hiệu ngữ cảnh trong câu hỏi, ví dụ cụm ``ở Việt Nam''. \\ \hline
+Paired rewrite & Viết lại cùng một câu hỏi thành nhiều phiên bản để so sánh theo cặp. \\ \hline
+Regression to the mean & Hồi quy về giá trị trung bình: điểm được chọn vì thấp thì lần đo sau thường cao hơn. \\ \hline
+Contamination & Rò rỉ dữ liệu kiểm thử vào dữ liệu huấn luyện của mô hình. \\ \hline
+\end{longtable}
+}
+

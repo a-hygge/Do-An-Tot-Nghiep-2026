@@ -1,0 +1,30 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Scale=1.0833]
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\small, text width=#1, inner sep=4pt},
+  box/.default=3.6cm,
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  node distance=4mm and 9mm]
+\node[box] (q) {Câu hỏi $q$};
+\node[box, below=of q] (y) {Đáp án chuẩn $y$};
+\node[box, below=of y] (a) {Câu trả lời của mô hình $\hat{y}$};
+\node[box, below=of a] (r) {Prompt của judge:\\ rubric và hướng dẫn chấm};
+\begin{scope}[on background layer]
+\node[draw, dashed, rounded corners=3pt, fit=(q)(y)(a)(r), inner sep=3mm,
+      label={[font=\small]above:Đầu vào của judge}] (in) {};
+\end{scope}
+\node[box=3.0cm, minimum height=2.2cm, right=12mm of in] (j)
+  {\textbf{LLM judge}\\[2pt] đối chiếu $\hat{y}$ với $y$\\ theo rubric};
+\node[box=3.4cm, right=12mm of j] (s) {Điểm nguyên $s \in \{0,\dots,5\}$\\ kèm lý do chấm};
+\node[box=3.4cm, below=12mm of s] (h) {So sánh với điểm\\ chấm của con người\\ (L1, L2, EM, $\kappa_q$, $\alpha$)};
+\draw[arr] (in) -- (j);
+\draw[arr] (j) -- (s);
+\draw[arr, dashed] (s) -- node[right, font=\footnotesize, align=left] {kiểm định\\ judge} (h);
+\end{tikzpicture}
+\end{document}

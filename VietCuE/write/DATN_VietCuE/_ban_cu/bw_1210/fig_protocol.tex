@@ -1,0 +1,30 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Scale=1.0833]
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\newcommand{\vietcue}{VietCuE}
+\newcommand{\clc}{CLC}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\small, text width=#1, inner sep=4pt},
+  box/.default=5.0cm,
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  node distance=6mm and 5mm]
+%% Hàng dưới: ba trục, căn đều quanh trục giữa a2
+\node[box, fill=green!10, minimum height=3.4cm] (a2) at (0,0) {\textbf{Trục 2: Từ vựng}\\ độ phủ từ vựng văn hóa \clc{}\\ (bộ từ vựng 175 từ khóa)\\ tính cả bản bỏ phần lặp câu hỏi\\ không dùng judge};
+\node[box, fill=orange!12, minimum height=3.4cm, left=of a2] (a1) {\textbf{Trục 1: Rubric}\\ judge GPT-5\\ chấm theo khía cạnh\\ $s \in \{0,\dots,5\}$\\ độ chính xác $= \Pr[s > 2]$\\ kiểm định với điểm chấm tay};
+\node[box, fill=blue!8, minimum height=3.4cm, right=of a2] (a3) {\textbf{Trục 3: Dấu hiệu ngữ cảnh}\\ (a) chia nhóm Co/Ag\\ (b) viết lại cùng câu hỏi:\\ v1 gốc, v2 ``Ở Việt Nam'',\\ v3 ``Ở Trung Quốc''};
+%% Hàng trên: đầu vào, căn giữa phía trên trục 2
+\node[box=5.6cm, fill=gray!12] (m) at ($(a2.north)+(3.2cm,1.9cm)$) {19 LLM sinh câu trả lời $\hat{y}$\\ (mỗi câu một lần)};
+\node[box=5.6cm, fill=gray!12] (q) at ($(a2.north)+(-3.2cm,1.9cm)$) {Câu hỏi $q$ + đáp án chuẩn $y$\\ (247 câu kiểm thử)};
+\draw[arr] (q) -- (m);
+\coordinate (mid) at ($(a2.north)+(0,0.7cm)$);
+\draw[thick] (m.south) |- (mid);
+\draw[arr] (mid) -| (a1.north);
+\draw[arr] (mid) -- (a2.north);
+\draw[arr] (mid) -| (a3.north);
+\end{tikzpicture}
+\end{document}
