@@ -1,0 +1,565 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated as
+% required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+\datalist[entry]{none/global//global/global}
+  \entry{brown2020language}{inproceedings}{}
+    \true{moreauthor}
+    \true{morelabelname}
+    \name{author}{10}{}{%
+      {{hash=BT}{%
+         family={Brown},
+         familyi={B\bibinitperiod},
+         given={Tom},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=MB}{%
+         family={Mann},
+         familyi={M\bibinitperiod},
+         given={Benjamin},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=RN}{%
+         family={Ryder},
+         familyi={R\bibinitperiod},
+         given={Nick},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=SM}{%
+         family={Subbiah},
+         familyi={S\bibinitperiod},
+         given={Melanie},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=KJD}{%
+         family={Kaplan},
+         familyi={K\bibinitperiod},
+         given={Jared\bibnamedelima D.},
+         giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+      {{hash=DP}{%
+         family={Dhariwal},
+         familyi={D\bibinitperiod},
+         given={Prafulla},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=NA}{%
+         family={Neelakantan},
+         familyi={N\bibinitperiod},
+         given={Arvind},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=SP}{%
+         family={Shyam},
+         familyi={S\bibinitperiod},
+         given={Pranav},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=SG}{%
+         family={Sastry},
+         familyi={S\bibinitperiod},
+         given={Girish},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=AA}{%
+         family={Askell},
+         familyi={A\bibinitperiod},
+         given={Amanda},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BT+1}
+    \strng{fullhash}{BTMBRNSMKJDDPNASPSGAA+1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Advances in Neural Information Processing Systems}
+    \field{pages}{1877\bibrangedash 1901}
+    \field{title}{Language Models are Few-Shot Learners}
+    \field{volume}{33}
+    \field{year}{2020}
+  \endentry
+
+  \entry{openai2023gpt4}{misc}{}
+    \name{author}{1}{}{%
+      {{hash=O}{%
+         family={{OpenAI}},
+         familyi={O\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{O1}
+    \strng{fullhash}{O1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{eprint}
+    \verb 2303.08774
+    \endverb
+    \field{howpublished}{arXiv preprint arXiv:2303.08774}
+    \field{title}{{GPT-4} Technical Report}
+    \field{eprinttype}{arXiv}
+    \field{year}{2023}
+  \endentry
+
+  \entry{yang2025qwen3}{misc}{}
+    \name{author}{1}{}{%
+      {{hash=Q}{%
+         family={{Qwen Team}},
+         familyi={Q\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{Q1}
+    \strng{fullhash}{Q1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{eprint}
+    \verb 2505.09388
+    \endverb
+    \field{howpublished}{arXiv preprint arXiv:2505.09388}
+    \field{title}{{Qwen3} Technical Report}
+    \field{eprinttype}{arXiv}
+    \field{year}{2025}
+  \endentry
+
+  \entry{naous2024camel}{inproceedings}{}
+    \name{author}{4}{}{%
+      {{hash=NT}{%
+         family={Naous},
+         familyi={N\bibinitperiod},
+         given={Tarek},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=RMJ}{%
+         family={Ryan},
+         familyi={R\bibinitperiod},
+         given={Michael\bibnamedelima J.},
+         giveni={M\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=RA}{%
+         family={Ritter},
+         familyi={R\bibinitperiod},
+         given={Alan},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=XW}{%
+         family={Xu},
+         familyi={X\bibinitperiod},
+         given={Wei},
+         giveni={W\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{NT+1}
+    \strng{fullhash}{NTRMJRAXW1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proceedings of the 62nd Annual Meeting of the Association
+  for Computational Linguistics}
+    \field{title}{Having Beer after Prayer? {M}easuring Cultural Bias in Large
+  Language Models}
+    \field{year}{2024}
+  \endentry
+
+  \entry{cao2023assessing}{article}{}
+    \name{author}{6}{}{%
+      {{hash=CY}{%
+         family={Cao},
+         familyi={C\bibinitperiod},
+         given={Yong},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=ZL}{%
+         family={Zhou},
+         familyi={Z\bibinitperiod},
+         given={Li},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=LS}{%
+         family={Lee},
+         familyi={L\bibinitperiod},
+         given={Seolhwa},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=CL}{%
+         family={Cabello},
+         familyi={C\bibinitperiod},
+         given={Laura},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=CM}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={Min},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=HD}{%
+         family={Hershcovich},
+         familyi={H\bibinitperiod},
+         given={Daniel},
+         giveni={D\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CY+1}
+    \strng{fullhash}{CYZLLSCLCMHD1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Assessing Cross-Cultural Alignment between {C}hat{GPT} and
+  Human Societies: An Empirical Study}
+    \field{journaltitle}{arXiv preprint arXiv:2303.17466}
+    \field{year}{2023}
+  \endentry
+
+  \entry{tao2024cultural}{article}{}
+    \name{author}{4}{}{%
+      {{hash=TY}{%
+         family={Tao},
+         familyi={T\bibinitperiod},
+         given={Yan},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=VO}{%
+         family={Viberg},
+         familyi={V\bibinitperiod},
+         given={Olga},
+         giveni={O\bibinitperiod},
+      }}%
+      {{hash=BRS}{%
+         family={Baker},
+         familyi={B\bibinitperiod},
+         given={Ryan\bibnamedelima S.},
+         giveni={R\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+      {{hash=KRF}{%
+         family={Kizilcec},
+         familyi={K\bibinitperiod},
+         given={Ren\'{e}\bibnamedelima F.},
+         giveni={R\bibinitperiod\bibinitdelim F\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{TY+1}
+    \strng{fullhash}{TYVOBRSKRF1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{9}
+    \field{pages}{pgae346}
+    \field{title}{Cultural Bias and Cultural Alignment of Large Language
+  Models}
+    \field{volume}{3}
+    \field{journaltitle}{PNAS Nexus}
+    \field{year}{2024}
+  \endentry
+
+  \entry{bui2025vmlu}{inproceedings}{}
+    \name{author}{11}{}{%
+      {{hash=BCT}{%
+         family={Bui},
+         familyi={B\bibinitperiod},
+         given={Cuc\bibnamedelima Thi},
+         giveni={C\bibinitperiod\bibinitdelim T\bibinitperiod},
+      }}%
+      {{hash=SNT}{%
+         family={Son},
+         familyi={S\bibinitperiod},
+         given={Nguyen\bibnamedelima Truong},
+         giveni={N\bibinitperiod\bibinitdelim T\bibinitperiod},
+      }}%
+      {{hash=TTV}{%
+         family={Trang},
+         familyi={T\bibinitperiod},
+         given={Truong\bibnamedelima Van},
+         giveni={T\bibinitperiod\bibinitdelim V\bibinitperiod},
+      }}%
+      {{hash=PLV}{%
+         family={Phung},
+         familyi={P\bibinitperiod},
+         given={Lam\bibnamedelima Viet},
+         giveni={L\bibinitperiod\bibinitdelim V\bibinitperiod},
+      }}%
+      {{hash=HPN}{%
+         family={Huy},
+         familyi={H\bibinitperiod},
+         given={Pham\bibnamedelima Nhut},
+         giveni={P\bibinitperiod\bibinitdelim N\bibinitperiod},
+      }}%
+      {{hash=LHA}{%
+         family={Le},
+         familyi={L\bibinitperiod},
+         given={Hoang\bibnamedelima Anh},
+         giveni={H\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=VQH}{%
+         family={Van},
+         familyi={V\bibinitperiod},
+         given={Quoc\bibnamedelima Huu},
+         giveni={Q\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+      {{hash=DPNT}{%
+         family={Do},
+         familyi={D\bibinitperiod},
+         given={Phong Nguyen-Thuan},
+         giveni={P\bibinitperiod\bibinitdelim N\bibinithyphendelim
+  T\bibinitperiod},
+      }}%
+      {{hash=TVLT}{%
+         family={Truc},
+         familyi={T\bibinitperiod},
+         given={Van Le\bibnamedelima Tran},
+         giveni={V\bibinitperiod\bibinitdelim L\bibinitperiod\bibinitdelim
+  T\bibinitperiod},
+      }}%
+      {{hash=CDT}{%
+         family={Chau},
+         familyi={C\bibinitperiod},
+         given={Duc\bibnamedelima Thanh},
+         giveni={D\bibinitperiod\bibinitdelim T\bibinitperiod},
+      }}%
+      {{hash=NLM}{%
+         family={Nguyen},
+         familyi={N\bibinitperiod},
+         given={Le-Minh},
+         giveni={L\bibinithyphendelim M\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Association for Computational Linguistics}%
+    }
+    \strng{namehash}{BCT+1}
+    \strng{fullhash}{BCTSNTTTVPLVHPNLHAVQHDPNTTVLTCDTNLM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proceedings of the 63rd Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}
+    \verb{doi}
+    \verb 10.18653/v1/2025.acl-long.563
+    \endverb
+    \field{pages}{11495\bibrangedash 11515}
+    \field{title}{{VMLU} Benchmarks: A Comprehensive Benchmark Toolkit for
+  {V}ietnamese {LLM}s}
+    \list{location}{1}{%
+      {Vienna, Austria}%
+    }
+    \field{year}{2025}
+  \endentry
+
+  \entry{nguyen2024villmeval}{misc}{}
+    \name{author}{3}{}{%
+      {{hash=NTH}{%
+         family={Nguyen},
+         familyi={N\bibinitperiod},
+         given={Trong-Hieu},
+         giveni={T\bibinithyphendelim H\bibinitperiod},
+      }}%
+      {{hash=LAC}{%
+         family={Le},
+         familyi={L\bibinitperiod},
+         given={Anh-Cuong},
+         giveni={A\bibinithyphendelim C\bibinitperiod},
+      }}%
+      {{hash=NVC}{%
+         family={Nguyen},
+         familyi={N\bibinitperiod},
+         given={Viet-Cuong},
+         giveni={V\bibinithyphendelim C\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{NTH+1}
+    \strng{fullhash}{NTHLACNVC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{eprint}
+    \verb 2404.11086
+    \endverb
+    \field{note}{arXiv:2404.11086}
+    \field{title}{{V}i{LLM}-Eval: A Comprehensive Evaluation Suite for
+  {V}ietnamese Large Language Models}
+    \field{eprinttype}{arXiv}
+    \field{year}{2024}
+  \endentry
+
+  \entry{susanto2025seahelm}{inproceedings}{}
+    \name{author}{10}{}{%
+      {{hash=SY}{%
+         family={Susanto},
+         familyi={S\bibinitperiod},
+         given={Yosephine},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=HAV}{%
+         family={Hulagadri},
+         familyi={H\bibinitperiod},
+         given={Adithya\bibnamedelima Venkatadri},
+         giveni={A\bibinitperiod\bibinitdelim V\bibinitperiod},
+      }}%
+      {{hash=MJR}{%
+         family={Montalan},
+         familyi={M\bibinitperiod},
+         given={Jann\bibnamedelima Railey},
+         giveni={J\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+      {{hash=NJG}{%
+         family={Ngui},
+         familyi={N\bibinitperiod},
+         given={Jian\bibnamedelima Gang},
+         giveni={J\bibinitperiod\bibinitdelim G\bibinitperiod},
+      }}%
+      {{hash=YX}{%
+         family={Yong},
+         familyi={Y\bibinitperiod},
+         given={Xianbin},
+         giveni={X\bibinitperiod},
+      }}%
+      {{hash=LWQ}{%
+         family={Leong},
+         familyi={L\bibinitperiod},
+         given={Wei\bibnamedelima Qi},
+         giveni={W\bibinitperiod\bibinitdelim Q\bibinitperiod},
+      }}%
+      {{hash=RH}{%
+         family={Rengarajan},
+         familyi={R\bibinitperiod},
+         given={Hamsawardhini},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=LP}{%
+         family={Limkonchotiwat},
+         familyi={L\bibinitperiod},
+         given={Peerat},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=MY}{%
+         family={Mai},
+         familyi={M\bibinitperiod},
+         given={Yifan},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=TWC}{%
+         family={Tjhi},
+         familyi={T\bibinitperiod},
+         given={William\bibnamedelima Chandra},
+         giveni={W\bibinitperiod\bibinitdelim C\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Association for Computational Linguistics}%
+    }
+    \strng{namehash}{SY+1}
+    \strng{fullhash}{SYHAVMJRNJGYXLWQRHLPMYTWC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Findings of the Association for Computational
+  Linguistics: ACL 2025}
+    \verb{doi}
+    \verb 10.18653/v1/2025.findings-acl.636
+    \endverb
+    \field{pages}{12308\bibrangedash 12336}
+    \field{title}{{SEA-HELM}: {S}outheast {A}sian Holistic Evaluation of
+  Language Models}
+    \list{location}{1}{%
+      {Vienna, Austria}%
+    }
+    \field{year}{2025}
+  \endentry
+
+  \entry{zheng2023judging}{inproceedings}{}
+    \name{author}{13}{}{%
+      {{hash=ZL}{%
+         family={Zheng},
+         familyi={Z\bibinitperiod},
+         given={Lianmin},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=CWL}{%
+         family={Chiang},
+         familyi={C\bibinitperiod},
+         given={Wei-Lin},
+         giveni={W\bibinithyphendelim L\bibinitperiod},
+      }}%
+      {{hash=SY}{%
+         family={Sheng},
+         familyi={S\bibinitperiod},
+         given={Ying},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=ZS}{%
+         family={Zhuang},
+         familyi={Z\bibinitperiod},
+         given={Siyuan},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=WZ}{%
+         family={Wu},
+         familyi={W\bibinitperiod},
+         given={Zhanghao},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=ZY}{%
+         family={Zhuang},
+         familyi={Z\bibinitperiod},
+         given={Yonghao},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=LZ}{%
+         family={Lin},
+         familyi={L\bibinitperiod},
+         given={Zi},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=LZ}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Zhuohan},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=LD}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Dacheng},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=XEP}{%
+         family={Xing},
+         familyi={X\bibinitperiod},
+         given={Eric\bibnamedelima P.},
+         giveni={E\bibinitperiod\bibinitdelim P\bibinitperiod},
+      }}%
+      {{hash=ZH}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Hao},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=GJE}{%
+         family={Gonzalez},
+         familyi={G\bibinitperiod},
+         given={Joseph\bibnamedelima E.},
+         giveni={J\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+      {{hash=SI}{%
+         family={Stoica},
+         familyi={S\bibinitperiod},
+         given={Ion},
+         giveni={I\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{ZL+1}
+    \strng{fullhash}{ZLCWLSYZSWZZYLZLZLDXEPZHGJESI1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Advances in Neural Information Processing Systems
+  (NeurIPS)}
+    \field{title}{Judging {LLM}-as-a-Judge with {MT}-Bench and Chatbot Arena}
+    \field{year}{2023}
+  \endentry
+\enddatalist
+\endinput
