@@ -1,0 +1,13 @@
+@startuml
+[*] --> Idle
+Idle --> Connecting : bấm micro
+Connecting --> Listening : kết nối thành công
+Connecting --> Error : lỗi kết nối
+Listening --> Searching : yêu cầu tra cứu
+Searching --> Speaking : có kết quả
+Listening --> Speaking : bot bắt đầu nói
+Speaking --> Listening : hết lượt hoặc bị ngắt lời
+Speaking --> Error : lỗi hoặc mất kết nối
+Error --> Connecting : thử lại
+Listening --> Idle : bấm dừng
+@enduml

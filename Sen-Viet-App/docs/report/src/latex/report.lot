@@ -1,0 +1,24 @@
+\contentsline {table}{\numberline {1}{\ignorespaces Công nghệ sử dụng\relax }}{4}{table.1}%
+\contentsline {table}{\numberline {2}{\ignorespaces Tài nguyên hệ thống\relax }}{5}{table.2}%
+\contentsline {table}{\numberline {3}{\ignorespaces Yêu cầu chức năng\relax }}{6}{table.3}%
+\contentsline {table}{\numberline {4}{\ignorespaces CS-01 Đăng ký và xác minh email\relax }}{10}{table.4}%
+\contentsline {table}{\numberline {5}{\ignorespaces CS-02 Đăng nhập\relax }}{11}{table.5}%
+\contentsline {table}{\numberline {6}{\ignorespaces CS-03 Đặt lại mật khẩu\relax }}{11}{table.6}%
+\contentsline {table}{\numberline {7}{\ignorespaces CS-04 Trò chuyện giọng nói và hỏi đáp\relax }}{12}{table.7}%
+\contentsline {table}{\numberline {8}{\ignorespaces CS-05 Ngắt lời bot\relax }}{12}{table.8}%
+\contentsline {table}{\numberline {9}{\ignorespaces CS-06 Ghi nhớ thông tin cá nhân\relax }}{13}{table.9}%
+\contentsline {table}{\numberline {10}{\ignorespaces CS-07 Xem và xoá lịch sử hội thoại\relax }}{13}{table.10}%
+\contentsline {table}{\numberline {11}{\ignorespaces CS-08 Cập nhật hồ sơ xưng hô\relax }}{13}{table.11}%
+\contentsline {table}{\numberline {12}{\ignorespaces Từ điển dữ liệu các bảng chính\relax }}{17}{table.12}%
+\contentsline {table}{\numberline {13}{\ignorespaces Bảng xưng hô theo tuổi và giới tính (chọn “không muốn nói”: mình – bạn ở mọi tuổi)\relax }}{33}{table.13}%
+\contentsline {table}{\numberline {14}{\ignorespaces Các API chính của Sen Việt\relax }}{34}{table.14}%
+\contentsline {table}{\numberline {15}{\ignorespaces Quy mô mã nguồn và kiểm thử (số liệu ngày 07/12/2026)\relax }}{39}{table.15}%
+\contentsline {table}{\numberline {16}{\ignorespaces Các trường hợp kiểm tra chức năng\relax }}{39}{table.16}%
+\contentsline {table}{\numberline {17}{\ignorespaces Đơn giá các dịch vụ Gemini API\relax }}{40}{table.17}%
+\contentsline {table}{\numberline {18}{\ignorespaces Ước tính chi phí cho đồ án\relax }}{40}{table.18}%
+\contentsline {table}{\numberline {19}{\ignorespaces Tổng hợp kết quả đánh giá\relax }}{41}{table.19}%
+\contentsline {table}{\numberline {20}{\ignorespaces Tỉ lệ tìm đúng và nhận nhầm theo ngưỡng điểm\relax }}{42}{table.20}%
+\contentsline {table}{\numberline {21}{\ignorespaces Chất lượng câu trả lời với và không có RAG (n = 100)\relax }}{43}{table.21}%
+\contentsline {table}{\numberline {22}{\ignorespaces Độ trễ từ lúc nói xong đến lúc bot cất tiếng\relax }}{43}{table.22}%
+\contentsline {table}{\numberline {23}{\ignorespaces Kết quả bốn cấu hình trên knowledge base bỏ 100 mục (n = 100)\relax }}{44}{table.23}%
+\contentsline {table}{\numberline {24}{\ignorespaces Các tiêu chí đạt của tool web search\relax }}{45}{table.24}%

@@ -1,0 +1,60 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+hide empty members
+
+class VoiceBridge <<Service>> {
+  +runBridge(app, live, tools, sink)
+  +uplink(app, live)
+  +downlink(live, app)
+}
+class GeminiLiveSession <<Service>> {
+  +sendAudio(pcm)
+  +sendText(text)
+  +sendToolResponse(result)
+  +events()
+}
+class LiveConfig <<Service>> {
+  +buildLiveConfig(voice, instruction, webSearch)
+}
+class KnowledgeRetriever <<Service>> {
+  -topK
+  -scoreThreshold
+  -timeoutSeconds
+  +search(query)
+}
+class GeminiEmbedder <<Service>> {
+  +embedQuery(query)
+  +embedDocument(item)
+}
+class MemoryService <<Service>> {
+  +save(userId, content)
+  +forget(userId, memoryId)
+  +list(userId)
+}
+class TranscriptRecorder <<Service>> {
+  +record(event)
+  +flush()
+}
+class PromptBuilder <<Service>> {
+  +buildSystemPrompt(name, memories, address, webSearch)
+}
+class Addressing <<Service>> {
+  +addressFor(birthYear, gender, nowYear)
+}
+class QaItem <<Entity>> {
+  -question
+  -answer
+  -category
+}
+
+VoiceBridge ..> GeminiLiveSession
+VoiceBridge ..> KnowledgeRetriever
+VoiceBridge ..> MemoryService
+VoiceBridge ..> TranscriptRecorder
+GeminiLiveSession ..> LiveConfig
+LiveConfig ..> PromptBuilder
+PromptBuilder ..> Addressing
+KnowledgeRetriever ..> GeminiEmbedder
+KnowledgeRetriever -- QaItem
+@enduml

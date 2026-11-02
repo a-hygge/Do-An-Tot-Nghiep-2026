@@ -1,0 +1,219 @@
+\documentclass[a4paper,12pt]{article}
+
+% --- Page geometry (A4: 595.28 x 841.89 bp; L=3cm, R=T=B=2cm, footskip=30pt) ---
+\usepackage[
+  a4paper,
+  left=3cm,
+  right=2cm,
+  top=2cm,
+  bottom=2cm,
+  footskip=30pt,
+  headheight=0pt,
+  headsep=0pt
+]{geometry}
+\setlength{\topskip}{12pt}
+\pagestyle{plain}
+
+% --- Fonts: TeX Gyre Termes + Latin Modern Mono only ---
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setmonofont{Latin Modern Mono}
+
+% --- Base font 13pt TeX (12.95 bp) and 1.5x line spacing (19.5pt = 19.43 bp) ---
+\usepackage[fontsize=13pt]{fontsize}
+\usepackage{setspace}
+\setstretch{1.25}
+
+% --- Paragraph layout: 1cm first-line indent, 0 parskip, justified ---
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\frenchspacing
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\makeatletter
+\@clubpenalty=10000
+\makeatother
+
+% --- Graphics, tables, lists, captions, indent/pagination guards ---
+\usepackage{indentfirst}
+\usepackage{needspace}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[titles]{tocloft}
+\usepackage{xurl}
+\usepackage{newunicodechar}
+
+% --- Labels ---
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH}
+\renewcommand{\listtablename}{DANH MỤC BẢNG}
+
+% --- Headings: TeX Gyre Termes Bold Italic, left-aligned, 1em hang ---
+\titleformat{\section}[hang]
+  {\fontsize{18pt}{22pt}\selectfont\bfseries\itshape\raggedright}
+  {\strut\thesection}
+  {1em}
+  {\strut}
+
+\titleformat{name=\section,numberless}[block]
+  {\fontsize{18pt}{22pt}\selectfont\bfseries\itshape\raggedright}
+  {}
+  {0pt}
+  {\strut}
+
+\titleformat{\subsection}[hang]
+  {\fontsize{16pt}{20pt}\selectfont\bfseries\itshape\raggedright}
+  {\thesubsection}
+  {1em}
+  {}
+
+\titleformat{name=\subsection,numberless}[block]
+  {\fontsize{16pt}{20pt}\selectfont\bfseries\itshape\raggedright}
+  {}
+  {0pt}
+  {}
+
+\titleformat{\subsubsection}[hang]
+  {\fontsize{14pt}{18pt}\selectfont\bfseries\itshape\raggedright}
+  {\thesubsubsection}
+  {1em}
+  {}
+
+% Spacing tuned to reference PDF (baseline-to-baseline targets):
+%   H1 -> H2: 40.0 bp | body -> H2: 43.9 bp | H2 -> H3: 32.9 bp
+%   H2 -> body: 28.2 bp | H3 -> body: 28.2 bp
+% Unstarred \titlespacing keeps first-paragraph indentation after headings.
+\titlespacing{\section}{0pt}{0pt}{13.45pt}
+\titlespacing{\subsection}{0pt}{19.0pt}{8.8pt}
+\titlespacing{\subsubsection}{0pt}{19.0pt}{8.8pt}
+
+% Orphan-heading guard: preserve \lastskip (e.g., \LTpost, \intextsep) when
+% sufficient vertical space remains; invoke \needspace only when a break is needed.
+\makeatletter
+\newcommand{\headingneedspace}[1]{%
+  \par
+  \ifdim\pagegoal=\maxdimen\else
+    \ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax
+      \needspace{#1}%
+    \fi
+  \fi
+}
+\makeatother
+
+% --- Table of Contents / List of Figures / List of Tables ---
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+
+\renewcommand{\cftsecfont}{\bfseries}
+\renewcommand{\cftsecpagefont}{\bfseries}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecfont}{\normalfont}
+\renewcommand{\cftsubsecpagefont}{\normalfont}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsubsecfont}{\normalfont}
+\renewcommand{\cftsubsubsecpagefont}{\normalfont}
+\renewcommand{\cftsubsubsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftfigfont}{\normalfont}
+\renewcommand{\cftfigpagefont}{\normalfont}
+\renewcommand{\cftfigleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cfttabfont}{\normalfont}
+\renewcommand{\cfttabpagefont}{\normalfont}
+\renewcommand{\cfttableader}{\cftdotfill{\cftdotsep}}
+
+\setlength{\cftbeforesecskip}{3pt}
+\setlength{\cftbeforesubsecskip}{0pt}
+\setlength{\cftbeforesubsubsecskip}{0pt}
+\setlength{\cftbeforefigskip}{0pt}
+\setlength{\cftbeforetabskip}{0pt}
+
+\setlength{\cftsecnumwidth}{2.0em}
+\setlength{\cftsubsecnumwidth}{2.6em}
+\setlength{\cftsubsubsecnumwidth}{3.4em}
+
+\setlength{\cftfigindent}{0pt}
+\renewcommand{\cftfigpresnum}{Hình\ }
+\renewcommand{\cftfigaftersnum}{:}
+\setlength{\cftfignumwidth}{4.5em}
+
+\setlength{\cfttabindent}{0pt}
+\renewcommand{\cfttabpresnum}{Bảng\ }
+\renewcommand{\cfttabaftersnum}{:}
+\setlength{\cfttabnumwidth}{4.7em}
+
+% --- Captions ---
+\DeclareCaptionFont{tablecapsize}{\fontsize{10.833pt}{12.93pt}\selectfont}
+\captionsetup{
+  font=normalfont,
+  labelfont=normalfont,
+  labelsep=colon,
+  justification=centering,
+  singlelinecheck=true,
+  hypcap=false
+}
+\captionsetup[figure]{
+  font={normalsize},
+  skip=18.58pt
+}
+\captionsetup[table]{
+  position=top,
+  font={tablecapsize},
+  skip=14.60pt
+}
+
+% --- Non-floating figure environment (exact [H] placement, no page split) ---
+\setlength{\intextsep}{15.60pt}
+\newenvironment{reportfigure}{%
+  \begin{figure}[H]\centering%
+}{%
+  \vspace{-1.82pt}\end{figure}%
+}
+
+% --- Table settings (longtable, full grid 0.4pt, 10.79bp, 16.1bp leading) ---
+\setlength{\tabcolsep}{3pt}
+\setlength{\arrayrulewidth}{0.4pt}
+\renewcommand{\arraystretch}{1.0}
+\setlength{\LTpre}{16.02pt}
+\setlength{\LTpost}{12pt}
+\setlength{\LTcapwidth}{\textwidth}
+
+\newcommand{\tablefont}{\fontsize{10.833pt}{12.93pt}\selectfont}
+\newcommand{\smalltablefont}{\fontsize{8.667pt}{10.32pt}\selectfont}
+
+% --- Note style (10.79 bp, 16.1 bp leading, no indent) ---
+\newenvironment{notepara}{%
+  \par\addvspace{4pt}\noindent\begingroup\fontsize{10.833pt}{12.93pt}\selectfont%
+}{%
+  \par\endgroup\addvspace{4pt}%
+}
+
+% --- Compact lists (leftmargin 1cm, itemsep 0) ---
+\setlist[itemize]{leftmargin=1cm, itemsep=0pt, parsep=0pt, topsep=0pt, partopsep=0pt}
+\setlist[enumerate]{leftmargin=1cm, itemsep=0pt, parsep=0pt, topsep=0pt, partopsep=0pt}
+
+% --- Reference hanging-indent item (1cm) ---
+\newcommand{\refitem}[2]{%
+  \par\noindent\hangindent=1cm\hangafter=1 [#1]~#2\par%
+}
+
+% --- Hyperref (black text, hidden link borders, PDF bookmarks + metadata) ---
+\usepackage[
+  hidelinks,
+  bookmarks=true,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  plainpages=false,
+  pdfpagelabels=true,
+  unicode=true,
+  pdftitle={Sen Việt: trợ lý giọng nói hỏi đáp văn hoá, lịch sử, pháp luật Việt Nam},
+  pdfsubject={Báo cáo đồ án tốt nghiệp},
+  pdfkeywords={speech-to-speech, RAG, Gemini Live, Android}
+]{hyperref}

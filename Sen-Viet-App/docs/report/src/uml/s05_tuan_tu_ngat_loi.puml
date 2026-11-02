@@ -1,0 +1,20 @@
+@startuml
+autonumber
+hide footbox
+actor "Người dùng" as ND
+participant "Ứng dụng" as APP
+participant "Máy chủ" as API
+participant "Gemini Live" as GL
+
+GL --> API : âm thanh trả lời đang phát
+API --> APP : khung âm thanh 24 kHz
+APP --> ND : phát qua loa, miệng nhép theo âm lượng
+ND -> APP : nói chen khi bot đang nói
+APP -> API : âm thanh PCM 16 kHz
+API -> GL : chuyển tiếp âm thanh
+GL --> API : sự kiện interrupted
+API --> APP : sự kiện interrupted
+APP -> APP : xoá bộ đệm phát ngay
+APP --> ND : dừng tiếng, chuyển sang lắng nghe
+GL --> API : phiên âm câu hỏi mới
+@enduml

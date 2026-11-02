@@ -1,0 +1,25 @@
+@startuml
+autonumber
+hide footbox
+actor "Người dùng" as ND
+participant "Ứng dụng" as APP
+participant "Máy chủ" as API
+participant "Gemini Live" as GL
+participant "Gemini Embedding" as GE
+participant "Qdrant" as QD
+
+ND -> APP : nói câu hỏi
+APP -> API : âm thanh PCM 16 kHz
+API -> GL : chuyển tiếp âm thanh
+GL --> API : phiên âm lời người dùng
+GL --> API : yêu cầu gọi tool search_culture_kb
+API --> APP : trạng thái searching
+API -> GE : tạo embedding cho câu hỏi
+GE --> API : vector 768 chiều
+API -> QD : truy vấn top 5 và ngưỡng 0,68
+QD --> API : các cặp hỏi đáp gần nhất
+API -> GL : trả kết quả tra cứu
+GL --> API : âm thanh trả lời 24 kHz và lời thoại
+API --> APP : âm thanh, lời thoại, trạng thái speaking
+APP --> ND : phát âm thanh, hiển thị lời bot
+@enduml

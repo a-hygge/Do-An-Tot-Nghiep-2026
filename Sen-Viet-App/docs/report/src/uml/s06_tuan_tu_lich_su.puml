@@ -1,0 +1,27 @@
+@startuml
+autonumber
+hide footbox
+actor "Người dùng" as ND
+participant "Ứng dụng" as APP
+participant "Máy chủ" as API
+participant "PostgreSQL" as DB
+
+ND -> APP : mở tab Lịch sử
+APP -> API : yêu cầu danh sách hội thoại
+API -> DB : lấy danh sách hội thoại của người dùng
+DB --> API : các hội thoại gần nhất
+API --> APP : danh sách theo ngày
+APP --> ND : hiển thị lịch sử
+ND -> APP : chọn một hội thoại
+APP -> API : yêu cầu chi tiết hội thoại
+API -> DB : lấy tin nhắn của hội thoại
+DB --> API : các tin nhắn
+API --> APP : chi tiết hội thoại
+APP --> ND : hiển thị lời hai bên
+ND -> APP : chọn xoá hội thoại
+APP -> API : yêu cầu xoá hội thoại
+API -> DB : xoá hội thoại và tin nhắn
+DB --> API : đã xoá
+API --> APP : xoá thành công
+APP --> ND : cập nhật danh sách
+@enduml

@@ -1,0 +1,28 @@
+\contentsline {figure}{\numberline {1}{\ignorespaces Sơ đồ Use Case tổng quan\relax }}{7}{figure.1}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Use Case quản lý tài khoản\relax }}{8}{figure.2}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Use Case trò chuyện giọng nói\relax }}{9}{figure.3}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Use Case lịch sử và hồ sơ\relax }}{10}{figure.4}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Sơ đồ kiến trúc thành phần Sen Việt\relax }}{15}{figure.5}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Biểu đồ lớp thực thể của Sen Việt\relax }}{16}{figure.6}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Sơ đồ quan hệ dữ liệu PostgreSQL của Sen Việt\relax }}{17}{figure.7}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Biểu đồ lớp chi tiết của máy chủ\relax }}{19}{figure.8}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Biểu đồ lớp chi tiết của ứng dụng Android\relax }}{20}{figure.9}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Hoạt động đăng ký và xác minh email\relax }}{21}{figure.10}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Hoạt động đăng nhập\relax }}{22}{figure.11}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Hoạt động hỏi đáp bằng giọng nói\relax }}{23}{figure.12}%
+\contentsline {figure}{\numberline {13}{\ignorespaces Hoạt động ghi nhớ thông tin cá nhân\relax }}{24}{figure.13}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Tuần tự đăng ký và xác minh email\relax }}{25}{figure.14}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Tuần tự đăng nhập bằng email và bằng Google\relax }}{26}{figure.15}%
+\contentsline {figure}{\numberline {16}{\ignorespaces Tuần tự một lượt hỏi đáp có tra cứu knowledge base\relax }}{27}{figure.16}%
+\contentsline {figure}{\numberline {17}{\ignorespaces Tuần tự hỏi đáp có web search\relax }}{28}{figure.17}%
+\contentsline {figure}{\numberline {18}{\ignorespaces Tuần tự ngắt lời bot\relax }}{29}{figure.18}%
+\contentsline {figure}{\numberline {19}{\ignorespaces Tuần tự xem và xoá lịch sử hội thoại\relax }}{30}{figure.19}%
+\contentsline {figure}{\numberline {20}{\ignorespaces Biểu đồ trạng thái của phiên hội thoại\relax }}{31}{figure.20}%
+\contentsline {figure}{\numberline {21}{\ignorespaces Sơ đồ triển khai Sen Việt\relax }}{32}{figure.21}%
+\contentsline {figure}{\numberline {22}{\ignorespaces Sáu dáng của nhân vật: Lắng nghe, Suy nghĩ, Đang nói, Chào, Vui mừng, Ngại ngùng\relax }}{36}{figure.22}%
+\contentsline {figure}{\numberline {23}{\ignorespaces Màn Trò chuyện qua các trạng thái\relax }}{37}{figure.23}%
+\contentsline {figure}{\numberline {24}{\ignorespaces Đăng nhập, đăng ký và hoàn thiện hồ sơ\relax }}{37}{figure.24}%
+\contentsline {figure}{\numberline {25}{\ignorespaces Lịch sử hội thoại nhóm theo ngày và chi tiết một cuộc trò chuyện\relax }}{38}{figure.25}%
+\contentsline {figure}{\numberline {26}{\ignorespaces Màn Tài khoản và hộp thoại sửa cách xưng hô\relax }}{38}{figure.26}%
+\contentsline {figure}{\numberline {27}{\ignorespaces Phân bố điểm top-1 (trái) và tỉ lệ tìm đúng so với nhận nhầm theo ngưỡng (phải)\relax }}{42}{figure.27}%
+\contentsline {figure}{\numberline {28}{\ignorespaces Độ trễ từ lúc nói xong đến khi bot nói (phía máy khách)\relax }}{44}{figure.28}%

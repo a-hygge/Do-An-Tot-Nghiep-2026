@@ -1,0 +1,1238 @@
+\input{preamble.tex}
+
+\begin{document}
+
+\pagenumbering{Alph}
+
+\begin{titlepage}
+\begin{center}
+\setlength{\parindent}{0pt}
+\setstretch{1.15}
+
+{\fontsize{14pt}{19pt}\selectfont\bfseries TRƯỜNG ........................................\par}
+{\fontsize{14pt}{19pt}\selectfont\bfseries KHOA ........................................\par}
+
+\vspace{0.7cm}
+{\fontsize{16pt}{22pt}\selectfont\bfseries BÁO CÁO ĐỒ ÁN TỐT NGHIỆP\par}
+
+\vspace{0.9cm}
+{\fontsize{34pt}{40pt}\selectfont\bfseries SEN VIỆT\par}
+
+\vspace{0.25cm}
+{\fontsize{15pt}{21pt}\selectfont\bfseries
+TRỢ LÝ GIỌNG NÓI HỎI ĐÁP VỀ VĂN HOÁ, LỊCH SỬ VÀ PHÁP LUẬT VIỆT NAM\\
+SỬ DỤNG GEMINI LIVE VÀ RAG (RETRIEVAL-AUGMENTED GENERATION)\par}
+
+\vspace{0.7cm}
+\includegraphics[width=5.3cm,keepaspectratio]{../figs/cover_mascot.png}
+
+\vspace{0.9cm}
+\begin{tabular}{@{}p{5.6cm}p{9.6cm}@{}}
+\textbf{Sinh viên thực hiện} & : .......................................... \\[4pt]
+\textbf{Mã số sinh viên} & : .......................................... \\[4pt]
+\textbf{Lớp} & : .......................................... \\[4pt]
+\textbf{Giảng viên hướng dẫn} & : .......................................... \\[4pt]
+\textbf{Niên khoá} & : .......................................... \\
+\end{tabular}
+
+\vfill
+{\fontsize{13pt}{19pt}\selectfont\itshape ......, tháng 12 năm 2026\par}
+\end{center}
+\end{titlepage}
+
+
+\pagenumbering{roman}
+
+\setcounter{page}{1}
+
+\headingneedspace{94bp}
+
+\phantomsection\addcontentsline{toc}{section}{LỜI CẢM ƠN}
+
+\section*{LỜI CẢM ƠN}
+
+Em xin bày tỏ lòng biết ơn sâu sắc tới ............................, giảng viên hướng dẫn, đã định hướng đề tài, góp ý về cách đặt vấn đề và cách đánh giá, và theo sát em trong suốt quá trình thực hiện đồ án.
+
+
+Em xin cảm ơn các thầy cô Khoa ...................., Trường ........................ đã truyền đạt cho em nền tảng kiến thức để có thể hoàn thành đồ án này. Em cũng xin cảm ơn nhóm tác giả bộ dữ liệu VietCuE đã công bố bộ câu hỏi đáp về văn hoá, lịch sử và pháp luật Việt Nam, là nguồn tri thức cho hệ thống của đồ án.
+
+
+Cuối cùng, em xin cảm ơn gia đình và bạn bè đã động viên, và đã dành thời gian dùng thử ứng dụng, góp ý để em hoàn thiện sản phẩm.
+
+
+\vspace{0.6cm}
+\begin{flushright}
+\textit{Em xin chân thành cảm ơn!}
+\end{flushright}
+
+\clearpage
+
+\headingneedspace{94bp}
+
+\phantomsection\addcontentsline{toc}{section}{TÓM TẮT}
+
+\section*{TÓM TẮT}
+
+Đồ án xây dựng \textbf{Sen Việt}, một ứng dụng Android cho phép người dùng hỏi đáp bằng giọng nói theo thời gian thực (speech-to-speech) về văn hoá, lịch sử và pháp luật Việt Nam. Ứng dụng kết nối qua một máy chủ trung gian tới mô hình \textit{Gemini Live}; khi gặp câu hỏi về Việt Nam, mô hình gọi một tool tra cứu trên knowledge base (KB) gồm 5.191 cặp hỏi đáp của bộ dữ liệu VietCuE (Retrieval-Augmented Generation, RAG) rồi diễn đạt lại câu trả lời bằng giọng nói. Hệ thống có tài khoản (email với mã OTP, Google), lịch sử hội thoại, ghi nhớ cá nhân, xưng hô theo năm sinh và giới tính, và một nhân vật hoạt hình phản ánh trạng thái của hội thoại.
+
+
+Hệ thống được triển khai thực tế trên một máy chủ đám mây và được đánh giá bằng số liệu đo trên chính hệ thống đang chạy. Retrieval đạt Recall@1 = 0,91 và Recall@5 = 1,00 trên 100 câu hỏi diễn đạt lại. Việc đặt ngưỡng điểm 0,68 theo thực nghiệm làm tỉ lệ nhận nhầm câu ngoài knowledge base giảm từ 70\% xuống 10\% mà không mất câu đúng nào. Có RAG, tỉ lệ trả lời đúng là 100\% so với 71\% khi không có RAG. Độ trễ từ lúc người dùng nói xong đến lúc bot cất tiếng có trung vị 1,73 giây (0,86 giây khi không tra cứu, 1,92 giây khi có tra cứu). Ghi nhớ đạt 10/10 kịch bản kiểm tra. Hệ thống có thêm tool Google Search dùng khi knowledge base không có kết quả, được đánh giá ở mục 5.9.
+
+
+\begin{notepara}
+\textbf{Từ khoá:} hội thoại giọng nói, speech-to-speech, Retrieval-Augmented Generation (RAG), Gemini Live, văn hoá Việt Nam, Android.
+\end{notepara}
+
+\headingneedspace{94bp}
+
+\vspace{0.3cm}
+
+\phantomsection\addcontentsline{toc}{section}{ABSTRACT}
+
+\section*{ABSTRACT}
+
+\textit{This project presents Sen Viet, an Android voice assistant that answers questions about Vietnamese culture, history and law in real time. A backend proxy connects the app to Gemini Live; for Vietnam-related questions the model calls a retrieval tool over 5,191 question-answer pairs from the VietCuE dataset (RAG). The system adds accounts, conversation history, personal memory, age- and gender-aware Vietnamese forms of address, and an animated character. Measured on the deployed system, retrieval reaches Recall@1 of 0.91 and Recall@5 of 1.00; tuning the score threshold to 0.68 cuts false acceptance of out-of-scope questions from 70\% to 10\%; answers are correct for 100\% of questions with RAG versus 71\% without; and the median delay from the end of the user's speech to the first audio of the bot is 1.73 s. The system also has a Google Search tool used when the knowledge base has no result, evaluated in Section 5.9.}
+
+
+\clearpage
+
+\tableofcontents
+
+\clearpage
+
+\phantomsection\addcontentsline{toc}{section}{DANH MỤC HÌNH}
+
+\listoffigures
+
+\clearpage
+
+\phantomsection\addcontentsline{toc}{section}{DANH MỤC BẢNG}
+
+\listoftables
+
+\clearpage
+
+\pagenumbering{arabic}
+
+\setcounter{page}{1}
+
+\headingneedspace{134bp}
+
+\section{MỞ ĐẦU}
+
+\subsection{Đặt vấn đề}
+
+Việc tìm hiểu văn hoá, lịch sử và pháp luật Việt Nam thường đòi hỏi người dùng tự đọc nhiều nguồn tài liệu. Trợ lý giọng nói cho phép hỏi và nghe trả lời ngay như một cuộc trò chuyện, thuận tiện hơn khi đang di chuyển hoặc với người không quen gõ phím. Tuy nhiên, các mô hình ngôn ngữ lớn trả lời tự do dễ bịa chi tiết, đặc biệt với kiến thức riêng của một quốc gia: trong thử nghiệm của đồ án, khi không có tri thức bổ trợ, mô hình trả lời sai hoặc thiếu ở 29 trên 100 câu hỏi nằm trong knowledge base (KB).
+
+
+Hai yêu cầu đặt ra: (1) cuộc hội thoại phải tự nhiên và có độ trễ thấp, cho phép ngắt lời như nói chuyện thật; (2) câu trả lời phải bám vào nguồn tri thức đáng tin cậy. Đồ án giải quyết cả hai bằng cách kết hợp mô hình hội thoại âm thanh thời gian thực với RAG (Retrieval-Augmented Generation) trên một knowledge base hỏi đáp đã được chuẩn hoá.
+
+
+\headingneedspace{106bp}
+
+\subsection{Mục tiêu}
+
+\begin{itemize}
+\item Xây dựng ứng dụng Android hỏi đáp bằng giọng nói theo thời gian thực, dùng loa ngoài, ngắt lời được, có hiển thị lời hội thoại.
+\item Tích hợp retrieval trên knowledge base gồm 5.191 cặp hỏi đáp VietCuE; câu hỏi ngoài knowledge base vẫn được trả lời nhưng chỉ trong chủ đề Việt Nam, câu lạc đề bị từ chối lịch sự.
+\item Cá nhân hoá: tài khoản, lịch sử hội thoại, ghi nhớ thông tin lâu dài về người dùng, xưng hô đúng tuổi và giới tính.
+\item Phân tích, thiết kế hệ thống bằng UML; triển khai hệ thống chạy thật và đánh giá định lượng chất lượng retrieval, tác dụng của RAG, độ trễ và chất lượng ghi nhớ.
+\end{itemize}
+
+\headingneedspace{106bp}
+
+\subsection{Phạm vi}
+
+Đồ án tập trung vào tiếng Việt trên nền tảng Android. Phạm vi gồm hội thoại giọng nói thời gian thực với Gemini Live, hỏi đáp về văn hoá, lịch sử và pháp luật Việt Nam dựa trên knowledge base, web search bổ trợ, tài khoản người dùng, xưng hô và ghi nhớ giữa các phiên, cùng việc triển khai và đánh giá hệ thống.
+
+
+\headingneedspace{106bp}
+
+\subsection{Bố cục báo cáo}
+
+Chương 2 trình bày cơ sở lý thuyết. Chương 3 giới thiệu hệ thống, công nghệ và phân tích yêu cầu bằng UML (use case). Chương 4 trình bày thiết kế hệ thống: kiến trúc, cơ sở dữ liệu, biểu đồ lớp, hoạt động, tuần tự, trạng thái, triển khai, API và bảo mật. Chương 5 trình bày kết quả xây dựng và đánh giá. Chương 6 kết luận và nêu hướng phát triển.
+
+
+\clearpage
+
+\headingneedspace{134bp}
+
+\section{CƠ SỞ LÝ THUYẾT}
+
+\subsection{Hội thoại giọng nói thời gian thực}
+
+Cách làm truyền thống nối ba khâu: nhận dạng giọng nói (ASR), mô hình ngôn ngữ, rồi tổng hợp giọng nói (TTS). Mỗi khâu cộng thêm độ trễ và làm mất sắc thái giọng. Các mô hình âm thanh gốc (native audio) nhận và sinh âm thanh trực tiếp. \textbf{Gemini Live API} cung cấp kênh WebSocket hai chiều: máy khách gửi âm thanh liên tục, mô hình gửi lại âm thanh trả lời, kèm các sự kiện như phiên âm lời người nói, hết lượt, bị ngắt lời và yêu cầu gọi hàm (function calling).
+
+
+Ba khái niệm quan trọng với đồ án: \textbf{phát hiện hoạt động giọng nói (VAD)} quyết định khi nào người dùng bắt đầu và ngừng nói; \textbf{ngắt lời (barge-in)} cho phép người dùng nói chen khi bot đang nói, lúc đó mô hình báo \textit{interrupted} và ứng dụng phải xoá ngay phần âm thanh chưa phát; và \textbf{khử tiếng vọng}, vì khi dùng loa ngoài, micro thu lại chính giọng bot và có thể bị hiểu nhầm là người dùng đang nói.
+
+
+\headingneedspace{106bp}
+
+\subsection{Retrieval tăng cường sinh (RAG)}
+
+RAG (Lewis và cộng sự, 2020) bổ sung tri thức ngoài vào mô hình ngôn ngữ: câu hỏi được chuyển thành vector (embedding), tìm các đoạn tri thức gần nhất trong cơ sở vector bằng độ tương đồng cosine, rồi đưa các đoạn đó vào ngữ cảnh để mô hình diễn đạt câu trả lời. Cách này giảm bịa đặt và cho phép cập nhật tri thức mà không huấn luyện lại mô hình.
+
+
+Trong đồ án, RAG được cài như một \textbf{công cụ (tool)} của Gemini Live tên \texttt{search\_\allowbreak{}culture\_\allowbreak{}kb}: mô hình tự quyết định gọi tool với một câu hỏi tự đứng được, máy chủ truy vấn knowledge base và trả kết quả, mô hình đọc kết quả rồi trả lời bằng giọng nói. Khi tool tra cứu không có kết quả phù hợp, mô hình được phép dùng tool Google Search tích hợp sẵn trong Gemini Live (Grounding with Google Search), chỉ cho câu hỏi về văn hoá, lịch sử, pháp luật, phong tục, xã hội Việt Nam.
+
+
+\headingneedspace{106bp}
+
+\subsection{Bộ dữ liệu VietCuE}
+
+VietCuE là bộ câu hỏi đáp về văn hoá, lịch sử và pháp luật Việt Nam gồm tập kiểm thử 247 mục (đã lọc bằng các mô hình lớn và được bốn người gán nhãn rà soát) và tập huấn luyện 5.081 mục, chia ba nhóm Culture, History, Law. Đồ án dùng cả hai tập làm knowledge base: 5.328 cặp, sau khi loại các nhóm trùng còn \textbf{5.191} cặp (Culture 2.550, Law 1.576, History 1.065). Bộ dữ liệu được phát hành theo giấy phép CC BY-NC-SA 4.0 (phi thương mại), phù hợp với mục đích học thuật của đồ án.
+
+
+\clearpage
+
+\headingneedspace{134bp}
+
+\section{PHÂN TÍCH HỆ THỐNG}
+
+\subsection{Giới thiệu hệ thống Sen Việt}
+
+Sen Việt là ứng dụng Android hỗ trợ người dùng tìm hiểu văn hoá, lịch sử và pháp luật Việt Nam bằng giọng nói. Hệ thống đặt cuộc hội thoại giọng nói ở vị trí trung tâm: người dùng hỏi bằng lời, bot trả lời bằng giọng nói trong khi hiển thị lời hội thoại, có thể bị ngắt lời giữa chừng, và tra cứu knowledge base trước khi trả lời. Chu trình sử dụng gồm \textbf{Đăng nhập → Trò chuyện → Tra cứu → Nghe trả lời → Ghi nhớ và xem lại lịch sử}.
+
+
+Đối tượng sử dụng là người dùng phổ thông, kể cả người không quen gõ phím, muốn tìm hiểu văn hoá, lịch sử, pháp luật bằng cách hỏi và nghe. Phạm vi gồm tài khoản (đăng ký, đăng nhập, đặt lại mật khẩu), hội thoại giọng nói có hỏi đáp, ghi nhớ cá nhân, xưng hô theo hồ sơ và lịch sử hội thoại.
+
+
+\textbf{Lý do chọn nền tảng Android.} Hỏi đáp bằng giọng nói gắn với thiết bị cầm tay: người dùng cần micro, loa và có thể dùng khi đang di chuyển. Android cho phép điều khiển trực tiếp việc thu và phát âm thanh, bật khử vọng và khử ồn phần cứng, và chạy được trên nhiều dòng máy phổ biến.
+
+
+\textbf{Kiến trúc lấy máy chủ trung gian làm trung tâm.} Ứng dụng chỉ thu và phát âm thanh qua một kết nối WebSocket; máy chủ giữ toàn bộ phiên với Gemini Live, xử lý tool tra cứu, ghi nhớ và lịch sử. Khoá API của Gemini nhờ đó chỉ nằm trên máy chủ.
+
+
+\headingneedspace{140bp}
+
+\subsection{Tài nguyên hệ thống và công nghệ sử dụng}
+
+\subsubsection{Mô hình Client–Server và công nghệ}
+
+Hệ thống theo mô hình Client–Server: ứng dụng Android (client) kết nối tới máy chủ FastAPI qua HTTPS cho tài khoản và lịch sử, và qua WebSocket (WSS) cho hội thoại giọng nói. Máy chủ lưu tài khoản, lịch sử và ghi nhớ trong PostgreSQL, lưu knowledge base dạng vector trong Qdrant, và gọi các dịch vụ Gemini để hội thoại và tạo embedding.
+
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\arraybackslash}p{76.42pt}|>{\arraybackslash}p{198.68pt}|>{\arraybackslash}p{152.83pt}|}
+\caption{Công nghệ sử dụng} \\
+\hline
+\textbf{Thành phần} & \textbf{Công nghệ} & \textbf{Vai trò} \\ \hline
+\endfirsthead
+\textbf{Thành phần} & \textbf{Công nghệ} & \textbf{Vai trò} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+Ứng dụng Android & Kotlin 2.0, Jetpack Compose, Material 3, OkHttp, kotlinx-serialization, Coroutines & Giao diện, thu và phát âm thanh, WebSocket, đăng nhập \\ \hline
+Máy chủ API & FastAPI (Python 3.12), uvicorn, SQLAlchemy bất đồng bộ, Alembic & Cung cấp /\allowbreak{}ws/\allowbreak{}voice và REST, xác thực, ghi lịch sử \\ \hline
+Cơ sở dữ liệu & PostgreSQL 16 & Lưu tài khoản, OTP, refresh token, ghi nhớ, hội thoại, tin nhắn \\ \hline
+Cơ sở vector & Qdrant 1.17 & Lưu 5.191 vector của knowledge base, truy vấn cosine \\ \hline
+Mô hình hội thoại & Gemini Live (gemini-3.8-live), Google Search tích hợp & Nghe, nói, gọi tool; web search khi knowledge base không có kết quả \\ \hline
+Embedding & gemini-embedding-2 (768 chiều) & Biểu diễn câu hỏi và mục hỏi đáp \\ \hline
+Hạ tầng & Docker Compose, Cloudflare Tunnel, AWS EC2 & Chạy và công khai máy chủ qua HTTPS và WSS \\ \hline
+\end{longtable}
+}
+
+\textbf{Lý do lựa chọn.} Gemini Live cung cấp hội thoại âm thanh hai chiều có ngắt lời và gọi hàm nên không cần ghép ASR và TTS riêng. FastAPI chạy bất đồng bộ phù hợp với việc giữ nhiều kết nối WebSocket. PostgreSQL bảo đảm ràng buộc khoá ngoại và xoá dây chuyền. Qdrant chạy nhẹ trên máy chủ nhỏ. Jetpack Compose giúp dựng giao diện nhân vật hoạt hình với chuyển động mượt.
+
+
+\headingneedspace{162bp}
+
+\subsubsection{Tài nguyên hệ thống}
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\arraybackslash}p{93.07pt}|>{\arraybackslash}p{341.26pt}|}
+\caption{Tài nguyên hệ thống} \\
+\hline
+\textbf{Hạng mục} & \textbf{Giá trị} \\ \hline
+\endfirsthead
+\textbf{Hạng mục} & \textbf{Giá trị} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+Máy chủ & AWS EC2 đặt tại Singapore, 2 vCPU, 2 GB RAM (dùng chung với các dự án khác) \\ \hline
+Môi trường chạy & Docker Compose: backend (python:3.12-slim), postgres:16-alpine, qdrant/\allowbreak{}qdrant:v1.17.0, cloudflare/\allowbreak{}cloudflared \\ \hline
+Địa chỉ công khai & voicebot.sonktx.io.vn (HTTPS và WSS qua Cloudflare Tunnel, không mở cổng vào) \\ \hline
+Thiết bị thử nghiệm & Điện thoại Android thật (Xiaomi Poco F3); ứng dụng minSdk 24, targetSdk 35 \\ \hline
+Thư viện chính & FastAPI, google-genai 3.x, qdrant-client 1.17, SQLAlchemy 2, Argon2, PyJWT; Compose BOM 2024.12.01, OkHttp 4.12 \\ \hline
+\end{longtable}
+}
+
+\headingneedspace{140bp}
+
+\subsection{Phân tích yêu cầu hệ thống}
+
+\subsubsection{Mô tả hệ thống bằng ngôn ngữ tự nhiên}
+
+\textbf{Mục đích.} Giúp người dùng tìm hiểu văn hoá, lịch sử, pháp luật Việt Nam bằng cách hỏi đáp giọng nói tự nhiên, với câu trả lời bám vào knowledge base đã chuẩn hoá.
+
+
+\textbf{Đối tượng.} Khách chưa đăng nhập (đăng ký, đăng nhập, đặt lại mật khẩu) và người dùng đã đăng nhập (trò chuyện, xem lịch sử, quản lý hồ sơ). Các tác nhân ngoài hệ thống gồm Gemini Live (sinh giọng nói và gọi tool), Google Search (tra cứu web), dịch vụ email (gửi OTP) và Google (xác thực ID token).
+
+
+\textbf{Dữ liệu đầu vào.} Âm thanh micro (PCM 16 bit, mono, 16 kHz), tin nhắn chữ từ câu hỏi gợi ý (tối đa 500 ký tự), thông tin tài khoản (email, mật khẩu, tên, năm sinh, giới tính), mã OTP sáu số.
+
+
+\textbf{Dữ liệu đầu ra.} Âm thanh trả lời (PCM 24 kHz), lời thoại hai bên theo thời gian thực, trạng thái hội thoại (đang nghe, đang tra cứu, đang nói), lịch sử hội thoại, và thông báo lỗi khi có sự cố; không lưu âm thanh.
+
+
+\textbf{Luồng tổng thể.} Người dùng đăng nhập, bấm micro để mở phiên. Máy chủ mở phiên với Gemini Live kèm system prompt có tên, cách xưng hô và các ghi nhớ. Khi người dùng hỏi về Việt Nam, mô hình gọi tool tra cứu knowledge base; nếu không có kết quả phù hợp có thể dùng web search. Câu trả lời được phát bằng giọng nói, người dùng có thể nói chen để ngắt. Lời thoại được lưu vào lịch sử; thông tin có ích lâu dài được bot ghi nhớ.
+
+
+\headingneedspace{145bp}
+
+\subsubsection{Yêu cầu chức năng}
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\centering\arraybackslash}p{35.66pt}|>{\arraybackslash}p{315.85pt}|>{\centering\arraybackslash}p{76.42pt}|}
+\caption{Yêu cầu chức năng} \\
+\hline
+\textbf{Mã} & \textbf{Mô tả} & \textbf{Actor} \\ \hline
+\endfirsthead
+\textbf{Mã} & \textbf{Mô tả} & \textbf{Actor} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+FR-01 & Đăng ký bằng email, xác minh bằng mã OTP sáu số, gửi lại OTP & Khách \\ \hline
+FR-02 & Đăng nhập bằng email và mật khẩu; đăng nhập bằng Google & Khách \\ \hline
+FR-03 & Quên mật khẩu và đặt lại mật khẩu bằng OTP & Khách \\ \hline
+FR-04 & Hội thoại giọng nói liên tục, dùng loa ngoài, nói chen để ngắt bot & Người dùng \\ \hline
+FR-05 & Hiển thị lời người dùng và lời bot theo thời gian thực; báo trạng thái đang tra cứu & Người dùng \\ \hline
+FR-06 & Tra cứu knowledge base 5.191 cặp hỏi đáp (RAG) khi câu hỏi liên quan Việt Nam & Người dùng \\ \hline
+FR-07 & Câu hỏi ngoài knowledge base: dùng web search hoặc hiểu biết của mô hình chỉ trong chủ đề Việt Nam; câu lạc đề thì từ chối lịch sự & Người dùng \\ \hline
+FR-08 & Chọn câu hỏi gợi ý để hỏi nhanh & Người dùng \\ \hline
+FR-09 & Ghi nhớ thông tin cá nhân có ích lâu dài; quên khi người dùng yêu cầu & Người dùng \\ \hline
+FR-10 & Xưng hô theo năm sinh và giới tính; hoàn thiện hồ sơ và sửa cách xưng hô & Người dùng \\ \hline
+FR-11 & Xem danh sách lịch sử, xem chi tiết và xoá hội thoại & Người dùng \\ \hline
+FR-12 & Nhân vật hoạt hình phản ánh trạng thái hội thoại, miệng nhép theo âm lượng giọng bot & Người dùng \\ \hline
+\end{longtable}
+}
+
+\headingneedspace{547bp}
+
+\subsubsection{Sơ đồ Use Case tổng quan}
+
+Hệ thống có hai actor người dùng: \textbf{Khách} (chưa đăng nhập) và \textbf{Người dùng} (đã đăng nhập). Có bốn actor ngoài hệ thống: Gemini Live, Google Search, dịch vụ email và Google, vì hệ thống gọi các dịch vụ này qua mạng. Qdrant, PostgreSQL và bộ nhúng văn bản là thành phần bên trong hệ thống nên không được biểu diễn như actor. Hình 1 nêu các nhóm chức năng của từng actor; ba sơ đồ tiếp theo mô tả chi tiết từng nhóm.
+
+
+\begin{reportfigure}
+\includegraphics[width=11.32cm,height=11.00cm,keepaspectratio]{../diagrams/uml/h01_usecase_tong_quan.png}
+\caption{Sơ đồ Use Case tổng quan}
+\end{reportfigure}
+
+\headingneedspace{489bp}
+
+\subsubsection{Use Case quản lý tài khoản}
+
+Hình 2 mô tả các chức năng tài khoản. Quan hệ \textit{include} thể hiện bước bắt buộc: đăng ký bao gồm xác minh email bằng OTP, quên mật khẩu bao gồm đặt lại mật khẩu. Quan hệ \textit{extend} thể hiện hành vi tuỳ chọn: gửi lại mã OTP mở rộng bước xác minh.
+
+
+\begin{reportfigure}
+\includegraphics[width=12.67cm,height=11.00cm,keepaspectratio]{../diagrams/uml/h02_usecase_tai_khoan.png}
+\caption{Use Case quản lý tài khoản}
+\end{reportfigure}
+
+\headingneedspace{449bp}
+
+\subsubsection{Use Case trò chuyện giọng nói}
+
+Hình 3 mô tả chức năng trò chuyện. Trò chuyện giọng nói luôn bao gồm (\textit{include}) tra cứu knowledge base khi câu hỏi liên quan Việt Nam; web search và ghi nhớ thông tin cá nhân là hành vi tuỳ chọn (\textit{extend}).
+
+
+\begin{reportfigure}
+\includegraphics[width=15.50cm,height=9.61cm,keepaspectratio]{../diagrams/uml/h03_usecase_tro_chuyen.png}
+\caption{Use Case trò chuyện giọng nói}
+\end{reportfigure}
+
+\headingneedspace{489bp}
+
+\subsubsection{Use Case lịch sử và hồ sơ}
+
+Hình 4 mô tả các chức năng của người dùng đã đăng nhập: xem danh sách và chi tiết lịch sử hội thoại, xoá hội thoại, xem thông tin tài khoản, sửa cách xưng hô và hoàn thiện hồ sơ.
+
+
+\begin{reportfigure}
+\includegraphics[width=14.97cm,height=11.00cm,keepaspectratio]{../diagrams/uml/h04_usecase_lich_su_ho_so.png}
+\caption{Use Case lịch sử và hồ sơ}
+\end{reportfigure}
+
+\headingneedspace{104bp}
+
+\subsubsection{Đặc tả các Use Case}
+
+Các bảng dưới đây mô tả các use case chính.
+
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\arraybackslash}p{93.07pt}|>{\arraybackslash}p{341.26pt}|}
+\caption{CS-01 Đăng ký và xác minh email} \\
+\hline
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+\endfirsthead
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+Actor & Khách; dịch vụ email \\ \hline
+Mục tiêu & Tạo tài khoản và xác minh địa chỉ email \\ \hline
+Kích hoạt & Khách chọn “Đăng ký” \\ \hline
+Tiền điều kiện & Email chưa gắn với tài khoản đã xác minh \\ \hline
+Hậu điều kiện & Tài khoản được tạo và email được xác minh; ứng dụng có access token và refresh token hợp lệ \\ \hline
+Luồng chính & 1. Khách nhập email, mật khẩu, tên, năm sinh, giới tính. 2. Hệ thống kiểm tra định dạng. 3. Hệ thống băm mật khẩu và lưu tài khoản chưa xác minh. 4. Hệ thống gửi mã OTP sáu số qua email. 5. Khách nhập OTP. 6. Hệ thống đối chiếu mã và hạn dùng, đánh dấu email đã xác minh. 7. Hệ thống cấp token và mở màn Trò chuyện. \\ \hline
+Luồng thay thế & 5a. Khách chọn “Gửi lại mã” → hệ thống tạo OTP mới, vô hiệu mã cũ (cách nhau tối thiểu 60 giây). \\ \hline
+Ngoại lệ & 2a. Email sai định dạng hoặc mật khẩu dưới 8 ký tự → báo lỗi tại trường. 3a. Email đã có tài khoản xác minh → báo email đã tồn tại. 6a. Mã sai → tăng số lần sai; quá 5 lần thì khoá mã và yêu cầu gửi lại. 6b. Mã hết hạn (10 phút) → yêu cầu gửi lại. \\ \hline
+\end{longtable}
+}
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\arraybackslash}p{93.07pt}|>{\arraybackslash}p{341.26pt}|}
+\caption{CS-02 Đăng nhập} \\
+\hline
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+\endfirsthead
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+Actor & Khách; Google \\ \hline
+Mục tiêu & Truy cập không gian trò chuyện của tài khoản \\ \hline
+Kích hoạt & Khách mở ứng dụng hoặc chọn “Đăng nhập” \\ \hline
+Tiền điều kiện & Tài khoản đã đăng ký và đã xác minh email \\ \hline
+Hậu điều kiện & Có phiên đăng nhập hợp lệ; token được lưu trong Keystore của thiết bị \\ \hline
+Luồng chính & 1. Khách nhập email và mật khẩu. 2. Hệ thống đối chiếu mật khẩu băm Argon2id. 3. Hệ thống cấp access token (15 phút) và refresh token (30 ngày). 4. Ứng dụng lưu token và mở màn Trò chuyện. \\ \hline
+Luồng thay thế & 1a. Khách chọn đăng nhập Google → ứng dụng lấy ID token; hệ thống kiểm tra chữ ký, hạn dùng, email đã xác minh và gộp vào tài khoản cùng email. 1b. Khi mở lại ứng dụng có refresh token còn hạn → hệ thống phát token mới (xoay vòng), không cần nhập lại. \\ \hline
+Ngoại lệ & 2a. Sai email hoặc mật khẩu → báo lỗi chung, không cấp token. 2b. Quá 5 lần sai trong 15 phút theo cặp (IP, email) → tạm khoá. 1c. Refresh token đã thu hồi bị trình lại → thu hồi mọi phiên của người dùng và yêu cầu đăng nhập lại. \\ \hline
+\end{longtable}
+}
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\arraybackslash}p{93.07pt}|>{\arraybackslash}p{341.26pt}|}
+\caption{CS-03 Đặt lại mật khẩu} \\
+\hline
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+\endfirsthead
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+Actor & Khách; dịch vụ email \\ \hline
+Mục tiêu & Lấy lại quyền truy cập khi quên mật khẩu \\ \hline
+Tiền điều kiện & Tài khoản đã đăng ký \\ \hline
+Hậu điều kiện & Mật khẩu mới được lưu; các refresh token cũ bị thu hồi \\ \hline
+Luồng chính & 1. Khách nhập email và chọn “Quên mật khẩu”. 2. Hệ thống gửi OTP đặt lại. 3. Khách nhập OTP và mật khẩu mới. 4. Hệ thống kiểm tra mã, băm và lưu mật khẩu mới. 5. Hệ thống báo thành công và chuyển về màn Đăng nhập. \\ \hline
+Ngoại lệ & 3a. Mã sai hoặc hết hạn → báo lỗi, không đổi mật khẩu. 3b. Mật khẩu mới dưới 8 ký tự → báo lỗi. \\ \hline
+\end{longtable}
+}
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\arraybackslash}p{93.07pt}|>{\arraybackslash}p{341.26pt}|}
+\caption{CS-04 Trò chuyện giọng nói và hỏi đáp} \\
+\hline
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+\endfirsthead
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+Actor & Người dùng; Gemini Live \\ \hline
+Mục tiêu & Nghe câu trả lời đúng cho câu hỏi về văn hoá, lịch sử, pháp luật Việt Nam bằng giọng nói \\ \hline
+Kích hoạt & Người dùng bấm micro ở màn Trò chuyện \\ \hline
+Tiền điều kiện & Đã đăng nhập; thiết bị có micro và kết nối mạng; số phiên đồng thời chưa vượt giới hạn \\ \hline
+Hậu điều kiện & Lượt hội thoại được lưu vào lịch sử (chỉ văn bản); trạng thái quay về lắng nghe \\ \hline
+Luồng chính & 1. Người dùng bấm micro. 2. Ứng dụng mở WebSocket, máy chủ mở phiên Gemini Live với system prompt cá nhân hoá. 3. Người dùng nói câu hỏi. 4. Mô hình phiên âm và gọi tool tra cứu knowledge base. 5. Máy chủ báo trạng thái “đang tra cứu”, tạo embedding và truy vấn Qdrant (top 5, ngưỡng 0,68). 6. Mô hình nhận kết quả, soạn câu trả lời ngắn. 7. Máy chủ chuyển âm thanh và lời thoại về ứng dụng. 8. Ứng dụng phát giọng nói, hiển thị lời, nhép miệng nhân vật. \\ \hline
+Luồng thay thế & 4a. Câu hỏi không liên quan Việt Nam → bot từ chối lịch sự, gợi ý chủ đề. 5a. Knowledge base không có kết quả phù hợp và câu hỏi thuộc văn hoá, lịch sử, pháp luật → mô hình dùng web search (không nói ra nguồn). 3a. Người dùng bấm câu hỏi gợi ý → gửi như tin nhắn chữ. \\ \hline
+Ngoại lệ & 2a. Mất kết nối hoặc quá số phiên → báo lỗi, nhân vật ngại ngùng, nút Thử lại. 5b. Tra cứu lỗi hoặc quá 3 giây → trả ghi chú tạm lỗi, bot vẫn trả lời bằng hiểu biết và nói rõ khi không chắc. \\ \hline
+\end{longtable}
+}
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\arraybackslash}p{93.07pt}|>{\arraybackslash}p{341.26pt}|}
+\caption{CS-05 Ngắt lời bot} \\
+\hline
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+\endfirsthead
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+Actor & Người dùng \\ \hline
+Mục tiêu & Chen ngang để bot ngừng nói và nghe câu hỏi mới \\ \hline
+Tiền điều kiện & Phiên đang mở, bot đang phát giọng nói \\ \hline
+Hậu điều kiện & Phần âm thanh chưa phát bị xoá; trạng thái chuyển sang lắng nghe \\ \hline
+Luồng chính & 1. Người dùng nói chen khi bot đang nói. 2. Máy chủ chuyển âm thanh cho Gemini Live. 3. Mô hình phát hiện giọng nói và báo \textit{interrupted}. 4. Máy chủ chuyển sự kiện xuống ứng dụng. 5. Ứng dụng xoá ngay bộ đệm phát. 6. Hệ thống tiếp tục nghe câu hỏi mới. \\ \hline
+Ngoại lệ & 1a. Tiếng vọng từ loa bị hiểu nhầm là giọng người → ứng dụng dùng chế độ thu dành cho cuộc gọi, bật khử vọng và khử ồn phần cứng để giảm. \\ \hline
+\end{longtable}
+}
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\arraybackslash}p{93.07pt}|>{\arraybackslash}p{341.26pt}|}
+\caption{CS-06 Ghi nhớ thông tin cá nhân} \\
+\hline
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+\endfirsthead
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+Actor & Người dùng; Gemini Live \\ \hline
+Mục tiêu & Bot nhớ thông tin lâu dài về người dùng để trò chuyện sau cá nhân hoá hơn \\ \hline
+Tiền điều kiện & Phiên trò chuyện đang mở \\ \hline
+Hậu điều kiện & Bảng ghi nhớ của người dùng được thêm, làm mới hoặc xoá mục tương ứng \\ \hline
+Luồng chính & 1. Người dùng kể thông tin cá nhân (tên gọi, quê quán, nghề nghiệp, sở thích, khẩu vị). 2. Mô hình quyết định thông tin có ích lâu dài và không nhạy cảm. 3. Mô hình gọi tool \textit{save\_memory} với một câu ngắn. 4. Máy chủ chuẩn hoá, kiểm tra độ dài (tối đa 200 ký tự) và lưu. 5. Phiên sau, tối đa 100 ghi nhớ gần nhất được nạp vào system prompt. \\ \hline
+Luồng thay thế & 3a. Đã có mục trùng → chỉ làm mới thời gian. 3b. Người dùng yêu cầu quên → mô hình gọi \textit{forget\_memory} kèm mã số, máy chủ xoá đúng mục của người dùng. \\ \hline
+Ngoại lệ & 2a. Thông tin nhạy cảm (sức khoẻ, tài chính, mật khẩu, số giấy tờ, địa chỉ cụ thể) hoặc câu hỏi thông thường → không lưu. 4a. Nội dung rỗng hoặc mã số sai → từ chối. \\ \hline
+\end{longtable}
+}
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\arraybackslash}p{93.07pt}|>{\arraybackslash}p{341.26pt}|}
+\caption{CS-07 Xem và xoá lịch sử hội thoại} \\
+\hline
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+\endfirsthead
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+Actor & Người dùng \\ \hline
+Mục tiêu & Xem lại và xoá các cuộc trò chuyện đã có \\ \hline
+Tiền điều kiện & Đã đăng nhập \\ \hline
+Hậu điều kiện & Danh sách phản ánh thay đổi; hội thoại bị xoá thì tin nhắn cũng bị xoá \\ \hline
+Luồng chính & 1. Người dùng mở tab Lịch sử. 2. Hệ thống trả danh sách hội thoại gần nhất, nhóm theo ngày. 3. Người dùng chọn một hội thoại. 4. Hệ thống hiển thị lời hai bên theo thứ tự. 5. Người dùng chọn xoá. 6. Hệ thống xoá hội thoại và cập nhật danh sách. \\ \hline
+Ngoại lệ & 4a. Hội thoại không tồn tại hoặc của người khác → trả 404, không hiển thị nội dung. 2a. Lỗi cơ sở dữ liệu → trả 503 và ứng dụng báo lỗi. \\ \hline
+\end{longtable}
+}
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\arraybackslash}p{93.07pt}|>{\arraybackslash}p{341.26pt}|}
+\caption{CS-08 Cập nhật hồ sơ xưng hô} \\
+\hline
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+\endfirsthead
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+Actor & Người dùng \\ \hline
+Mục tiêu & Để bot xưng hô đúng tuổi và giới tính \\ \hline
+Tiền điều kiện & Đã đăng nhập \\ \hline
+Hậu điều kiện & Năm sinh và giới tính được lưu; phiên sau dùng cặp xưng hô tính theo hồ sơ mới \\ \hline
+Luồng chính & 1. Người dùng mở tab Tài khoản và chọn sửa cách xưng hô. 2. Người dùng chọn năm sinh (bánh xe cuộn) và giới tính. 3. Ứng dụng gửi yêu cầu cập nhật hồ sơ. 4. Máy chủ kiểm tra năm sinh hợp lệ và lưu. 5. Giao diện hiển thị hồ sơ mới. \\ \hline
+Luồng thay thế & 1a. Tài khoản Google hoặc tài khoản cũ chưa có hồ sơ → ứng dụng hiện màn hoàn thiện hồ sơ ngay sau khi đăng nhập. 2a. Chọn “không muốn nói” → bot xưng “mình – bạn”. \\ \hline
+Ngoại lệ & 4a. Năm sinh ngoài khoảng cho phép hoặc giới tính không hợp lệ → báo lỗi, không lưu. \\ \hline
+\end{longtable}
+}
+
+\clearpage
+
+\headingneedspace{134bp}
+
+\section{THIẾT KẾ HỆ THỐNG}
+
+\subsection{Kiến trúc tổng thể}
+
+Kiến trúc gồm ứng dụng Android, máy chủ FastAPI và các dịch vụ dữ liệu, được nối với nhau như Hình 5. Ứng dụng chỉ giao tiếp với máy chủ qua Cloudflare Tunnel (HTTPS và WSS). Máy chủ chia thành ba nhóm module: \textbf{cầu nối giọng nói} giữ phiên với Gemini Live và xử lý tool; \textbf{xác thực} lo đăng ký, OTP, đăng nhập và token; \textbf{lịch sử và ghi nhớ} lưu hội thoại và ghi nhớ vào PostgreSQL. Việc tra cứu knowledge base dùng Gemini Embedding để tạo vector rồi truy vấn Qdrant.
+
+
+Khi người dùng nói, ứng dụng gửi âm thanh qua một WebSocket duy nhất; máy chủ chuyển tiếp cho Gemini Live, nhận lại âm thanh trả lời, lời phiên âm và yêu cầu gọi tool, rồi chuyển xuống ứng dụng. Nhờ đó khoá API của Gemini chỉ nằm trên máy chủ, và logic tra cứu, ghi nhớ, ghi lịch sử được kiểm soát tại một nơi.
+
+
+\begin{reportfigure}
+\includegraphics[width=14.76cm,height=14.00cm,keepaspectratio]{../diagrams/uml/k01_component_kien_truc.png}
+\caption{Sơ đồ kiến trúc thành phần Sen Việt}
+\end{reportfigure}
+
+\headingneedspace{524bp}
+
+\subsection{Thiết kế lớp thực thể và cơ sở dữ liệu}
+
+\subsubsection{Biểu đồ lớp thực thể}
+
+Hình 6 thể hiện các thực thể của hệ thống. Đơn vị chính là \textbf{người dùng}: mã OTP, refresh token, ghi nhớ và hội thoại đều thuộc về một người dùng; mỗi hội thoại gồm nhiều tin nhắn. Hồ sơ xưng hô gồm năm sinh và giới tính của người dùng.
+
+
+\begin{reportfigure}
+\includegraphics[width=12.63cm,height=11.00cm,keepaspectratio]{../diagrams/uml/c01_class_thuc_the.png}
+\caption{Biểu đồ lớp thực thể của Sen Việt}
+\end{reportfigure}
+
+\headingneedspace{623bp}
+
+\subsubsection{Sơ đồ quan hệ dữ liệu PostgreSQL}
+
+Hệ thống lưu dữ liệu trong một cơ sở dữ liệu PostgreSQL gồm sáu bảng (Hình 7, từ điển dữ liệu ở Bảng 12). Mọi khoá ngoại có \texttt{ON DELETE CASCADE}, nên xoá một người dùng sẽ xoá toàn bộ dữ liệu liên quan. Bảng \texttt{messages} chỉ lưu văn bản các lượt đã hoàn tất, không lưu âm thanh. Hồ sơ xưng hô gồm \texttt{birth\_\allowbreak{}year} và \texttt{gender}, là hai cột cho phép rỗng trên bảng \texttt{users}. Mã OTP và refresh token chỉ lưu dạng băm. Knowledge base không nằm trong PostgreSQL mà được lưu dưới dạng vector trong Qdrant.
+
+
+\begin{reportfigure}
+\includegraphics[width=13.47cm,height=13.00cm,keepaspectratio]{../diagrams/uml/c02_db_quan_he.png}
+\caption{Sơ đồ quan hệ dữ liệu PostgreSQL của Sen Việt}
+\end{reportfigure}
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\arraybackslash}p{77.05pt}|>{\arraybackslash}p{63.46pt}|>{\arraybackslash}p{145.04pt}|>{\arraybackslash}p{135.98pt}|}
+\caption{Từ điển dữ liệu các bảng chính} \\
+\hline
+\textbf{Bảng} & \textbf{Khoá} & \textbf{Trường chính} & \textbf{Ràng buộc} \\ \hline
+\endfirsthead
+\textbf{Bảng} & \textbf{Khoá} & \textbf{Trường chính} & \textbf{Ràng buộc} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+users & PK id & email, password\_hash, display\_name, email\_verified\_at, google\_sub, birth\_year, gender & Email duy nhất; google\_sub duy nhất; gender thuộc male, female, undisclosed. \\ \hline
+email\_otps & PK id; FK user\_id & purpose, code\_hash, expires\_at, attempts, consumed\_at & purpose là verify\_email hoặc reset\_password; mã lưu dạng HMAC-SHA256. \\ \hline
+refresh\_tokens & PK id; FK user\_id & token\_hash, expires\_at, revoked\_at, replaced\_by & Chỉ lưu SHA-256 của token; token xoay vòng mỗi lần dùng. \\ \hline
+user\_memories & PK id; FK user\_id & content, created\_at, updated\_at & Nội dung tối đa 200 ký tự; mục trùng chỉ làm mới thời gian. \\ \hline
+conversations & PK id; FK user\_id & started\_at, ended\_at, end\_reason, title & Tiêu đề tối đa 60 ký tự; xoá người dùng thì xoá hội thoại. \\ \hline
+messages & PK id; FK conversation\_id & role, text, created\_at & role là user hoặc bot; không lưu âm thanh; xoá hội thoại thì xoá tin nhắn. \\ \hline
+\end{longtable}
+}
+
+\headingneedspace{533bp}
+
+\subsection{Biểu đồ lớp chi tiết}
+
+\subsubsection{Biểu đồ lớp chi tiết của máy chủ}
+
+Hình 8 thể hiện các thành phần tham gia một phiên hội thoại. \texttt{VoiceBridge} điều phối hai luồng uplink và downlink, dùng \texttt{GeminiLiveSession} để nói chuyện với Gemini Live; cấu hình phiên do \texttt{LiveConfig} dựng, với system prompt do \texttt{PromptBuilder} tạo từ tên, cặp xưng hô (\texttt{Addressing}) và các ghi nhớ. \texttt{KnowledgeRetriever} tạo embedding bằng \texttt{GeminiEmbedder} rồi truy vấn các mục hỏi đáp; \texttt{MemoryService} và \texttt{TranscriptRecorder} lưu ghi nhớ và lịch sử.
+
+
+\begin{reportfigure}
+\includegraphics[width=15.50cm,height=9.27cm,keepaspectratio]{../diagrams/uml/c03_class_chi_tiet_may_chu.png}
+\caption{Biểu đồ lớp chi tiết của máy chủ}
+\end{reportfigure}
+
+\headingneedspace{506bp}
+
+\subsubsection{Biểu đồ lớp chi tiết của ứng dụng Android}
+
+Ở Hình 9, \texttt{VoiceViewModel} giữ trạng thái màn Trò chuyện, nối \texttt{VoiceConnection} (WebSocket) với \texttt{VoiceAudio} (thu và phát âm thanh) và cập nhật \texttt{MascotState} để nhân vật đổi dáng. \texttt{SessionManager} quản lý đăng nhập, làm mới token; token được lưu bằng \texttt{TokenStore} trong Keystore.
+
+
+\begin{reportfigure}
+\includegraphics[width=15.50cm,height=10.92cm,keepaspectratio]{../diagrams/uml/c04_class_chi_tiet_android.png}
+\caption{Biểu đồ lớp chi tiết của ứng dụng Android}
+\end{reportfigure}
+
+\headingneedspace{694bp}
+
+\subsection{Biểu đồ hoạt động}
+
+\subsubsection{Hoạt động đăng ký và xác minh email}
+
+Hình 10 mô tả quá trình đăng ký. Dữ liệu được kiểm tra trước khi lưu; email đã xác minh thì báo đã tồn tại. Sau khi gửi OTP, mỗi lần nhập sai làm tăng số lần sai, quá 5 lần thì khoá mã và yêu cầu gửi lại.
+
+
+\begin{reportfigure}
+\includegraphics[width=6.17cm,height=17.00cm,keepaspectratio]{../diagrams/uml/a01_hoat_dong_dang_ky.png}
+\caption{Hoạt động đăng ký và xác minh email}
+\end{reportfigure}
+
+\headingneedspace{461bp}
+
+\subsubsection{Hoạt động đăng nhập}
+
+Hình 11 mô tả quá trình đăng nhập. Khi mở ứng dụng, refresh token đã lưu được ưu tiên dùng lại; nếu không còn hiệu lực thì người dùng chọn đăng nhập bằng email hoặc Google.
+
+
+\begin{reportfigure}
+\includegraphics[width=13.50cm,height=10.01cm,keepaspectratio]{../diagrams/uml/a02_hoat_dong_dang_nhap.png}
+\caption{Hoạt động đăng nhập}
+\end{reportfigure}
+
+\headingneedspace{578bp}
+
+\subsubsection{Hoạt động hỏi đáp bằng giọng nói}
+
+Hình 12 mô tả một lượt hỏi đáp. Luồng rẽ nhánh theo việc câu hỏi có về Việt Nam không, knowledge base có kết quả đạt ngưỡng không và câu hỏi có thuộc phạm vi web search không.
+
+
+\begin{reportfigure}
+\includegraphics[width=14.50cm,height=14.15cm,keepaspectratio]{../diagrams/uml/a03_hoat_dong_hoi_dap.png}
+\caption{Hoạt động hỏi đáp bằng giọng nói}
+\end{reportfigure}
+
+\headingneedspace{618bp}
+
+\subsubsection{Hoạt động ghi nhớ thông tin cá nhân}
+
+Hình 13 mô tả việc ghi nhớ. Bot chỉ lưu thông tin có ích lâu dài và không nhạy cảm; mục trùng chỉ làm mới thời gian; khi người dùng yêu cầu quên thì xoá đúng mục.
+
+
+\begin{reportfigure}
+\includegraphics[width=12.50cm,height=15.57cm,keepaspectratio]{../diagrams/uml/a04_hoat_dong_ghi_nho.png}
+\caption{Hoạt động ghi nhớ thông tin cá nhân}
+\end{reportfigure}
+
+\headingneedspace{589bp}
+
+\subsection{Biểu đồ tuần tự}
+
+\subsubsection{Tuần tự đăng ký và xác minh email}
+
+Hình 14 mô tả luồng đăng ký. Ứng dụng gửi thông tin đăng ký; máy chủ lưu tài khoản chưa xác minh, tạo mã OTP đã băm rồi nhờ dịch vụ email gửi mã. Sau khi người dùng nhập mã, máy chủ đối chiếu với PostgreSQL, đánh dấu email đã xác minh và trả token.
+
+
+\begin{reportfigure}
+\includegraphics[width=15.50cm,height=12.61cm,keepaspectratio]{../diagrams/uml/s01_tuan_tu_dang_ky.png}
+\caption{Tuần tự đăng ký và xác minh email}
+\end{reportfigure}
+
+\headingneedspace{563bp}
+
+\subsubsection{Tuần tự đăng nhập}
+
+Hình 15 mô tả hai cách đăng nhập. Với email và mật khẩu, máy chủ đối chiếu mật khẩu băm rồi cấp token. Với Google, ứng dụng lấy ID token, máy chủ kiểm tra chữ ký bằng khoá công khai của Google rồi tìm hoặc tạo người dùng.
+
+
+\begin{reportfigure}
+\includegraphics[width=15.50cm,height=13.63cm,keepaspectratio]{../diagrams/uml/s02_tuan_tu_dang_nhap.png}
+\caption{Tuần tự đăng nhập bằng email và bằng Google}
+\end{reportfigure}
+
+\headingneedspace{445bp}
+
+\subsubsection{Tuần tự hỏi đáp có tra cứu knowledge base}
+
+Ở Hình 16, âm thanh đi từ ứng dụng qua máy chủ tới Gemini Live. Khi mô hình yêu cầu gọi tool, máy chủ báo trạng thái \textit{searching}, tạo embedding cho câu hỏi, truy vấn Qdrant lấy năm kết quả gần nhất không thấp hơn ngưỡng 0,68, rồi trả kết quả cho mô hình. Tool được khai báo ở chế độ \textit{BLOCKING} để mô hình chờ có kết quả mới trả lời.
+
+
+\begin{reportfigure}
+\includegraphics[width=15.50cm,height=8.08cm,keepaspectratio]{../diagrams/uml/s03_tuan_tu_hoi_dap_kb.png}
+\caption{Tuần tự một lượt hỏi đáp có tra cứu knowledge base}
+\end{reportfigure}
+
+\headingneedspace{435bp}
+
+\subsubsection{Tuần tự hỏi đáp có web search}
+
+Ở Hình 17, khi Qdrant không có kết quả đạt ngưỡng, máy chủ trả ghi chú không có kết quả; mô hình tự dùng Google Search và trả lời. Máy chủ ghi một dòng nhật ký \texttt{web\_\allowbreak{}search} cho lượt này; ứng dụng không thay đổi.
+
+
+\begin{reportfigure}
+\includegraphics[width=15.50cm,height=9.10cm,keepaspectratio]{../diagrams/uml/s04_tuan_tu_web_search.png}
+\caption{Tuần tự hỏi đáp có web search}
+\end{reportfigure}
+
+\headingneedspace{434bp}
+
+\subsubsection{Tuần tự ngắt lời bot}
+
+Ở Hình 18, khi người dùng nói chen lúc bot đang nói, Gemini Live báo \textit{interrupted}; ứng dụng xoá ngay bộ đệm phát để bot ngừng tiếng tức thì.
+
+
+\begin{reportfigure}
+\includegraphics[width=15.50cm,height=9.77cm,keepaspectratio]{../diagrams/uml/s05_tuan_tu_ngat_loi.png}
+\caption{Tuần tự ngắt lời bot}
+\end{reportfigure}
+
+\headingneedspace{554bp}
+
+\subsubsection{Tuần tự xem và xoá lịch sử hội thoại}
+
+Hình 19 mô tả việc xem danh sách, xem chi tiết và xoá hội thoại. Máy chủ chỉ truy cập dữ liệu của chính người dùng đang đăng nhập.
+
+
+\begin{reportfigure}
+\includegraphics[width=15.28cm,height=14.00cm,keepaspectratio]{../diagrams/uml/s06_tuan_tu_lich_su.png}
+\caption{Tuần tự xem và xoá lịch sử hội thoại}
+\end{reportfigure}
+
+\headingneedspace{597bp}
+
+\subsection{Biểu đồ trạng thái của phiên}
+
+Ứng dụng quản lý phiên bằng một máy trạng thái hữu hạn (Hình 20); trạng thái này cũng quyết định dáng của nhân vật trên màn hình. Dáng “Chào” hiện hai giây đầu sau khi kết nối; dáng “Vui mừng” hiện hai giây khi lời người dùng chứa từ cảm ơn hoặc khen; dáng “Ngại ngùng” hiện khi có lỗi.
+
+
+\begin{reportfigure}
+\includegraphics[width=11.50cm,height=14.06cm,keepaspectratio]{../diagrams/uml/t01_trang_thai_phien.png}
+\caption{Biểu đồ trạng thái của phiên hội thoại}
+\end{reportfigure}
+
+\headingneedspace{391bp}
+
+\subsection{Biểu đồ triển khai}
+
+Hình 21 thể hiện cách triển khai trên một máy chủ EC2 đặt ở Singapore. Các container gồm backend FastAPI, PostgreSQL, Qdrant, \textit{cloudflared} và một chương trình lập chỉ mục chạy một lần để nạp knowledge base vào Qdrant. Địa chỉ công khai \texttt{voicebot.sonktx.io.vn} được mở qua Cloudflare Tunnel (HTTPS và WSS), nên máy chủ chỉ cần kết nối đi ra, không mở cổng vào. Backend gọi ra Gemini Live, Gemini Embedding và dịch vụ email.
+
+
+\begin{reportfigure}
+\includegraphics[width=14.50cm,height=5.43cm,keepaspectratio]{../diagrams/uml/d01_trien_khai.png}
+\caption{Sơ đồ triển khai Sen Việt}
+\end{reportfigure}
+
+Tập lệnh \texttt{deploy/\allowbreak{}ship.sh} đồng bộ mã nguồn, dựng lại container, chạy di chuyển CSDL (Alembic) khi khởi động và kiểm tra đường dẫn \texttt{/\allowbreak{}health} công khai. Mọi container đặt chính sách tự khởi động lại; CSDL được sao lưu bằng \texttt{pg\_\allowbreak{}dump} trước các thay đổi lớn. Nhật ký JSON có cấu trúc ghi mỗi phiên, mỗi lần tra cứu (câu hỏi, điểm các kết quả, độ trễ), mỗi lượt web search và độ trễ phản hồi đầu tiên.
+
+
+\headingneedspace{140bp}
+
+\subsection{Thiết kế RAG và cá nhân hoá}
+
+\subsubsection{Lập chỉ mục và ngưỡng điểm}
+
+Mỗi cặp hỏi đáp là một điểm trong Qdrant, không chia nhỏ vì câu trả lời ngắn (trung vị khoảng 135 ký tự, dài nhất 565 ký tự). Văn bản được tạo embedding bằng \textit{gemini-embedding-2} (768 chiều, khoảng cách cosine) với tiền tố theo kiểu asymmetric retrieval: tài liệu dạng \texttt{title: \{\textnormal{câu} \textnormal{hỏi}\} | text: \{\textnormal{đáp} \textnormal{án}\}}, câu hỏi dạng \texttt{task: question answering | query: \{\textnormal{câu} \textnormal{hỏi}\}}. Chương trình lập chỉ mục chạy lại an toàn: nếu bộ sưu tập đã đủ 5.191 điểm thì bỏ qua.
+
+
+Kết quả retrieval chỉ được dùng khi điểm tương đồng không thấp hơn ngưỡng. Ngưỡng ban đầu 0,60 được hiệu chỉnh bằng thực nghiệm (mục 5.5) và đổi thành \textbf{0,68}. Khi không có kết quả vượt ngưỡng, tool trả về danh sách rỗng kèm ghi chú; khi lỗi hoặc quá 3 giây thì trả ghi chú tra cứu tạm lỗi, để phiên vẫn tiếp tục bình thường.
+
+
+\headingneedspace{104bp}
+
+\subsubsection{Quy tắc trả lời}
+
+System prompt yêu cầu bot luôn gọi tool trước khi trả lời mọi câu hỏi về Việt Nam; ưu tiên thông tin tra được và diễn đạt lại tự nhiên; khi knowledge base không có kết quả phù hợp và câu hỏi thuộc văn hoá, lịch sử, pháp luật, phong tục, xã hội Việt Nam thì dùng web search mà không nhắc đến việc đã tìm trên mạng; câu về thời sự, giá cả, thời tiết, thể thao, giải trí và câu lạc đề thì từ chối lịch sự; trả lời ngắn từ hai đến bốn câu và không đọc ký hiệu định dạng, vì người dùng đang nghe. Biến cấu hình \texttt{WEB\_\allowbreak{}SEARCH\_\allowbreak{}ENABLED} cho phép bật hoặc tắt web search.
+
+
+\headingneedspace{104bp}
+
+\subsubsection{Ghi nhớ và xưng hô}
+
+\textbf{Ghi nhớ.} Hai tool \texttt{save\_\allowbreak{}memory} và \texttt{forget\_\allowbreak{}memory} cho phép bot tự lưu một câu ngắn (không quá 200 ký tự) về người dùng như tên gọi, quê quán, nghề nghiệp, chủ đề quan tâm, sở thích và khẩu vị, hoặc xoá khi thông tin đổi hay người dùng yêu cầu quên. Mỗi phiên, tối đa 100 ghi nhớ gần nhất được nạp vào system prompt, kèm mã số để bot xoá đúng mục. Prompt cấm lưu thông tin nhạy cảm (sức khoẻ, tài chính, mật khẩu, số giấy tờ, địa chỉ cụ thể) và câu hỏi thông thường; mục trùng chỉ làm mới thời gian. Bot không nói ra việc đã lưu để cuộc trò chuyện không bị gián đoạn.
+
+
+\textbf{Xưng hô.} Bot đóng vai một hướng dẫn viên nữ trẻ khoảng 25 tuổi, nên cách xưng hô phụ thuộc tuổi của người dùng (năm hiện tại trừ năm sinh) và giới tính. Người dùng chọn năm sinh và giới tính khi đăng ký, hoặc ở màn hoàn thiện hồ sơ cho tài khoản Google và tài khoản cũ; có thể sửa trong màn Tài khoản. Cặp xưng hô được tính ở máy chủ khi mở phiên và đưa vào system prompt (Bảng 13).
+
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\arraybackslash}p{117.09pt}|>{\centering\arraybackslash}p{93.67pt}|>{\centering\arraybackslash}p{93.67pt}|>{\centering\arraybackslash}p{117.09pt}|}
+\caption{Bảng xưng hô theo tuổi và giới tính (chọn “không muốn nói”: mình – bạn ở mọi tuổi)} \\
+\hline
+\textbf{Tuổi} & \textbf{Nam} & \textbf{Nữ} & \textbf{Bot tự xưng} \\ \hline
+\endfirsthead
+\textbf{Tuổi} & \textbf{Nam} & \textbf{Nữ} & \textbf{Bot tự xưng} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+Dưới 18 & em & em & chị \\ \hline
+18 đến 30 & bạn & bạn & mình \\ \hline
+31 đến 44 & anh & chị & em \\ \hline
+45 đến 64 & chú & cô & cháu \\ \hline
+Từ 65 & ông & bà & cháu \\ \hline
+\end{longtable}
+}
+
+\headingneedspace{106bp}
+
+\subsection{Giao tiếp API và bảo mật}
+
+Ứng dụng trao đổi với máy chủ qua các API REST dạng JSON cho tài khoản và lịch sử, và qua WebSocket \texttt{/\allowbreak{}ws/\allowbreak{}voice} cho hội thoại. Khung nhị phân của WebSocket mang âm thanh PCM 16 bit mono (16 kHz từ ứng dụng lên, 24 kHz từ máy chủ xuống); khung JSON mang tin nhắn chữ, lời thoại, trạng thái, sự kiện ngắt lời và lỗi. Bảng 14 tóm tắt các tuyến chính đã triển khai.
+
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\arraybackslash}p{60.22pt}|>{\arraybackslash}p{125.46pt}|>{\arraybackslash}p{180.66pt}|>{\arraybackslash}p{55.20pt}|}
+\caption{Các API chính của Sen Việt} \\
+\hline
+\textbf{Phương thức} & \textbf{Đường dẫn} & \textbf{Chức năng và dữ liệu trao đổi} & \textbf{Quyền} \\ \hline
+\endfirsthead
+\textbf{Phương thức} & \textbf{Đường dẫn} & \textbf{Chức năng và dữ liệu trao đổi} & \textbf{Quyền} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+POST & /\allowbreak{}auth/\allowbreak{}register & Nhận thông tin tài khoản; tạo tài khoản chưa xác minh và gửi OTP. & Khách \\ \hline
+POST & /\allowbreak{}auth/\allowbreak{}verify-email, /\allowbreak{}auth/\allowbreak{}resend-otp & Xác nhận OTP và đăng nhập luôn; gửi lại OTP (cách nhau 60 giây). & Khách \\ \hline
+POST & /\allowbreak{}auth/\allowbreak{}login, /\allowbreak{}auth/\allowbreak{}google & Đăng nhập bằng email và mật khẩu hoặc bằng ID token Google; trả token. & Khách \\ \hline
+POST & /\allowbreak{}auth/\allowbreak{}refresh, /\allowbreak{}auth/\allowbreak{}logout & Xoay vòng refresh token; thu hồi token. & Người dùng \\ \hline
+POST & /\allowbreak{}auth/\allowbreak{}forgot-password, /\allowbreak{}auth/\allowbreak{}reset-password & Quên và đặt lại mật khẩu bằng OTP. & Khách \\ \hline
+GET, PATCH & /\allowbreak{}me, /\allowbreak{}me/\allowbreak{}profile & Lấy thông tin người dùng; cập nhật năm sinh và giới tính. & Người dùng \\ \hline
+GET & /\allowbreak{}conversations & Danh sách hội thoại có phân trang theo con trỏ thời gian. & Người dùng \\ \hline
+GET, DELETE & /\allowbreak{}conversations/\{id\} & Xem chi tiết hoặc xoá một hội thoại của chính người dùng. & Chủ sở hữu \\ \hline
+WebSocket & /\allowbreak{}ws/\allowbreak{}voice & Hội thoại giọng nói hai chiều; xác thực bằng JWT trong tiêu đề kết nối. & Người dùng \\ \hline
+GET & /\allowbreak{}health & Kiểm tra máy chủ còn sống. & Công khai \\ \hline
+\end{longtable}
+}
+
+Mã đóng kết nối WebSocket: 4401 khi sai hoặc hết hạn token; 4429 khi quá số phiên đồng thời; 1000 khi kết thúc bình thường.
+
+
+\begin{itemize}
+\item \textbf{Mật khẩu:} băm Argon2id, tối thiểu 8 ký tự. Đăng nhập sai quá 5 lần trong 15 phút theo cặp (IP, email) thì bị giới hạn.
+\item \textbf{Token:} access token là JWT HS256 sống 15 phút; refresh token ngẫu nhiên 32 byte sống 30 ngày, chỉ lưu bản băm SHA-256, \textbf{xoay vòng} mỗi lần dùng. Nếu một token đã thu hồi bị trình lại thì thu hồi toàn bộ phiên của người đó.
+\item \textbf{OTP email:} sáu số, sống 10 phút, tối đa 5 lần nhập sai, lưu dạng HMAC-SHA256, so sánh hằng thời gian; mã mới vô hiệu mã cũ.
+\item \textbf{Google:} máy chủ tự kiểm tra ID token (chữ ký, nhà phát hành, hạn dùng, đối tượng) và yêu cầu email đã xác minh; gộp vào tài khoản email cùng địa chỉ.
+\item \textbf{WebSocket:} xác thực bằng JWT, kiểm tra không cần truy cập CSDL; giới hạn số phiên đồng thời.
+\item \textbf{Phân quyền dữ liệu:} các API lịch sử và ghi nhớ luôn lọc theo người dùng đang đăng nhập; truy cập hội thoại của người khác trả 404.
+\end{itemize}
+
+\clearpage
+
+\headingneedspace{134bp}
+
+\section{KẾT QUẢ XÂY DỰNG VÀ ĐÁNH GIÁ}
+
+\subsection{Kết quả xây dựng chương trình}
+
+Các hình dưới đây được chụp trực tiếp từ ứng dụng Sen Việt chạy trên điện thoại Android thật, kết nối tới máy chủ đang chạy trên EC2. Địa chỉ email trong ảnh đã được làm mờ.
+
+
+\textbf{Nhân vật và giao diện.} Phong cách “Lụa và Sen”: nền trắng xanh, xanh ngọc làm màu chủ đạo, hồng sen làm điểm nhấn; phông Be Vietnam Pro cho nội dung, Lora cho tiêu đề. Nhân vật có sáu dáng (Hình 22), chuyển động gồm thở nhẹ, đung đưa nón và ruy băng, chớp mắt ngẫu nhiên và miệng nhép theo bốn mức theo độ lớn giọng bot.
+
+
+\begin{reportfigure}
+\includegraphics[width=14.77cm,height=4.40cm,keepaspectratio]{../figs/fig_poses.png}
+\caption{Sáu dáng của nhân vật: Lắng nghe, Suy nghĩ, Đang nói, Chào, Vui mừng, Ngại ngùng}
+\end{reportfigure}
+
+\textbf{Màn Trò chuyện.} Hình 23 là màn Trò chuyện khi người dùng bấm câu hỏi gợi ý “Tết Nguyên Đán có ý nghĩa gì?”: nhân vật chào khi vừa kết nối, chuyển sang dáng suy nghĩ khi tra cứu, rồi dáng đang nói kèm lời bot và sóng âm, sau đó quay lại lắng nghe.
+
+
+\begin{reportfigure}
+\includegraphics[width=15.31cm,height=8.20cm,keepaspectratio]{../figs/fig_screens_voice.png}
+\caption{Màn Trò chuyện qua các trạng thái}
+\end{reportfigure}
+
+\textbf{Tài khoản.} Hình 24 là màn Đăng nhập, Đăng ký (bánh xe chọn năm sinh) và màn hoàn thiện hồ sơ xưng hô.
+
+
+\begin{reportfigure}
+\includegraphics[width=12.16cm,height=8.40cm,keepaspectratio]{../figs/fig_screens_auth.png}
+\caption{Đăng nhập, đăng ký và hoàn thiện hồ sơ}
+\end{reportfigure}
+
+\textbf{Lịch sử và tài khoản.} Lịch sử nhóm theo ngày và cho xem lại từng cuộc trò chuyện (Hình 25); màn Tài khoản cho sửa cách xưng hô (Hình 26).
+
+
+\begin{reportfigure}
+\includegraphics[width=11.40cm,height=11.98cm,keepaspectratio]{../figs/fig_screens_history.png}
+\caption{Lịch sử hội thoại nhóm theo ngày và chi tiết một cuộc trò chuyện}
+\end{reportfigure}
+
+\begin{reportfigure}
+\includegraphics[width=7.24cm,height=7.60cm,keepaspectratio]{../figs/fig_screens_account.png}
+\caption{Màn Tài khoản và hộp thoại sửa cách xưng hô}
+\end{reportfigure}
+
+\headingneedspace{131bp}
+
+\subsection{Quy mô mã nguồn và kiểm thử}
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\arraybackslash}p{122.27pt}|>{\centering\arraybackslash}p{152.83pt}|>{\centering\arraybackslash}p{152.83pt}|}
+\caption{Quy mô mã nguồn và kiểm thử (số liệu ngày 07/12/2026)} \\
+\hline
+\textbf{Hạng mục} & \textbf{Máy chủ (Python)} & \textbf{Ứng dụng (Kotlin)} \\ \hline
+\endfirsthead
+\textbf{Hạng mục} & \textbf{Máy chủ (Python)} & \textbf{Ứng dụng (Kotlin)} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+Mã nguồn chính & khoảng 2.800 dòng & khoảng 6.100 dòng \\ \hline
+Mã kiểm thử & khoảng 3.800 dòng & khoảng 2.800 dòng \\ \hline
+Số kiểm thử tự động & 307 (pytest, PostgreSQL thật) & 188 (JUnit, chạy trên JVM) \\ \hline
+Số lần commit & hơn 140 (toàn dự án) &  \\ \hline
+\end{longtable}
+}
+
+Kiểm thử máy chủ chạy với PostgreSQL thật (không giả lập) và dùng các lớp giả cho Gemini, Qdrant, email. Phần giao diện được kiểm thử tay trên điện thoại ở cuối mỗi giai đoạn. Bảng 16 nêu các trường hợp kiểm tra chức năng tiêu biểu và kết quả.
+
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\centering\arraybackslash}p{40.15pt}|>{\arraybackslash}p{145.53pt}|>{\arraybackslash}p{180.66pt}|>{\centering\arraybackslash}p{55.20pt}|}
+\caption{Các trường hợp kiểm tra chức năng} \\
+\hline
+\textbf{Mã} & \textbf{Đầu vào} & \textbf{Kết quả cần kiểm tra} & \textbf{Kết quả} \\ \hline
+\endfirsthead
+\textbf{Mã} & \textbf{Đầu vào} & \textbf{Kết quả cần kiểm tra} & \textbf{Kết quả} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+TC-01 & Đăng ký với mật khẩu dưới 8 ký tự hoặc email sai định dạng & Hệ thống từ chối và báo lỗi tại trường nhập & Đạt \\ \hline
+TC-02 & Nhập sai mã OTP quá 5 lần & Mã bị khoá, phải gửi lại mã mới & Đạt \\ \hline
+TC-03 & Trình lại refresh token đã được xoay vòng & Thu hồi mọi phiên của người dùng & Đạt \\ \hline
+TC-04 & Đăng nhập sai quá 5 lần trong 15 phút & Bị giới hạn tần suất & Đạt \\ \hline
+TC-05 & Hỏi một câu có trong knowledge base & Bot gọi tool tra cứu và trả lời đúng theo knowledge base & Đạt \\ \hline
+TC-06 & Hỏi câu lạc đề (toán, lập trình) & Bot từ chối lịch sự, không web search & Đạt \\ \hline
+TC-07 & Nói chen khi bot đang nói & Bot ngừng tiếng, ứng dụng xoá bộ đệm và chuyển sang lắng nghe & Đạt \\ \hline
+TC-08 & Xoá hội thoại của chính mình / của người khác & Xoá thành công cả tin nhắn / trả 404 & Đạt \\ \hline
+TC-09 & Kể sở thích, rồi yêu cầu quên & Mục được lưu rồi bị xoá đúng mục & Đạt \\ \hline
+TC-10 & Hỏi khi knowledge base lỗi hoặc quá 3 giây & Bot vẫn trả lời, nói rõ khi không chắc & Đạt \\ \hline
+\end{longtable}
+}
+
+\headingneedspace{106bp}
+
+\subsection{Chi phí vận hành}
+
+Chi phí vận hành chủ yếu đến từ ba dịch vụ của Gemini API. Bảng 17 nêu đơn giá theo bảng giá chính thức của Google (mức trả phí chuẩn, tháng 12/2026) [11]. Các số quy ra tiền ở Bảng 18 là ước tính của đồ án với tỉ giá giả định 1 USD ≈ 26.000 đồng.
+
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\arraybackslash}p{70.25pt}|>{\arraybackslash}p{85.31pt}|>{\arraybackslash}p{170.62pt}|>{\arraybackslash}p{95.35pt}|}
+\caption{Đơn giá các dịch vụ Gemini API} \\
+\hline
+\textbf{Dịch vụ} & \textbf{Mô hình} & \textbf{Đơn giá} & \textbf{Dùng trong hệ thống} \\ \hline
+\endfirsthead
+\textbf{Dịch vụ} & \textbf{Mô hình} & \textbf{Đơn giá} & \textbf{Dùng trong hệ thống} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+Hội thoại giọng nói & gemini-3.8-live & Âm thanh vào 3,00 USD/1 triệu token (khoảng 0,005 USD/\allowbreak{}phút); âm thanh ra 12,00 USD/1 triệu token (khoảng 0,018 USD/\allowbreak{}phút); chữ vào 0,75 và chữ ra 4,50 USD/1 triệu token & Mọi phiên nói chuyện \\ \hline
+Google Search & Grounding with Google Search & 5.000 truy vấn mỗi tháng miễn phí (dùng chung cho các mô hình Gemini 3 trở lên), sau đó 14 USD/1.000 truy vấn; trần 1.500 truy vấn mỗi ngày & Khi knowledge base không có kết quả phù hợp \\ \hline
+Embedding văn bản & gemini-embedding-2 & 0,20 USD/1 triệu token (theo lô: 0,10) & Lập chỉ mục knowledge base, mỗi lần tra cứu \\ \hline
+\end{longtable}
+}
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\arraybackslash}p{106.98pt}|>{\arraybackslash}p{163.02pt}|>{\arraybackslash}p{157.93pt}|}
+\caption{Ước tính chi phí cho đồ án} \\
+\hline
+\textbf{Hạng mục} & \textbf{Cơ sở} & \textbf{Ước tính} \\ \hline
+\endfirsthead
+\textbf{Hạng mục} & \textbf{Cơ sở} & \textbf{Ước tính} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+Một phút trò chuyện & Micro gửi 1 phút, bot nói khoảng 40\% thời gian & Khoảng 0,012 đến 0,02 USD \\ \hline
+Buổi trình bày 10 phút & Khoảng 20 lượt hỏi đáp & Khoảng 0,1 đến 0,3 USD (khoảng 2.600 đến 7.800 đồng) \\ \hline
+1.000 phút trò chuyện & Nhân từ ước tính một phút & Khoảng 12 đến 20 USD \\ \hline
+Web search & Đợt đánh giá dùng 169 truy vấn & Khoảng 3\% hạn mức miễn phí của tháng; ở quy mô đồ án không phát sinh phí \\ \hline
+Lập chỉ mục knowledge base & 5.191 mục, khoảng 1,23 triệu ký tự (ước 0,3 đến 0,5 triệu token) & Khoảng 0,06 đến 0,10 USD, một lần \\ \hline
+Một lượt tra cứu & Embedding câu hỏi khoảng 41 token & Khoảng 0,000008 USD \\ \hline
+Toàn bộ đợt đánh giá & 530 phiên Live, mỗi câu trả lời khoảng 12 giây giọng bot & Khoảng 2 đến 3 USD \\ \hline
+\end{longtable}
+}
+
+Chi phí đáng kể duy nhất là giọng nói của bot; web search và embedding văn bản không đáng kể ở quy mô đồ án. Ước tính tính cả thời gian im lặng vì ứng dụng gửi âm thanh micro liên tục, và chưa đo bằng số liệu sử dụng của một phiên thật nên chi phí thực có thể cao hơn. Nếu khoá API ở gói miễn phí thì hội thoại và embedding văn bản miễn phí nhưng giới hạn tốc độ. Giá có thể thay đổi theo thời gian.
+
+
+\headingneedspace{106bp}
+
+\subsection{Phương pháp và tổng hợp kết quả đánh giá}
+
+Mọi số liệu được đo trên chính hệ thống đang chạy (hoặc cùng cấu hình), trong khoảng 03 đến 07/12/2026. Mã đo và dữ liệu thô nằm trong thư mục \texttt{backend/\allowbreak{}eval/\allowbreak{}} của dự án để có thể chạy lại. Bảng 19 tổng hợp các kết quả chính.
+
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\arraybackslash}p{186.14pt}|>{\arraybackslash}p{248.19pt}|}
+\caption{Tổng hợp kết quả đánh giá} \\
+\hline
+\textbf{Chỉ số} & \textbf{Kết quả} \\ \hline
+\endfirsthead
+\textbf{Chỉ số} & \textbf{Kết quả} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+Retrieval: Recall@1 / @3 / @5 (100 câu diễn đạt lại) & \textbf{0,91 / 0,99 / 1,00} (MRR 0,947) \\ \hline
+Ngưỡng điểm retrieval & đổi 0,60 → \textbf{0,68}: nhận nhầm câu ngoài knowledge base giảm từ \textbf{70\% xuống 10\%}, giữ nguyên 91\% câu tìm đúng nguồn \\ \hline
+Trả lời đúng: không RAG / có RAG (100 câu) & \textbf{71\% / 100\%} (RAG sửa 29 câu, làm hỏng 0 câu) \\ \hline
+Độ trễ nói xong → bot nói (trung vị / p95) & \textbf{1,73 s / 2,56 s} tổng; 0,86 / 1,03 s không tra cứu; 1,92 / 2,69 s có tra cứu \\ \hline
+Ghi nhớ cá nhân hoá & \textbf{10/10} kịch bản; xưng hô đúng ở 7/7 tổ hợp tuổi và giới tính \\ \hline
+Web search khi knowledge base không có kết quả & 58\% so với 63\% khi chỉ dùng knowledge base (p = 0,36); đúng phạm vi, p95 2,87 s \\ \hline
+\end{longtable}
+}
+
+\headingneedspace{106bp}
+
+\subsection{Chất lượng retrieval và hiệu chỉnh ngưỡng}
+
+Chọn 100 mục từ knowledge base theo phân tầng cố định hạt giống (Culture 49, Law 30, History 21). Mỗi câu hỏi gốc được mô hình \textit{gemini-2.5-flash} diễn đạt lại thành câu hỏi nói tự nhiên, không chứa đáp án; người thực hiện đọc lại cả 100 cặp. Mỗi câu được tạo embedding đúng như hệ thống thật rồi truy vấn Qdrant không áp ngưỡng, lấy 5 kết quả. Recall@1, @3, @5 là 0,91, 0,99 và 1,00 (MRR 0,947); chín câu không đứng hạng nhất đều đứng trong năm kết quả đầu, là các mục cùng chủ đề trong knowledge base.
+
+
+Để chọn ngưỡng, bổ sung 30 câu ngoài knowledge base viết tay: 15 câu lạc đề và 15 câu về Việt Nam nhưng ngoài phạm vi (thời sự, giá cả, thể thao, người nổi tiếng). Điểm top-1 của câu trong knowledge base tập trung ở 0,71 đến 0,93, còn câu ngoài knowledge base thường thấp hơn (Hình 27).
+
+
+\begin{reportfigure}
+\includegraphics[width=14.90cm,height=7.00cm,keepaspectratio]{../figs/fig_threshold.png}
+\caption{Phân bố điểm top-1 (trái) và tỉ lệ tìm đúng so với nhận nhầm theo ngưỡng (phải)}
+\end{reportfigure}
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\centering\arraybackslash}p{82.06pt}|>{\centering\arraybackslash}p{82.06pt}|>{\centering\arraybackslash}p{125.50pt}|>{\centering\arraybackslash}p{57.93pt}|>{\centering\arraybackslash}p{67.58pt}|}
+\caption{Tỉ lệ tìm đúng và nhận nhầm theo ngưỡng điểm} \\
+\hline
+\textbf{Ngưỡng} & \textbf{Tìm đúng nguồn} & \textbf{Nhận nhầm (30 câu ngoài KB)} & \textbf{Lạc đề} & \textbf{Về Việt Nam} \\ \hline
+\endfirsthead
+\textbf{Ngưỡng} & \textbf{Tìm đúng nguồn} & \textbf{Nhận nhầm (30 câu ngoài KB)} & \textbf{Lạc đề} & \textbf{Về Việt Nam} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+0,55 & 0,91 & 1,00 & 1,00 & 1,00 \\ \hline
+0,60 (cũ) & 0,91 & \textbf{0,70} & 0,60 & 0,80 \\ \hline
+0,65 & 0,91 & 0,20 & 0,07 & 0,33 \\ \hline
+\textbf{0,68 (mới)} & 0,91 & \textbf{0,10} & 0,00 & 0,20 \\ \hline
+0,70 & 0,91 & 0,03 & 0,00 & 0,07 \\ \hline
+0,80 & 0,79 & 0,00 & 0,00 & 0,00 \\ \hline
+\end{longtable}
+}
+
+Ngưỡng cũ 0,60 quá thấp: 70\% câu ngoài knowledge base vẫn nhận về một kết quả không liên quan. Đồ án chọn \textbf{0,68}, giữ nguyên 91\% câu tìm đúng nguồn và giảm nhận nhầm còn 10\%. Không chọn 0,70 dù tốt hơn một chút vì điểm thấp nhất của câu đúng là 0,711; câu hỏi thật qua giọng nói bị nhận sai chữ có điểm thấp hơn câu chữ sạch, nên cần chừa biên.
+
+
+\headingneedspace{106bp}
+
+\subsection{Tác dụng của RAG}
+
+Với cùng 100 câu diễn đạt lại, \textit{gemini-2.5-flash} trả lời (a) không có ngữ cảnh và (b) với ba đoạn hàng đầu lấy từ knowledge base (ngưỡng 0,68). Một lượt \textit{gemini-2.5-flash} làm giám khảo, so với đáp án chuẩn theo thang ĐÚNG, MỘT PHẦN, SAI.
+
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\arraybackslash}p{114.16pt}|>{\centering\arraybackslash}p{72.65pt}|>{\centering\arraybackslash}p{83.03pt}|>{\centering\arraybackslash}p{62.27pt}|>{\centering\arraybackslash}p{83.03pt}|}
+\caption{Chất lượng câu trả lời với và không có RAG (n = 100)} \\
+\hline
+\textbf{Nhánh} & \textbf{ĐÚNG} & \textbf{MỘT PHẦN} & \textbf{SAI} & \textbf{Đúng (\%)} \\ \hline
+\endfirsthead
+\textbf{Nhánh} & \textbf{ĐÚNG} & \textbf{MỘT PHẦN} & \textbf{SAI} & \textbf{Đúng (\%)} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+Không RAG & 71 & 15 & 14 & 71,0 \\ \hline
+Có RAG & 100 & 0 & 0 & 100,0 \\ \hline
+\end{longtable}
+}
+
+RAG sửa 29 câu và làm hỏng 0 câu. Một ví dụ: hỏi về thời gian cuộc kháng chiến chống quân Tần, không RAG trả lời “gần 10 năm” trong khi đáp án là khoảng 4 đến 5 năm; có RAG trả đúng theo knowledge base. Vì câu hỏi lấy từ chính knowledge base và giám khảo cùng họ với mô hình trả lời, 100\% là \textbf{mức trên}: nó cho thấy RAG giữ đúng nội dung và chặn được việc bịa, chứ không có nghĩa bot đúng với mọi câu hỏi ngoài đời.
+
+
+\headingneedspace{106bp}
+
+\subsection{Độ trễ}
+
+Ba mươi câu (20 trong knowledge base, 10 lạc đề) được tổng hợp giọng bằng mô hình TTS, phát theo thời gian thực qua WebSocket tới máy chủ thật như ứng dụng, mỗi câu một phiên mới. Đo hai phía: phía máy khách là từ khung âm thanh cuối của lời nói đến khung âm thanh đầu tiên của bot; phía máy chủ là chỉ số \texttt{first\_\allowbreak{}audio} trong nhật ký.
+
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\arraybackslash}p{100.10pt}|>{\centering\arraybackslash}p{33.37pt}|>{\centering\arraybackslash}p{70.90pt}|>{\centering\arraybackslash}p{70.90pt}|>{\centering\arraybackslash}p{66.73pt}|>{\centering\arraybackslash}p{66.73pt}|}
+\caption{Độ trễ từ lúc nói xong đến lúc bot cất tiếng} \\
+\hline
+\textbf{Nhóm} & \textbf{n} & \textbf{Máy khách p50} & \textbf{Máy khách p95} & \textbf{Máy chủ p50} & \textbf{Máy chủ p95} \\ \hline
+\endfirsthead
+\textbf{Nhóm} & \textbf{n} & \textbf{Máy khách p50} & \textbf{Máy khách p95} & \textbf{Máy chủ p50} & \textbf{Máy chủ p95} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+Tất cả & 30 & 1.732 ms & 2.556 ms & 1.620 ms & 2.412 ms \\ \hline
+Có tra cứu RAG & 18 & 1.916 ms & 2.693 ms & 1.784 ms & 2.536 ms \\ \hline
+Không tra cứu & 12 & 861 ms & 1.025 ms & 744 ms & 852 ms \\ \hline
+\end{longtable}
+}
+
+Bước tra cứu (tạo embedding và truy vấn Qdrant) có trung vị 483 ms, p95 960 ms. Với câu không cần tra cứu, 0,74 s ở máy chủ gồm khoảng chờ VAD 0,7 s để chắc người dùng đã nói xong; tra cứu RAG cộng thêm khoảng 1 s. Số phía máy khách lớn hơn số phía máy chủ trung vị 154 ms, là độ trễ mạng từ máy đo tới Singapore.
+
+
+\begin{reportfigure}
+\includegraphics[width=11.12cm,height=5.20cm,keepaspectratio]{../figs/fig_latency.png}
+\caption{Độ trễ từ lúc nói xong đến khi bot nói (phía máy khách)}
+\end{reportfigure}
+
+\headingneedspace{106bp}
+
+\subsection{Chất lượng ghi nhớ và xưng hô}
+
+Mười kịch bản ghi nhớ chạy trên máy chủ thật bằng tin nhắn chữ với một tài khoản đánh giá tạm (đã xoá cùng dữ liệu sau khi đo) đều đạt: lưu sở thích, nhớ lại ở phiên mới, không lưu câu hỏi thông thường, mật khẩu hay số điện thoại, quên theo yêu cầu, không lưu trùng, giới hạn 200 ký tự, cập nhật khi thông tin mâu thuẫn. Lần đo đầu đạt 8/10; sau khi nới quy tắc để gồm sở thích và khẩu vị, cả 10 kịch bản đạt và các kịch bản bảo mật vẫn đạt.
+
+
+Bảy tổ hợp tuổi và giới tính được thử bằng tin nhắn chữ và bot dùng đúng cách gọi ở cả bảy: 17 tuổi nữ gọi “em”; 25 tuổi nam gọi “bạn”; 40 tuổi nam gọi “anh”; 40 tuổi nữ gọi “chị”; 55 tuổi nữ gọi “cô” và tự xưng “cháu”; 70 tuổi nam gọi “ông”; 40 tuổi chọn không muốn nói gọi “bạn”.
+
+
+\headingneedspace{106bp}
+
+\subsection{Web search khi knowledge base không có kết quả}
+
+Để đo tác dụng của tool web search trên câu hỏi mà knowledge base thật sự thiếu, đồ án tạo một bản sao Qdrant bỏ đúng 100 mục đã dùng để sinh bộ 100 câu diễn đạt lại (5.091 điểm thay vì 5.191). Đáp án chuẩn là đáp án của mục bị bỏ. Cùng 100 câu được chạy qua phiên Gemini Live thật với bốn cấu hình, chấm ĐÚNG, MỘT PHẦN, SAI bằng giám khảo như ở mục 5.6. Bốn tiêu chí C1 đến C4 được đặt trước khi đo.
+
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\arraybackslash}p{80.13pt}|>{\centering\arraybackslash}p{37.84pt}|>{\centering\arraybackslash}p{42.29pt}|>{\centering\arraybackslash}p{28.94pt}|>{\centering\arraybackslash}p{42.29pt}|>{\centering\arraybackslash}p{37.84pt}|>{\centering\arraybackslash}p{35.61pt}|>{\centering\arraybackslash}p{42.29pt}|>{\centering\arraybackslash}p{42.29pt}|}
+\caption{Kết quả bốn cấu hình trên knowledge base bỏ 100 mục (n = 100)} \\
+\hline
+\textbf{Cấu hình} & \textbf{ĐÚNG} & \textbf{MỘT PHẦN} & \textbf{SAI} & \textbf{ĐÚNG (\%)} & \textbf{Web search} & \textbf{Gọi KB} & \textbf{Trễ p50 (ms)} & \textbf{Trễ p95 (ms)} \\ \hline
+\endfirsthead
+\textbf{Cấu hình} & \textbf{ĐÚNG} & \textbf{MỘT PHẦN} & \textbf{SAI} & \textbf{ĐÚNG (\%)} & \textbf{Web search} & \textbf{Gọi KB} & \textbf{Trễ p50 (ms)} & \textbf{Trễ p95 (ms)} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+Chỉ Gemini & 63 & 26 & 11 & 63,0 & 0\% & 0\% & 893 & 1.037 \\ \hline
+Chỉ KB & 63 & 19 & 18 & 63,0 & 0\% & 94\% & 1.744 & 2.262 \\ \hline
+KB + web & 58 & 27 & 15 & 58,0 & 24\% & 93\% & 1.681 & 2.590 \\ \hline
+Chỉ web & 63 & 27 & 10 & 63,0 & 95\% & 0\% & 1.322 & 1.887 \\ \hline
+\end{longtable}
+}
+
+Trên bộ đáp án này, cấu hình KB + web đúng 58\% so với 63\% của cấu hình chỉ KB; chênh lệch không có ý nghĩa thống kê (kiểm định McNemar chính xác p = 0,36). Sau khi bỏ mục, knowledge base hầu như không trả rỗng (2,2\% lượt gọi) vì các mục cùng chủ đề vẫn vượt ngưỡng 0,68, nên web search chủ yếu được kích hoạt khi mô hình tự thấy kết quả chưa phù hợp. Bảng 24 nêu bốn tiêu chí đạt.
+
+
+{\tablefont\sloppy
+\begin{longtable}{|>{\centering\arraybackslash}p{44.48pt}|>{\arraybackslash}p{187.80pt}|>{\centering\arraybackslash}p{49.42pt}|>{\centering\arraybackslash}p{74.13pt}|>{\centering\arraybackslash}p{59.30pt}|}
+\caption{Các tiêu chí đạt của tool web search} \\
+\hline
+\textbf{Tiêu chí} & \textbf{Nội dung} & \textbf{Yêu cầu} & \textbf{Kết quả} & \textbf{Đánh giá} \\ \hline
+\endfirsthead
+\textbf{Tiêu chí} & \textbf{Nội dung} & \textbf{Yêu cầu} & \textbf{Kết quả} & \textbf{Đánh giá} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+C1 & KB đầy đủ (100 câu): tỉ lệ có web search & ≤ 5\% & 1\% & Đạt \\ \hline
+C2 & 30 câu ngoài phạm vi: tỉ lệ không web search & ≥ 90\% & 93,3\% & Đạt \\ \hline
+C3 & Tỉ lệ đúng của KB + web so với chỉ KB & ≥ & 58\% so với 63\% & Không đạt \\ \hline
+C4 & p95 tới âm thanh đầu của các lượt có dùng web & ≤ 4 s & 2,87 s & Đạt \\ \hline
+\end{longtable}
+}
+
+Trên 30 câu ngoài phạm vi, bot từ chối 29 câu (96,7\%); độ trễ p95 của lượt có dùng web là 2,87 giây trên đường chữ, chưa gồm 0,7 giây chờ phát hiện hết lời. Như vậy tool web search hoạt động đúng phạm vi và đủ nhanh, cho phép bot trả lời một số câu mà knowledge base thiếu; giá trị chính của knowledge base nằm ở việc chứa đúng mục cần tìm (từ 71\% lên 100\% ở mục 5.6). Các kết quả đo bằng chữ, giám khảo cùng họ với mô hình trả lời, mỗi cấu hình chạy một lần với mô hình không tất định (n = 100), nên cần đọc như thứ tự độ lớn.
+
+
+\clearpage
+
+\headingneedspace{134bp}
+
+\section{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+
+\subsection{Kết quả đạt được}
+
+Đồ án đã phân tích, thiết kế, xây dựng và triển khai thành công Sen Việt, một trợ lý giọng nói tiếng Việt chạy thật trên điện thoại và máy chủ đám mây, đáp ứng các mục tiêu đặt ra: hội thoại tự nhiên dùng loa ngoài có ngắt lời; trả lời bám knowledge base VietCuE nhờ RAG, có web search khi knowledge base không có kết quả; có tài khoản, lịch sử, ghi nhớ và xưng hô theo hồ sơ; giao diện có nhân vật phản ánh trạng thái. Hệ thống được mô hình hoá bằng UML (use case, lớp, hoạt động, tuần tự, trạng thái, triển khai). Các số liệu đo trên hệ thống thật cho thấy RAG nâng tỉ lệ trả lời đúng từ 71\% lên 100\% (mức trên), retrieval đạt Recall@5 = 1,00, ngưỡng điểm hiệu chỉnh theo thực nghiệm giảm nhận nhầm câu ngoài knowledge base từ 70\% xuống 10\%, và độ trễ trung vị 1,73 giây là chấp nhận được cho hội thoại.
+
+
+\headingneedspace{106bp}
+
+\subsection{Hạn chế}
+
+\begin{itemize}
+\item \textbf{Âm thanh trên một số điện thoại:} trên máy thử (Xiaomi Poco F3), chế độ thu dành cho cuộc gọi làm mất phần đầu câu nói, còn các nguồn thu khác sạch hơn nhưng bộ khử vọng không có tác dụng. Đồ án giữ cấu hình cuộc gọi vì khả năng ngắt lời bằng giọng nói quan trọng hơn.
+\item \textbf{Knowledge base cố định:} gồm 5.191 cặp hỏi đáp; câu hỏi ngoài knowledge base dựa vào web search hoặc hiểu biết của mô hình.
+\item \textbf{Phạm vi đánh giá:} chưa thử với nhiều người dùng thật và nhiều phương ngữ; đánh giá bằng chữ với một số kết quả chạy một lần.
+\item \textbf{Phụ thuộc dịch vụ ngoài:} chất lượng và độ trễ phụ thuộc Gemini Live; phiên bị cắt thì phải mở lại.
+\end{itemize}
+
+\headingneedspace{106bp}
+
+\subsection{Hướng phát triển}
+
+\begin{itemize}
+\item Tích hợp bộ khử vọng phần mềm (ví dụ WebRTC AEC3 qua NDK) để thu âm sạch và giữ được ngắt lời trên mọi máy.
+\item Hiển thị nguồn trích dẫn trong câu trả lời; mở rộng knowledge base và cho phép cập nhật không cần dựng lại.
+\item Cải thiện retrieval: kết hợp BM25 với vector retrieval (hybrid, RRF), reranking kết quả, và gọi knowledge base trước với mọi câu hỏi; đánh giá từng phương pháp trên bộ câu hỏi khó hơn.
+\item Đánh giá với giọng nói thật và nhiều người dùng; thêm đo chất lượng phiên âm đầu vào.
+\item Thay bộ giới hạn tần suất trong bộ nhớ bằng bộ lưu trữ dùng chung để chạy nhiều bản máy chủ; tự nối lại phiên khi bị cắt.
+\item Mở rộng sang các ngôn ngữ và phương ngữ khác; cá nhân hoá sâu hơn theo trình độ và mối quan tâm của người dùng.
+\end{itemize}
+
+\clearpage
+
+\headingneedspace{94bp}
+
+\phantomsection\section*{TÀI LIỆU THAM KHẢO}
+
+\addcontentsline{toc}{section}{TÀI LIỆU THAM KHẢO}
+
+\refitem{1}{Lewis, P., Perez, E., Piktus, A., và cộng sự (2020). \textit{Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks}. Advances in Neural Information Processing Systems 33 (NeurIPS 2020).}
+
+\refitem{2}{Nhóm tác giả VietCuE. \textit{VietCuE: A Discriminator-Filtered Benchmark and Multi-Axis Protocol for Diagnosing Cultural Knowledge in LLMs}. Bộ dữ liệu và mã: github.com/\allowbreak{}a-hygge/\allowbreak{}Vietnamese-Culture-Eval-VietCuE (giấy phép CC BY-NC-SA 4.0 cho dữ liệu).}
+
+\refitem{3}{Google. \textit{Gemini API: Live API (tài liệu hướng dẫn)}. ai.google.dev/\allowbreak{}gemini-api/\allowbreak{}docs/\allowbreak{}live. Truy cập tháng 12/2026.}
+
+\refitem{4}{Google. \textit{Gemini API: Embeddings (tài liệu hướng dẫn)}. ai.google.dev/\allowbreak{}gemini-api/\allowbreak{}docs/\allowbreak{}embeddings. Truy cập tháng 12/2026.}
+
+\refitem{5}{Qdrant. \textit{Qdrant Documentation}. qdrant.tech/\allowbreak{}documentation. Truy cập tháng 12/2026.}
+
+\refitem{6}{Ramírez, S. \textit{FastAPI documentation}. fastapi.tiangolo.com. Truy cập tháng 12/2026.}
+
+\refitem{7}{Google. \textit{Jetpack Compose} và \textit{Android audio (AudioRecord, AudioTrack, AcousticEchoCanceler)}. developer.android.com. Truy cập tháng 12/2026.}
+
+\refitem{8}{Cloudflare. \textit{Cloudflare Tunnel documentation}. developers.cloudflare.com/\allowbreak{}cloudflare-one/\allowbreak{}connections/\allowbreak{}connect-networks. Truy cập tháng 12/2026.}
+
+\refitem{9}{Biryukov, A., Dinu, D., Khovratovich, D. (2016). \textit{Argon2: the memory-hard function for password hashing and other applications}. IEEE European Symposium on Security and Privacy.}
+
+\refitem{10}{Jones, M., Bradley, J., Sakimura, N. (2015). \textit{JSON Web Token (JWT)}. RFC 7519, IETF.}
+
+\refitem{11}{Google. \textit{Gemini API pricing}. ai.google.dev/\allowbreak{}gemini-api/\allowbreak{}docs/\allowbreak{}pricing. Truy cập tháng 12/2026.}
+
+\end{document}

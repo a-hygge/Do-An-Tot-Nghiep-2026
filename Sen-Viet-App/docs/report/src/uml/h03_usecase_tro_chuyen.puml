@@ -1,0 +1,25 @@
+@startuml
+left to right direction
+
+actor "Người dùng" as ND
+actor "Gemini Live" as GL
+actor "Google Search" as GS
+
+rectangle "Trò chuyện giọng nói" {
+  usecase "Trò chuyện giọng nói" as U1
+  usecase "Tra cứu knowledge base" as U2
+  usecase "Tìm thông tin bằng web search" as U3
+  usecase "Ghi nhớ thông tin cá nhân" as U4
+  usecase "Ngắt lời bot" as U5
+  usecase "Chọn câu hỏi gợi ý" as U6
+}
+
+ND --> U1
+ND --> U5
+ND --> U6
+U1 ..> U2 : include
+U3 ..> U1 : extend
+U4 ..> U1 : extend
+U1 --> GL
+U3 --> GS
+@enduml

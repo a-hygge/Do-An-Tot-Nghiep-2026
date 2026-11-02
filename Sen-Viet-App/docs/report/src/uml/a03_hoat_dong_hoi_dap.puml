@@ -1,0 +1,27 @@
+@startuml
+start
+:Người dùng nói vào micro;
+:Ứng dụng gửi âm thanh đến máy chủ;
+:Máy chủ chuyển tiếp âm thanh đến Gemini Live;
+:Gemini Live phiên âm và hiểu câu hỏi;
+if (Câu hỏi về Việt Nam?) then (không)
+  :Từ chối lịch sự và gợi ý chủ đề;
+else (có)
+  :Gọi tool tra cứu knowledge base;
+  :Máy chủ tạo embedding và truy vấn Qdrant;
+  if (Có kết quả đạt ngưỡng 0,68?) then (có)
+    :Trả kết quả cho Gemini Live;
+  else (không)
+    if (Thuộc văn hoá, lịch sử, pháp luật?) then (có)
+      :Gemini Live dùng web search;
+    else (không)
+      :Trả lời bằng hiểu biết, nói rõ khi không chắc;
+    endif
+  endif
+  :Gemini Live soạn câu trả lời ngắn;
+endif
+:Máy chủ gửi âm thanh và lời thoại về ứng dụng;
+:Ứng dụng phát âm thanh, hiển thị lời và nhép miệng;
+:Máy chủ lưu lượt hội thoại vào lịch sử;
+stop
+@enduml

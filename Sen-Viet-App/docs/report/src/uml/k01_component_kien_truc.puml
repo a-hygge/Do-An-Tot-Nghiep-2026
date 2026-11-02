@@ -1,0 +1,32 @@
+@startuml
+component "Ứng dụng Android" <<Client>> as APP
+component "Cloudflare Tunnel" <<Proxy>> as CF
+component "Máy chủ FastAPI" <<Server>> as API
+component "Cầu nối giọng nói" <<Module>> as VB
+component "Xác thực" <<Module>> as AU
+component "Lịch sử và ghi nhớ" <<Module>> as HM
+component "Truy xuất knowledge base" <<Module>> as RT
+component "PostgreSQL" <<Database>> as PG
+component "Qdrant" <<Database>> as QD
+component "Gemini Live" <<External>> as GL
+component "Gemini Embedding" <<External>> as GE
+component "Google Search" <<External>> as GS
+component "Dịch vụ email" <<External>> as EM
+component "Google Sign-In" <<External>> as GI
+
+APP ..> CF
+CF ..> API
+API ..> VB
+API ..> AU
+API ..> HM
+VB ..> RT
+VB ..> GL
+VB ..> HM
+RT ..> GE
+RT ..> QD
+GL ..> GS
+AU ..> PG
+AU ..> EM
+AU ..> GI
+HM ..> PG
+@enduml

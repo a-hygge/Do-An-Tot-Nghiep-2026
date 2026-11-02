@@ -1,0 +1,31 @@
+@startuml
+left to right direction
+
+actor "Khách" as K
+actor "Người dùng" as ND
+actor "Dịch vụ email" as EM
+actor "Google" as GG
+
+rectangle "Quản lý tài khoản" {
+  usecase "Đăng ký bằng email" as U1
+  usecase "Xác minh email bằng OTP" as U2
+  usecase "Gửi lại mã OTP" as U3
+  usecase "Đăng nhập bằng email" as U4
+  usecase "Đăng nhập bằng Google" as U5
+  usecase "Quên mật khẩu" as U6
+  usecase "Đặt lại mật khẩu" as U7
+  usecase "Đăng xuất" as U8
+}
+
+K --> U1
+K --> U4
+K --> U5
+K --> U6
+ND --> U8
+U1 ..> U2 : include
+U3 ..> U2 : extend
+U6 ..> U7 : include
+U1 --> EM
+U6 --> EM
+U5 --> GG
+@enduml

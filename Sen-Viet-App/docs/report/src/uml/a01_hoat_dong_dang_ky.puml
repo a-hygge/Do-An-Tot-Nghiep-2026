@@ -1,0 +1,34 @@
+@startuml
+start
+:Người dùng nhập email, mật khẩu, tên, năm sinh, giới tính;
+:Kiểm tra định dạng dữ liệu;
+if (Dữ liệu hợp lệ?) then (không)
+  :Báo lỗi tại trường nhập;
+  stop
+else (có)
+endif
+:Gửi yêu cầu đăng ký đến máy chủ;
+if (Email đã được xác minh?) then (có)
+  :Báo email đã tồn tại;
+  stop
+else (chưa)
+endif
+:Băm mật khẩu và lưu tài khoản chưa xác minh;
+:Tạo mã OTP sáu số và gửi email;
+:Người dùng nhập mã OTP;
+if (Mã đúng và còn hạn?) then (không)
+  :Tăng số lần nhập sai;
+  if (Quá 5 lần sai?) then (có)
+    :Khoá mã, yêu cầu gửi lại;
+    stop
+  else (chưa)
+    :Báo mã sai, cho nhập lại;
+    stop
+  endif
+else (có)
+endif
+:Đánh dấu email đã xác minh;
+:Cấp access token và refresh token;
+:Chuyển đến màn Trò chuyện;
+stop
+@enduml

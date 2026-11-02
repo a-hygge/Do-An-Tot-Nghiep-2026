@@ -1,0 +1,61 @@
+@startuml
+hide circle
+hide empty members
+
+class users <<table>> {
+  {field} id : uuid PK
+  {field} email : text UQ
+  {field} password_hash : text
+  {field} display_name : text
+  {field} email_verified_at : timestamptz
+  {field} google_sub : text UQ
+  {field} birth_year : smallint
+  {field} gender : text
+  {field} created_at : timestamptz
+}
+class email_otps <<table>> {
+  {field} id : uuid PK
+  {field} user_id : uuid FK
+  {field} purpose : text
+  {field} code_hash : text
+  {field} expires_at : timestamptz
+  {field} attempts : smallint
+  {field} consumed_at : timestamptz
+}
+class refresh_tokens <<table>> {
+  {field} id : uuid PK
+  {field} user_id : uuid FK
+  {field} token_hash : text
+  {field} expires_at : timestamptz
+  {field} revoked_at : timestamptz
+  {field} replaced_by : uuid
+}
+class user_memories <<table>> {
+  {field} id : bigint PK
+  {field} user_id : uuid FK
+  {field} content : text
+  {field} created_at : timestamptz
+  {field} updated_at : timestamptz
+}
+class conversations <<table>> {
+  {field} id : uuid PK
+  {field} user_id : uuid FK
+  {field} started_at : timestamptz
+  {field} ended_at : timestamptz
+  {field} end_reason : text
+  {field} title : text
+}
+class messages <<table>> {
+  {field} id : bigint PK
+  {field} conversation_id : uuid FK
+  {field} role : text
+  {field} text : text
+  {field} created_at : timestamptz
+}
+
+users "1" -- "0..*" email_otps
+users "1" -- "0..*" refresh_tokens
+users "1" -- "0..*" user_memories
+users "1" -- "0..*" conversations
+conversations "1" -- "0..*" messages
+@enduml

@@ -1,0 +1,34 @@
+@startuml
+node "Điện thoại Android" <<device>> as PH {
+  artifact "Ứng dụng Sen Việt" <<artifact>> as APP
+}
+node "Cloudflare" <<external service>> as CF {
+  artifact "Cloudflare Tunnel" <<artifact>> as TUN
+}
+node "Máy chủ EC2 Singapore" <<device>> as EC2 {
+  artifact "cloudflared" <<artifact>> as CFD
+  artifact "Backend FastAPI" <<artifact>> as BE
+  artifact "PostgreSQL 16" <<artifact>> as PG
+  artifact "Qdrant" <<artifact>> as QD
+  artifact "Chương trình lập chỉ mục" <<artifact>> as IDX
+}
+node "Dịch vụ Google" <<external service>> as GG {
+  artifact "Gemini Live" <<artifact>> as GL
+  artifact "Gemini Embedding" <<artifact>> as GE
+  artifact "Google Search" <<artifact>> as GS
+}
+node "Dịch vụ email" <<external service>> as EM {
+  artifact "Resend" <<artifact>> as RS
+}
+
+APP ..> TUN : HTTPS và WSS
+TUN ..> CFD
+CFD ..> BE
+BE ..> PG
+BE ..> QD
+BE ..> GL
+BE ..> GE
+BE ..> RS
+GL ..> GS
+IDX ..> QD
+@enduml

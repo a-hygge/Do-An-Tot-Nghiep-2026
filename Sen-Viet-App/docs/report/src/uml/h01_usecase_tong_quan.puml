@@ -1,0 +1,29 @@
+@startuml
+left to right direction
+
+actor "Khách" as K
+actor "Người dùng" as ND
+actor "Gemini Live" as GL
+actor "Dịch vụ email" as EM
+actor "Google" as GG
+
+rectangle "Sen Việt" {
+  usecase "Đăng ký tài khoản" as U1
+  usecase "Đăng nhập" as U2
+  usecase "Đặt lại mật khẩu" as U3
+  usecase "Trò chuyện giọng nói" as U4
+  usecase "Xem lịch sử hội thoại" as U5
+  usecase "Quản lý hồ sơ" as U6
+}
+
+K --> U1
+K --> U2
+K --> U3
+ND --> U4
+ND --> U5
+ND --> U6
+U1 --> EM
+U3 --> EM
+U2 --> GG
+U4 --> GL
+@enduml

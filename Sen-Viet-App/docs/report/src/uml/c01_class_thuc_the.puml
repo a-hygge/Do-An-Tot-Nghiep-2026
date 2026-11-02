@@ -1,0 +1,57 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+hide empty members
+
+class "Người dùng" as NguoiDung {
+  -id
+  -email
+  -passwordHash
+  -displayName
+  -emailVerifiedAt
+  -googleSub
+  -birthYear
+  -gender
+  -createdAt
+}
+class "Mã OTP" as MaOtp {
+  -id
+  -purpose
+  -codeHash
+  -expiresAt
+  -attempts
+  -consumedAt
+}
+class "Refresh token" as RefreshToken {
+  -id
+  -tokenHash
+  -expiresAt
+  -revokedAt
+  -replacedBy
+}
+class "Ghi nhớ" as GhiNho {
+  -id
+  -content
+  -createdAt
+  -updatedAt
+}
+class "Hội thoại" as HoiThoai {
+  -id
+  -startedAt
+  -endedAt
+  -endReason
+  -title
+}
+class "Tin nhắn" as TinNhan {
+  -id
+  -role
+  -text
+  -createdAt
+}
+
+NguoiDung "1" *-- "0..*" MaOtp
+NguoiDung "1" *-- "0..*" RefreshToken
+NguoiDung "1" *-- "0..*" GhiNho
+NguoiDung "1" *-- "0..*" HoiThoai
+HoiThoai "1" *-- "0..*" TinNhan
+@enduml
