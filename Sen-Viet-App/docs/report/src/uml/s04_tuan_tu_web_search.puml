@@ -1,0 +1,24 @@
+@startuml
+autonumber
+hide footbox
+actor "Người dùng" as ND
+participant "Ứng dụng" as APP
+participant "Máy chủ" as API
+participant "Gemini Live" as GL
+participant "Qdrant" as QD
+participant "Google Search" as GS
+
+ND -> APP : nói câu hỏi về Việt Nam
+APP -> API : âm thanh PCM 16 kHz
+API -> GL : chuyển tiếp âm thanh
+GL --> API : yêu cầu gọi tool search_culture_kb
+API -> QD : truy vấn knowledge base
+QD --> API : danh sách rỗng, không đạt ngưỡng
+API -> GL : trả ghi chú không có kết quả
+GL -> GS : tìm kiếm trên web
+GS --> GL : kết quả tìm kiếm
+GL --> API : âm thanh trả lời và grounding metadata
+API -> API : ghi nhật ký web_search
+API --> APP : âm thanh, lời thoại
+APP --> ND : phát âm thanh trả lời
+@enduml

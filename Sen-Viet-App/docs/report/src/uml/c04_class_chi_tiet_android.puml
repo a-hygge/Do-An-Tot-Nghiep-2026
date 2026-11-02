@@ -1,0 +1,61 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+hide empty members
+
+class VoiceScreen <<View>> {
+  +render(state)
+}
+class VoiceViewModel <<ViewModel>> {
+  -state
+  +start()
+  +stop()
+  +sendSuggestion(text)
+  +retry()
+}
+class VoiceConnection <<Service>> {
+  +connect(token)
+  +sendAudio(pcm)
+  +sendText(text)
+  +close()
+}
+class VoiceAudio <<Service>> {
+  +startRecording()
+  +play(pcm)
+  +flushPlayback()
+}
+class SessionManager <<Service>> {
+  +signIn(email, password)
+  +refresh()
+  +signOut()
+}
+class AuthRepository <<Service>> {
+  +register(form)
+  +verifyEmail(email, code)
+  +loginGoogle(idToken)
+  +resetPassword(email, code, password)
+}
+class TokenStore <<Service>> {
+  +save(tokens)
+  +load()
+  +clear()
+}
+class HistoryRepository <<Service>> {
+  +list()
+  +detail(id)
+  +delete(id)
+}
+class MascotState <<Entity>> {
+  -pose
+  -mouthLevel
+}
+
+VoiceScreen ..> VoiceViewModel
+VoiceViewModel ..> VoiceConnection
+VoiceViewModel ..> VoiceAudio
+VoiceViewModel ..> SessionManager
+VoiceViewModel -- MascotState
+SessionManager ..> AuthRepository
+SessionManager ..> TokenStore
+VoiceScreen ..> HistoryRepository
+@enduml

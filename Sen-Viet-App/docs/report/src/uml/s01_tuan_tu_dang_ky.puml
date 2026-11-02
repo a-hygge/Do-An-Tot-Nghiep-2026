@@ -1,0 +1,28 @@
+@startuml
+autonumber
+hide footbox
+actor "Người dùng" as ND
+participant "Ứng dụng" as APP
+participant "Máy chủ" as API
+participant "PostgreSQL" as DB
+participant "Dịch vụ email" as EM
+
+ND -> APP : nhập thông tin đăng ký
+APP -> API : gửi thông tin đăng ký
+API -> DB : lưu tài khoản chưa xác minh
+DB --> API : mã người dùng
+API -> DB : lưu OTP đã băm
+DB --> API : đã lưu
+API -> EM : gửi mã OTP
+EM --> API : đã gửi
+API --> APP : đã tạo tài khoản, chờ xác minh
+APP --> ND : hiển thị màn nhập OTP
+ND -> APP : nhập mã sáu số
+APP -> API : gửi mã OTP để xác minh email
+API -> DB : đối chiếu OTP và hạn dùng
+DB --> API : kết quả
+API -> DB : đánh dấu email đã xác minh
+DB --> API : đã cập nhật
+API --> APP : access token và refresh token
+APP --> ND : mở màn Trò chuyện
+@enduml

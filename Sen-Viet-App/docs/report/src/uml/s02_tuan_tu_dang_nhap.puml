@@ -1,0 +1,29 @@
+@startuml
+autonumber
+hide footbox
+actor "Người dùng" as ND
+participant "Ứng dụng" as APP
+participant "Máy chủ" as API
+participant "PostgreSQL" as DB
+participant "Google" as GG
+
+ND -> APP : chọn đăng nhập
+APP -> API : gửi email và mật khẩu
+API -> DB : tìm người dùng theo email
+DB --> API : bản ghi người dùng
+API -> API : đối chiếu mật khẩu băm Argon2id
+API -> DB : lưu hash của refresh token
+DB --> API : đã lưu
+API --> APP : access token và refresh token
+APP -> APP : lưu token vào Keystore
+APP --> ND : mở màn Trò chuyện
+ND -> APP : chọn đăng nhập Google
+APP -> GG : yêu cầu ID token
+GG --> APP : ID token
+APP -> API : gửi ID token của Google
+API -> GG : kiểm tra chữ ký ID token
+GG --> API : khoá công khai
+API -> DB : tìm hoặc tạo người dùng theo email
+DB --> API : bản ghi người dùng
+API --> APP : access token và refresh token
+@enduml

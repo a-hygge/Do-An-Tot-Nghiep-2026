@@ -1,0 +1,31 @@
+@startuml
+start
+:Mở ứng dụng;
+:Đọc refresh token từ bộ lưu trữ an toàn;
+if (Có refresh token?) then (không)
+  :Hiển thị màn Đăng nhập;
+  if (Chọn cách đăng nhập?) then (email)
+    :Nhập email và mật khẩu;
+    :Máy chủ đối chiếu mật khẩu băm;
+  else (Google)
+    :Lấy ID token từ Google;
+    :Máy chủ kiểm tra chữ ký, hạn dùng và email đã xác minh;
+  endif
+  if (Thông tin hợp lệ?) then (không)
+    :Báo lỗi chung, không cấp token;
+    stop
+  else (có)
+  endif
+else (có)
+  :Gửi refresh token lên máy chủ;
+  if (Token còn hiệu lực?) then (không)
+    :Xoá token cục bộ, về màn Đăng nhập;
+    stop
+  else (có)
+    :Thu hồi token cũ, phát token mới;
+  endif
+endif
+:Lưu token vào Keystore;
+:Mở màn Trò chuyện;
+stop
+@enduml

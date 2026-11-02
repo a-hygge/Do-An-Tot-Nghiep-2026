@@ -1,0 +1,25 @@
+@startuml
+start
+:Mở phiên trò chuyện;
+:Máy chủ tính cặp xưng hô từ năm sinh và giới tính;
+:Nạp tối đa 100 ghi nhớ gần nhất vào system prompt;
+:Người dùng kể thông tin cá nhân;
+if (Thông tin có ích lâu dài và không nhạy cảm?) then (không)
+  :Bot trả lời bình thường, không lưu;
+else (có)
+  :Gemini Live gọi tool save_memory;
+  :Máy chủ chuẩn hoá và kiểm tra độ dài;
+  if (Đã có mục trùng?) then (có)
+    :Chỉ làm mới thời gian của mục cũ;
+  else (không)
+    :Thêm ghi nhớ mới vào cơ sở dữ liệu;
+  endif
+endif
+if (Người dùng yêu cầu quên?) then (có)
+  :Gemini Live gọi tool forget_memory với mã số;
+  :Máy chủ xoá đúng mục của người dùng;
+else (không)
+endif
+:Tiếp tục cuộc trò chuyện;
+stop
+@enduml

@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+
+actor "Người dùng" as ND
+
+rectangle "Lịch sử và hồ sơ" {
+  usecase "Xem danh sách lịch sử" as U1
+  usecase "Xem chi tiết hội thoại" as U2
+  usecase "Xoá hội thoại" as U3
+  usecase "Xem thông tin tài khoản" as U4
+  usecase "Hoàn thiện hồ sơ" as U5
+  usecase "Sửa cách xưng hô" as U6
+}
+
+ND --> U1
+ND --> U3
+ND --> U4
+ND --> U5
+U2 ..> U1 : extend
+U6 ..> U4 : extend
+@enduml
